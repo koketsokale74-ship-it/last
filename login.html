@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#c91f32">
+  <title>Log in | Gramite</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --red: #c91f32;
+      --red-dark: #a81728;
+      --ink: #191919;
+      --muted: #6b6b6b;
+      --line: #e8e8e8;
+      --surface: #ffffff;
+      --page: #f7f7f8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 24px;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 10% 10%, rgba(201,31,50,.09), transparent 30%),
+        radial-gradient(circle at 90% 90%, rgba(201,31,50,.06), transparent 28%),
+        var(--page);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .shell { width: min(100%, 440px); }
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 22px;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -1.2px;
+    }
+    .brand-mark {
+      width: 38px; height: 38px;
+      display: grid; place-items: center;
+      border-radius: 12px;
+      background: var(--red);
+      color: white;
+      font-size: 23px;
+      font-weight: 800;
+      box-shadow: 0 7px 18px rgba(201,31,50,.22);
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid rgba(0,0,0,.06);
+      border-radius: 22px;
+      padding: clamp(24px, 6vw, 36px);
+      box-shadow: 0 18px 55px rgba(25,25,25,.08);
+    }
+    h1 { margin: 0; font-size: 28px; letter-spacing: -.8px; }
+    .intro { margin: 9px 0 27px; color: var(--muted); line-height: 1.5; }
+    label { display: block; margin: 17px 0 8px; font-size: 14px; font-weight: 650; }
+    input {
+      width: 100%;
+      min-height: 50px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 0 14px;
+      font: inherit;
+      font-size: 16px;
+      outline: none;
+      background: #fff;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    input:focus { border-color: var(--red); box-shadow: 0 0 0 3px rgba(201,31,50,.12); }
+    .password-wrap { position: relative; }
+    .password-wrap input { padding-right: 76px; }
+    .toggle {
+      position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+      border: 0; background: transparent; color: var(--muted);
+      font: inherit; font-size: 13px; font-weight: 650; cursor: pointer; padding: 8px;
+    }
+    .forgot-row { display: flex; justify-content: flex-end; margin: 11px 0 22px; }
+    a { color: var(--red); text-decoration: none; font-weight: 650; }
+    a:hover { text-decoration: underline; }
+    .primary {
+      width: 100%; min-height: 52px; border: 0; border-radius: 12px;
+      background: var(--red); color: white; font: inherit; font-weight: 750;
+      font-size: 16px; cursor: pointer; transition: background .15s, transform .15s;
+    }
+    .primary:hover { background: var(--red-dark); }
+    .primary:active { transform: translateY(1px); }
+    .primary:disabled { opacity: .65; cursor: wait; }
+    .message {
+      display: none; margin: 16px 0 0; padding: 12px 13px;
+      border-radius: 10px; font-size: 14px; line-height: 1.45;
+    }
+    .message.show { display: block; }
+    .message.error { background: #fff0f1; color: #9d1425; }
+    .message.success { background: #edf9f0; color: #176b32; }
+    .signup { margin: 23px 0 0; text-align: center; color: var(--muted); font-size: 14px; }
+    .back { display: block; margin-top: 20px; text-align: center; color: var(--muted); font-size: 13px; font-weight: 550; }
+    .footer { margin-top: 22px; text-align: center; color: #929292; font-size: 12px; }
+    @media (max-width: 420px) {
+      body { padding: 16px; }
+      .card { border-radius: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <div class="brand" aria-label="Gramite">
+      <span class="brand-mark" aria-hidden="true">G</span>
+      <span>gramite</span>
+    </div>
+
+    <section class="card" aria-labelledby="heading">
+      <h1 id="heading">Welcome back</h1>
+      <p class="intro">Log in to continue connecting, sharing and discovering on Gramite.</p>
+
+      <form id="login-form">
+        <label for="login">Username or email</label>
+        <input id="login" name="login" type="text" autocomplete="username"
+               placeholder="Enter your username or email" required>
+
+        <label for="password">Password</label>
+        <div class="password-wrap">
+          <input id="password" name="password" type="password"
+                 autocomplete="current-password" placeholder="Enter your password" required>
+          <button class="toggle" type="button" id="toggle-password"
+                  aria-label="Show password" aria-pressed="false">Show</button>
+        </div>
+
+        <div class="forgot-row">
+          <a href="forgot-password.html" id="forgot-link">Forgot password?</a>
+        </div>
+
+        <button class="primary" id="submit-button" type="submit">Log in</button>
+        <div class="message" id="message" role="status" aria-live="polite"></div>
+      </form>
+
+      <p class="signup">New to Gramite? <a href="registar.html">Create an account</a></p>
+    </section>
+
+    <a class="back" href="index.html">← Back to welcome page</a>
+    <p class="footer">© <span id="year"></span> Gramite. Connect. Share. Innovate.</p>
+  </main>
+
+  <script>
+    const API_LOGIN_URL = 'https://api.gramite.online/auth/login.php';
+
+    const form = document.getElementById('login-form');
+    const loginInput = document.getElementById('login');
+    const passwordInput = document.getElementById('password');
+    const submitButton = document.getElementById('submit-button');
+    const messageBox = document.getElementById('message');
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    document.getElementById('toggle-password').addEventListener('click', (event) => {
+      const showing = passwordInput.type === 'text';
+      passwordInput.type = showing ? 'password' : 'text';
+      event.currentTarget.textContent = showing ? 'Show' : 'Hide';
+      event.currentTarget.setAttribute('aria-pressed', String(!showing));
+      event.currentTarget.setAttribute('aria-label', showing ? 'Show password' : 'Hide password');
+    });
+
+    document.getElementById('forgot-link').addEventListener('click', (event) => {
+      event.preventDefault();
+      showMessage('Password recovery is not set up yet. Please contact Gramite support for now.', 'error');
+    });
+
+    function showMessage(text, type) {
+      messageBox.textContent = text;
+      messageBox.className = 'message show ' + type;
+    }
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      messageBox.className = 'message';
+      submitButton.disabled = true;
+      submitButton.textContent = 'Logging in…';
+
+      try {
+        const response = await fetch(API_LOGIN_URL, {
+          method: 'POST',
+          credentials: 'include',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            login: loginInput.value.trim(),
+            password: passwordInput.value
+          })
+        });
+
+        const result = await response.json().catch(() => ({}));
+
+        if (!response.ok || result.status !== 'success') {
+          throw new Error(result.message || 'Login failed. Please check your details and try again.');
+        }
+
+        showMessage('You are logged in successfully. Your Gramite session is active.', 'success');
+        passwordInput.value = '';
+      } catch (error) {
+        showMessage(
+          error instanceof TypeError
+            ? 'Could not reach Gramite. Check your internet connection and try again.'
+            : error.message,
+          'error'
+        );
+      } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = 'Log in';
+      }
+    });
+  </script>
+</body>
+</html>
