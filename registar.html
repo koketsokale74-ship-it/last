@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#c91f32">
+<title>Create account | Gramite</title>
+<style>
+:root{color-scheme:light;--red:#c91f32;--dark:#a81728;--ink:#191919;--muted:#6b6b6b;--line:#e8e8e8;--page:#f7f7f8}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:24px;display:grid;place-items:center;background:radial-gradient(circle at 10% 10%,rgba(201,31,50,.09),transparent 30%),radial-gradient(circle at 90% 90%,rgba(201,31,50,.06),transparent 28%),var(--page);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.shell{width:min(100%,480px)}.brand{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:22px;font-size:28px;font-weight:800;letter-spacing:-1.2px}.brand-mark{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:var(--red);color:white;font-size:23px;box-shadow:0 7px 18px rgba(201,31,50,.22)}
+.card{background:#fff;border:1px solid rgba(0,0,0,.06);border-radius:22px;padding:clamp(24px,6vw,36px);box-shadow:0 18px 55px rgba(25,25,25,.08)}h1{margin:0;font-size:28px;letter-spacing:-.8px}.intro{margin:9px 0 22px;color:var(--muted);line-height:1.5}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}label{display:block;margin:15px 0 8px;font-size:14px;font-weight:650}
+input{width:100%;min-height:49px;border:1px solid var(--line);border-radius:12px;padding:0 13px;font:inherit;font-size:16px;outline:none;background:#fff}input:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(201,31,50,.12)}
+.password-wrap{position:relative}.password-wrap input{padding-right:76px}.toggle{position:absolute;right:9px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--muted);font:inherit;font-size:13px;font-weight:650;cursor:pointer;padding:8px}.hint{margin:7px 0 0;color:var(--muted);font-size:12px}
+.primary{width:100%;min-height:52px;margin-top:23px;border:0;border-radius:12px;background:var(--red);color:#fff;font:inherit;font-weight:750;font-size:16px;cursor:pointer}.primary:hover{background:var(--dark)}.primary:disabled{opacity:.65;cursor:wait}
+.message{display:none;margin:16px 0 0;padding:12px 13px;border-radius:10px;font-size:14px;line-height:1.45}.message.show{display:block}.message.error{background:#fff0f1;color:#9d1425}.message.success{background:#edf9f0;color:#176b32}
+.signin{margin:22px 0 0;text-align:center;color:var(--muted);font-size:14px}a{color:var(--red);text-decoration:none;font-weight:650}a:hover{text-decoration:underline}.back{display:block;margin-top:20px;text-align:center;color:var(--muted);font-size:13px;font-weight:550}.footer{margin-top:22px;text-align:center;color:#929292;font-size:12px}
+@media(max-width:460px){body{padding:16px}.card{border-radius:18px}.field-row{grid-template-columns:1fr;gap:0}}
+</style>
+</head>
+<body>
+<main class="shell">
+<div class="brand" aria-label="Gramite"><span class="brand-mark" aria-hidden="true">G</span><span>gramite</span></div>
+<section class="card" aria-labelledby="heading">
+<h1 id="heading">Create your account</h1><p class="intro">Join Gramite to connect, share and discover new ideas.</p>
+<form id="register-form">
+<label for="full-name">Full name</label><input id="full-name" name="full_name" type="text" maxlength="100" autocomplete="name" placeholder="Enter your full name" required>
+<div class="field-row"><div><label for="username">Username</label><input id="username" name="username" type="text" minlength="3" maxlength="30" pattern="[A-Za-z0-9_]{3,30}" autocomplete="username" placeholder="Choose a username" required></div>
+<div><label for="email">Email address</label><input id="email" name="email" type="email" maxlength="255" autocomplete="email" placeholder="you@example.com" required></div></div>
+<label for="password">Password</label><div class="password-wrap"><input id="password" name="password" type="password" minlength="8" autocomplete="new-password" placeholder="Create a password" required><button class="toggle" type="button" data-toggle="password" aria-label="Show password" aria-pressed="false">Show</button></div><p class="hint">Use at least 8 characters.</p>
+<label for="confirm-password">Confirm password</label><div class="password-wrap"><input id="confirm-password" name="confirm_password" type="password" minlength="8" autocomplete="new-password" placeholder="Enter your password again" required><button class="toggle" type="button" data-toggle="confirm-password" aria-label="Show password" aria-pressed="false">Show</button></div>
+<button class="primary" id="submit-button" type="submit">Create account</button><div class="message" id="message" role="status" aria-live="polite"></div>
+</form>
+<p class="signin">Already have an account? <a href="login.html">Log in</a></p>
+</section>
+<a class="back" href="index.html">← Back to welcome page</a><p class="footer">© <span id="year"></span> Gramite. Connect. Share. Innovate.</p>
+</main>
+<script>
+const API_REGISTER_URL='https://api.gramite.online/auth/register.php';
+const form=document.getElementById('register-form'),passwordInput=document.getElementById('password'),confirmInput=document.getElementById('confirm-password'),submitButton=document.getElementById('submit-button'),messageBox=document.getElementById('message');
+document.getElementById('year').textContent=new Date().getFullYear();
+document.querySelectorAll('[data-toggle]').forEach(button=>button.addEventListener('click',()=>{const input=document.getElementById(button.dataset.toggle),showing=input.type==='text';input.type=showing?'password':'text';button.textContent=showing?'Show':'Hide';button.setAttribute('aria-pressed',String(!showing));button.setAttribute('aria-label',showing?'Show password':'Hide password')}));
+function showMessage(text,type){messageBox.textContent=text;messageBox.className='message show '+type}
+form.addEventListener('submit',async event=>{
+event.preventDefault();messageBox.className='message';
+if(passwordInput.value!==confirmInput.value){showMessage('Your passwords do not match. Please check them.','error');confirmInput.focus();return}
+if(new TextEncoder().encode(passwordInput.value).length>72){showMessage('Your password is too long. Please use 72 bytes or fewer.','error');passwordInput.focus();return}
+submitButton.disabled=true;submitButton.textContent='Creating account…';
+try{
+const response=await fetch(API_REGISTER_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({full_name:document.getElementById('full-name').value.trim(),username:document.getElementById('username').value.trim(),email:document.getElementById('email').value.trim(),password:passwordInput.value})});
+const result=await response.json().catch(()=>({}));
+if(!response.ok||result.status!=='success')throw new Error(result.message||'We could not create your account. Please try again.');
+showMessage('Your Gramite account has been created. Taking you to the login page…','success');form.reset();window.setTimeout(()=>{window.location.href='login.html?registered=1'},1400);
+}catch(error){showMessage(error instanceof TypeError?'Could not reach Gramite. Check your internet connection and try again.':error.message,'error')}
+finally{submitButton.disabled=false;submitButton.textContent='Create account'}
+});
+</script>
+</body></html>
