@@ -1,0 +1,410 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Set Up Your Profile | Gramite</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #100d0e;
+    color: white;
+    min-height: 100vh;
+    padding: 25px 15px;
+}
+
+.container {
+    max-width: 650px;
+    margin: auto;
+}
+
+.logo {
+    color: #ff303b;
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #aaa;
+    margin-bottom: 30px;
+    line-height: 1.5;
+}
+
+.section {
+    background: #1b1719;
+    border: 1px solid #382c30;
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 20px;
+}
+
+h2 {
+    font-size: 19px;
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    color: #ddd;
+    font-size: 14px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 13px;
+    background: #100d0e;
+    color: white;
+    border: 1px solid #44383c;
+    border-radius: 8px;
+    margin-bottom: 17px;
+    font-size: 15px;
+}
+
+textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+input:focus, textarea:focus {
+    outline: 1px solid #ff303b;
+    border-color: #ff303b;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.choice {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 12px;
+    background: #100d0e;
+    border: 1px solid #44383c;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.choice input {
+    width: auto;
+    margin: 0;
+    accent-color: #ff303b;
+}
+
+.choice:has(input:checked) {
+    border-color: #ff303b;
+    background: #32171b;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 9px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.complete {
+    background: #ff303b;
+    color: white;
+}
+
+.skip {
+    margin-top: 12px;
+    background: transparent;
+    border: 1px solid #514448;
+    color: #ddd;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#message {
+    margin: 15px 0;
+    color: #ff777e;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.note {
+    color: #999;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+@media(max-width: 420px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="logo">GRAMITE</div>
+
+    <h1>Welcome to Gramite!</h1>
+
+    <p class="subtitle">
+        Let's get to know you. Set up your profile
+        and tell us what you enjoy.
+    </p>
+
+    <form id="setupForm">
+
+        <div class="section">
+            <h2>About you</h2>
+
+            <label for="full_name">Full name</label>
+            <input id="full_name" type="text"
+                   maxlength="100" required
+                   placeholder="Your full name">
+
+            <label for="username">Username</label>
+            <input id="username" type="text"
+                   minlength="3" maxlength="30"
+                   pattern="[A-Za-z0-9_]+"
+                   required placeholder="Your username">
+
+            <label for="bio">About me</label>
+            <textarea id="bio" maxlength="500"
+                      placeholder="Tell people a little about yourself..."></textarea>
+
+            <label for="location">Location (optional)</label>
+            <input id="location" type="text"
+                   maxlength="100" placeholder="Your city or country">
+
+            <label for="website">Website (optional)</label>
+            <input id="website" type="url"
+                   maxlength="255" placeholder="https://example.com">
+        </div>
+
+        <div class="section">
+            <h2>What are you interested in?</h2>
+            <p class="note">Choose as many as you like.</p>
+
+            <div class="grid" id="interests">
+                <label class="choice"><input type="checkbox" value="Technology"> Technology</label>
+                <label class="choice"><input type="checkbox" value="Science"> Science</label>
+                <label class="choice"><input type="checkbox" value="Business"> Business</label>
+                <label class="choice"><input type="checkbox" value="Education"> Education</label>
+                <label class="choice"><input type="checkbox" value="Sports"> Sports</label>
+                <label class="choice"><input type="checkbox" value="Music"> Music</label>
+                <label class="choice"><input type="checkbox" value="Gaming"> Gaming</label>
+                <label class="choice"><input type="checkbox" value="Fashion"> Fashion</label>
+                <label class="choice"><input type="checkbox" value="Travel"> Travel</label>
+                <label class="choice"><input type="checkbox" value="Art"> Art</label>
+                <label class="choice"><input type="checkbox" value="Entertainment"> Entertainment</label>
+                <label class="choice"><input type="checkbox" value="Fitness"> Fitness</label>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>What do you want to do on Gramite?</h2>
+            <p class="note">Choose the things that interest you.</p>
+
+            <div class="grid" id="goals">
+                <label class="choice"><input type="checkbox" value="Discover new ideas"> Discover new ideas</label>
+                <label class="choice"><input type="checkbox" value="Share my creations"> Share my creations</label>
+                <label class="choice"><input type="checkbox" value="Connect with people"> Connect with people</label>
+                <label class="choice"><input type="checkbox" value="Learn new things"> Learn new things</label>
+                <label class="choice"><input type="checkbox" value="Promote my business"> Promote my business</label>
+            </div>
+        </div>
+
+        <p id="message" role="status"></p>
+
+        <button class="complete" id="completeBtn" type="submit">
+            Complete profile
+        </button>
+
+        <button class="skip" id="skipBtn" type="button">
+            Skip for now
+        </button>
+
+        <p class="note" style="text-align:center">
+            You can update your profile later.
+        </p>
+
+    </form>
+</div>
+
+<script>
+const API = "https://api.gramite.online/auth/";
+const message = document.getElementById("message");
+const form = document.getElementById("setupForm");
+const completeBtn = document.getElementById("completeBtn");
+const skipBtn = document.getElementById("skipBtn");
+
+async function checkLogin() {
+    try {
+        const response = await fetch(API + "check-session.php", {
+            credentials: "include"
+        });
+
+        const data = await response.json();
+
+        if (!data.authenticated) {
+            window.location.replace("login.html");
+            return;
+        }
+
+        const profileResponse = await fetch(API + "get-profile.php", {
+            credentials: "include"
+        });
+
+        const profileData = await profileResponse.json();
+
+        if (profileData.status !== "success") {
+            throw new Error("Could not check your profile.");
+        }
+
+        if (profileData.profile.profile_completed) {
+            window.location.replace("Home.html");
+            return;
+        }
+
+        const profile = profileData.profile;
+
+        document.getElementById("full_name").value =
+            profile.full_name || "";
+
+        document.getElementById("username").value =
+            profile.username || "";
+
+        document.getElementById("bio").value =
+            profile.bio || "";
+
+        document.getElementById("location").value =
+            profile.location || "";
+
+        document.getElementById("website").value =
+            profile.website || "";
+
+        const savedInterests = profile.interests || [];
+
+        document.querySelectorAll("#interests input").forEach(input => {
+            input.checked = savedInterests.includes(input.value);
+        });
+
+    } catch (error) {
+        message.textContent = error.message ||
+            "Could not connect to Gramite. Please refresh.";
+    }
+}
+
+form.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    message.textContent = "";
+    completeBtn.disabled = true;
+    skipBtn.disabled = true;
+
+    const interests = Array.from(
+        document.querySelectorAll("#interests input:checked")
+    ).map(input => input.value);
+
+    const goals = Array.from(
+        document.querySelectorAll("#goals input:checked")
+    ).map(input => input.value);
+
+    const data = {
+        action: "complete",
+        full_name: document.getElementById("full_name").value.trim(),
+        username: document.getElementById("username").value.trim(),
+        bio: document.getElementById("bio").value.trim(),
+        location: document.getElementById("location").value.trim(),
+        website: document.getElementById("website").value.trim(),
+        interests: interests,
+        goals: goals
+    };
+
+    try {
+        const response = await fetch(API + "save-onboarding.php", {
+            method: "POST",
+            credentials: "include",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(data)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || result.status !== "success") {
+            throw new Error(result.message || "Could not save your profile.");
+        }
+
+        window.location.replace("Home.html");
+
+    } catch (error) {
+        message.textContent = error.message;
+        completeBtn.disabled = false;
+        skipBtn.disabled = false;
+    }
+});
+
+skipBtn.addEventListener("click", async function() {
+    if (!confirm("Skip profile setup for now? You can update your profile later.")) {
+        return;
+    }
+
+    message.textContent = "";
+    completeBtn.disabled = true;
+    skipBtn.disabled = true;
+
+    try {
+        const response = await fetch(API + "save-onboarding.php", {
+            method: "POST",
+            credentials: "include",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ action: "skip" })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || result.status !== "success") {
+            throw new Error(result.message || "Could not skip setup.");
+        }
+
+        window.location.replace("Home.html");
+
+    } catch (error) {
+        message.textContent = error.message;
+        completeBtn.disabled = false;
+        skipBtn.disabled = false;
+    }
+});
+
+checkLogin();
+</script>
+
+</body>
+</html>
