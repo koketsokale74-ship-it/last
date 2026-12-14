@@ -148,76 +148,115 @@
     <p class="footer">© <span id="year"></span> Gramite. Connect. Share. Innovate.</p>
   </main>
 
-  <script>
-    const API_LOGIN_URL = 'https://api.gramite.online/auth/login.php';
+  
+<script>
+const API = 'https://api.gramite.online/auth/';
 
-    const form = document.getElementById('login-form');
-    const loginInput = document.getElementById('login');
-    const passwordInput = document.getElementById('password');
-    const submitButton = document.getElementById('submit-button');
-    const messageBox = document.getElementById('message');
+const form = document.getElementById('login-form');
+const loginInput = document.getElementById('login');
+const passwordInput = document.getElementById('password');
+const submitButton = document.getElementById('submit-button');
+const messageBox = document.getElementById('message');
 
-    document.getElementById('year').textContent = new Date().getFullYear();
+document.getElementById('year').textContent =
+    new Date().getFullYear();
 
-    document.getElementById('toggle-password').addEventListener('click', (event) => {
-      const showing = passwordInput.type === 'text';
-      passwordInput.type = showing ? 'password' : 'text';
-      event.currentTarget.textContent = showing ? 'Show' : 'Hide';
-      event.currentTarget.setAttribute('aria-pressed', String(!showing));
-      event.currentTarget.setAttribute('aria-label', showing ? 'Show password' : 'Hide password');
+document.getElementById('toggle-password').addEventListener('click', (event) => {
+    const showing = passwordInput.type === 'text';
+
+    passwordInput.type = showing ? 'password' : 'text';
+    event.currentTarget.textContent = showing ? 'Show' : 'Hide';
+    event.currentTarget.setAttribute('aria-pressed', String(!showing));
+    event.currentTarget.setAttribute(
+        'aria-label',
+        showing ? 'Show password' : 'Hide password'
+    );
+});
+
+document.getElementById('forgot-link').addEventListener('click', (event) => {
+    event.preventDefault();
+    showMessage(
+        'Password recovery is not set up yet. Please contact Gramite support for now.',
+        'error'
+    );
+});
+
+function showMessage(text, type) {
+    messageBox.textContent = text;
+    messageBox.className = 'message show ' + type;
+}
+
+async function redirectAfterLogin() {
+    showMessage('Checking your profile...', 'success');
+
+    const response = await fetch(API + 'get-profile.php', {
+        method: 'GET',
+        credentials: 'include'
     });
 
-    document.getElementById('forgot-link').addEventListener('click', (event) => {
-      event.preventDefault();
-      showMessage('Password recovery is not set up yet. Please contact Gramite support for now.', 'error');
-    });
+    const result = await response.json();
 
-    function showMessage(text, type) {
-      messageBox.textContent = text;
-      messageBox.className = 'message show ' + type;
+    if (!response.ok || result.status !== 'success') {
+        throw new Error(
+            result.message || 'Could not check your profile.'
+        );
     }
 
-    form.addEventListener('submit', async (event) => {
-      event.preventDefault();
-      messageBox.className = 'message';
-      submitButton.disabled = true;
-      submitButton.textContent = 'Logging in…';
+    if (result.profile.profile_completed === true ||
+        result.profile.profile_completed === 1) {
+        window.location.replace('Home.html');
+    } else {
+        window.location.replace('profile-setup.html');
+    }
+}
 
-      try {
-        const response = await fetch(API_LOGIN_URL, {
-          method: 'POST',
-          credentials: 'include',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            login: loginInput.value.trim(),
-            password: passwordInput.value
-          })
+form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+
+    messageBox.className = 'message';
+    submitButton.disabled = true;
+    submitButton.textContent = 'Logging in…';
+
+    try {
+        const response = await fetch(API + 'login.php', {
+            method: 'POST',
+            credentials: 'include',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                login: loginInput.value.trim(),
+                password: passwordInput.value
+            })
         });
 
         const result = await response.json().catch(() => ({}));
 
         if (!response.ok || result.status !== 'success') {
-          throw new Error(result.message || 'Login failed. Please check your details and try again.');
+            throw new Error(
+                result.message ||
+                'Login failed. Check your details and try again.'
+            );
         }
 
-        // Remember successful account access on this browser.
-        localStorage.setItem('gramite_intro_completed', 'true');
-
-        showMessage('You are logged in successfully. Your Gramite session is active.', 'success');
         passwordInput.value = '';
 
-      } catch (error) {
+        await redirectAfterLogin();
+
+    } catch (error) {
         showMessage(
-          error instanceof TypeError
-            ? 'Could not reach Gramite. Check your internet connection and try again.'
-            : error.message,
-          'error'
+            error instanceof TypeError
+                ? 'Could not connect to Gramite. Check your internet connection.'
+                : error.message,
+            'error'
         );
-      } finally {
+
         submitButton.disabled = false;
         submitButton.textContent = 'Log in';
-      }
-    });
-  </script>
+    }
+});
+</script>
+
+   
 </body>
 </html>
