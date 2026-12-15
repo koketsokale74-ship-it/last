@@ -338,6 +338,7 @@
     }
 
     /* COMMENTS */
+
     .comments-section {
       display: none;
       border-top: 1px solid #444;
@@ -407,6 +408,31 @@
       font-size: 10px;
       color: var(--gray);
       margin-top: 5px;
+    }
+
+    .delete-comment-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: none;
+      border: none;
+      color: #ff5555;
+      font-size: 11px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 8px;
+      padding: 3px 0;
+    }
+
+    .delete-comment-btn:hover {
+      color: #ff9999;
+      text-decoration: underline;
+    }
+
+    .delete-comment-btn:disabled {
+      opacity: .5;
+      cursor: not-allowed;
     }
 
     .comment-form {
@@ -652,10 +678,15 @@
 'use strict';
 
 const API_BASE = 'https://api.gramite.online';
+
 const POSTS_URL = API_BASE + '/auth/get-posts.php';
 const LIKE_URL = API_BASE + '/auth/like-post.php';
 const ADD_COMMENT_URL = API_BASE + '/auth/add-comment.php';
 const GET_COMMENTS_URL = API_BASE + '/auth/get-comments.php';
+const SESSION_URL = API_BASE + '/auth/check-session.php';
+const DELETE_COMMENT_URL = API_BASE + '/auth/delete-comment.php';
+
+let currentUserId = null;
 
 function escapeHTML(value) {
   return String(value ?? '').replace(/[&<>"']/g, char => ({
@@ -862,16 +893,33 @@ function createCommentHTML(comment) {
     ? `<img class="comment-avatar" src="${escapeHTML(avatarURL)}" alt="" loading="lazy">`
     : `<div class="comment-avatar" style="display:flex;align-items:center;justify-content:center;color:white;font-size:12px;">${escapeHTML(name.charAt(0).toUpperCase())}</div>`;
 
+  const isOwner =
+    currentUserId !== null &&
+    Number(comment.user_id) === Number(currentUserId);
+
   return `
     <div class="comment-item" data-comment-id="${escapeHTML(comment.id)}">
       ${avatar}
+
       <div class="comment-body">
         <div>
           <span class="comment-name">${escapeHTML(name)}</span>
           <span class="comment-username">${escapeHTML(username)}</span>
         </div>
+
         <div class="comment-text">${escapeHTML(comment.content)}</div>
+
         <div class="comment-date">${escapeHTML(date)}</div>
+
+        ${isOwner ? `
+          <button
+            type="button"
+            class="delete-comment-btn"
+            data-comment-id="${escapeHTML(comment.id)}">
+            <i class="fas fa-trash"></i>
+            Delete
+          </button>
+        ` : ''}
       </div>
     </div>
   `;
@@ -1103,6 +1151,71 @@ document.getElementById('postGrid').addEventListener('submit', async function(ev
   }
 });
 
+/* DELETE YOUR OWN COMMENT */
+document.getElementById('postGrid').addEventListener('click', async function(event) {
+  const button = event.target.closest('.delete-comment-btn');
+
+  if (!button) return;
+
+  const commentId = button.dataset.commentId;
+
+  if (!confirm('Are you sure you want to delete this comment?')) {
+    return;
+  }
+
+  button.disabled = true;
+  button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Deleting...';
+
+  try {
+    const response = await fetch(DELETE_COMMENT_URL, {
+      method: 'POST',
+      credentials: 'include',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify({
+        comment_id: commentId
+      })
+    });
+
+    if (response.status === 401) {
+      window.location.href = 'login.html';
+      return;
+    }
+
+    const result = await response.json();
+
+    if (!response.ok || result.status !== 'success') {
+      throw new Error(result.message || 'Could not delete comment.');
+    }
+
+    const commentItem = button.closest('.comment-item');
+    const section = button.closest('.comments-section');
+
+    const postId = section.id.replace('comments-', '');
+
+    commentItem.remove();
+
+    const remaining = section.querySelectorAll('.comment-item').length;
+
+    if (remaining === 0) {
+      section.querySelector('.comments-list').innerHTML =
+        '<div class="comments-status">No comments yet. Start the conversation!</div>';
+    }
+
+    updateCommentCount(postId, remaining);
+
+  } catch (error) {
+    console.error('Delete comment error:', error);
+
+    alert(error.message || 'Unable to delete comment.');
+
+    button.disabled = false;
+    button.innerHTML = '<i class="fas fa-trash"></i> Delete';
+  }
+});
+
 /* SHARE POSTS */
 document.getElementById('postGrid').addEventListener('click', async function(event) {
   const button = event.target.closest('.share-btn');
@@ -1150,8 +1263,32 @@ document.getElementById('toggleIcon').addEventListener('click', function() {
   }
 });
 
-/* LOAD FEED */
-document.addEventListener('DOMContentLoaded', loadPosts);
+/* VERIFY SESSION AND LOAD FEED */
+document.addEventListener('DOMContentLoaded', async function() {
+  try {
+    const response = await fetch(SESSION_URL, {
+      method: 'GET',
+      credentials: 'include',
+      headers: { 'Accept': 'application/json' },
+      cache: 'no-store'
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || result.authenticated !== true) {
+      window.location.href = 'login.html';
+      return;
+    }
+
+    currentUserId = Number(result.user_id);
+
+    await loadPosts();
+
+  } catch (error) {
+    console.error('Session check error:', error);
+    showFeedMessage('Unable to verify your login. Please refresh.');
+  }
+});
 </script>
 
 </body>
