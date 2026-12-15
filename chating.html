@@ -68,6 +68,8 @@ button {
     z-index: 5;
 }
 
+/* G LOGO - NOT CLICKABLE */
+
 .logo {
     width: 42px;
     height: 42px;
@@ -78,6 +80,9 @@ button {
     font-weight: 800;
     font-size: 21px;
     margin-bottom: 10px;
+    color: white;
+    cursor: default;
+    user-select: none;
 }
 
 .side-link {
@@ -374,8 +379,7 @@ button {
     min-width: 0;
     display: flex;
     flex-direction: column;
-    background:
-        radial-gradient(circle at 50% 50%, #191313 0%, #101010 65%);
+    background: radial-gradient(circle at 50% 50%, #191313 0%, #101010 65%);
 }
 
 .chat-header {
@@ -497,13 +501,6 @@ button {
     color: rgba(255,255,255,.65);
     font-size: 9px;
     margin-top: 6px;
-}
-
-.date-divider {
-    text-align: center;
-    color: var(--muted);
-    font-size: 10px;
-    margin: 8px 0;
 }
 
 /* MESSAGE INPUT */
@@ -692,9 +689,10 @@ button {
 
 <div class="app">
 
-    <!-- SIDEBAR -->
     <aside class="sidebar">
-        <a href="Home.html" class="logo" title="Gramite">G</a>
+
+        <!-- This is a DIV, NOT a link -->
+        <div class="logo" title="Gramite">G</div>
 
         <a href="Home.html" class="side-link" title="Home">
             <i class="fas fa-house"></i>
@@ -723,11 +721,11 @@ button {
         <a href="marketplace.html" class="side-link" title="Marketplace">
             <i class="fas fa-store"></i>
         </a>
+
     </aside>
 
     <main class="main" id="main">
 
-        <!-- CONVERSATION LIST -->
         <section class="chat-list-panel">
 
             <div class="top-heading">
@@ -759,6 +757,7 @@ button {
                     </div>
                     Your status
                 </div>
+
                 <div class="status-item">
                     <div class="status-circle">
                         <span><i class="fas fa-clock"></i></span>
@@ -771,12 +770,15 @@ button {
                 <button class="tab active" data-tab="friends">
                     Friends <span id="unreadCount"></span>
                 </button>
+
                 <button class="tab" data-tab="groups">Groups</button>
+
                 <button class="tab" data-tab="settings">Settings</button>
             </div>
 
             <div class="tab-content active" id="friendsTab">
                 <div class="section-label">Recent conversations</div>
+
                 <div class="chat-list" id="friendsList">
                     <div class="empty-list">
                         <i class="fas fa-spinner fa-spin"></i>
@@ -797,12 +799,25 @@ button {
             <div class="tab-content" id="settingsTab">
                 <div class="settings-panel">
                     <h3 style="color:white;margin-bottom:12px;">Messaging settings</h3>
+
                     <p>Your Gramite messages are loaded from your account.</p>
+
                     <br>
-                    <p><i class="fas fa-shield-halved"></i> Your conversations require an active login session.</p>
+
+                    <p>
+                        <i class="fas fa-shield-halved"></i>
+                        Your conversations require an active login session.
+                    </p>
+
                     <br>
-                    <p><i class="fas fa-rotate"></i> Messages refresh automatically.</p>
+
+                    <p>
+                        <i class="fas fa-rotate"></i>
+                        Messages refresh automatically.
+                    </p>
+
                     <br>
+
                     <button class="icon-btn" id="settingsRefresh">
                         Refresh conversations
                     </button>
@@ -811,12 +826,12 @@ button {
 
         </section>
 
-        <!-- CHAT WINDOW -->
         <section class="chat-window">
 
             <header class="chat-header">
 
                 <div class="chat-header-left">
+
                     <button class="mobile-back" id="mobileBack">
                         <i class="fas fa-arrow-left"></i>
                     </button>
@@ -829,9 +844,11 @@ button {
                         <h2 id="chatName">Gramite Messages</h2>
                         <p id="chatStatus">Select a conversation to begin</p>
                     </div>
+
                 </div>
 
                 <div class="header-actions">
+
                     <button class="icon-btn" id="audioCallBtn" title="Audio call">
                         <i class="fas fa-phone"></i>
                     </button>
@@ -843,6 +860,7 @@ button {
                     <button class="icon-btn" id="chatMoreBtn" title="More">
                         <i class="fas fa-ellipsis-vertical"></i>
                     </button>
+
                 </div>
 
             </header>
@@ -850,6 +868,7 @@ button {
             <div class="messages-area" id="messagesArea">
 
                 <div class="welcome-message">
+
                     <div class="welcome-icon">
                         <i class="fas fa-paper-plane"></i>
                     </div>
@@ -860,6 +879,7 @@ button {
                         Connect with your Gramite friends.
                         Select a conversation to start chatting.
                     </p>
+
                 </div>
 
             </div>
@@ -871,6 +891,7 @@ button {
                 <div class="composer-inner">
 
                     <div class="composer-tools">
+
                         <button id="attachmentBtn" title="Attachments">
                             <i class="fas fa-paperclip"></i>
                         </button>
@@ -882,6 +903,7 @@ button {
                         <button id="voiceBtn" title="Voice message">
                             <i class="fas fa-microphone"></i>
                         </button>
+
                     </div>
 
                     <div class="message-input-wrap">
@@ -910,10 +932,6 @@ button {
 <script>
 'use strict';
 
-/* ==========================================
-   GRAMITE MESSAGING SYSTEM
-========================================== */
-
 const API_BASE = 'https://api.gramite.online';
 const AUTH = API_BASE + '/auth/';
 
@@ -938,9 +956,7 @@ let messages = [];
 let isSending = false;
 let pollingTimer = null;
 
-/* ==========================================
-   API REQUEST
-========================================== */
+/* API REQUEST */
 
 async function apiRequest(url, options = {}) {
 
@@ -965,8 +981,7 @@ async function apiRequest(url, options = {}) {
         throw new Error('The server returned an invalid response.');
     }
 
-    if (response.status === 401 ||
-        data.authenticated === false) {
+    if (response.status === 401 || data.authenticated === false) {
         window.location.href = 'login.html';
         throw new Error('Your session has expired.');
     }
@@ -978,11 +993,10 @@ async function apiRequest(url, options = {}) {
     return data;
 }
 
-/* ==========================================
-   HELPERS
-========================================== */
+/* HELPERS */
 
 function showToast(message) {
+
     toast.textContent = message;
     toast.classList.add('show');
 
@@ -991,21 +1005,17 @@ function showToast(message) {
     }, 3000);
 }
 
-function escapeText(value) {
-    return String(value ?? '');
-}
-
 function avatarUrl(path) {
+
     if (!path) return '';
 
-    if (/^https?:\/\//i.test(path)) {
-        return path;
-    }
+    if (/^https?:\/\//i.test(path)) return path;
 
     return API_BASE + '/' + path.replace(/^\/+/, '');
 }
 
 function getInitials(name) {
+
     const parts = String(name || 'G').trim().split(/\s+/);
 
     return parts.slice(0, 2)
@@ -1017,9 +1027,7 @@ function formatTime(value) {
 
     if (!value) return '';
 
-    const date = new Date(
-        String(value).replace(' ', 'T')
-    );
+    const date = new Date(String(value).replace(' ', 'T'));
 
     if (isNaN(date.getTime())) return '';
 
@@ -1036,6 +1044,7 @@ function setAvatar(element, name, picture) {
     const url = avatarUrl(picture);
 
     if (url) {
+
         const img = document.createElement('img');
         img.src = url;
         img.alt = name || 'Profile picture';
@@ -1046,20 +1055,18 @@ function setAvatar(element, name, picture) {
         };
 
         element.appendChild(img);
+
     } else {
+
         element.textContent = getInitials(name);
     }
 }
 
-/* ==========================================
-   LOAD CURRENT USER
-========================================== */
+/* LOAD CURRENT USER */
 
 async function loadCurrentUser() {
 
-    const data = await apiRequest(
-        AUTH + 'get-profile.php'
-    );
+    const data = await apiRequest(AUTH + 'get-profile.php');
 
     if (!data.profile || !data.profile.id) {
         throw new Error('Could not identify your Gramite account.');
@@ -1069,15 +1076,11 @@ async function loadCurrentUser() {
     currentUserId = Number(data.profile.id);
 }
 
-/* ==========================================
-   LOAD CONVERSATIONS
-========================================== */
+/* LOAD CONVERSATIONS */
 
 async function loadConversations() {
 
-    const data = await apiRequest(
-        AUTH + 'get-conversations.php'
-    );
+    const data = await apiRequest(AUTH + 'get-conversations.php');
 
     conversations = Array.isArray(data.conversations)
         ? data.conversations
@@ -1087,9 +1090,7 @@ async function loadConversations() {
     updateUnreadCount();
 }
 
-/* ==========================================
-   UNREAD COUNT
-========================================== */
+/* UNREAD COUNT */
 
 function updateUnreadCount() {
 
@@ -1102,9 +1103,7 @@ function updateUnreadCount() {
         : '';
 }
 
-/* ==========================================
-   RENDER CONVERSATION LIST
-========================================== */
+/* RENDER CONVERSATIONS */
 
 function renderFriends() {
 
@@ -1116,12 +1115,9 @@ function renderFriends() {
             user.full_name || user.username || ''
         ).toLowerCase();
 
-        const username = String(
-            user.username || ''
-        ).toLowerCase();
+        const username = String(user.username || '').toLowerCase();
 
-        return name.includes(search) ||
-               username.includes(search);
+        return name.includes(search) || username.includes(search);
     });
 
     friendsList.replaceChildren();
@@ -1153,10 +1149,7 @@ function renderFriends() {
     filtered.forEach(user => {
 
         const id = Number(user.user_id || user.id);
-
-        const name = user.full_name ||
-                     user.username ||
-                     'Gramite user';
+        const name = user.full_name || user.username || 'Gramite user';
 
         const button = document.createElement('button');
         button.className = 'chat-item';
@@ -1192,9 +1185,7 @@ function renderFriends() {
 
         const preview = document.createElement('div');
         preview.className = 'chat-preview';
-
-        preview.textContent = user.last_message ||
-                              '@' + (user.username || '');
+        preview.textContent = user.last_message || '@' + (user.username || '');
 
         bottom.appendChild(preview);
 
@@ -1212,17 +1203,13 @@ function renderFriends() {
         info.append(top, bottom);
         button.append(avatar, info);
 
-        button.addEventListener('click', () => {
-            openChat(user);
-        });
+        button.addEventListener('click', () => openChat(user));
 
         friendsList.appendChild(button);
     });
 }
 
-/* ==========================================
-   OPEN CHAT
-========================================== */
+/* OPEN CHAT */
 
 async function openChat(user) {
 
@@ -1231,9 +1218,7 @@ async function openChat(user) {
         user_id: Number(user.user_id || user.id)
     };
 
-    const name = user.full_name ||
-                 user.username ||
-                 'Gramite user';
+    const name = user.full_name || user.username || 'Gramite user';
 
     chatName.textContent = name;
     chatStatus.textContent = '@' + (user.username || 'user');
@@ -1261,7 +1246,6 @@ async function openChat(user) {
     try {
 
         await loadMessages();
-
         await loadConversations();
 
         messageInput.focus();
@@ -1279,9 +1263,7 @@ async function openChat(user) {
     }
 }
 
-/* ==========================================
-   LOAD MESSAGES
-========================================== */
+/* LOAD MESSAGES */
 
 async function loadMessages() {
 
@@ -1290,8 +1272,7 @@ async function loadMessages() {
     const userId = activeConversation.user_id;
 
     const data = await apiRequest(
-        AUTH + 'get-messages.php?user_id=' +
-        encodeURIComponent(userId)
+        AUTH + 'get-messages.php?user_id=' + encodeURIComponent(userId)
     );
 
     if (!activeConversation ||
@@ -1299,16 +1280,12 @@ async function loadMessages() {
         return;
     }
 
-    messages = Array.isArray(data.messages)
-        ? data.messages
-        : [];
+    messages = Array.isArray(data.messages) ? data.messages : [];
 
     renderMessages();
 }
 
-/* ==========================================
-   RENDER MESSAGES
-========================================== */
+/* RENDER MESSAGES */
 
 function renderMessages() {
 
@@ -1349,7 +1326,7 @@ function renderMessages() {
         bubble.className = 'message-bubble';
 
         const content = document.createElement('div');
-        content.textContent = escapeText(message.content);
+        content.textContent = String(message.content ?? '');
 
         const time = document.createElement('span');
         time.className = 'message-time';
@@ -1364,9 +1341,7 @@ function renderMessages() {
     messagesArea.scrollTop = messagesArea.scrollHeight;
 }
 
-/* ==========================================
-   SEND MESSAGE
-========================================== */
+/* SEND MESSAGE */
 
 async function sendMessage() {
 
@@ -1422,9 +1397,7 @@ async function sendMessage() {
     }
 }
 
-/* ==========================================
-   AUTO REFRESH
-========================================== */
+/* REFRESH */
 
 async function refreshMessaging() {
 
@@ -1432,9 +1405,7 @@ async function refreshMessaging() {
 
         await loadConversations();
 
-        if (activeConversation &&
-            !document.hidden) {
-
+        if (activeConversation && !document.hidden) {
             await loadMessages();
         }
 
@@ -1444,9 +1415,7 @@ async function refreshMessaging() {
     }
 }
 
-/* ==========================================
-   TAB SWITCHING
-========================================== */
+/* TABS */
 
 document.querySelectorAll('.tab').forEach(tab => {
 
@@ -1462,19 +1431,13 @@ document.querySelectorAll('.tab').forEach(tab => {
 
         tab.classList.add('active');
 
-        const target = document.getElementById(
-            tab.dataset.tab + 'Tab'
-        );
+        const target = document.getElementById(tab.dataset.tab + 'Tab');
 
-        if (target) {
-            target.classList.add('active');
-        }
+        if (target) target.classList.add('active');
     });
 });
 
-/* ==========================================
-   EVENT LISTENERS
-========================================== */
+/* EVENTS */
 
 sendBtn.addEventListener('click', sendMessage);
 
@@ -1555,9 +1518,7 @@ document.getElementById('emojiBtn').addEventListener('click', () => {
     messageInput.focus();
 });
 
-/* ==========================================
-   VISIBILITY REFRESH
-========================================== */
+/* VISIBILITY REFRESH */
 
 document.addEventListener('visibilitychange', () => {
 
@@ -1566,9 +1527,7 @@ document.addEventListener('visibilitychange', () => {
     }
 });
 
-/* ==========================================
-   INITIALISE
-========================================== */
+/* INITIALISE */
 
 async function initialiseMessaging() {
 
@@ -1577,15 +1536,12 @@ async function initialiseMessaging() {
         statusMessage.textContent = 'Connecting to Gramite...';
 
         await loadCurrentUser();
-
         await loadConversations();
 
         statusMessage.textContent = '';
 
         if (conversations.length === 0) {
-
             chatStatus.textContent = 'Your conversations will appear here';
-
         }
 
         if (pollingTimer) {
