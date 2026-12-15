@@ -38,7 +38,6 @@
 
     .flex-container { display: flex; min-height: 100vh; }
 
-    /* SIDEBAR */
     .sidebar {
       width: 60px;
       background: var(--darker);
@@ -129,7 +128,6 @@
 
     .nav-link.pencil-link:hover::after { opacity: 1; }
 
-    /* TOP RIGHT */
     .top-right-icons {
       position: fixed;
       top: 20px;
@@ -162,7 +160,6 @@
       stroke: var(--light);
     }
 
-    /* MAIN */
     .main-content {
       flex: 1;
       padding: 20px;
@@ -215,7 +212,6 @@
       min-height: 200px;
     }
 
-    /* EMPTY STATE */
     .empty-state {
       grid-column: 1 / -1;
       display: flex;
@@ -230,17 +226,8 @@
       background: rgba(44,44,44,.3);
     }
 
-    .empty-state svg {
-      width: 48px;
-      height: 48px;
-      stroke: var(--gray);
-      margin-bottom: 15px;
-      opacity: .6;
-    }
-
     .empty-state p { font-size: 15px; margin: 0; }
 
-    /* POST CARDS */
     .card {
       background: var(--dark-gray);
       border-radius: 12px;
@@ -251,7 +238,6 @@
     }
 
     .card:hover {
-      transform: translateY(-3px);
       box-shadow: 0 10px 25px rgba(0,0,0,.4);
     }
 
@@ -342,7 +328,6 @@
     }
 
     .action-btn .fa-heart.liked { color: var(--primary); }
-
     .like-btn.liked { color: var(--primary); }
 
     .feed-message {
@@ -352,7 +337,127 @@
       padding: 30px 15px;
     }
 
-    /* FLOATING MENU */
+    /* COMMENTS */
+    .comments-section {
+      display: none;
+      border-top: 1px solid #444;
+      margin-top: 15px;
+      padding-top: 15px;
+    }
+
+    .comments-section.open { display: block; }
+
+    .comments-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-height: 350px;
+      overflow-y: auto;
+      margin-bottom: 15px;
+    }
+
+    .comment-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .comment-avatar {
+      width: 32px;
+      height: 32px;
+      min-width: 32px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #444;
+      border: 1px solid var(--primary);
+    }
+
+    .comment-body {
+      flex: 1;
+      min-width: 0;
+      background: #222;
+      border-radius: 10px;
+      padding: 9px 11px;
+    }
+
+    .comment-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: white;
+      overflow-wrap: anywhere;
+    }
+
+    .comment-username {
+      font-size: 10px;
+      color: var(--gray);
+      margin-left: 5px;
+    }
+
+    .comment-text {
+      font-size: 13px;
+      line-height: 1.5;
+      color: #eee;
+      margin-top: 5px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .comment-date {
+      font-size: 10px;
+      color: var(--gray);
+      margin-top: 5px;
+    }
+
+    .comment-form {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .comment-input {
+      flex: 1;
+      min-width: 0;
+      background: #171717;
+      border: 1px solid #444;
+      border-radius: 20px;
+      padding: 11px 14px;
+      color: white;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      outline: none;
+    }
+
+    .comment-input:focus {
+      border-color: var(--primary);
+    }
+
+    .comment-submit {
+      width: 38px;
+      height: 38px;
+      min-width: 38px;
+      border: none;
+      border-radius: 50%;
+      background: var(--primary);
+      color: white;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .comment-submit:hover { background: var(--primary-dark); }
+
+    .comment-submit:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
+    .comments-status {
+      color: var(--gray);
+      font-size: 12px;
+      text-align: center;
+      padding: 10px;
+    }
+
     .icon-container2 {
       position: fixed;
       top: 50%;
@@ -377,7 +482,6 @@
     }
 
     .main-icon:hover { background: var(--primary); }
-
     .main-icon path { stroke: var(--primary); }
 
     .icons {
@@ -434,7 +538,6 @@
 <body>
 <div class="flex-container">
 
-  <!-- SIDEBAR -->
   <div class="sidebar">
     <h3>Gramite</h3>
 
@@ -478,7 +581,6 @@
     </nav>
   </div>
 
-  <!-- TOP RIGHT ICONS -->
   <div class="top-right-icons">
     <div class="icon-box">
       <a href="menu.html" aria-label="Menu">
@@ -498,9 +600,7 @@
     </div>
   </div>
 
-  <!-- MAIN CONTENT -->
   <main class="main-content">
-
     <section>
       <h2 class="section-title">Friends Groups</h2>
 
@@ -525,11 +625,9 @@
         <div class="feed-message">Loading Gramite posts...</div>
       </div>
     </section>
-
   </main>
 </div>
 
-<!-- FLOATING MENU -->
 <div class="icon-container2">
   <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="main-icon" id="toggleIcon">
     <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21 3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5"/>
@@ -556,6 +654,8 @@
 const API_BASE = 'https://api.gramite.online';
 const POSTS_URL = API_BASE + '/auth/get-posts.php';
 const LIKE_URL = API_BASE + '/auth/like-post.php';
+const ADD_COMMENT_URL = API_BASE + '/auth/add-comment.php';
+const GET_COMMENTS_URL = API_BASE + '/auth/get-comments.php';
 
 function escapeHTML(value) {
   return String(value ?? '').replace(/[&<>"']/g, char => ({
@@ -572,9 +672,7 @@ function getMediaURL(path) {
 
   try {
     const url = new URL(path, API_BASE + '/');
-
     if (!['https:', 'http:'].includes(url.protocol)) return '';
-
     return url.href;
   } catch (error) {
     return '';
@@ -668,10 +766,12 @@ function createPostCard(post) {
           <span class="like-count">${likes}</span>
         </button>
 
-        <button class="action-btn" type="button" disabled
-                title="Comments feature coming soon">
+        <button class="action-btn comment-toggle"
+                type="button"
+                data-post-id="${escapeHTML(post.id)}"
+                aria-expanded="false">
           <i class="far fa-comment"></i>
-          <span>${comments}</span>
+          <span class="comment-count">${comments}</span>
         </button>
 
         <button class="action-btn share-btn"
@@ -682,6 +782,28 @@ function createPostCard(post) {
         </button>
 
       </div>
+
+      <div class="comments-section" id="comments-${escapeHTML(post.id)}">
+        <div class="comments-list">
+          <div class="comments-status">Comments have not been loaded.</div>
+        </div>
+
+        <form class="comment-form" data-post-id="${escapeHTML(post.id)}">
+          <input
+            class="comment-input"
+            type="text"
+            name="content"
+            maxlength="2000"
+            placeholder="Write a comment..."
+            autocomplete="off"
+            required
+          >
+          <button class="comment-submit" type="submit" aria-label="Send comment">
+            <i class="fas fa-paper-plane"></i>
+          </button>
+        </form>
+      </div>
+
     </article>
   `;
 }
@@ -726,6 +848,93 @@ async function loadPosts() {
   } catch (error) {
     console.error('Gramite feed error:', error);
     showFeedMessage('Could not connect to Gramite. Please try again.');
+  }
+}
+
+/* RENDER ONE COMMENT */
+function createCommentHTML(comment) {
+  const name = comment.full_name || comment.username || 'Gramite user';
+  const username = comment.username ? '@' + comment.username : '';
+  const avatarURL = getMediaURL(comment.profile_picture);
+  const date = formatPostDate(comment.created_at);
+
+  const avatar = avatarURL
+    ? `<img class="comment-avatar" src="${escapeHTML(avatarURL)}" alt="" loading="lazy">`
+    : `<div class="comment-avatar" style="display:flex;align-items:center;justify-content:center;color:white;font-size:12px;">${escapeHTML(name.charAt(0).toUpperCase())}</div>`;
+
+  return `
+    <div class="comment-item" data-comment-id="${escapeHTML(comment.id)}">
+      ${avatar}
+      <div class="comment-body">
+        <div>
+          <span class="comment-name">${escapeHTML(name)}</span>
+          <span class="comment-username">${escapeHTML(username)}</span>
+        </div>
+        <div class="comment-text">${escapeHTML(comment.content)}</div>
+        <div class="comment-date">${escapeHTML(date)}</div>
+      </div>
+    </div>
+  `;
+}
+
+/* LOAD COMMENTS FOR A POST */
+async function loadComments(postId) {
+  const section = document.getElementById('comments-' + postId);
+  if (!section) return;
+
+  const list = section.querySelector('.comments-list');
+  list.innerHTML = '<div class="comments-status">Loading comments...</div>';
+
+  try {
+    const response = await fetch(
+      GET_COMMENTS_URL + '?post_id=' + encodeURIComponent(postId),
+      {
+        method: 'GET',
+        credentials: 'include',
+        headers: { 'Accept': 'application/json' },
+        cache: 'no-store'
+      }
+    );
+
+    if (response.status === 401) {
+      window.location.href = 'login.html';
+      return;
+    }
+
+    const result = await response.json();
+
+    if (!response.ok || result.status !== 'success') {
+      throw new Error(result.message || 'Unable to load comments.');
+    }
+
+    const comments = Array.isArray(result.comments) ? result.comments : [];
+
+    if (comments.length === 0) {
+      list.innerHTML = '<div class="comments-status">No comments yet. Start the conversation!</div>';
+    } else {
+      list.innerHTML = comments.map(createCommentHTML).join('');
+    }
+
+    updateCommentCount(postId, result.comments_count);
+
+  } catch (error) {
+    console.error('Gramite comments error:', error);
+    list.innerHTML = `<div class="comments-status">${escapeHTML(error.message || 'Unable to load comments.')}</div>`;
+  }
+}
+
+/* UPDATE COMMENT COUNT */
+function updateCommentCount(postId, count) {
+  const card = document.querySelector(
+    `.card[data-post-id="${CSS.escape(String(postId))}"]`
+  );
+
+  if (!card) return;
+
+  const counter = card.querySelector('.comment-count');
+
+  if (counter) {
+    counter.textContent = Number(count) || 0;
   }
 }
 
@@ -795,6 +1004,102 @@ document.getElementById('postGrid').addEventListener('click', async function(eve
 
   } finally {
     button.disabled = false;
+  }
+});
+
+/* OPEN AND CLOSE COMMENTS */
+document.getElementById('postGrid').addEventListener('click', function(event) {
+  const button = event.target.closest('.comment-toggle');
+
+  if (!button) return;
+
+  const postId = button.dataset.postId;
+  const section = document.getElementById('comments-' + postId);
+
+  if (!section) return;
+
+  const isOpen = section.classList.toggle('open');
+
+  button.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+
+  if (isOpen && section.dataset.loaded !== 'true') {
+    loadComments(postId).then(() => {
+      section.dataset.loaded = 'true';
+    });
+  }
+});
+
+/* SUBMIT A COMMENT */
+document.getElementById('postGrid').addEventListener('submit', async function(event) {
+  const form = event.target.closest('.comment-form');
+
+  if (!form) return;
+
+  event.preventDefault();
+
+  const postId = form.dataset.postId;
+  const input = form.querySelector('.comment-input');
+  const submitButton = form.querySelector('.comment-submit');
+  const content = input.value.trim();
+
+  if (!content) {
+    input.focus();
+    return;
+  }
+
+  const section = document.getElementById('comments-' + postId);
+  const list = section.querySelector('.comments-list');
+
+  submitButton.disabled = true;
+
+  try {
+    const response = await fetch(ADD_COMMENT_URL, {
+      method: 'POST',
+      credentials: 'include',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify({
+        post_id: postId,
+        content: content
+      })
+    });
+
+    if (response.status === 401) {
+      window.location.href = 'login.html';
+      return;
+    }
+
+    const result = await response.json();
+
+    if (!response.ok || result.status !== 'success') {
+      throw new Error(result.message || 'Unable to add comment.');
+    }
+
+    if (list.querySelector('.comments-status')) {
+      list.innerHTML = '';
+    }
+
+    list.insertAdjacentHTML('beforeend', createCommentHTML(result.comment));
+
+    input.value = '';
+
+    const currentCount = Number(
+      section.closest('.card').querySelector('.comment-count').textContent
+    ) || 0;
+
+    updateCommentCount(postId, currentCount + 1);
+
+    list.scrollTop = list.scrollHeight;
+
+  } catch (error) {
+    console.error('Gramite add comment error:', error);
+    alert(error.message || 'Unable to add your comment. Please try again.');
+
+  } finally {
+    submitButton.disabled = false;
+    input.focus();
   }
 });
 
