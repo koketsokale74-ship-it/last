@@ -1,11 +1,15 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
-    <title>Gramite · Advanced Profile</title>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0c0c10">
+    <title>Gramite · My Profile</title>
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
     <style>
         * {
             margin: 0;
@@ -16,57 +20,49 @@
         :root {
             --primary: #ff1a1a;
             --primary-soft: #ff3333;
-            --primary-glow: rgba(255, 26, 26, 0.5);
+            --primary-glow: rgba(255,26,26,.35);
             --dark: #0c0c10;
             --darker: #07070a;
-            --card-bg: #16161e;
-            --card-hover: #1f1f2a;
-            --surface: #1c1c26;
-            --border-dim: #2a2a36;
-            --text-main: #f0f0f8;
-            --text-muted: #9494a3;
-            --radius-lg: 24px;
-            --radius-md: 16px;
-            --radius-sm: 12px;
-            --shadow-heavy: 0 20px 40px rgba(0, 0, 0, 0.7);
+            --card: #16161e;
+            --hover: #1f1f2a;
+            --border: #2a2a36;
+            --text: #f0f0f8;
+            --muted: #9494a3;
         }
 
         body {
-            font-family: 'Inter', sans-serif;
+            font-family: Inter, sans-serif;
             background: var(--dark);
-            color: var(--text-main);
+            color: var(--text);
             min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            padding: 0 0 80px 0;
-            background-image: radial-gradient(circle at 30% 10%, #1a0e0e 0%, #0c0c10 80%);
+            padding-bottom: 100px;
+            background-image: radial-gradient(circle at 30% 5%, #241010, #0c0c10 75%);
         }
 
         .app-wrapper {
-            width: 100%;
             max-width: 640px;
-            position: relative;
+            width: 100%;
+            margin: auto;
+            min-height: 100vh;
         }
 
-        /* ===== PROFILE HEADER ===== */
         .profile-header {
             position: relative;
-            padding: 24px 20px 16px;
+            padding: 30px 20px 20px;
             text-align: center;
+            overflow: hidden;
         }
 
-        /* ENHANCED RED GLOW BEHIND PROFILE PICTURE */
         .profile-bg-glow {
             position: absolute;
-            top: -60px;
+            top: -100px;
             left: 50%;
             transform: translateX(-50%);
             width: 300px;
             height: 300px;
-            background: radial-gradient(circle, #ff1a1a 0%, #ff1a1a 30%, transparent 70%);
-            opacity: 0.55;
-            filter: blur(50px);
-            z-index: 0;
+            background: var(--primary);
+            opacity: .25;
+            filter: blur(80px);
             border-radius: 50%;
             pointer-events: none;
         }
@@ -85,11 +81,8 @@
             border-radius: 50%;
             border: 4px solid var(--primary);
             object-fit: cover;
-            box-shadow: 0 0 60px var(--primary-glow), 0 0 120px rgba(255, 26, 26, 0.25);
-            transition: transform 0.4s ease;
-        }
-        .profile-pic:hover {
-            transform: scale(1.02);
+            background: var(--card);
+            box-shadow: 0 0 45px var(--primary-glow);
         }
 
         .profile-status-ring {
@@ -105,8 +98,6 @@
             align-items: center;
             justify-content: center;
             font-size: 10px;
-            color: white;
-            box-shadow: 0 0 16px rgba(0, 204, 102, 0.5);
         }
 
         .edit-profile-btn {
@@ -121,801 +112,707 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            cursor: pointer;
-            transition: all 0.25s;
-            box-shadow: 0 0 20px var(--primary-glow);
-            z-index: 3;
-        }
-        .edit-profile-btn:hover {
-            transform: scale(1.12);
-            background: #ff3333;
-        }
-        .edit-profile-btn i {
             color: white;
-            font-size: 16px;
+            text-decoration: none;
+            box-shadow: 0 0 20px var(--primary-glow);
+            transition: .2s;
+        }
+
+        .edit-profile-btn:hover {
+            transform: scale(1.1);
+            background: var(--primary-soft);
         }
 
         .user-info {
             position: relative;
             z-index: 2;
         }
+
         .username {
             font-size: 26px;
             font-weight: 800;
-            letter-spacing: -0.5px;
-        }
-        .user-handle {
-            color: var(--text-muted);
-            font-size: 15px;
-            font-weight: 400;
-            margin-top: 2px;
-        }
-        .user-bio {
-            font-size: 14px;
-            margin: 10px 0 16px;
-            color: var(--text-main);
-            opacity: 0.85;
-            padding: 0 10px;
-            line-height: 1.5;
+            overflow-wrap: anywhere;
         }
 
-        /* stats */
+        .user-handle {
+            color: var(--muted);
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .user-bio {
+            font-size: 14px;
+            margin: 14px 0;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .profile-details {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.9;
+            margin: 10px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .profile-details a {
+            color: var(--primary-soft);
+            text-decoration: none;
+        }
+
+        .profile-details a:hover {
+            text-decoration: underline;
+        }
+
         .follow-stats {
             display: flex;
             justify-content: center;
-            gap: 32px;
-            margin: 8px 0 18px;
+            gap: 35px;
+            margin: 22px 0;
         }
+
         .stat-item {
             text-align: center;
-            cursor: pointer;
-            transition: 0.2s;
-            padding: 4px 8px;
-            border-radius: 12px;
+            padding: 5px 10px;
         }
-        .stat-item:hover {
-            background: var(--card-hover);
-            transform: translateY(-2px);
-        }
+
         .stat-value {
             font-size: 20px;
             font-weight: 700;
         }
+
         .stat-label {
-            font-size: 12px;
-            color: var(--text-muted);
+            font-size: 11px;
+            color: var(--muted);
             text-transform: uppercase;
-            letter-spacing: 0.3px;
+            margin-top: 4px;
         }
 
-        /* action buttons */
         .action-row {
             display: flex;
             justify-content: center;
-            gap: 14px;
+            gap: 12px;
             flex-wrap: wrap;
-            margin-bottom: 8px;
         }
+
         .btn {
-            padding: 10px 24px;
+            padding: 11px 22px;
             border-radius: 40px;
             font-weight: 600;
-            font-size: 14px;
+            font-size: 13px;
             border: none;
             cursor: pointer;
-            transition: all 0.25s;
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            font-family: 'Inter', sans-serif;
             text-decoration: none;
+            font-family: inherit;
         }
+
         .btn-primary {
             background: var(--primary);
             color: white;
-            box-shadow: 0 4px 20px var(--primary-glow);
-        }
-        .btn-primary:hover {
-            background: #e60000;
-            transform: translateY(-2px);
-            box-shadow: 0 8px 30px var(--primary-glow);
-        }
-        .btn-outline {
-            background: transparent;
-            color: var(--text-main);
-            border: 1.5px solid var(--border-dim);
-        }
-        .btn-outline:hover {
-            background: var(--card-hover);
-            border-color: var(--text-muted);
-        }
-        .btn-success {
-            background: #00cc66;
-            color: white;
         }
 
-        /* ===== TABS ===== */
+        .btn-outline {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-outline:hover {
+            background: var(--hover);
+        }
+
         .tabs {
             display: flex;
-            border-bottom: 1px solid var(--border-dim);
-            margin: 10px 16px 20px;
-            gap: 0;
+            border-bottom: 1px solid var(--border);
+            margin: 15px 16px 20px;
         }
+
         .tab {
             flex: 1;
             text-align: center;
-            padding: 14px 0;
+            padding: 15px 5px;
+            color: var(--muted);
+            font-size: 13px;
             font-weight: 600;
-            font-size: 14px;
-            color: var(--text-muted);
             cursor: pointer;
             position: relative;
-            transition: 0.2s;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
         }
+
         .tab i {
-            font-size: 16px;
+            margin-right: 6px;
         }
+
         .tab.active {
             color: var(--primary);
         }
+
         .tab.active::after {
-            content: '';
+            content: "";
             position: absolute;
             bottom: -1px;
             left: 20%;
             width: 60%;
             height: 3px;
             background: var(--primary);
-            border-radius: 6px 6px 0 0;
-        }
-        .tab:hover {
-            color: white;
+            border-radius: 5px;
         }
 
-        /* ===== CONTENT SECTIONS ===== */
         .content-section {
             display: none;
-            padding: 0 16px 20px;
-            animation: fadeUp 0.3s ease;
+            padding: 0 18px 30px;
         }
+
         .content-section.active {
             display: block;
         }
 
-        @keyframes fadeUp {
-            0% { opacity: 0; transform: translateY(12px); }
-            100% { opacity: 1; transform: translateY(0); }
+        .empty-state {
+            text-align: center;
+            padding: 55px 20px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
         }
 
-        /* ===== GRID ===== */
-        .gramite-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 16px;
-        }
-        .gramite-card {
-            background: var(--card-bg);
-            border-radius: var(--radius-md);
-            overflow: hidden;
-            border: 1px solid var(--border-dim);
-            transition: all 0.3s cubic-bezier(0.2, 0, 0, 1);
-            cursor: pointer;
-        }
-        .gramite-card:hover {
-            transform: translateY(-6px);
-            border-color: var(--primary-soft);
-            box-shadow: 0 12px 32px rgba(255, 26, 26, 0.12);
-            background: var(--card-hover);
-        }
-        .card-media {
-            position: relative;
-            aspect-ratio: 1/1;
-            overflow: hidden;
-            background: #111;
-        }
-        .card-media img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.5s ease;
-        }
-        .gramite-card:hover .card-media img {
-            transform: scale(1.04);
-        }
-        .media-badge {
-            position: absolute;
-            top: 10px;
-            right: 10px;
-            background: rgba(0, 0, 0, 0.75);
-            backdrop-filter: blur(4px);
-            padding: 4px 10px;
-            border-radius: 20px;
-            font-size: 10px;
-            font-weight: 700;
-            color: white;
-            letter-spacing: 0.3px;
-        }
-        .live-pulse {
-            position: absolute;
-            top: 10px;
-            left: 10px;
-            background: var(--primary);
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 10px;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            color: white;
-        }
-        .live-pulse::before {
-            content: '';
-            width: 8px;
-            height: 8px;
-            background: white;
-            border-radius: 50%;
-            animation: pulse-dot 1.4s infinite;
-        }
-        @keyframes pulse-dot {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.3; transform: scale(0.7); }
-        }
-
-        .card-content {
-            padding: 12px 14px;
-        }
-        .card-stats {
-            display: flex;
-            gap: 16px;
-            font-size: 13px;
-            color: var(--text-muted);
-        }
-        .card-stats i {
+        .empty-state i {
+            font-size: 38px;
             color: var(--primary);
-            margin-right: 4px;
+            margin-bottom: 18px;
         }
-        .card-caption {
+
+        .empty-state h3 {
+            font-size: 17px;
+            margin-bottom: 9px;
+        }
+
+        .empty-state p {
+            color: var(--muted);
             font-size: 13px;
-            margin: 8px 0 6px;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-            line-height: 1.4;
-        }
-        .card-hashtags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-        }
-        .card-hashtag {
-            font-size: 11px;
-            color: var(--primary);
-            font-weight: 500;
+            line-height: 1.6;
         }
 
-        /* ===== FOLLOWERS LIST ===== */
-        .followers-search {
-            padding: 0 0 14px;
-            position: relative;
-        }
-        .followers-search input {
-            width: 100%;
-            padding: 12px 16px 12px 44px;
-            border-radius: 40px;
-            background: var(--card-bg);
-            border: 1px solid var(--border-dim);
-            color: white;
-            font-family: 'Inter', sans-serif;
-            font-size: 14px;
-            outline: none;
-            transition: 0.2s;
-        }
-        .followers-search input:focus {
-            border-color: var(--primary);
-            box-shadow: 0 0 0 3px var(--primary-glow);
-        }
-        .followers-search i {
-            position: absolute;
-            left: 18px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: var(--text-muted);
-        }
-
-        .follower-item {
-            display: flex;
-            align-items: center;
-            padding: 12px 4px;
-            border-bottom: 1px solid var(--border-dim);
-            gap: 14px;
-        }
-        .follower-item:last-child {
-            border-bottom: none;
-        }
-        .follower-avatar {
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 2px solid var(--primary);
-            flex-shrink: 0;
-        }
-        .follower-info {
-            flex: 1;
-            min-width: 0;
-        }
-        .follower-name {
-            font-weight: 600;
-            font-size: 15px;
-        }
-        .follower-username {
-            color: var(--text-muted);
-            font-size: 13px;
-        }
-        .follower-bio {
-            font-size: 12px;
-            opacity: 0.7;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-        .follow-btn-sm {
-            padding: 6px 18px;
-            border-radius: 40px;
-            border: none;
-            font-weight: 600;
-            font-size: 12px;
-            cursor: pointer;
-            transition: 0.2s;
-            background: var(--primary);
-            color: white;
-            flex-shrink: 0;
-        }
-        .follow-btn-sm:hover {
-            background: #e60000;
-            transform: scale(0.96);
-        }
-        .follow-btn-sm.is-following {
-            background: transparent;
-            border: 1.5px solid var(--border-dim);
-            color: var(--text-muted);
-        }
-        .follow-btn-sm.is-following:hover {
-            background: rgba(255, 0, 0, 0.08);
-            border-color: var(--primary);
-            color: var(--primary);
-        }
-
-        /* ===== BOTTOM NAV ===== */
         .bottom-nav {
             position: fixed;
             bottom: 0;
             left: 0;
             right: 0;
+            max-width: 640px;
+            margin: auto;
             background: var(--darker);
-            border-top: 1px solid var(--border-dim);
+            border-top: 1px solid var(--border);
             display: flex;
             justify-content: space-around;
-            padding: 12px 0 14px;
-            backdrop-filter: blur(12px);
-            max-width: 640px;
-            margin: 0 auto;
-            z-index: 200;
+            padding: 12px 0 15px;
+            z-index: 100;
         }
+
         .nav-item {
             display: flex;
             flex-direction: column;
             align-items: center;
-            color: var(--text-muted);
+            gap: 5px;
+            color: var(--muted);
             text-decoration: none;
             font-size: 10px;
-            gap: 4px;
-            transition: 0.2s;
-            cursor: pointer;
-            background: transparent;
-            border: none;
-            font-family: 'Inter', sans-serif;
         }
+
         .nav-item i {
-            font-size: 22px;
-            transition: 0.2s;
+            font-size: 21px;
         }
+
         .nav-item.active {
             color: var(--primary);
         }
-        .nav-item.active i {
-            text-shadow: 0 0 20px var(--primary-glow);
-        }
-        .nav-item:hover {
-            color: white;
-        }
 
-        /* ===== FAB ===== */
         .fab {
             position: fixed;
-            bottom: 80px;
-            right: 20px;
-            width: 56px;
-            height: 56px;
-            background: var(--primary);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 8px 30px var(--primary-glow);
-            cursor: pointer;
-            z-index: 100;
-            transition: all 0.3s;
+            bottom: 85px;
+            right: max(20px, calc((100vw - 600px)/2));
+            width: 52px;
+            height: 52px;
             border: none;
-            color: white;
-            font-size: 24px;
-        }
-        .fab:hover {
-            transform: scale(1.1) rotate(90deg);
-            background: #e60000;
-        }
-
-        /* ===== MESSAGE BOX (advanced) ===== */
-        .msg-overlay {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.7);
-            backdrop-filter: blur(10px);
-            z-index: 999;
-            display: none;
-            animation: fadeIn 0.2s;
-        }
-        .msg-box {
-            position: fixed;
-            top: 50%; left: 50%;
-            transform: translate(-50%, -50%) scale(0.95);
-            background: var(--card-bg);
-            border: 1px solid var(--border-dim);
-            border-radius: var(--radius-lg);
-            padding: 32px 28px 28px;
-            max-width: 360px;
-            width: 90%;
-            z-index: 1000;
-            display: none;
-            flex-direction: column;
-            align-items: center;
-            gap: 12px;
-            text-align: center;
-            box-shadow: var(--shadow-heavy);
-            animation: popIn 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.2);
-        }
-        .msg-box .icon-big {
-            background: var(--primary);
-            width: 64px;
-            height: 64px;
             border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 28px;
+            background: var(--primary);
             color: white;
-            margin-bottom: 4px;
-        }
-        .msg-box h3 {
             font-size: 22px;
-            font-weight: 700;
-            letter-spacing: -0.3px;
-        }
-        .msg-box p {
-            color: var(--text-muted);
-            font-size: 15px;
-            line-height: 1.5;
-            margin: 4px 0 8px;
-        }
-        .msg-box .btn-close-msg {
-            background: var(--primary);
-            border: none;
-            border-radius: 60px;
-            padding: 12px 44px;
-            font-weight: 600;
-            color: white;
-            font-size: 15px;
             cursor: pointer;
-            transition: 0.2s;
-            font-family: 'Inter', sans-serif;
+            box-shadow: 0 5px 25px var(--primary-glow);
+            z-index: 90;
         }
-        .msg-box .btn-close-msg:hover {
-            background: #e60000;
-            transform: scale(0.96);
-        }
-        @keyframes fadeIn { 0% { opacity: 0; } 100% { opacity: 1; } }
-        @keyframes popIn { 0% { opacity: 0; transform: translate(-50%, -50%) scale(0.9); } 100% { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
 
-        /* responsive */
-        @media (max-width: 480px) {
-            .profile-pic-wrapper { width: 100px; height: 100px; }
-            .profile-bg-glow { width: 220px; height: 220px; opacity: 0.5; }
-            .username { font-size: 21px; }
-            .follow-stats { gap: 18px; }
-            .stat-value { font-size: 17px; }
-            .gramite-grid { grid-template-columns: 1fr; }
-            .action-row .btn { padding: 8px 16px; font-size: 13px; }
-            .tab { font-size: 12px; }
-            .fab { width: 48px; height: 48px; font-size: 20px; bottom: 72px; right: 14px; }
+        .loading-screen {
+            position: fixed;
+            inset: 0;
+            background: var(--dark);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            z-index: 500;
+        }
+
+        .loading-screen i {
+            font-size: 35px;
+            color: var(--primary);
+        }
+
+        .loading-screen p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .error-message {
+            display: none;
+            margin: 20px;
+            padding: 15px;
+            background: #351313;
+            border: 1px solid #7c2929;
+            border-radius: 12px;
+            color: #ffbaba;
+            text-align: center;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 95px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: 12px 20px;
+            border-radius: 30px;
+            font-size: 13px;
+            display: none;
+            z-index: 300;
+            text-align: center;
+            max-width: 90%;
+        }
+
+        @media(max-width:480px) {
+            .profile-pic-wrapper {
+                width: 105px;
+                height: 105px;
+            }
+
+            .username {
+                font-size: 22px;
+            }
+
+            .follow-stats {
+                gap: 20px;
+            }
+
+            .btn {
+                padding: 10px 16px;
+            }
         }
     </style>
 </head>
+
 <body>
+
+<div class="loading-screen" id="loadingScreen">
+    <i class="fas fa-circle-notch fa-spin"></i>
+    <p>Loading your Gramite profile...</p>
+</div>
+
 <div class="app-wrapper">
 
-    <!-- ===== PROFILE HEADER ===== -->
     <div class="profile-header">
-        <!-- ENHANCED RED GLOW BEHIND PROFILE PICTURE - bigger and more intense -->
+
         <div class="profile-bg-glow"></div>
 
         <div class="profile-pic-wrapper">
-            <img src="https://storage.googleapis.com/a1aa/image/JApZbFwotxIlMx2gvX24bqvWTX4boKhIdRCvzIPdWRdZs39E.jpg" alt="Profile" class="profile-pic" />
-            <div class="profile-status-ring"><i class="fas fa-check" style="font-size:10px;"></i></div>
-            <div class="edit-profile-btn" id="editProfileBtn"><i class="fas fa-pen"></i></div>
+            <img
+                id="profilePicture"
+                src="https://placehold.co/300x300/16161e/ff3333?text=G"
+                alt="Profile picture"
+                class="profile-pic"
+            >
+
+            <div class="profile-status-ring">
+                <i class="fas fa-check"></i>
+            </div>
+
+            <a
+                href="edit-profile.html"
+                class="edit-profile-btn"
+                title="Edit Profile"
+                aria-label="Edit Profile"
+            >
+                <i class="fas fa-pen"></i>
+            </a>
         </div>
 
         <div class="user-info">
-            <div class="username">John Doe</div>
-            <div class="user-handle">@johndoe · creator</div>
-            <div class="user-bio">Digital creator | Tech enthusiast | Sharing my journey ✨ #CreateEveryday</div>
+            <div class="username" id="profileName">Loading...</div>
+            <div class="user-handle" id="profileUsername">@loading</div>
+            <div class="user-bio" id="profileBio"></div>
+
+            <div class="profile-details">
+                <div id="profileLocation"></div>
+                <div id="profileWebsite"></div>
+                <div id="profileInterests"></div>
+                <div id="profileGoals"></div>
+            </div>
         </div>
 
         <div class="follow-stats">
-            <div class="stat-item" data-tab="posts"><div class="stat-value">328</div><div class="stat-label">Posts</div></div>
-            <div class="stat-item" data-tab="followers"><div class="stat-value">8.5M</div><div class="stat-label">Followers</div></div>
-            <div class="stat-item" data-tab="following"><div class="stat-value">245</div><div class="stat-label">Following</div></div>
+            <div class="stat-item">
+                <div class="stat-value" id="postsCount">0</div>
+                <div class="stat-label">Posts</div>
+            </div>
+
+            <div class="stat-item">
+                <div class="stat-value" id="followersCount">0</div>
+                <div class="stat-label">Followers</div>
+            </div>
+
+            <div class="stat-item">
+                <div class="stat-value" id="followingCount">0</div>
+                <div class="stat-label">Following</div>
+            </div>
         </div>
 
         <div class="action-row">
-            <button class="btn btn-primary" id="followMainBtn"><i class="fas fa-plus"></i> Follow</button>
-            <!-- Message button now links to message.html -->
-            <a href="chating.html" class="btn btn-outline" id="messageBtn"><i class="fas fa-comment"></i> Message</a>
-            <a href="callcenter.html" class="btn btn-outline" id="contactBtn"><i class="fas fa-phone"></i> Contact</a>
+            <a href="edit-profile.html" class="btn btn-primary">
+                <i class="fas fa-pen"></i> Edit Profile
+            </a>
+
+            <a href="chating.html" class="btn btn-outline">
+                <i class="fas fa-comment"></i> Messages
+            </a>
         </div>
+
     </div>
 
-    <!-- ===== TABS ===== -->
     <div class="tabs">
-        <div class="tab active" data-tab="posts"><i class="fas fa-grid-2"></i> Posts</div>
-        <div class="tab" data-tab="reels"><i class="fas fa-film"></i> Reels</div>
-        <div class="tab" data-tab="followers"><i class="fas fa-users"></i> Followers</div>
+        <div class="tab active" data-tab="posts">
+            <i class="fas fa-grip"></i> Posts
+        </div>
+
+        <div class="tab" data-tab="reels">
+            <i class="fas fa-film"></i> Reels
+        </div>
+
+        <div class="tab" data-tab="about">
+            <i class="fas fa-user"></i> About
+        </div>
     </div>
 
-    <!-- ===== POSTS ===== -->
     <div class="content-section active" id="posts-section">
-        <div class="gramite-grid">
-            <div class="gramite-card" data-title="Tech Gadget">
-                <div class="card-media"><img src="https://source.unsplash.com/random/600x600/?tech,gadget" alt="tech" /><div class="media-badge">📸 PHOTO</div><div class="live-pulse">LIVE</div></div>
-                <div class="card-content">
-                    <div class="card-stats"><span><i class="fas fa-heart"></i> 245K</span><span><i class="fas fa-comment"></i> 3.2K</span></div>
-                    <div class="card-caption">Just got the new gadget! Testing it out for my review.</div>
-                    <div class="card-hashtags"><span class="card-hashtag">#Tech</span><span class="card-hashtag">#Gadgets</span></div>
-                </div>
-            </div>
-            <div class="gramite-card" data-title="Mountain Travel">
-                <div class="card-media"><img src="https://source.unsplash.com/random/600x600/?mountains,nature" alt="nature" /><div class="media-badge">🎬 VIDEO</div></div>
-                <div class="card-content">
-                    <div class="card-stats"><span><i class="fas fa-heart"></i> 189K</span><span><i class="fas fa-comment"></i> 2.1K</span></div>
-                    <div class="card-caption">Exploring the beautiful mountains of Switzerland. Nature is amazing!</div>
-                    <div class="card-hashtags"><span class="card-hashtag">#Travel</span><span class="card-hashtag">#Nature</span></div>
-                </div>
-            </div>
-            <div class="gramite-card" data-title="Music Studio">
-                <div class="card-media"><img src="https://source.unsplash.com/random/600x600/?music,studio" alt="music" /><div class="media-badge">📸 PHOTO</div></div>
-                <div class="card-content">
-                    <div class="card-stats"><span><i class="fas fa-heart"></i> 312K</span><span><i class="fas fa-comment"></i> 4.5K</span></div>
-                    <div class="card-caption">Studio session today! Working on new tracks. Can't wait to share.</div>
-                    <div class="card-hashtags"><span class="card-hashtag">#Music</span><span class="card-hashtag">#Studio</span></div>
-                </div>
-            </div>
-            <div class="gramite-card" data-title="Cooking">
-                <div class="card-media"><img src="https://source.unsplash.com/random/600x600/?food,cooking" alt="food" /><div class="media-badge">🎬 VIDEO</div></div>
-                <div class="card-content">
-                    <div class="card-stats"><span><i class="fas fa-heart"></i> 421K</span><span><i class="fas fa-comment"></i> 5.8K</span></div>
-                    <div class="card-caption">Cooking my favorite dish today! Recipe in bio.</div>
-                    <div class="card-hashtags"><span class="card-hashtag">#Food</span><span class="card-hashtag">#Recipe</span></div>
-                </div>
-            </div>
+        <div class="empty-state">
+            <i class="fas fa-images"></i>
+            <h3>No posts yet</h3>
+            <p>Your posts will appear here when you start sharing on Gramite.</p>
         </div>
     </div>
 
-    <!-- ===== REELS ===== -->
     <div class="content-section" id="reels-section">
-        <div class="gramite-grid">
-            <div class="gramite-card" data-title="Dance Reel">
-                <div class="card-media"><img src="https://source.unsplash.com/random/600x600/?dance,party" alt="dance" /><div class="media-badge">🎬 REEL</div></div>
-                <div class="card-content">
-                    <div class="card-stats"><span><i class="fas fa-heart"></i> 1.2M</span><span><i class="fas fa-comment"></i> 8.5K</span></div>
-                    <div class="card-caption">Learning this dance trend! How did I do? #DanceChallenge</div>
-                    <div class="card-hashtags"><span class="card-hashtag">#Dance</span><span class="card-hashtag">#Trend</span></div>
-                </div>
-            </div>
-            <div class="gramite-card" data-title="Comedy Reel">
-                <div class="card-media"><img src="https://source.unsplash.com/random/600x600/?comedy,funny" alt="comedy" /><div class="media-badge">🎬 REEL</div></div>
-                <div class="card-content">
-                    <div class="card-stats"><span><i class="fas fa-heart"></i> 845K</span><span><i class="fas fa-comment"></i> 6.3K</span></div>
-                    <div class="card-caption">When someone says my content isn't funny 😂 #Comedy</div>
-                    <div class="card-hashtags"><span class="card-hashtag">#Funny</span><span class="card-hashtag">#Comedy</span></div>
-                </div>
-            </div>
+        <div class="empty-state">
+            <i class="fas fa-film"></i>
+            <h3>No reels yet</h3>
+            <p>Your reels will appear here when you start creating them.</p>
         </div>
     </div>
 
-    <!-- ===== FOLLOWERS ===== -->
-    <div class="content-section" id="followers-section">
-        <div class="followers-search">
-            <i class="fas fa-search"></i>
-            <input type="text" id="followerSearch" placeholder="Search followers..." />
-        </div>
-        <div id="followersList">
-            <div class="follower-item"><img src="https://randomuser.me/api/portraits/women/43.jpg" class="follower-avatar" /><div class="follower-info"><div class="follower-name">Sarah Johnson</div><div class="follower-username">@sarahj</div><div class="follower-bio">Digital artist & creator</div></div><button class="follow-btn-sm">Follow</button></div>
-            <div class="follower-item"><img src="https://randomuser.me/api/portraits/men/32.jpg" class="follower-avatar" /><div class="follower-info"><div class="follower-name">Michael Chen</div><div class="follower-username">@michaelc</div><div class="follower-bio">Tech entrepreneur · AI</div></div><button class="follow-btn-sm is-following">Following</button></div>
-            <div class="follower-item"><img src="https://randomuser.me/api/portraits/women/65.jpg" class="follower-avatar" /><div class="follower-info"><div class="follower-name">Emma Williams</div><div class="follower-username">@emmaw</div><div class="follower-bio">Travel blogger · 📸</div></div><button class="follow-btn-sm">Follow</button></div>
-            <div class="follower-item"><img src="https://randomuser.me/api/portraits/men/75.jpg" class="follower-avatar" /><div class="follower-info"><div class="follower-name">David Kim</div><div class="follower-username">@davidk</div><div class="follower-bio">Fitness coach · Nutrition</div></div><button class="follow-btn-sm is-following">Following</button></div>
-            <div class="follower-item"><img src="https://randomuser.me/api/portraits/women/22.jpg" class="follower-avatar" /><div class="follower-info"><div class="follower-name">Jessica Lee</div><div class="follower-username">@jessical</div><div class="follower-bio">Music producer · DJ</div></div><button class="follow-btn-sm">Follow</button></div>
+    <div class="content-section" id="about-section">
+        <div class="empty-state" style="text-align:left;">
+            <h3 style="margin-bottom:15px;">About me</h3>
+            <p id="aboutName"></p>
+            <p id="aboutUsername" style="margin-top:8px;"></p>
+            <p id="aboutLocation" style="margin-top:8px;"></p>
+            <p id="aboutWebsite" style="margin-top:8px;"></p>
+            <p id="aboutInterests" style="margin-top:8px;"></p>
+            <p id="aboutGoals" style="margin-top:8px;"></p>
         </div>
     </div>
 
-    <!-- ===== BOTTOM NAV ===== -->
+    <div class="error-message" id="profileError">
+        We couldn't load your profile. Please check your connection and try again.
+        <br><br>
+        <button onclick="loadUserProfile()" class="btn btn-primary">
+            Try again
+        </button>
+    </div>
+
     <div class="bottom-nav">
-        <a href="Home.html" class="nav-item" id="navHome"><i class="fas fa-home"></i><span>Home</span></a>
-        <a href="chating.html" class="nav-item" id="navMessage"><i class="fas fa-message"></i><span>Message</span></a>
-        <a href="profile.html" class="nav-item active" id="navProfile"><i class="fas fa-user"></i><span>Profile</span></a>
+        <a href="Home.html" class="nav-item">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </a>
+
+        <a href="chating.html" class="nav-item">
+            <i class="fas fa-message"></i>
+            <span>Messages</span>
+        </a>
+
+        <a href="profile.html" class="nav-item active">
+            <i class="fas fa-user"></i>
+            <span>Profile</span>
+        </a>
     </div>
 
-    <!-- FAB -->
-    <button class="fab" id="fabBtn"><i class="fas fa-plus"></i></button>
+    <button class="fab" id="fabBtn" title="Create">
+        <i class="fas fa-plus"></i>
+    </button>
 
-    <!-- ===== MESSAGE BOX ===== -->
-    <div class="msg-overlay" id="msgOverlay"></div>
-    <div class="msg-box" id="msgBox">
-        <div class="icon-big"><i class="fas fa-bolt"></i></div>
-        <h3 id="msgTitle">✨</h3>
-        <p id="msgText">Hello</p>
-        <button class="btn-close-msg" id="msgCloseBtn">Got it</button>
-    </div>
+    <div class="toast" id="toast"></div>
 
 </div>
 
 <script>
-    (function() {
-        // ----- DOM refs -----
-        const tabs = document.querySelectorAll('.tab');
-        const sections = {
-            posts: document.getElementById('posts-section'),
-            reels: document.getElementById('reels-section'),
-            followers: document.getElementById('followers-section')
-        };
-        const statItems = document.querySelectorAll('.stat-item');
-        const followMainBtn = document.getElementById('followMainBtn');
-        const editBtn = document.getElementById('editProfileBtn');
-        const fabBtn = document.getElementById('fabBtn');
+(function() {
+    'use strict';
 
-        // message system
-        const msgOverlay = document.getElementById('msgOverlay');
-        const msgBox = document.getElementById('msgBox');
-        const msgTitle = document.getElementById('msgTitle');
-        const msgText = document.getElementById('msgText');
-        const msgCloseBtn = document.getElementById('msgCloseBtn');
+    const API_URL =
+        'https://api.gramite.online/auth/get-profile.php';
 
-        function showMsg(title, text) {
-            msgTitle.textContent = title;
-            msgText.textContent = text;
-            msgBox.style.display = 'flex';
-            msgOverlay.style.display = 'block';
+    const loadingScreen =
+        document.getElementById('loadingScreen');
+
+    const errorBox =
+        document.getElementById('profileError');
+
+    const toast =
+        document.getElementById('toast');
+
+    function showToast(message) {
+        toast.textContent = message;
+        toast.style.display = 'block';
+
+        setTimeout(function() {
+            toast.style.display = 'none';
+        }, 3000);
+    }
+
+    function setText(id, value) {
+        const element = document.getElementById(id);
+        if (element) {
+            element.textContent = value || '';
         }
-        function hideMsg() {
-            msgBox.style.display = 'none';
-            msgOverlay.style.display = 'none';
-        }
-        msgCloseBtn.addEventListener('click', hideMsg);
-        msgOverlay.addEventListener('click', hideMsg);
+    }
 
-        // ----- TAB SWITCHING -----
-        function switchTab(tabName) {
-            tabs.forEach(t => t.classList.remove('active'));
-            document.querySelector(`.tab[data-tab="${tabName}"]`)?.classList.add('active');
-            Object.keys(sections).forEach(key => {
-                sections[key].classList.toggle('active', key === tabName);
-            });
-        }
+    function showProfile(profile) {
 
-        tabs.forEach(tab => {
-            tab.addEventListener('click', () => {
-                const name = tab.dataset.tab;
-                if (name === 'followers') switchTab('followers');
-                else if (name === 'reels') switchTab('reels');
-                else switchTab('posts');
-            });
-        });
+        setText(
+            'profileName',
+            profile.full_name || profile.username || 'Gramite User'
+        );
 
-        // stat clicks
-        statItems.forEach(item => {
-            item.addEventListener('click', () => {
-                const target = item.dataset.tab;
-                if (target === 'followers') switchTab('followers');
-                else if (target === 'posts') switchTab('posts');
-                else if (target === 'following') showMsg('Following', 'You follow 245 amazing accounts.');
-            });
-        });
+        setText(
+            'profileUsername',
+            '@' + (profile.username || '')
+        );
 
-        // ----- FOLLOW MAIN BUTTON -----
-        let isFollowing = false;
-        followMainBtn.addEventListener('click', function() {
-            isFollowing = !isFollowing;
-            if (isFollowing) {
-                this.innerHTML = '<i class="fas fa-check"></i> Following';
-                this.classList.add('btn-success');
-                showMsg('Followed', 'You are now following John Doe.');
-            } else {
-                this.innerHTML = '<i class="fas fa-plus"></i> Follow';
-                this.classList.remove('btn-success');
-                showMsg('Unfollowed', 'You unfollowed John Doe.');
+        setText(
+            'profileBio',
+            profile.bio || 'No bio added yet.'
+        );
+
+        setText(
+            'profileLocation',
+            profile.location ? '📍 ' + profile.location : ''
+        );
+
+        const picture =
+            document.getElementById('profilePicture');
+
+        if (profile.profile_picture) {
+            try {
+                const pictureURL = new URL(
+                    profile.profile_picture,
+                    window.location.href
+                );
+
+                if (
+                    pictureURL.protocol === 'https:' ||
+                    pictureURL.protocol === 'http:'
+                ) {
+                    picture.src = pictureURL.href;
+                }
+            } catch (error) {
+                console.warn('Invalid profile picture URL.');
             }
-        });
+        }
 
-        // ----- EDIT PROFILE -----
-        editBtn.addEventListener('click', () => {
-            showMsg('✏️ Edit Profile', 'Profile editor would open here.');
-        });
+        picture.onerror = function() {
+            this.src =
+                'https://placehold.co/300x300/16161e/ff3333?text=G';
+        };
 
-        // ----- FAB -----
-        fabBtn.addEventListener('click', () => {
-            showMsg('✨ Create', 'New post, reel or story — coming soon!');
-        });
+        const websiteContainer =
+            document.getElementById('profileWebsite');
 
-        // ----- FOLLOWER FOLLOW BUTTONS -----
-        document.querySelectorAll('.follow-btn-sm').forEach(btn => {
-            btn.addEventListener('click', function(e) {
-                e.stopPropagation();
-                const isFollowing = this.classList.contains('is-following');
-                if (isFollowing) {
-                    this.classList.remove('is-following');
-                    this.textContent = 'Follow';
-                    showMsg('Unfollowed', `You unfollowed ${this.closest('.follower-item').querySelector('.follower-name').textContent}`);
-                } else {
-                    this.classList.add('is-following');
-                    this.textContent = 'Following';
-                    showMsg('Followed', `You followed ${this.closest('.follower-item').querySelector('.follower-name').textContent}`);
+        websiteContainer.textContent = '';
+
+        if (profile.website) {
+            try {
+                const websiteURL = new URL(profile.website);
+
+                if (
+                    websiteURL.protocol === 'https:' ||
+                    websiteURL.protocol === 'http:'
+                ) {
+                    const link = document.createElement('a');
+
+                    link.href = websiteURL.href;
+                    link.target = '_blank';
+                    link.rel = 'noopener noreferrer';
+                    link.textContent =
+                        '🌐 ' + websiteURL.hostname;
+
+                    websiteContainer.appendChild(link);
+                }
+            } catch (error) {
+                console.warn('Invalid website URL.');
+            }
+        }
+
+        const interests = Array.isArray(profile.interests)
+            ? profile.interests
+            : [];
+
+        const goals = Array.isArray(profile.goals)
+            ? profile.goals
+            : [];
+
+        setText(
+            'profileInterests',
+            interests.length
+                ? 'Interests: ' + interests.join(', ')
+                : 'Interests: Not added yet'
+        );
+
+        setText(
+            'profileGoals',
+            goals.length
+                ? 'Goals: ' + goals.join(', ')
+                : 'Goals: Not added yet'
+        );
+
+        setText(
+            'aboutName',
+            'Name: ' + (profile.full_name || 'Not added')
+        );
+
+        setText(
+            'aboutUsername',
+            'Username: @' + (profile.username || '')
+        );
+
+        setText(
+            'aboutLocation',
+            'Location: ' + (profile.location || 'Not added')
+        );
+
+        setText(
+            'aboutWebsite',
+            'Website: ' + (profile.website || 'Not added')
+        );
+
+        setText(
+            'aboutInterests',
+            'Interests: ' +
+            (interests.length ? interests.join(', ') : 'Not added')
+        );
+
+        setText(
+            'aboutGoals',
+            'Goals: ' +
+            (goals.length ? goals.join(', ') : 'Not added')
+        );
+    }
+
+    window.loadUserProfile = async function() {
+
+        loadingScreen.style.display = 'flex';
+        errorBox.style.display = 'none';
+
+        try {
+            const response = await fetch(API_URL, {
+                method: 'GET',
+                credentials: 'include',
+                headers: {
+                    'Accept': 'application/json'
                 }
             });
-        });
 
-        // ----- FOLLOWER SEARCH (simple filter) -----
-        const searchInput = document.getElementById('followerSearch');
-        const followerItems = document.querySelectorAll('.follower-item');
-        searchInput.addEventListener('input', function() {
-            const q = this.value.toLowerCase().trim();
-            followerItems.forEach(item => {
-                const name = item.querySelector('.follower-name').textContent.toLowerCase();
-                const uname = item.querySelector('.follower-username').textContent.toLowerCase();
-                const match = name.includes(q) || uname.includes(q);
-                item.style.display = match ? 'flex' : 'none';
+            if (response.status === 401 || response.status === 403) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            const result = await response.json();
+
+            if (
+                !response.ok ||
+                result.status !== 'success' ||
+                !result.profile
+            ) {
+                throw new Error(
+                    result.message || 'Could not retrieve profile.'
+                );
+            }
+
+            showProfile(result.profile);
+
+        } catch (error) {
+            console.error('Gramite profile error:', error);
+
+            errorBox.style.display = 'block';
+
+        } finally {
+            loadingScreen.style.display = 'none';
+        }
+    };
+
+    // PROFILE TABS
+    const tabs = document.querySelectorAll('.tab');
+
+    const sections = {
+        posts: document.getElementById('posts-section'),
+        reels: document.getElementById('reels-section'),
+        about: document.getElementById('about-section')
+    };
+
+    tabs.forEach(function(tab) {
+        tab.addEventListener('click', function() {
+
+            const selected = this.dataset.tab;
+
+            tabs.forEach(function(item) {
+                item.classList.remove('active');
+            });
+
+            this.classList.add('active');
+
+            Object.keys(sections).forEach(function(key) {
+                sections[key].classList.toggle(
+                    'active',
+                    key === selected
+                );
             });
         });
+    });
 
-        // ----- CARD CLICK (show detail) -----
-        document.querySelectorAll('.gramite-card').forEach(card => {
-            card.addEventListener('click', function() {
-                const title = this.dataset.title || 'Post';
-                showMsg(`📌 ${title}`, 'Tap to view full post with comments and reactions.');
-            });
+    // CREATE BUTTON
+    document.getElementById('fabBtn')
+        .addEventListener('click', function() {
+            showToast('Post and reel creation is coming soon!');
         });
 
-        // ----- PROFILE PIC DOUBLE CLICK (easter egg) -----
-        document.querySelector('.profile-pic').addEventListener('dblclick', () => {
-            showMsg('🌟', 'You found the secret! ✨ #Gramite');
-        });
+    // LOAD PROFILE
+    loadUserProfile();
 
-        console.log('🚀 Gramite Advanced Profile loaded.');
-        console.log('🔗 Navigation: Message → message.html | Contact → contact.html | Home → index.html');
-    })();
+})();
 </script>
+
 </body>
 </html>
