@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -594,6 +593,7 @@
 
     function setText(id, value) {
         const element = document.getElementById(id);
+
         if (element) {
             element.textContent = value || '';
         }
@@ -621,14 +621,22 @@
             profile.location ? '📍 ' + profile.location : ''
         );
 
+        // PROFILE PICTURE
         const picture =
             document.getElementById('profilePicture');
+
+        // Set fallback before attempting to load uploaded image.
+        picture.onerror = function() {
+            this.onerror = null;
+            this.src =
+                'https://placehold.co/300x300/16161e/ff3333?text=G';
+        };
 
         if (profile.profile_picture) {
             try {
                 const pictureURL = new URL(
                     profile.profile_picture,
-                    window.location.href
+                    'https://api.gramite.online'
                 );
 
                 if (
@@ -636,17 +644,23 @@
                     pictureURL.protocol === 'http:'
                 ) {
                     picture.src = pictureURL.href;
+                } else {
+                    picture.src =
+                        'https://placehold.co/300x300/16161e/ff3333?text=G';
                 }
+
             } catch (error) {
                 console.warn('Invalid profile picture URL.');
+
+                picture.src =
+                    'https://placehold.co/300x300/16161e/ff3333?text=G';
             }
+        } else {
+            picture.src =
+                'https://placehold.co/300x300/16161e/ff3333?text=G';
         }
 
-        picture.onerror = function() {
-            this.src =
-                'https://placehold.co/300x300/16161e/ff3333?text=G';
-        };
-
+        // WEBSITE
         const websiteContainer =
             document.getElementById('profileWebsite');
 
@@ -675,6 +689,7 @@
             }
         }
 
+        // INTERESTS AND GOALS
         const interests = Array.isArray(profile.interests)
             ? profile.interests
             : [];
@@ -697,6 +712,7 @@
                 : 'Goals: Not added yet'
         );
 
+        // ABOUT SECTION
         setText(
             'aboutName',
             'Name: ' + (profile.full_name || 'Not added')
@@ -744,7 +760,10 @@
                 }
             });
 
-            if (response.status === 401 || response.status === 403) {
+            if (
+                response.status === 401 ||
+                response.status === 403
+            ) {
                 window.location.href = 'login.html';
                 return;
             }
