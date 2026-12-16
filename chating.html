@@ -15,7 +15,6 @@
 <style>
 :root {
     --red: #ff0d0d;
-    --red-dark: #ff0d0d;
     --bg: #101010;
     --panel: #181818;
     --panel2: #202020;
@@ -79,7 +78,6 @@ button {
     font-size: 21px;
     margin-bottom: 10px;
     color: white;
-    cursor: default;
     user-select: none;
 }
 
@@ -492,8 +490,8 @@ button {
 }
 
 .message-row.mine .message-bubble {
-    background: var(--red-dark);
-    border-color: var(--red-dark);
+    background: var(--red);
+    border-color: var(--red);
     border-radius: 15px 15px 4px 15px;
 }
 
@@ -503,6 +501,28 @@ button {
     color: rgba(255,255,255,.65);
     font-size: 9px;
     margin-top: 6px;
+}
+
+/* MESSAGE RECEIPTS */
+
+.message-receipt {
+    display: block;
+    text-align: right;
+    font-size: 9px;
+    margin-top: 3px;
+    font-weight: 700;
+}
+
+.receipt-sent {
+    color: rgba(255,255,255,.75);
+}
+
+.receipt-delivered {
+    color: #ffffff;
+}
+
+.receipt-seen {
+    color: #80d8ff;
 }
 
 /* MESSAGE INPUT */
@@ -692,7 +712,6 @@ button {
 <div class="app">
 
     <aside class="sidebar">
-
         <div class="logo" title="Gramite">G</div>
 
         <a href="Home.html" class="side-link" title="Home">
@@ -722,7 +741,6 @@ button {
         <a href="marketplace.html" class="side-link" title="Marketplace">
             <i class="fas fa-store"></i>
         </a>
-
     </aside>
 
     <main class="main" id="main">
@@ -775,12 +793,10 @@ button {
                 </button>
 
                 <button class="tab" data-tab="groups">Groups</button>
-
                 <button class="tab" data-tab="settings">Settings</button>
             </div>
 
             <div class="tab-content active" id="friendsTab">
-
                 <div class="section-label">Recent conversations</div>
 
                 <div class="chat-list" id="friendsList">
@@ -789,7 +805,6 @@ button {
                         Loading conversations...
                     </div>
                 </div>
-
             </div>
 
             <div class="tab-content" id="groupsTab">
@@ -802,37 +817,30 @@ button {
             </div>
 
             <div class="tab-content" id="settingsTab">
-
                 <div class="settings-panel">
-
                     <h3 style="color:white;margin-bottom:12px;">
                         Messaging settings
                     </h3>
 
                     <p>Your Gramite messages are loaded from your account.</p>
-
                     <br>
 
                     <p>
                         <i class="fas fa-shield-halved"></i>
                         Your conversations require an active login session.
                     </p>
-
                     <br>
 
                     <p>
                         <i class="fas fa-rotate"></i>
                         Messages refresh automatically.
                     </p>
-
                     <br>
 
                     <button class="icon-btn" id="settingsRefresh">
                         Refresh conversations
                     </button>
-
                 </div>
-
             </div>
 
         </section>
@@ -855,11 +863,9 @@ button {
                         <h2 id="chatName">Gramite Messages</h2>
                         <p id="chatStatus">Select a conversation to begin</p>
                     </div>
-
                 </div>
 
                 <div class="header-actions">
-
                     <button class="icon-btn" id="audioCallBtn" title="Audio call">
                         <i class="fas fa-phone"></i>
                     </button>
@@ -871,15 +877,12 @@ button {
                     <button class="icon-btn" id="chatMoreBtn" title="More">
                         <i class="fas fa-ellipsis-vertical"></i>
                     </button>
-
                 </div>
 
             </header>
 
             <div class="messages-area" id="messagesArea">
-
                 <div class="welcome-message">
-
                     <div class="welcome-icon">
                         <i class="fas fa-paper-plane"></i>
                     </div>
@@ -889,9 +892,7 @@ button {
                     <p>
                         Search for any Gramite user and start a conversation.
                     </p>
-
                 </div>
-
             </div>
 
             <div class="message-composer">
@@ -901,7 +902,6 @@ button {
                 <div class="composer-inner">
 
                     <div class="composer-tools">
-
                         <button id="attachmentBtn" title="Attachments">
                             <i class="fas fa-paperclip"></i>
                         </button>
@@ -913,7 +913,6 @@ button {
                         <button id="voiceBtn" title="Voice message">
                             <i class="fas fa-microphone"></i>
                         </button>
-
                     </div>
 
                     <div class="message-input-wrap">
@@ -928,7 +927,6 @@ button {
                     </button>
 
                 </div>
-
             </div>
 
         </section>
@@ -960,7 +958,6 @@ const toast = document.getElementById('toast');
 const sectionLabel = document.querySelector('#friendsTab .section-label');
 
 let currentUserId = null;
-let currentProfile = null;
 let conversations = [];
 let activeConversation = null;
 let messages = [];
@@ -970,10 +967,7 @@ let searchTimer = null;
 let searchRequestNumber = 0;
 let isSearchingUsers = false;
 
-/* API REQUEST */
-
 async function apiRequest(url, options = {}) {
-
     const response = await fetch(url, {
         ...options,
         credentials: 'include',
@@ -1007,29 +1001,21 @@ async function apiRequest(url, options = {}) {
     return data;
 }
 
-/* HELPERS */
-
 function showToast(message) {
-
     toast.textContent = message;
     toast.classList.add('show');
 
-    setTimeout(() => {
-        toast.classList.remove('show');
-    }, 3000);
+    setTimeout(() => toast.classList.remove('show'), 3000);
 }
 
 function avatarUrl(path) {
-
     if (!path) return '';
-
     if (/^https?:\/\//i.test(path)) return path;
 
     return API_BASE + '/' + path.replace(/^\/+/, '');
 }
 
 function getInitials(name) {
-
     const parts = String(name || 'G').trim().split(/\s+/);
 
     return parts.slice(0, 2)
@@ -1038,7 +1024,6 @@ function getInitials(name) {
 }
 
 function formatTime(value) {
-
     if (!value) return '';
 
     const date = new Date(String(value).replace(' ', 'T'));
@@ -1052,13 +1037,11 @@ function formatTime(value) {
 }
 
 function setAvatar(element, name, picture) {
-
     element.replaceChildren();
 
     const url = avatarUrl(picture);
 
     if (url) {
-
         const img = document.createElement('img');
         img.src = url;
         img.alt = name || 'Profile picture';
@@ -1069,31 +1052,26 @@ function setAvatar(element, name, picture) {
         };
 
         element.appendChild(img);
-
     } else {
-
         element.textContent = getInitials(name);
     }
 }
 
-/* LOAD CURRENT USER */
+/* CURRENT USER */
 
 async function loadCurrentUser() {
-
     const data = await apiRequest(AUTH + 'get-profile.php');
 
     if (!data.profile || !data.profile.id) {
         throw new Error('Could not identify your Gramite account.');
     }
 
-    currentProfile = data.profile;
     currentUserId = Number(data.profile.id);
 }
 
-/* LOAD CONVERSATIONS */
+/* CONVERSATIONS */
 
 async function loadConversations() {
-
     const data = await apiRequest(AUTH + 'get-conversations.php');
 
     conversations = Array.isArray(data.conversations)
@@ -1102,28 +1080,18 @@ async function loadConversations() {
 
     updateUnreadCount();
 
-    if (!isSearchingUsers) {
-        renderFriends();
-    }
+    if (!isSearchingUsers) renderFriends();
 }
-
-/* UNREAD COUNT */
 
 function updateUnreadCount() {
-
-    const total = conversations.reduce((sum, conversation) => {
-        return sum + Number(conversation.unread_count || 0);
+    const total = conversations.reduce((sum, item) => {
+        return sum + Number(item.unread_count || 0);
     }, 0);
 
-    unreadCount.textContent = total > 0
-        ? ' (' + total + ')'
-        : '';
+    unreadCount.textContent = total > 0 ? ' (' + total + ')' : '';
 }
 
-/* EMPTY MESSAGE */
-
 function showEmpty(message, icon = 'fa-comments') {
-
     friendsList.replaceChildren();
 
     const empty = document.createElement('div');
@@ -1139,18 +1107,11 @@ function showEmpty(message, icon = 'fa-comments') {
     friendsList.appendChild(empty);
 }
 
-/* RENDER CONVERSATIONS */
-
 function renderFriends() {
-
     const search = searchInput.value.trim().toLowerCase();
 
     const filtered = conversations.filter(user => {
-
-        const name = String(
-            user.full_name || user.username || ''
-        ).toLowerCase();
-
+        const name = String(user.full_name || user.username || '').toLowerCase();
         const username = String(user.username || '').toLowerCase();
 
         return name.includes(search) || username.includes(search);
@@ -1159,27 +1120,22 @@ function renderFriends() {
     friendsList.replaceChildren();
 
     if (filtered.length === 0) {
-
         showEmpty(
             search
                 ? 'No matching conversations.'
-                : 'No conversations yet. Search for Gramite users to start chatting.',
-            'fa-comments'
+                : 'No conversations yet. Search for Gramite users to start chatting.'
         );
-
         return;
     }
 
     filtered.forEach(user => {
-
         const id = Number(user.user_id || user.id);
         const name = user.full_name || user.username || 'Gramite user';
 
         const button = document.createElement('button');
         button.className = 'chat-item';
 
-        if (activeConversation &&
-            Number(activeConversation.user_id) === id) {
+        if (activeConversation && Number(activeConversation.user_id) === id) {
             button.classList.add('selected');
         }
 
@@ -1215,11 +1171,9 @@ function renderFriends() {
         const unread = Number(user.unread_count || 0);
 
         if (unread > 0) {
-
             const badge = document.createElement('span');
             badge.className = 'unread-badge';
             badge.textContent = unread > 99 ? '99+' : unread;
-
             bottom.appendChild(badge);
         }
 
@@ -1232,14 +1186,11 @@ function renderFriends() {
     });
 }
 
-/* GLOBAL USER SEARCH */
+/* USER SEARCH */
 
 async function searchUsers(query, requestNumber) {
-
     try {
-
         sectionLabel.textContent = 'Search results';
-
         showEmpty('Searching Gramite users...', 'fa-spinner fa-spin');
 
         const data = await apiRequest(
@@ -1253,17 +1204,11 @@ async function searchUsers(query, requestNumber) {
         friendsList.replaceChildren();
 
         if (users.length === 0) {
-
-            showEmpty(
-                'No Gramite accounts found. Try another username or name.',
-                'fa-user-slash'
-            );
-
+            showEmpty('No Gramite accounts found.', 'fa-user-slash');
             return;
         }
 
         users.forEach(user => {
-
             const id = Number(user.id);
 
             if (!id || id === currentUserId) return;
@@ -1275,7 +1220,6 @@ async function searchUsers(query, requestNumber) {
 
             const avatar = document.createElement('div');
             avatar.className = 'avatar';
-
             setAvatar(avatar, name, user.profile_picture);
 
             const info = document.createElement('div');
@@ -1301,57 +1245,41 @@ async function searchUsers(query, requestNumber) {
             info.append(top, username);
             button.append(avatar, info);
 
-            button.addEventListener('click', () => {
-                openChat(user);
-            });
+            button.addEventListener('click', () => openChat(user));
 
             friendsList.appendChild(button);
         });
 
     } catch (error) {
-
         if (requestNumber !== searchRequestNumber) return;
-
         showEmpty(error.message, 'fa-circle-exclamation');
     }
 }
 
-/* SEARCH INPUT */
-
 function handleSearch() {
-
     const query = searchInput.value.trim();
 
     clearTimeout(searchTimer);
-
     searchRequestNumber++;
 
     const requestNumber = searchRequestNumber;
 
     if (query.length === 0) {
-
         isSearchingUsers = false;
         sectionLabel.textContent = 'Recent conversations';
-
         renderFriends();
         return;
     }
 
     if (query.length < 2) {
-
         isSearchingUsers = false;
         sectionLabel.textContent = 'Search';
 
-        showEmpty(
-            'Type at least 2 characters to search Gramite users.',
-            'fa-search'
-        );
-
+        showEmpty('Type at least 2 characters to search Gramite users.', 'fa-search');
         return;
     }
 
     isSearchingUsers = true;
-
     sectionLabel.textContent = 'Searching...';
 
     searchTimer = setTimeout(() => {
@@ -1359,10 +1287,22 @@ function handleSearch() {
     }, 350);
 }
 
+/* MARK MESSAGES AS READ */
+
+async function markConversationAsRead(userId) {
+    if (!userId) return;
+
+    await apiRequest(AUTH + 'mark-read.php', {
+        method: 'POST',
+        body: JSON.stringify({
+            user_id: Number(userId)
+        })
+    });
+}
+
 /* OPEN CHAT */
 
 async function openChat(user) {
-
     const id = Number(user.user_id || user.id);
 
     if (!id || id === currentUserId) {
@@ -1397,14 +1337,13 @@ async function openChat(user) {
     messagesArea.appendChild(loading);
 
     try {
-
         await loadMessages();
+        await markConversationAsRead(id);
         await loadConversations();
 
         messageInput.focus();
 
     } catch (error) {
-
         messagesArea.replaceChildren();
 
         const errorElement = document.createElement('div');
@@ -1412,7 +1351,6 @@ async function openChat(user) {
         errorElement.textContent = error.message;
 
         messagesArea.appendChild(errorElement);
-
         showToast(error.message);
     }
 }
@@ -1420,33 +1358,51 @@ async function openChat(user) {
 /* LOAD MESSAGES */
 
 async function loadMessages() {
-
     if (!activeConversation) return;
 
-    const userId = activeConversation.user_id;
+    const userId = Number(activeConversation.user_id);
 
     const data = await apiRequest(
         AUTH + 'get-messages.php?user_id=' + encodeURIComponent(userId)
     );
 
     if (!activeConversation ||
-        Number(activeConversation.user_id) !== userId) {
-        return;
-    }
+        Number(activeConversation.user_id) !== userId) return;
 
     messages = Array.isArray(data.messages) ? data.messages : [];
 
     renderMessages();
 }
 
-/* RENDER MESSAGES */
+/* RECEIPTS */
+
+function getReceipt(message) {
+    if (message.read_at) {
+        return {
+            text: 'Seen ✓✓',
+            className: 'receipt-seen'
+        };
+    }
+
+    if (message.delivered_at) {
+        return {
+            text: 'Delivered ✓✓',
+            className: 'receipt-delivered'
+        };
+    }
+
+    return {
+        text: 'Sent ✓',
+        className: 'receipt-sent'
+    };
+}
+
+/* DISPLAY MESSAGES */
 
 function renderMessages() {
-
     messagesArea.replaceChildren();
 
     if (messages.length === 0) {
-
         const empty = document.createElement('div');
         empty.className = 'welcome-message';
 
@@ -1465,12 +1421,10 @@ function renderMessages() {
 
         empty.append(icon, heading, paragraph);
         messagesArea.appendChild(empty);
-
         return;
     }
 
     messages.forEach(message => {
-
         const mine = Number(message.sender_id) === currentUserId;
 
         const row = document.createElement('div');
@@ -1487,8 +1441,20 @@ function renderMessages() {
         time.textContent = formatTime(message.created_at);
 
         bubble.append(content, time);
-        row.appendChild(bubble);
 
+        if (mine) {
+            const receipt = getReceipt(message);
+
+            const receiptElement = document.createElement('span');
+            receiptElement.className =
+                'message-receipt ' + receipt.className;
+
+            receiptElement.textContent = receipt.text;
+
+            bubble.appendChild(receiptElement);
+        }
+
+        row.appendChild(bubble);
         messagesArea.appendChild(row);
     });
 
@@ -1498,7 +1464,6 @@ function renderMessages() {
 /* SEND MESSAGE */
 
 async function sendMessage() {
-
     if (isSending) return;
 
     if (!activeConversation) {
@@ -1515,17 +1480,17 @@ async function sendMessage() {
         return;
     }
 
+    const receiverId = Number(activeConversation.user_id);
+
     isSending = true;
     sendBtn.disabled = true;
-
     statusMessage.textContent = 'Sending message...';
 
     try {
-
         await apiRequest(AUTH + 'send-message.php', {
             method: 'POST',
             body: JSON.stringify({
-                receiver_id: activeConversation.user_id,
+                receiver_id: receiverId,
                 content: content
             })
         });
@@ -1539,12 +1504,10 @@ async function sendMessage() {
         statusMessage.textContent = '';
 
     } catch (error) {
-
         statusMessage.textContent = error.message;
         showToast(error.message);
 
     } finally {
-
         isSending = false;
         sendBtn.disabled = !activeConversation;
         messageInput.focus();
@@ -1554,17 +1517,17 @@ async function sendMessage() {
 /* REFRESH */
 
 async function refreshMessaging() {
-
     try {
-
         await loadConversations();
 
         if (activeConversation && !document.hidden) {
+            const userId = Number(activeConversation.user_id);
+
             await loadMessages();
+            await markConversationAsRead(userId);
         }
 
     } catch (error) {
-
         console.error('Gramite refresh error:', error);
     }
 }
@@ -1572,9 +1535,7 @@ async function refreshMessaging() {
 /* TABS */
 
 document.querySelectorAll('.tab').forEach(tab => {
-
     tab.addEventListener('click', () => {
-
         document.querySelectorAll('.tab').forEach(item => {
             item.classList.remove('active');
         });
@@ -1596,7 +1557,6 @@ document.querySelectorAll('.tab').forEach(tab => {
 sendBtn.addEventListener('click', sendMessage);
 
 messageInput.addEventListener('keydown', event => {
-
     if (event.key === 'Enter' && !event.shiftKey) {
         event.preventDefault();
         sendMessage();
@@ -1604,9 +1564,7 @@ messageInput.addEventListener('keydown', event => {
 });
 
 messageInput.addEventListener('input', () => {
-
     messageInput.style.height = 'auto';
-
     messageInput.style.height =
         Math.min(messageInput.scrollHeight, 120) + 'px';
 });
@@ -1618,7 +1576,6 @@ document.getElementById('mobileBack').addEventListener('click', () => {
 });
 
 document.getElementById('refreshBtn').addEventListener('click', async () => {
-
     try {
         await refreshMessaging();
         showToast('Conversations refreshed.');
@@ -1628,7 +1585,6 @@ document.getElementById('refreshBtn').addEventListener('click', async () => {
 });
 
 document.getElementById('settingsRefresh').addEventListener('click', async () => {
-
     try {
         await refreshMessaging();
         showToast('Conversations refreshed.');
@@ -1638,10 +1594,8 @@ document.getElementById('settingsRefresh').addEventListener('click', async () =>
 });
 
 document.getElementById('newMessageBtn').addEventListener('click', () => {
-
     searchInput.focus();
     searchInput.placeholder = 'Find a Gramite user...';
-
     showToast('Search for any Gramite username or display name.');
 });
 
@@ -1666,7 +1620,6 @@ document.getElementById('voiceBtn').addEventListener('click', () => {
 });
 
 document.getElementById('emojiBtn').addEventListener('click', () => {
-
     if (messageInput.disabled) {
         showToast('Select a conversation first.');
         return;
@@ -1676,21 +1629,16 @@ document.getElementById('emojiBtn').addEventListener('click', () => {
     messageInput.focus();
 });
 
-/* VISIBILITY REFRESH */
+/* PAGE VISIBILITY */
 
 document.addEventListener('visibilitychange', () => {
-
-    if (!document.hidden) {
-        refreshMessaging();
-    }
+    if (!document.hidden) refreshMessaging();
 });
 
 /* INITIALISE */
 
 async function initialiseMessaging() {
-
     try {
-
         statusMessage.textContent = 'Connecting to Gramite...';
 
         await loadCurrentUser();
@@ -1702,29 +1650,21 @@ async function initialiseMessaging() {
             chatStatus.textContent = 'Your conversations will appear here';
         }
 
-        if (pollingTimer) {
-            clearInterval(pollingTimer);
-        }
+        if (pollingTimer) clearInterval(pollingTimer);
 
         pollingTimer = setInterval(() => {
-
-            if (!document.hidden) {
-                refreshMessaging();
-            }
-
+            if (!document.hidden) refreshMessaging();
         }, 5000);
 
         console.log('Gramite messaging connected successfully.');
 
     } catch (error) {
-
         console.error('Gramite messaging error:', error);
 
         statusMessage.textContent = error.message;
         showToast(error.message);
 
         if (error.message !== 'Your session has expired.') {
-
             friendsList.replaceChildren();
 
             const empty = document.createElement('div');
