@@ -47,8 +47,6 @@ button {cursor:pointer;}
     width:100%;
 }
 
-/* SIDEBAR */
-
 .sidebar {
     width:68px;
     background:#090909;
@@ -92,8 +90,6 @@ button {cursor:pointer;}
     color:white;
     background:var(--red);
 }
-
-/* MAIN */
 
 .main {
     flex:1;
@@ -304,8 +300,6 @@ button {cursor:pointer;}
     display:block;
 }
 
-/* STATUS */
-
 .status-row {
     display:flex;
     gap:13px;
@@ -343,16 +337,12 @@ button {cursor:pointer;}
     font-size:17px;
 }
 
-/* SETTINGS */
-
 .settings-panel {
     padding:20px;
     color:var(--muted);
     font-size:13px;
     line-height:1.7;
 }
-
-/* CHAT WINDOW */
 
 .chat-window {
     flex:1;
@@ -476,8 +466,6 @@ button {cursor:pointer;}
     margin-top:6px;
 }
 
-/* RECEIPTS */
-
 .message-receipt {
     display:block;
     text-align:right;
@@ -489,8 +477,6 @@ button {cursor:pointer;}
 .receipt-sent {color:rgba(255,255,255,.75);}
 .receipt-delivered {color:#fff;}
 .receipt-seen {color:#80d8ff;}
-
-/* VOICE MESSAGE */
 
 .voice-message-player {
     display:flex;
@@ -510,8 +496,6 @@ button {cursor:pointer;}
     font-size:11px;
     opacity:.9;
 }
-
-/* COMPOSER */
 
 .message-composer {
     padding:16px 22px 20px;
@@ -591,8 +575,6 @@ button {cursor:pointer;}
     min-height:19px;
 }
 
-/* EMOJI PICKER */
-
 .emoji-picker {
     position:absolute;
     bottom:calc(100% + 8px);
@@ -633,8 +615,6 @@ button {cursor:pointer;}
 
 .emoji-choice:hover {background:#383838;}
 
-/* RECORDING */
-
 .recording-active {
     color:#ff3333 !important;
     animation:recordPulse 1s infinite;
@@ -661,8 +641,6 @@ button {cursor:pointer;}
 }
 
 .toast.show {display:block;}
-
-/* MOBILE */
 
 @media(max-width:760px) {
     .sidebar {width:55px;}
@@ -888,6 +866,8 @@ let recordingStartedAt = 0;
 let recordingTimer = null;
 let recordingStream = null;
 let isUploadingVoice = false;
+let voiceMaxTimer = null;
+let voiceReceiverId = null;
 
 async function apiRequest(url, options = {}) {
     const response = await fetch(url, {
@@ -1230,6 +1210,7 @@ async function openChat(user) {
     try {
         await loadMessages();
         await markConversationAsRead(id);
+        await loadMessages();
         await loadConversations();
         messageInput.focus();
     } catch(error) {
@@ -1404,168 +1385,322 @@ async function sendMessage() {
     }
 }
 
-/* VOICE RECORDING */
+/* CROSS-DEVICE VOICE RECORDING */
 
 function getSupportedAudioType() {
-    if(!window.MediaRecorder) return '';
+    if (!window.MediaRecorder) return '';
 
     const types = [
         'audio/webm;codecs=opus',
         'audio/webm',
+        'video/webm;codecs=opus',
+        'video/webm',
         'audio/ogg;codecs=opus',
         'audio/ogg',
-        'audio/mp4'
+        'audio/mp4;codecs=mp4a.40.2',
+        'audio/mp4',
+        'audio/mpeg'
     ];
 
-    for(const type of types) {
-        if(MediaRecorder.isTypeSupported(type)) return type;
+    for (const type of types) {
+        try {
+            if (MediaRecorder.isTypeSupported(type)) {
+                return type;
+            }
+        } catch (error) {
+            console.warn('Audio format check failed:', type);
+        }
     }
 
     return '';
 }
 
+function getAudioExtension(mimeType) {
+    const mime = String(mimeType || '').toLowerCase();
+
+    if (mime.includes('ogg')) return 'ogg';
+    if (mime.includes('mp4')) return 'm4a';
+    if (mime.includes('mpeg') || mime.includes('mp3')) return 'mp3';
+    if (mime.includes('wav') || mime.includes('wave')) return 'wav';
+    if (mime.includes('aac')) return 'aac';
+    if (mime.includes('3gpp')) return '3gp';
+    if (mime.includes('amr')) return 'amr';
+
+    return 'webm';
+}
+
 function releaseRecordingStream() {
-    if(recordingStream) {
-        recordingStream.getTracks().forEach(track => track.stop());
+    if (recordingStream) {
+        recordingStream.getTracks().forEach(track => {
+            track.stop();
+        });
+
         recordingStream = null;
     }
 }
 
+function clearVoiceRecordingTimers() {
+    if (recordingTimer) {
+        clearInterval(recordingTimer);
+        recordingTimer = null;
+    }
+
+    if (voiceMaxTimer) {
+        clearTimeout(voiceMaxTimer);
+        voiceMaxTimer = null;
+    }
+}
+
+function resetVoiceButton() {
+    voiceBtn.classList.remove('recording-active');
+    voiceBtn.innerHTML = '<i class="fas fa-microphone"></i>';
+    voiceBtn.title = 'Record voice message';
+    voiceBtn.disabled = false;
+}
+
 function updateRecordingStatus() {
-    const seconds = Math.floor((Date.now() - recordingStartedAt) / 1000);
+    if (!recordingStartedAt) return;
+
+    const seconds = Math.floor(
+        (Date.now() - recordingStartedAt) / 1000
+    );
+
     const minutes = Math.floor(seconds / 60);
     const remainingSeconds = seconds % 60;
 
     statusMessage.textContent =
         '🔴 Recording voice message · ' +
-        String(minutes).padStart(2,'0') + ':' +
-        String(remainingSeconds).padStart(2,'0') +
+        String(minutes).padStart(2, '0') + ':' +
+        String(remainingSeconds).padStart(2, '0') +
         ' · Tap microphone to send';
 }
 
 async function startVoiceRecording() {
-    if(!activeConversation) {
+    if (!activeConversation) {
         showToast('Select a conversation first.');
         return;
     }
 
-    if(isUploadingVoice) {
+    if (isUploadingVoice) {
         showToast('A voice message is still uploading.');
         return;
     }
 
-    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) {
-        showToast('Voice recording is not supported by this browser.');
+    if (mediaRecorder && mediaRecorder.state === 'recording') {
+        return;
+    }
+
+    if (!navigator.mediaDevices ||
+        !navigator.mediaDevices.getUserMedia ||
+        !window.MediaRecorder) {
+
+        showToast(
+            'Voice recording is not supported by this browser. Try an updated browser.'
+        );
+
         return;
     }
 
     try {
-        const stream = await navigator.mediaDevices.getUserMedia({audio:true});
+        statusMessage.textContent = 'Requesting microphone access...';
+
+        const stream = await navigator.mediaDevices.getUserMedia({
+            audio: {
+                echoCancellation: true,
+                noiseSuppression: true,
+                autoGainControl: true
+            }
+        });
+
         recordingStream = stream;
+        voiceReceiverId = Number(activeConversation.user_id);
 
-        const audioType = getSupportedAudioType();
+        const preferredType = getSupportedAudioType();
 
-        if(!audioType) {
-            releaseRecordingStream();
-            showToast('Your browser does not support a compatible audio format.');
-            return;
+        let recorder;
+
+        try {
+            if (preferredType) {
+                recorder = new MediaRecorder(stream, {
+                    mimeType: preferredType
+                });
+            } else {
+                recorder = new MediaRecorder(stream);
+            }
+        } catch (error) {
+            recorder = new MediaRecorder(stream);
         }
 
+        mediaRecorder = recorder;
         recordedChunks = [];
-        mediaRecorder = new MediaRecorder(stream,{mimeType:audioType});
 
-        mediaRecorder.ondataavailable = event => {
-            if(event.data && event.data.size > 0) {
+        recorder.ondataavailable = event => {
+            if (event.data && event.data.size > 0) {
                 recordedChunks.push(event.data);
             }
         };
 
-        mediaRecorder.onerror = () => {
+        recorder.onerror = event => {
+            console.error('Voice recording error:', event.error);
+
+            clearVoiceRecordingTimers();
             releaseRecordingStream();
-            clearInterval(recordingTimer);
-            recordingTimer = null;
-            voiceBtn.classList.remove('recording-active');
+            resetVoiceButton();
+
+            mediaRecorder = null;
+            recordingStartedAt = 0;
             statusMessage.textContent = '';
-            showToast('There was a problem recording your voice.');
+
+            showToast('A recording error occurred. Please try again.');
         };
 
-        mediaRecorder.onstop = async () => {
-            clearInterval(recordingTimer);
-            recordingTimer = null;
+        recorder.onstop = async () => {
+            const duration = Math.max(
+                0,
+                Math.round((Date.now() - recordingStartedAt) / 1000)
+            );
 
-            voiceBtn.classList.remove('recording-active');
-            voiceBtn.innerHTML = '<i class="fas fa-microphone"></i>';
+            const actualMimeType =
+                recorder.mimeType ||
+                (recordedChunks[0] && recordedChunks[0].type) ||
+                preferredType ||
+                '';
 
+            const blob = new Blob(recordedChunks, {
+                type: actualMimeType || 'application/octet-stream'
+            });
+
+            clearVoiceRecordingTimers();
             releaseRecordingStream();
+            resetVoiceButton();
 
-            const duration = Math.max(0,Math.round((Date.now() - recordingStartedAt) / 1000));
-            const blob = new Blob(recordedChunks,{type:mediaRecorder.mimeType || audioType});
+            mediaRecorder = null;
+            recordingStartedAt = 0;
 
-            if(duration < 1 || blob.size === 0) {
+            if (duration < 1 || blob.size === 0) {
                 statusMessage.textContent = '';
                 showToast('Record for at least one second.');
                 return;
             }
 
-            await uploadVoiceMessage(blob,duration,audioType);
+            if (!actualMimeType) {
+                statusMessage.textContent = '';
+                showToast('Could not identify the recording format. Please try another browser.');
+                return;
+            }
+
+            console.log('Recorded audio MIME type:', actualMimeType);
+            console.log('Recorded audio size:', blob.size);
+
+            await uploadVoiceMessage(
+                blob,
+                duration,
+                actualMimeType,
+                voiceReceiverId
+            );
         };
 
         recordingStartedAt = Date.now();
-        mediaRecorder.start();
+
+        recorder.start(1000);
 
         voiceBtn.classList.add('recording-active');
         voiceBtn.innerHTML = '<i class="fas fa-stop"></i>';
         voiceBtn.title = 'Stop and send voice message';
 
         updateRecordingStatus();
-        recordingTimer = setInterval(updateRecordingStatus,1000);
 
-        showToast('Recording started. Tap the microphone again to send.');
+        recordingTimer = setInterval(
+            updateRecordingStatus,
+            1000
+        );
 
-        setTimeout(() => {
-            if(mediaRecorder && mediaRecorder.state === 'recording') {
+        voiceMaxTimer = setTimeout(() => {
+            if (mediaRecorder &&
+                mediaRecorder.state === 'recording') {
+
                 showToast('Maximum recording time reached.');
                 mediaRecorder.stop();
             }
-        },300000);
+        }, 300000);
 
-    } catch(error) {
+        showToast('Recording started. Tap the microphone again to send.');
+
+    } catch (error) {
+        console.error('Microphone error:', error);
+
+        clearVoiceRecordingTimers();
         releaseRecordingStream();
-        showToast(error.name === 'NotAllowedError'
-            ? 'Microphone permission was denied. Allow microphone access in your browser.'
-            : 'Could not start recording. Check your microphone.');
+        resetVoiceButton();
+
+        mediaRecorder = null;
+        recordingStartedAt = 0;
+        statusMessage.textContent = '';
+
+        if (error.name === 'NotAllowedError' ||
+            error.name === 'PermissionDeniedError') {
+
+            showToast('Microphone permission denied. Allow microphone access in your browser.');
+
+        } else if (error.name === 'NotFoundError') {
+
+            showToast('No microphone was found on this device.');
+
+        } else if (error.name === 'NotReadableError') {
+
+            showToast('Your microphone is being used by another application.');
+
+        } else {
+            showToast('Could not start recording. Check your microphone and browser permissions.');
+        }
     }
 }
 
-async function uploadVoiceMessage(blob,duration,mimeType) {
-    if(!activeConversation) {
+async function uploadVoiceMessage(
+    blob,
+    duration,
+    mimeType,
+    receiverId
+) {
+    if (!receiverId || !blob || blob.size === 0) {
         statusMessage.textContent = '';
-        showToast('Select a conversation first.');
+        showToast('Invalid voice recording.');
         return;
     }
 
-    const receiverId = Number(activeConversation.user_id);
-
-    let extension = 'webm';
-
-    if(mimeType.includes('ogg')) extension = 'ogg';
-    else if(mimeType.includes('mp4')) extension = 'm4a';
+    const extension = getAudioExtension(mimeType);
 
     const formData = new FormData();
-    formData.append('receiver_id',String(receiverId));
-    formData.append('duration',String(duration));
-    formData.append('voice',blob,'voice.' + extension);
+
+    formData.append('receiver_id', String(receiverId));
+    formData.append('duration', String(duration));
+
+    formData.append(
+        'voice',
+        blob,
+        'voice.' + extension
+    );
 
     isUploadingVoice = true;
     voiceBtn.disabled = true;
     sendBtn.disabled = true;
+
     statusMessage.textContent = 'Uploading voice message...';
 
     try {
-        await apiRequest(AUTH + 'upload-voice.php',{
-            method:'POST',
-            body:formData
-        });
+        const result = await apiRequest(
+            AUTH + 'upload-voice.php',
+            {
+                method: 'POST',
+                body: formData
+            }
+        );
+
+        if (result.status !== 'success') {
+            throw new Error(
+                result.message || 'Voice message upload failed.'
+            );
+        }
 
         statusMessage.textContent = 'Voice message sent.';
 
@@ -1574,24 +1709,29 @@ async function uploadVoiceMessage(blob,duration,mimeType) {
 
         showToast('Voice message sent.');
 
-    } catch(error) {
+    } catch (error) {
+        console.error('Voice upload error:', error);
+
         statusMessage.textContent = error.message;
         showToast(error.message);
+
     } finally {
         isUploadingVoice = false;
+
         voiceBtn.disabled = false;
         sendBtn.disabled = !activeConversation;
-
-        setTimeout(() => {
-            if(!isUploadingVoice && !mediaRecorder) {
-                statusMessage.textContent = '';
-            }
-        },2500);
     }
 }
 
 function toggleVoiceRecording() {
-    if(mediaRecorder && mediaRecorder.state === 'recording') {
+    if (isUploadingVoice) {
+        showToast('Please wait for the current upload.');
+        return;
+    }
+
+    if (mediaRecorder &&
+        mediaRecorder.state === 'recording') {
+
         mediaRecorder.stop();
         return;
     }
