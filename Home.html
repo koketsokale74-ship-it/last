@@ -477,6 +477,109 @@ body.reels-open {overflow:hidden}
   .reel-mute {right:calc(50% - 230px)}
   .reel-progress {left:50%;transform:translateX(-50%);width:min(480px,100%)}
 }
+  /* GRAMITE REELS — FULL SCREEN TABLET & DESKTOP FIX */
+
+.reels-viewer {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #000 !important;
+    z-index: 999999 !important;
+    overflow: hidden !important;
+}
+
+.reels-feed {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    overflow-y: auto !important;
+    scroll-snap-type: y mandatory;
+}
+
+.reel-item {
+    position: relative !important;
+    width: 100% !important;
+    min-width: 100% !important;
+    max-width: none !important;
+    height: 100% !important;
+    min-height: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: block !important;
+    background: #000 !important;
+    overflow: hidden !important;
+    scroll-snap-align: start;
+}
+
+.reel-video {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    object-fit: contain !important;
+    background: #000 !important;
+}
+
+/* Put action buttons over the video */
+.reel-actions {
+    position: absolute !important;
+    right: 22px !important;
+    bottom: 130px !important;
+    z-index: 20 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    background: transparent !important;
+}
+
+/* Keep creator information over the video */
+.reel-info {
+    position: absolute !important;
+    left: 25px !important;
+    bottom: 55px !important;
+    z-index: 20 !important;
+    max-width: 75% !important;
+}
+
+/* Keep the Reels header above the video */
+.reels-header {
+    position: absolute !important;
+    top: 15px !important;
+    left: 20px !important;
+    right: 20px !important;
+    z-index: 30 !important;
+    pointer-events: none;
+}
+
+.reels-header button {
+    pointer-events: auto;
+}
+
+/* Tablet and laptop adjustments */
+@media (min-width: 600px) {
+    .reel-video {
+        object-fit: contain !important;
+    }
+
+    .reel-actions {
+        right: 35px !important;
+        bottom: 150px !important;
+    }
+
+    .reel-info {
+        left: 40px !important;
+        bottom: 65px !important;
+    }
+}
 </style>
 </head>
 
