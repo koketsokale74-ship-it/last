@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#1a1a1a">
 <title>Gramite - Home</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
@@ -162,6 +162,145 @@ a {text-decoration:none;color:inherit}
   display:block;width:100%;max-height:350px;object-fit:contain;
   background:#111;border-radius:8px;margin:12px 0;border:1px solid var(--dark);
 }
+
+/* VIDEO PREVIEW ON POSTS */
+.video-preview {
+  position:relative;width:100%;margin:12px 0;
+  background:#050505;border-radius:10px;overflow:hidden;
+  cursor:pointer;border:1px solid #333;
+}
+.video-preview video {
+  display:block;width:100%;max-height:350px;
+  object-fit:contain;background:#050505;pointer-events:none;
+}
+.video-preview-overlay {
+  position:absolute;inset:0;display:flex;align-items:center;
+  justify-content:center;background:rgba(0,0,0,.15);
+  transition:.2s;
+}
+.video-preview:hover .video-preview-overlay {background:rgba(0,0,0,.35)}
+.video-preview-play {
+  width:65px;height:65px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(255,0,0,.9);color:white;font-size:24px;
+  box-shadow:0 5px 25px rgba(0,0,0,.5);
+}
+.video-preview-label {
+  position:absolute;left:12px;bottom:12px;
+  background:rgba(0,0,0,.7);padding:6px 10px;
+  border-radius:20px;font-size:10px;font-weight:700;
+}
+
+/* REELS VIEWER */
+.reels-viewer {
+  position:fixed;inset:0;z-index:9999;
+  display:none;background:#000;color:#fff;
+}
+.reels-viewer.open {display:block}
+.reels-header {
+  position:absolute;top:0;left:0;right:0;height:65px;
+  z-index:20;display:flex;align-items:center;
+  justify-content:space-between;padding:0 18px;
+  background:linear-gradient(to bottom,rgba(0,0,0,.75),transparent);
+  pointer-events:none;
+}
+.reels-title {
+  font-family:'Bebas Neue',sans-serif;font-size:27px;
+  letter-spacing:2px;color:#fff;text-shadow:0 2px 10px #000;
+}
+.reels-title span {color:var(--primary)}
+.reels-close {
+  pointer-events:auto;width:42px;height:42px;border:0;
+  border-radius:50%;background:rgba(30,30,30,.75);
+  color:#fff;font-size:20px;cursor:pointer;
+}
+.reels-close:hover {background:var(--primary)}
+.reels-feed {
+  width:100%;height:100%;overflow-y:auto;
+  scroll-snap-type:y mandatory;overscroll-behavior:contain;
+  scrollbar-width:none;
+}
+.reels-feed::-webkit-scrollbar {display:none}
+.reel-item {
+  position:relative;width:100%;height:100dvh;min-height:100%;
+  background:#000;scroll-snap-align:start;scroll-snap-stop:always;
+  overflow:hidden;display:flex;align-items:center;justify-content:center;
+}
+.reel-video {
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:contain;background:#000;
+}
+.reel-shade {
+  position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(to bottom,rgba(0,0,0,.25),transparent 20%,transparent 55%,rgba(0,0,0,.78));
+}
+.reel-bottom {
+  position:absolute;left:18px;right:85px;bottom:45px;
+  z-index:5;pointer-events:none;
+}
+.reel-author {
+  display:flex;align-items:center;gap:10px;margin-bottom:12px;
+  pointer-events:auto;width:fit-content;
+}
+.reel-avatar {
+  width:42px;height:42px;border-radius:50%;
+  object-fit:cover;border:2px solid var(--primary);
+  background:#333;
+}
+.reel-author-name {font-size:14px;font-weight:700;color:#fff}
+.reel-author-handle {font-size:11px;color:#ddd;margin-top:3px}
+.reel-caption {
+  font-size:14px;line-height:1.5;color:#fff;
+  white-space:pre-wrap;overflow-wrap:anywhere;
+  max-height:110px;overflow:auto;text-shadow:0 1px 4px #000;
+}
+.reel-actions {
+  position:absolute;right:15px;bottom:65px;z-index:6;
+  display:flex;flex-direction:column;align-items:center;gap:20px;
+}
+.reel-action {
+  border:0;background:transparent;color:#fff;
+  display:flex;flex-direction:column;align-items:center;
+  gap:5px;font-size:23px;cursor:pointer;
+  text-shadow:0 2px 5px #000;
+}
+.reel-action span {font-size:11px;font-weight:700}
+.reel-action:hover {color:var(--primary)}
+.reel-action.liked {color:var(--primary)}
+.reel-action:disabled {opacity:.5;cursor:wait}
+.reel-play-indicator {
+  position:absolute;z-index:4;left:50%;top:50%;
+  transform:translate(-50%,-50%);width:75px;height:75px;
+  border-radius:50%;background:rgba(0,0,0,.55);
+  display:flex;align-items:center;justify-content:center;
+  font-size:28px;opacity:0;pointer-events:none;transition:.2s;
+}
+.reel-item.paused .reel-play-indicator {opacity:1}
+.reel-progress {
+  position:absolute;left:0;right:0;bottom:0;height:3px;
+  background:rgba(255,255,255,.25);z-index:10;
+}
+.reel-progress-fill {
+  height:100%;width:0;background:var(--primary);
+}
+.reel-mute {
+  position:absolute;right:18px;top:75px;z-index:10;
+  width:40px;height:40px;border:0;border-radius:50%;
+  background:rgba(0,0,0,.55);color:#fff;font-size:16px;
+  cursor:pointer;
+}
+.reel-mute:hover {background:var(--primary)}
+.reel-loading {
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  color:#fff;font-size:13px;background:rgba(0,0,0,.6);
+  padding:10px 15px;border-radius:20px;z-index:3;
+}
+.reel-empty {
+  height:100%;display:flex;align-items:center;justify-content:center;
+  text-align:center;padding:30px;color:#ccc;
+}
+body.reels-open {overflow:hidden}
+
 .post-content {
   font-size:14px;color:var(--light);line-height:1.6;
   margin:10px 0 15px;white-space:pre-wrap;overflow-wrap:anywhere;
@@ -286,8 +425,6 @@ a {text-decoration:none;color:inherit}
   from {transform:translateY(20px);opacity:0}
   to {transform:translateY(0);opacity:1}
 }
-
-/* Live connection indicator */
 .live-status {
   position:fixed;bottom:12px;right:12px;z-index:120;
   display:flex;align-items:center;gap:6px;
@@ -300,32 +437,16 @@ a {text-decoration:none;color:inherit}
   background:#20c56b;box-shadow:0 0 7px #20c56b;
 }
 .live-status.disconnected .live-dot {background:#ff4444}
-
-/* INSTANT BACK TO TOP BUTTON */
 #backToTop {
-  position:fixed;
-  bottom:70px;
-  right:15px;
-  z-index:130;
-  width:48px;
-  height:48px;
-  display:none;
-  align-items:center;
-  justify-content:center;
-  background:var(--primary);
-  color:#fff;
-  border:none;
-  border-radius:50%;
-  font-size:20px;
-  cursor:pointer;
+  position:fixed;bottom:70px;right:15px;z-index:130;
+  width:48px;height:48px;display:none;align-items:center;
+  justify-content:center;background:var(--primary);color:#fff;
+  border:none;border-radius:50%;font-size:20px;cursor:pointer;
   box-shadow:0 4px 15px rgba(255,0,0,.4);
   transition:background .2s, transform .2s;
 }
 #backToTop.show {display:flex}
-#backToTop:hover {
-  background:var(--primary-dark);
-  transform:scale(1.08);
-}
+#backToTop:hover {background:var(--primary-dark);transform:scale(1.08)}
 #backToTop:active {transform:scale(.9)}
 
 @media(max-width:768px) {
@@ -347,14 +468,25 @@ a {text-decoration:none;color:inherit}
   .empty-state {padding:40px 15px}
   .post-relationship-actions {margin-left:0}
 }
+@media(min-width:700px) {
+  .reel-item {background:#080808}
+  .reel-video {max-width:480px}
+  .reel-shade {max-width:480px;left:50%;transform:translateX(-50%)}
+  .reel-bottom {left:calc(50% - 220px);right:calc(50% - 130px)}
+  .reel-actions {right:calc(50% - 230px)}
+  .reel-mute {right:calc(50% - 230px)}
+  .reel-progress {left:50%;transform:translateX(-50%);width:min(480px,100%)}
+}
 </style>
 </head>
 
 <body>
+
 <div class="flex-container">
   <div class="sidebar">
     <h3>Gramite</h3>
     <nav class="nav">
+
       <a class="nav-link message-link" href="chating.html" aria-label="Messages">
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12.75a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
@@ -391,6 +523,7 @@ a {text-decoration:none;color:inherit}
           <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 21v-6.75a.75.75 0 0 1 .75-.75h3a.75.75 0 0 1 .75.75V21m-4.5 0H2.36m11.14 0H18m0 0h3.64m-1.39 0V9.349m-16.5 11.65V9.35m0 0a3.001 3.001 0 0 0 3.75-.615A2.993 2.993 0 0 0 9.75 9.75c.896 0 1.7-.393 2.25-1.016a2.997 2.997 0 0 0 2.25 1.016c.896 0 1.7-.393 2.25-1.016a3.001 3.001 0 0 0 3.75.614m-16.5 0a3.004 3.004 0 0 1-.621-4.72L4.318 3.44A1.5 1.5 0 0 1 5.378 3h13.243a1.5 1.5 0 0 1 1.06.44l1.19 1.189a3 3 0 0 1-.621 4.72"/>
         </svg>
       </a>
+
     </nav>
   </div>
 
@@ -459,12 +592,20 @@ a {text-decoration:none;color:inherit}
   <span id="liveStatusText">Connecting...</span>
 </div>
 
-<!-- INSTANT BACK TO TOP BUTTON -->
-<button id="backToTop" type="button"
-        aria-label="Back to top"
-        title="Back to top">
+<button id="backToTop" type="button" aria-label="Back to top" title="Back to top">
   <i class="fas fa-arrow-up"></i>
 </button>
+
+<!-- REELS VIEWER -->
+<div class="reels-viewer" id="reelsViewer" aria-hidden="true">
+  <div class="reels-header">
+    <div class="reels-title">GRAMITE <span>REELS</span></div>
+    <button class="reels-close" id="closeReels" type="button" aria-label="Close Reels">
+      <i class="fas fa-times"></i>
+    </button>
+  </div>
+  <div class="reels-feed" id="reelsFeed"></div>
+</div>
 
 <script>
 'use strict';
@@ -481,8 +622,6 @@ const REACT_COMMENT_URL = API_BASE + '/auth/react-comment.php';
 const FRIEND_STATUS_URL = API_BASE + '/friends/friend-status.php';
 const FRIEND_ACTIONS_URL = API_BASE + '/friends/friend-actions.php';
 const CONVERSATIONS_URL = API_BASE + '/auth/get-conversations.php';
-
-/* SSE endpoint */
 const REALTIME_URL = API_BASE + '/realtime/events.php';
 
 let currentUserId = null;
@@ -501,11 +640,11 @@ let lastRealtimeRefresh = 0;
 
 async function fetchJSON(url, options = {}) {
   const response = await fetch(url, {
-    credentials: 'include',
-    cache: 'no-store',
+    credentials:'include',
+    cache:'no-store',
     ...options,
-    headers: {
-      'Accept': 'application/json',
+    headers:{
+      'Accept':'application/json',
       ...(options.headers || {})
     }
   });
@@ -527,7 +666,7 @@ async function fetchJSON(url, options = {}) {
     throw new Error(result.message || 'The request failed.');
   }
 
-  return { response, result };
+  return {response,result};
 }
 
 function escapeHTML(value) {
@@ -558,7 +697,7 @@ function formatPostDate(dateValue) {
   const date = new Date(String(dateValue).replace(' ', 'T'));
   if (Number.isNaN(date.getTime())) return '';
 
-  return date.toLocaleString(undefined, {
+  return date.toLocaleString(undefined,{
     dateStyle:'medium',
     timeStyle:'short'
   });
@@ -571,9 +710,8 @@ function getProfileLink(userId) {
 }
 
 function showFeedMessage(message) {
-  document.getElementById('postGrid').innerHTML = `
-    <div class="empty-state"><p>${escapeHTML(message)}</p></div>
-  `;
+  document.getElementById('postGrid').innerHTML =
+    `<div class="empty-state"><p>${escapeHTML(message)}</p></div>`;
 }
 
 function getPostCard(postId) {
@@ -581,6 +719,445 @@ function getPostCard(postId) {
     `.card[data-post-id="${CSS.escape(String(postId))}"]`
   );
 }
+
+/* =====================================================
+   REELS SYSTEM
+===================================================== */
+
+let gramiteVideoPosts = [];
+let reelsObserver = null;
+let reelsMuted = true;
+let activeReelPostId = null;
+
+const reelsViewer = document.getElementById('reelsViewer');
+const reelsFeed = document.getElementById('reelsFeed');
+const closeReelsButton = document.getElementById('closeReels');
+
+function rememberVideoPosts(posts) {
+  gramiteVideoPosts = (Array.isArray(posts) ? posts : []).filter(post => {
+    return post &&
+      post.id !== undefined &&
+      post.id !== null &&
+      post.media_type === 'video' &&
+      getMediaURL(post.media_url);
+  });
+}
+
+function createReelHTML(post) {
+  const name = post.full_name || post.username || 'Gramite user';
+  const username = post.username ? '@' + post.username : '';
+  const content = post.content || '';
+  const profileLink = getProfileLink(post.user_id);
+  const avatarURL = getMediaURL(post.profile_picture);
+  const videoURL = getMediaURL(post.media_url);
+
+  const avatar = avatarURL
+    ? escapeHTML(avatarURL)
+    : '';
+
+  const likes = Number(post.likes_count) || 0;
+  const liked = Number(post.liked_by_me) === 1 || post.liked_by_me === true;
+
+  return `
+    <section class="reel-item"
+             data-reel-post-id="${escapeHTML(post.id)}">
+
+      <video class="reel-video"
+             src="${escapeHTML(videoURL)}"
+             playsinline
+             webkit-playsinline
+             preload="metadata"
+             loop
+             muted
+             disablepictureinpicture>
+      </video>
+
+      <div class="reel-loading">Loading video...</div>
+
+      <div class="reel-shade"></div>
+
+      <div class="reel-play-indicator">
+        <i class="fas fa-play"></i>
+      </div>
+
+      <button class="reel-mute" type="button" aria-label="Unmute video">
+        <i class="fas fa-volume-mute"></i>
+      </button>
+
+      <div class="reel-bottom">
+        <a class="reel-author" href="${profileLink}">
+          ${
+            avatar
+              ? `<img class="reel-avatar" src="${avatar}" alt="" loading="lazy">`
+              : `<div class="reel-avatar" style="display:flex;align-items:center;justify-content:center;font-weight:bold;">${escapeHTML(name.charAt(0).toUpperCase())}</div>`
+          }
+          <div>
+            <div class="reel-author-name">${escapeHTML(name)}</div>
+            <div class="reel-author-handle">${escapeHTML(username)}</div>
+          </div>
+        </a>
+
+        ${content ? `<div class="reel-caption">${escapeHTML(content)}</div>` : ''}
+      </div>
+
+      <div class="reel-actions">
+        <button class="reel-action reel-like ${liked ? 'liked' : ''}"
+                type="button"
+                data-post-id="${escapeHTML(post.id)}"
+                data-liked="${liked ? 'true' : 'false'}"
+                aria-label="Like video">
+          <i class="${liked ? 'fas' : 'far'} fa-heart"></i>
+          <span class="reel-like-count">${likes}</span>
+        </button>
+
+        <button class="reel-action reel-comment"
+                type="button"
+                data-post-id="${escapeHTML(post.id)}"
+                aria-label="Comment on video">
+          <i class="far fa-comment"></i>
+          <span>Comment</span>
+        </button>
+
+        <button class="reel-action reel-share"
+                type="button"
+                data-post-id="${escapeHTML(post.id)}"
+                aria-label="Share video">
+          <i class="fas fa-share"></i>
+          <span>Share</span>
+        </button>
+      </div>
+
+      <div class="reel-progress">
+        <div class="reel-progress-fill"></div>
+      </div>
+    </section>
+  `;
+}
+
+function stopAllReels() {
+  reelsFeed.querySelectorAll('.reel-video').forEach(video => {
+    video.pause();
+    video.currentTime = 0;
+  });
+
+  reelsFeed.querySelectorAll('.reel-item').forEach(item => {
+    item.classList.remove('paused');
+  });
+}
+
+function playVisibleReel(item) {
+  if (!item) return;
+
+  const video = item.querySelector('.reel-video');
+  if (!video) return;
+
+  reelsFeed.querySelectorAll('.reel-item').forEach(otherItem => {
+    if (otherItem === item) return;
+
+    const otherVideo = otherItem.querySelector('.reel-video');
+    if (otherVideo) otherVideo.pause();
+    otherItem.classList.remove('paused');
+  });
+
+  activeReelPostId = item.dataset.reelPostId;
+  video.muted = reelsMuted;
+
+  const playPromise = video.play();
+
+  if (playPromise && typeof playPromise.catch === 'function') {
+    playPromise.then(() => {
+      item.classList.remove('paused');
+    }).catch(error => {
+      item.classList.add('paused');
+      console.warn('Video autoplay was blocked:', error);
+    });
+  }
+}
+
+function startReelObserver() {
+  if (reelsObserver) {
+    reelsObserver.disconnect();
+  }
+
+  reelsObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      const item = entry.target;
+
+      if (entry.isIntersecting && entry.intersectionRatio >= 0.65) {
+        playVisibleReel(item);
+      } else {
+        const video = item.querySelector('.reel-video');
+        if (video) video.pause();
+      }
+    });
+  },{
+    root:reelsFeed,
+    threshold:[0.25,0.65,0.9]
+  });
+
+  reelsFeed.querySelectorAll('.reel-item').forEach(item => {
+    reelsObserver.observe(item);
+  });
+}
+
+function openGramiteReels(postId) {
+  if (!gramiteVideoPosts.length) {
+    alert('There are no videos available yet.');
+    return;
+  }
+
+  const selectedIndex = gramiteVideoPosts.findIndex(
+    post => String(post.id) === String(postId)
+  );
+
+  const startIndex = selectedIndex >= 0 ? selectedIndex : 0;
+
+  reelsFeed.innerHTML = gramiteVideoPosts.map(createReelHTML).join('');
+
+  reelsMuted = true;
+  activeReelPostId = String(postId);
+
+  reelsViewer.classList.add('open');
+  reelsViewer.setAttribute('aria-hidden','false');
+  document.body.classList.add('reels-open');
+
+  stopAllReels();
+
+  const selectedItem = reelsFeed.querySelector(
+    `.reel-item[data-reel-post-id="${CSS.escape(String(postId))}"]`
+  );
+
+  if (selectedItem) {
+    selectedItem.scrollIntoView({behavior:'instant',block:'start'});
+  } else {
+    const firstItem = reelsFeed.querySelector('.reel-item');
+    if (firstItem) firstItem.scrollIntoView({behavior:'instant',block:'start'});
+  }
+
+  startReelObserver();
+
+  // Explicitly attempt playback after the viewer is opened.
+  const target = selectedItem || reelsFeed.querySelector('.reel-item');
+  if (target) playVisibleReel(target);
+}
+
+function closeGramiteReels() {
+  reelsViewer.classList.remove('open');
+  reelsViewer.setAttribute('aria-hidden','true');
+  document.body.classList.remove('reels-open');
+
+  if (reelsObserver) {
+    reelsObserver.disconnect();
+    reelsObserver = null;
+  }
+
+  stopAllReels();
+  activeReelPostId = null;
+}
+
+closeReelsButton.addEventListener('click',closeGramiteReels);
+
+reelsViewer.addEventListener('click',function(event) {
+  if (event.target === reelsViewer) closeGramiteReels();
+});
+
+document.addEventListener('keydown',function(event) {
+  if (event.key === 'Escape' && reelsViewer.classList.contains('open')) {
+    closeGramiteReels();
+  }
+});
+
+/* Tap video to pause or resume */
+reelsFeed.addEventListener('click',function(event) {
+  const video = event.target.closest('.reel-video');
+  if (!video) return;
+
+  const item = video.closest('.reel-item');
+  if (!item) return;
+
+  if (video.paused) {
+    video.play().then(() => {
+      item.classList.remove('paused');
+    }).catch(() => {
+      item.classList.add('paused');
+    });
+  } else {
+    video.pause();
+    item.classList.add('paused');
+  }
+});
+
+/* Mute and unmute */
+reelsFeed.addEventListener('click',function(event) {
+  const button = event.target.closest('.reel-mute');
+  if (!button) return;
+
+  reelsMuted = !reelsMuted;
+
+  reelsFeed.querySelectorAll('.reel-video').forEach(video => {
+    video.muted = reelsMuted;
+  });
+
+  reelsFeed.querySelectorAll('.reel-mute').forEach(muteButton => {
+    muteButton.innerHTML = reelsMuted
+      ? '<i class="fas fa-volume-mute"></i>'
+      : '<i class="fas fa-volume-up"></i>';
+
+    muteButton.setAttribute(
+      'aria-label',
+      reelsMuted ? 'Unmute video' : 'Mute video'
+    );
+  });
+});
+
+/* Hide loading label when video is ready */
+reelsFeed.addEventListener('loadeddata',function(event) {
+  if (!event.target.matches('.reel-video')) return;
+
+  const item = event.target.closest('.reel-item');
+  const loading = item && item.querySelector('.reel-loading');
+
+  if (loading) loading.style.display = 'none';
+},true);
+
+/* Video progress bar */
+reelsFeed.addEventListener('timeupdate',function(event) {
+  if (!event.target.matches('.reel-video')) return;
+
+  const video = event.target;
+  const item = video.closest('.reel-item');
+  const fill = item && item.querySelector('.reel-progress-fill');
+
+  if (!fill || !Number.isFinite(video.duration) || video.duration <= 0) return;
+
+  fill.style.width = (video.currentTime / video.duration * 100) + '%';
+},true);
+
+/* Like from Reels */
+reelsFeed.addEventListener('click',async function(event) {
+  const button = event.target.closest('.reel-like');
+  if (!button || button.disabled) return;
+
+  const postId = button.dataset.postId;
+  const previousLiked = button.dataset.liked === 'true';
+  const countElement = button.querySelector('.reel-like-count');
+  const heart = button.querySelector('.fa-heart');
+  const previousCount = Number(countElement.textContent) || 0;
+
+  button.disabled = true;
+
+  try {
+    const {result} = await fetchJSON(LIKE_URL,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({post_id:postId})
+    });
+
+    if (result.status !== 'success') {
+      throw new Error(result.message || 'Unable to update like.');
+    }
+
+    const liked = result.liked === true || Number(result.liked) === 1;
+    const count = Number(result.likes_count) || 0;
+
+    button.dataset.liked = liked ? 'true' : 'false';
+    button.classList.toggle('liked',liked);
+    heart.classList.toggle('fas',liked);
+    heart.classList.toggle('far',!liked);
+    countElement.textContent = count;
+
+    const card = getPostCard(postId);
+    if (card) {
+      const cardButton = card.querySelector('.like-btn');
+      if (cardButton) {
+        cardButton.dataset.liked = liked ? 'true' : 'false';
+        cardButton.setAttribute('aria-pressed',liked ? 'true' : 'false');
+        cardButton.classList.toggle('liked',liked);
+
+        const cardHeart = cardButton.querySelector('.fa-heart');
+        const cardCount = cardButton.querySelector('.like-count');
+
+        if (cardHeart) {
+          cardHeart.classList.toggle('fas',liked);
+          cardHeart.classList.toggle('far',!liked);
+          cardHeart.classList.toggle('liked',liked);
+        }
+
+        if (cardCount) cardCount.textContent = count;
+      }
+    }
+
+    const cachedPost = gramiteVideoPosts.find(
+      post => String(post.id) === String(postId)
+    );
+
+    if (cachedPost) {
+      cachedPost.liked_by_me = liked ? 1 : 0;
+      cachedPost.likes_count = count;
+    }
+
+  } catch (error) {
+    console.error('Reels like error:',error);
+    alert(error.message || 'Unable to like this video.');
+    countElement.textContent = previousCount;
+    button.dataset.liked = previousLiked ? 'true' : 'false';
+  } finally {
+    button.disabled = false;
+  }
+});
+
+/* Comment from Reels: return to the original post and open comments */
+reelsFeed.addEventListener('click',function(event) {
+  const button = event.target.closest('.reel-comment');
+  if (!button) return;
+
+  const postId = button.dataset.postId;
+  closeGramiteReels();
+
+  setTimeout(() => {
+    const card = getPostCard(postId);
+    if (!card) return;
+
+    const section = document.getElementById('comments-' + postId);
+    const toggle = card.querySelector('.comment-toggle');
+
+    if (section && !section.classList.contains('open') && toggle) {
+      toggle.click();
+    }
+
+    card.scrollIntoView({behavior:'smooth',block:'center'});
+  },100);
+});
+
+/* Share from Reels */
+reelsFeed.addEventListener('click',async function(event) {
+  const button = event.target.closest('.reel-share');
+  if (!button) return;
+
+  const postId = button.dataset.postId;
+  const shareURL = window.location.origin +
+    window.location.pathname +
+    '?post=' + encodeURIComponent(postId);
+
+  try {
+    if (navigator.share) {
+      await navigator.share({
+        title:'Gramite video',
+        text:'Watch this video on Gramite.',
+        url:shareURL
+      });
+    } else if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(shareURL);
+      alert('Video link copied!');
+    } else {
+      prompt('Copy this video link:',shareURL);
+    }
+  } catch (error) {
+    if (error.name !== 'AbortError') {
+      console.error('Reels share error:',error);
+    }
+  }
+});
 
 /* =====================================================
    MESSAGE BADGE
@@ -591,7 +1168,7 @@ async function updateMessageBadge() {
   if (!badge || currentUserId === null) return;
 
   try {
-    const { result } = await fetchJSON(CONVERSATIONS_URL);
+    const {result} = await fetchJSON(CONVERSATIONS_URL);
 
     if (result.status !== 'success' || !Array.isArray(result.conversations)) {
       badge.textContent = '';
@@ -599,9 +1176,9 @@ async function updateMessageBadge() {
       return;
     }
 
-    const unreadTotal = result.conversations.reduce((total, conversation) => {
-      return total + Math.max(0, Number(conversation.unread_count) || 0);
-    }, 0);
+    const unreadTotal = result.conversations.reduce((total,conversation) => {
+      return total + Math.max(0,Number(conversation.unread_count) || 0);
+    },0);
 
     if (unreadTotal > 0) {
       badge.textContent = unreadTotal > 99 ? '99+' : String(unreadTotal);
@@ -611,7 +1188,7 @@ async function updateMessageBadge() {
       badge.style.display = 'none';
     }
   } catch (error) {
-    console.error('Unread message badge error:', error);
+    console.error('Unread message badge error:',error);
   }
 }
 
@@ -622,7 +1199,7 @@ function startMessageBadgeUpdates() {
 
   messageBadgeInterval = setInterval(() => {
     if (!document.hidden) updateMessageBadge();
-  }, 5000);
+  },5000);
 }
 
 /* =====================================================
@@ -661,10 +1238,21 @@ function createPostCard(post) {
     mediaHTML = `<img class="post-media" src="${escapeHTML(mediaURL)}" alt="Post image" loading="lazy">`;
   } else if (mediaURL && post.media_type === 'video') {
     mediaHTML = `
-      <video class="post-media" controls preload="metadata">
-        <source src="${escapeHTML(mediaURL)}">
-        Your browser does not support video playback.
-      </video>
+      <div class="video-preview"
+           role="button"
+           tabindex="0"
+           data-open-reel="${escapeHTML(post.id)}"
+           aria-label="Watch video as a Reel">
+        <video muted playsinline preload="metadata">
+          <source src="${escapeHTML(mediaURL)}">
+        </video>
+        <div class="video-preview-overlay">
+          <div class="video-preview-play"><i class="fas fa-play"></i></div>
+        </div>
+        <div class="video-preview-label">
+          <i class="fas fa-film"></i> WATCH AS REEL
+        </div>
+      </div>
     `;
   }
 
@@ -737,13 +1325,31 @@ function createPostCard(post) {
   `;
 }
 
+/* Open Reels from video preview */
+document.getElementById('postGrid').addEventListener('click',function(event) {
+  const preview = event.target.closest('[data-open-reel]');
+  if (!preview) return;
+
+  openGramiteReels(preview.dataset.openReel);
+});
+
+document.getElementById('postGrid').addEventListener('keydown',function(event) {
+  const preview = event.target.closest('[data-open-reel]');
+  if (!preview) return;
+
+  if (event.key === 'Enter' || event.key === ' ') {
+    event.preventDefault();
+    openGramiteReels(preview.dataset.openReel);
+  }
+});
+
 /* =====================================================
    LOAD POSTS
 ===================================================== */
 
 async function loadPosts() {
   try {
-    const { result } = await fetchJSON(POSTS_URL);
+    const {result} = await fetchJSON(POSTS_URL);
 
     if (result.status !== 'success') {
       showFeedMessage(result.message || 'Unable to load posts. Please try again.');
@@ -751,6 +1357,8 @@ async function loadPosts() {
     }
 
     const posts = Array.isArray(result.posts) ? result.posts : [];
+
+    rememberVideoPosts(posts);
 
     if (posts.length === 0) {
       showFeedMessage('No posts yet. Be the first to share something on Gramite!');
@@ -762,7 +1370,7 @@ async function loadPosts() {
 
     await loadPostRelationships();
   } catch (error) {
-    console.error('Gramite feed error:', error);
+    console.error('Gramite feed error:',error);
 
     if (error.message !== 'Your session has expired.') {
       showFeedMessage('Could not connect to Gramite. Please try again.');
@@ -780,10 +1388,13 @@ async function refreshNewPosts() {
   feedRefreshInProgress = true;
 
   try {
-    const { result } = await fetchJSON(POSTS_URL);
+    const {result} = await fetchJSON(POSTS_URL);
     if (result.status !== 'success') return;
 
     const posts = Array.isArray(result.posts) ? result.posts : [];
+
+    rememberVideoPosts(posts);
+
     const postGrid = document.getElementById('postGrid');
 
     const existingIds = new Set(
@@ -805,7 +1416,7 @@ async function refreshNewPosts() {
     const emptyMessage = postGrid.querySelector('.empty-state, .feed-message');
     if (emptyMessage) emptyMessage.remove();
 
-    postGrid.insertAdjacentHTML('afterbegin', newPosts.map(createPostCard).join(''));
+    postGrid.insertAdjacentHTML('afterbegin',newPosts.map(createPostCard).join(''));
 
     const newAuthorIds = [
       ...new Set(
@@ -819,12 +1430,12 @@ async function refreshNewPosts() {
 
     if (!wasNearTop) {
       const newHeight = document.documentElement.scrollHeight;
-      window.scrollBy(0, newHeight - previousHeight);
+      window.scrollBy(0,newHeight - previousHeight);
     }
 
     console.log(newPosts.length + ' new Gramite post(s) received.');
   } catch (error) {
-    console.error('Automatic feed update error:', error);
+    console.error('Automatic feed update error:',error);
   } finally {
     feedRefreshInProgress = false;
   }
@@ -834,7 +1445,7 @@ async function refreshNewPosts() {
    POST ACTIVITY SYNCHRONISATION
 ===================================================== */
 
-function syncPostLike(post, card) {
+function syncPostLike(post,card) {
   const button = card.querySelector('.like-btn');
   if (!button) return;
 
@@ -850,24 +1461,24 @@ function syncPostLike(post, card) {
   }
 
   button.dataset.liked = liked ? 'true' : 'false';
-  button.setAttribute('aria-pressed', liked ? 'true' : 'false');
-  button.classList.toggle('liked', liked);
+  button.setAttribute('aria-pressed',liked ? 'true' : 'false');
+  button.classList.toggle('liked',liked);
 
   if (heart) {
-    heart.classList.toggle('liked', liked);
-    heart.classList.toggle('fas', liked);
-    heart.classList.toggle('far', !liked);
+    heart.classList.toggle('liked',liked);
+    heart.classList.toggle('fas',liked);
+    heart.classList.toggle('far',!liked);
   }
 }
 
-function syncPostCommentCount(post, card) {
+function syncPostCommentCount(post,card) {
   const counter = card.querySelector('.comment-count');
   if (counter && post.comments_count !== undefined) {
     counter.textContent = Number(post.comments_count) || 0;
   }
 }
 
-function syncCommentReaction(comment, commentElement) {
+function syncCommentReaction(comment,commentElement) {
   const counts = comment.reaction_counts || {};
   const myReaction = comment.my_reaction || null;
 
@@ -878,7 +1489,7 @@ function syncCommentReaction(comment, commentElement) {
   if (!toggleButton || !emojiElement || !totalElement) return;
 
   const total = COMMENT_REACTIONS.reduce(
-    (sum, reaction) => sum + (Number(counts[reaction.type]) || 0), 0
+    (sum,reaction) => sum + (Number(counts[reaction.type]) || 0),0
   );
 
   const selectedReaction = COMMENT_REACTIONS.find(
@@ -886,13 +1497,13 @@ function syncCommentReaction(comment, commentElement) {
   );
 
   emojiElement.textContent = selectedReaction ? selectedReaction.emoji : '😊';
-  toggleButton.classList.toggle('active', Boolean(myReaction));
+  toggleButton.classList.toggle('active',Boolean(myReaction));
   totalElement.textContent = total > 0 ? total + ' reactions' : '';
 
   commentElement.querySelectorAll('.comment-reaction-btn').forEach(button => {
     const active = button.dataset.reaction === myReaction;
-    button.classList.toggle('active', active);
-    button.setAttribute('aria-pressed', active ? 'true' : 'false');
+    button.classList.toggle('active',active);
+    button.setAttribute('aria-pressed',active ? 'true' : 'false');
   });
 }
 
@@ -904,7 +1515,7 @@ async function syncOpenComments(postId) {
   if (!list) return;
 
   try {
-    const { result } = await fetchJSON(
+    const {result} = await fetchJSON(
       GET_COMMENTS_URL + '?post_id=' + encodeURIComponent(postId)
     );
 
@@ -914,12 +1525,12 @@ async function syncOpenComments(postId) {
     const existingItems = new Map();
 
     list.querySelectorAll('.comment-item[data-comment-id]').forEach(item => {
-      existingItems.set(String(item.dataset.commentId), item);
+      existingItems.set(String(item.dataset.commentId),item);
     });
 
     const serverIds = new Set(comments.map(comment => String(comment.id)));
 
-    existingItems.forEach((element, commentId) => {
+    existingItems.forEach((element,commentId) => {
       if (!serverIds.has(commentId)) element.remove();
     });
 
@@ -931,9 +1542,9 @@ async function syncOpenComments(postId) {
       const existing = existingItems.get(commentId);
 
       if (!existing) {
-        list.insertAdjacentHTML('beforeend', createCommentHTML(comment));
+        list.insertAdjacentHTML('beforeend',createCommentHTML(comment));
       } else {
-        syncCommentReaction(comment, existing);
+        syncCommentReaction(comment,existing);
       }
     });
 
@@ -948,7 +1559,7 @@ async function syncOpenComments(postId) {
       result.comments_count !== undefined ? result.comments_count : comments.length
     );
   } catch (error) {
-    console.error('Automatic comment synchronisation error:', error);
+    console.error('Automatic comment synchronisation error:',error);
   }
 }
 
@@ -958,18 +1569,22 @@ async function syncPostActivity() {
   activitySyncInProgress = true;
 
   try {
-    const { result } = await fetchJSON(POSTS_URL);
+    const {result} = await fetchJSON(POSTS_URL);
     if (result.status !== 'success') return;
 
     const posts = Array.isArray(result.posts) ? result.posts : [];
+
+    // Keep the Reels list updated with current video posts.
+    rememberVideoPosts(posts);
+
     const openPostIds = [];
 
     posts.forEach(post => {
       const card = getPostCard(post.id);
       if (!card) return;
 
-      syncPostLike(post, card);
-      syncPostCommentCount(post, card);
+      syncPostLike(post,card);
+      syncPostCommentCount(post,card);
 
       const section = document.getElementById('comments-' + post.id);
       if (section && section.classList.contains('open')) {
@@ -979,7 +1594,7 @@ async function syncPostActivity() {
 
     await Promise.all(openPostIds.map(postId => syncOpenComments(postId)));
   } catch (error) {
-    console.error('Post activity synchronisation error:', error);
+    console.error('Post activity synchronisation error:',error);
   } finally {
     activitySyncInProgress = false;
   }
@@ -989,15 +1604,15 @@ function startAutomaticFeedUpdates() {
   if (feedRefreshInterval !== null) clearInterval(feedRefreshInterval);
   if (activitySyncInterval !== null) clearInterval(activitySyncInterval);
 
-  feedRefreshInterval = setInterval(refreshNewPosts, 3000);
-  activitySyncInterval = setInterval(syncPostActivity, 3000);
+  feedRefreshInterval = setInterval(refreshNewPosts,3000);
+  activitySyncInterval = setInterval(syncPostActivity,3000);
 }
 
 /* =====================================================
    FOLLOW AND FRIEND REQUESTS
 ===================================================== */
 
-function relationshipButtonsHTML(userId, relationship) {
+function relationshipButtonsHTML(userId,relationship) {
   const following =
     relationship.is_following === true ||
     Number(relationship.is_following) === 1;
@@ -1056,7 +1671,7 @@ async function loadRelationshipForUser(userId) {
   if (!containers.length) return;
 
   try {
-    const { result } = await fetchJSON(
+    const {result} = await fetchJSON(
       FRIEND_STATUS_URL + '?user_id=' + encodeURIComponent(userId)
     );
 
@@ -1067,10 +1682,10 @@ async function loadRelationshipForUser(userId) {
     const relationship = result.relationship || {};
 
     containers.forEach(container => {
-      container.innerHTML = relationshipButtonsHTML(userId, relationship);
+      container.innerHTML = relationshipButtonsHTML(userId,relationship);
     });
   } catch (error) {
-    console.error('Relationship loading error:', error);
+    console.error('Relationship loading error:',error);
 
     containers.forEach(container => {
       container.innerHTML =
@@ -1091,7 +1706,7 @@ async function loadPostRelationships() {
   await Promise.all(userIds.map(userId => loadRelationshipForUser(userId)));
 }
 
-document.getElementById('postGrid').addEventListener('click', async function(event) {
+document.getElementById('postGrid').addEventListener('click',async function(event) {
   const button = event.target.closest('[data-relationship-action]');
   if (!button || button.disabled) return;
 
@@ -1126,7 +1741,7 @@ document.getElementById('postGrid').addEventListener('click', async function(eve
   });
 
   try {
-    const { result } = await fetchJSON(FRIEND_ACTIONS_URL, {
+    const {result} = await fetchJSON(FRIEND_ACTIONS_URL,{
       method:'POST',
       headers:{'Content-Type':'application/json'},
       body:JSON.stringify({action:action,user_id:userId})
@@ -1138,7 +1753,7 @@ document.getElementById('postGrid').addEventListener('click', async function(eve
 
     await loadRelationshipForUser(userId);
   } catch (error) {
-    console.error('Relationship action error:', error);
+    console.error('Relationship action error:',error);
     alert(error.message || 'Something went wrong. Please try again.');
     await loadRelationshipForUser(userId);
   } finally {
@@ -1168,7 +1783,7 @@ function createCommentHTML(comment) {
   const myReaction = comment.my_reaction || null;
 
   const totalReactions = COMMENT_REACTIONS.reduce(
-    (total, reaction) => total + (Number(counts[reaction.type]) || 0), 0
+    (total,reaction) => total + (Number(counts[reaction.type]) || 0),0
   );
 
   const selectedReaction = COMMENT_REACTIONS.find(
@@ -1238,7 +1853,7 @@ async function loadComments(postId) {
   list.innerHTML = '<div class="comments-status">Loading comments...</div>';
 
   try {
-    const { result } = await fetchJSON(
+    const {result} = await fetchJSON(
       GET_COMMENTS_URL + '?post_id=' + encodeURIComponent(postId)
     );
 
@@ -1263,14 +1878,14 @@ async function loadComments(postId) {
       result.comments_count !== undefined ? result.comments_count : comments.length
     );
   } catch (error) {
-    console.error('Gramite comments error:', error);
+    console.error('Gramite comments error:',error);
     list.innerHTML = `
       <div class="comments-status">${escapeHTML(error.message || 'Unable to load comments.')}</div>
     `;
   }
 }
 
-function updateCommentCount(postId, count) {
+function updateCommentCount(postId,count) {
   const card = getPostCard(postId);
   if (!card) return;
 
@@ -1282,7 +1897,7 @@ function updateCommentCount(postId, count) {
    LIKE AND UNLIKE POSTS
 ===================================================== */
 
-document.getElementById('postGrid').addEventListener('click', async function(event) {
+document.getElementById('postGrid').addEventListener('click',async function(event) {
   const button = event.target.closest('.like-btn');
   if (!button || button.disabled) return;
 
@@ -1296,7 +1911,7 @@ document.getElementById('postGrid').addEventListener('click', async function(eve
   button.disabled = true;
 
   try {
-    const { result } = await fetchJSON(LIKE_URL, {
+    const {result} = await fetchJSON(LIKE_URL,{
       method:'POST',
       headers:{'Content-Type':'application/json'},
       body:JSON.stringify({post_id:postId})
@@ -1309,24 +1924,34 @@ document.getElementById('postGrid').addEventListener('click', async function(eve
     const liked = result.liked === true || Number(result.liked) === 1;
 
     button.dataset.liked = liked ? 'true' : 'false';
-    button.setAttribute('aria-pressed', liked ? 'true' : 'false');
-    button.classList.toggle('liked', liked);
+    button.setAttribute('aria-pressed',liked ? 'true' : 'false');
+    button.classList.toggle('liked',liked);
 
-    heart.classList.toggle('liked', liked);
-    heart.classList.toggle('fas', liked);
-    heart.classList.toggle('far', !liked);
+    heart.classList.toggle('liked',liked);
+    heart.classList.toggle('fas',liked);
+    heart.classList.toggle('far',!liked);
 
     countElement.textContent = Number(result.likes_count) || 0;
+
+    const cachedPost = gramiteVideoPosts.find(
+      post => String(post.id) === String(postId)
+    );
+
+    if (cachedPost) {
+      cachedPost.liked_by_me = liked ? 1 : 0;
+      cachedPost.likes_count = Number(result.likes_count) || 0;
+    }
+
   } catch (error) {
-    console.error('Gramite like error:', error);
+    console.error('Gramite like error:',error);
 
     button.dataset.liked = previousLiked ? 'true' : 'false';
-    button.setAttribute('aria-pressed', previousLiked ? 'true' : 'false');
-    button.classList.toggle('liked', previousLiked);
+    button.setAttribute('aria-pressed',previousLiked ? 'true' : 'false');
+    button.classList.toggle('liked',previousLiked);
 
-    heart.classList.toggle('liked', previousLiked);
-    heart.classList.toggle('fas', previousLiked);
-    heart.classList.toggle('far', !previousLiked);
+    heart.classList.toggle('liked',previousLiked);
+    heart.classList.toggle('fas',previousLiked);
+    heart.classList.toggle('far',!previousLiked);
 
     countElement.textContent = previousCount;
     alert(error.message || 'Unable to update your like. Please try again.');
@@ -1339,7 +1964,7 @@ document.getElementById('postGrid').addEventListener('click', async function(eve
    OPEN AND CLOSE COMMENTS
 ===================================================== */
 
-document.getElementById('postGrid').addEventListener('click', function(event) {
+document.getElementById('postGrid').addEventListener('click',function(event) {
   const button = event.target.closest('.comment-toggle');
   if (!button) return;
 
@@ -1348,7 +1973,7 @@ document.getElementById('postGrid').addEventListener('click', function(event) {
   if (!section) return;
 
   const isOpen = section.classList.toggle('open');
-  button.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  button.setAttribute('aria-expanded',isOpen ? 'true' : 'false');
 
   if (isOpen && section.dataset.loaded !== 'true') {
     loadComments(postId);
@@ -1361,7 +1986,7 @@ document.getElementById('postGrid').addEventListener('click', function(event) {
    SUBMIT A COMMENT
 ===================================================== */
 
-document.getElementById('postGrid').addEventListener('submit', async function(event) {
+document.getElementById('postGrid').addEventListener('submit',async function(event) {
   const form = event.target.closest('.comment-form');
   if (!form) return;
 
@@ -1383,7 +2008,7 @@ document.getElementById('postGrid').addEventListener('submit', async function(ev
   submitButton.disabled = true;
 
   try {
-    const { result } = await fetchJSON(ADD_COMMENT_URL, {
+    const {result} = await fetchJSON(ADD_COMMENT_URL,{
       method:'POST',
       headers:{'Content-Type':'application/json'},
       body:JSON.stringify({post_id:postId,content:content})
@@ -1401,23 +2026,23 @@ document.getElementById('postGrid').addEventListener('submit', async function(ev
     );
 
     if (!alreadyExists) {
-      list.insertAdjacentHTML('beforeend', createCommentHTML(result.comment));
+      list.insertAdjacentHTML('beforeend',createCommentHTML(result.comment));
     }
 
     input.value = '';
 
     if (result.comments_count !== undefined) {
-      updateCommentCount(postId, result.comments_count);
+      updateCommentCount(postId,result.comments_count);
     } else {
       const countElement = section.closest('.card').querySelector('.comment-count');
       const currentCount = Number(countElement.textContent) || 0;
-      updateCommentCount(postId, currentCount + 1);
+      updateCommentCount(postId,currentCount + 1);
     }
 
     section.dataset.loaded = 'true';
     list.scrollTop = list.scrollHeight;
   } catch (error) {
-    console.error('Gramite add comment error:', error);
+    console.error('Gramite add comment error:',error);
     alert(error.message || 'Unable to add your comment. Please try again.');
   } finally {
     submitButton.disabled = false;
@@ -1429,7 +2054,7 @@ document.getElementById('postGrid').addEventListener('submit', async function(ev
    REACT TO COMMENTS
 ===================================================== */
 
-document.getElementById('postGrid').addEventListener('click', async function(event) {
+document.getElementById('postGrid').addEventListener('click',async function(event) {
   const toggle = event.target.closest('.comment-react-toggle');
 
   if (toggle) {
@@ -1438,7 +2063,7 @@ document.getElementById('postGrid').addEventListener('click', async function(eve
     if (!picker) return;
 
     const isOpen = picker.classList.toggle('open');
-    toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    toggle.setAttribute('aria-expanded',isOpen ? 'true' : 'false');
     return;
   }
 
@@ -1480,7 +2105,7 @@ document.getElementById('postGrid').addEventListener('click', async function(eve
   reactionButtons.forEach(item => item.disabled = true);
 
   try {
-    const { result } = await fetchJSON(REACT_COMMENT_URL, {
+    const {result} = await fetchJSON(REACT_COMMENT_URL,{
       method:'POST',
       headers:{'Content-Type':'application/json'},
       body:JSON.stringify({
@@ -1502,20 +2127,20 @@ document.getElementById('postGrid').addEventListener('click', async function(eve
       total += Number(counts[type]) || 0;
 
       const active = myReaction === type;
-      item.classList.toggle('active', active);
-      item.setAttribute('aria-pressed', active ? 'true' : 'false');
+      item.classList.toggle('active',active);
+      item.setAttribute('aria-pressed',active ? 'true' : 'false');
     });
 
     const selectedReaction = COMMENT_REACTIONS.find(item => item.type === myReaction);
     emojiElement.textContent = selectedReaction ? selectedReaction.emoji : '😊';
 
-    toggleButton.classList.toggle('active', Boolean(myReaction));
+    toggleButton.classList.toggle('active',Boolean(myReaction));
     totalElement.textContent = total > 0 ? total + ' reactions' : '';
 
     picker.classList.remove('open');
-    toggleButton.setAttribute('aria-expanded', 'false');
+    toggleButton.setAttribute('aria-expanded','false');
   } catch (error) {
-    console.error('Comment reaction error:', error);
+    console.error('Comment reaction error:',error);
 
     previousState.forEach(previous => {
       const item = reactionButtons.find(
@@ -1524,8 +2149,8 @@ document.getElementById('postGrid').addEventListener('click', async function(eve
 
       if (!item) return;
 
-      item.classList.toggle('active', previous.active);
-      item.setAttribute('aria-pressed', previous.active ? 'true' : 'false');
+      item.classList.toggle('active',previous.active);
+      item.setAttribute('aria-pressed',previous.active ? 'true' : 'false');
     });
 
     emojiElement.textContent = previousEmoji;
@@ -1541,7 +2166,7 @@ document.getElementById('postGrid').addEventListener('click', async function(eve
    DELETE YOUR OWN COMMENT
 ===================================================== */
 
-document.getElementById('postGrid').addEventListener('click', async function(event) {
+document.getElementById('postGrid').addEventListener('click',async function(event) {
   const button = event.target.closest('.delete-comment-btn');
   if (!button) return;
 
@@ -1553,7 +2178,7 @@ document.getElementById('postGrid').addEventListener('click', async function(eve
   button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Deleting...';
 
   try {
-    const { result } = await fetchJSON(DELETE_COMMENT_URL, {
+    const {result} = await fetchJSON(DELETE_COMMENT_URL,{
       method:'POST',
       headers:{'Content-Type':'application/json'},
       body:JSON.stringify({comment_id:commentId})
@@ -1565,7 +2190,7 @@ document.getElementById('postGrid').addEventListener('click', async function(eve
 
     const commentItem = button.closest('.comment-item');
     const section = button.closest('.comments-section');
-    const postId = section.id.replace('comments-', '');
+    const postId = section.id.replace('comments-','');
 
     commentItem.remove();
 
@@ -1578,12 +2203,12 @@ document.getElementById('postGrid').addEventListener('click', async function(eve
     }
 
     if (result.comments_count !== undefined) {
-      updateCommentCount(postId, result.comments_count);
+      updateCommentCount(postId,result.comments_count);
     } else {
-      updateCommentCount(postId, remaining);
+      updateCommentCount(postId,remaining);
     }
   } catch (error) {
-    console.error('Delete comment error:', error);
+    console.error('Delete comment error:',error);
     alert(error.message || 'Unable to delete comment.');
 
     button.disabled = false;
@@ -1595,7 +2220,7 @@ document.getElementById('postGrid').addEventListener('click', async function(eve
    SHARE POSTS
 ===================================================== */
 
-document.getElementById('postGrid').addEventListener('click', async function(event) {
+document.getElementById('postGrid').addEventListener('click',async function(event) {
   const button = event.target.closest('.share-btn');
   if (!button) return;
 
@@ -1616,10 +2241,10 @@ document.getElementById('postGrid').addEventListener('click', async function(eve
       await navigator.clipboard.writeText(shareURL);
       alert('Post link copied!');
     } else {
-      prompt('Copy this post link:', shareURL);
+      prompt('Copy this post link:',shareURL);
     }
   } catch (error) {
-    if (error.name !== 'AbortError') console.error('Share error:', error);
+    if (error.name !== 'AbortError') console.error('Share error:',error);
   }
 });
 
@@ -1627,7 +2252,7 @@ document.getElementById('postGrid').addEventListener('click', async function(eve
    FLOATING MENU
 ===================================================== */
 
-document.getElementById('toggleIcon').addEventListener('click', function() {
+document.getElementById('toggleIcon').addEventListener('click',function() {
   const icons = document.querySelector('.icons');
 
   if (icons.style.display === 'flex') {
@@ -1635,7 +2260,7 @@ document.getElementById('toggleIcon').addEventListener('click', function() {
   } else {
     icons.style.display = 'flex';
 
-    icons.querySelectorAll('.icon').forEach((icon, index) => {
+    icons.querySelectorAll('.icon').forEach((icon,index) => {
       icon.style.animationDelay = `${index * 0.2}s`;
       icon.style.opacity = '1';
     });
@@ -1648,30 +2273,29 @@ document.getElementById('toggleIcon').addEventListener('click', function() {
 
 const backToTopButton = document.getElementById('backToTop');
 
-window.addEventListener('scroll', function() {
+window.addEventListener('scroll',function() {
   if (window.scrollY > 300) {
     backToTopButton.classList.add('show');
   } else {
     backToTopButton.classList.remove('show');
   }
-}, { passive: true });
+},{passive:true});
 
-backToTopButton.addEventListener('click', function() {
-  // Instant jump. No animation and no page reload.
-  window.scrollTo(0, 0);
+backToTopButton.addEventListener('click',function() {
+  window.scrollTo(0,0);
 });
 
 /* =====================================================
    SERVER-SENT EVENTS (SSE)
 ===================================================== */
 
-function setRealtimeStatus(status, message) {
+function setRealtimeStatus(status,message) {
   const container = document.getElementById('liveStatus');
   const text = document.getElementById('liveStatusText');
 
   if (!container || !text) return;
 
-  container.classList.remove('connected', 'disconnected');
+  container.classList.remove('connected','disconnected');
 
   if (status === 'connected') {
     container.classList.add('connected');
@@ -1744,7 +2368,7 @@ function scheduleRealtimeRefresh(eventData) {
       await loadPostRelationships();
     }
 
-  }, 250);
+  },250);
 }
 
 function handleRealtimeEvent(event) {
@@ -1755,11 +2379,11 @@ function handleRealtimeEvent(event) {
   try {
     data = JSON.parse(event.data || '{}');
   } catch (error) {
-    console.warn('Gramite received an event that was not JSON:', event.data);
+    console.warn('Gramite received an event that was not JSON:',event.data);
     return;
   }
 
-  console.log('Gramite live event received:', data);
+  console.log('Gramite live event received:',data);
   scheduleRealtimeRefresh(data);
 }
 
@@ -1767,7 +2391,7 @@ function startGramiteRealtime() {
   if (currentUserId === null) return;
 
   if (!('EventSource' in window)) {
-    setRealtimeStatus('disconnected', 'Live updates unavailable');
+    setRealtimeStatus('disconnected','Live updates unavailable');
     console.warn('This browser does not support EventSource.');
     return;
   }
@@ -1777,29 +2401,29 @@ function startGramiteRealtime() {
     realtimeConnection = null;
   }
 
-  setRealtimeStatus('disconnected', 'Connecting...');
+  setRealtimeStatus('disconnected','Connecting...');
 
   try {
-    realtimeConnection = new EventSource(REALTIME_URL, {
+    realtimeConnection = new EventSource(REALTIME_URL,{
       withCredentials:true
     });
 
     realtimeConnection.onopen = function() {
-      setRealtimeStatus('connected', 'Live connection');
+      setRealtimeStatus('connected','Live connection');
       console.log('Gramite SSE connection established.');
     };
 
     realtimeConnection.onmessage = handleRealtimeEvent;
-    realtimeConnection.addEventListener('gramite', handleRealtimeEvent);
+    realtimeConnection.addEventListener('gramite',handleRealtimeEvent);
 
     realtimeConnection.onerror = function(error) {
-      setRealtimeStatus('disconnected', 'Reconnecting...');
-      console.warn('Gramite SSE connection interrupted. Browser will reconnect.', error);
+      setRealtimeStatus('disconnected','Reconnecting...');
+      console.warn('Gramite SSE connection interrupted. Browser will reconnect.',error);
     };
 
   } catch (error) {
-    setRealtimeStatus('disconnected', 'Live connection unavailable');
-    console.error('Unable to start Gramite SSE:', error);
+    setRealtimeStatus('disconnected','Live connection unavailable');
+    console.error('Unable to start Gramite SSE:',error);
   }
 }
 
@@ -1809,14 +2433,14 @@ function stopGramiteRealtime() {
     realtimeConnection = null;
   }
 
-  setRealtimeStatus('disconnected', 'Disconnected');
+  setRealtimeStatus('disconnected','Disconnected');
 }
 
 /* =====================================================
    VISIBILITY LISTENER
 ===================================================== */
 
-document.addEventListener('visibilitychange', function() {
+document.addEventListener('visibilitychange',function() {
   if (document.hidden || currentUserId === null) return;
 
   refreshNewPosts();
@@ -1832,22 +2456,29 @@ document.addEventListener('visibilitychange', function() {
    CLEAN UP CONNECTION
 ===================================================== */
 
-window.addEventListener('pagehide', function() {
+window.addEventListener('pagehide',function() {
   stopGramiteRealtime();
 
   if (realtimeRefreshTimer !== null) {
     clearTimeout(realtimeRefreshTimer);
     realtimeRefreshTimer = null;
   }
+
+  if (reelsObserver) {
+    reelsObserver.disconnect();
+    reelsObserver = null;
+  }
+
+  stopAllReels();
 });
 
 /* =====================================================
    VERIFY SESSION AND START GRAMITE
 ===================================================== */
 
-document.addEventListener('DOMContentLoaded', async function() {
+document.addEventListener('DOMContentLoaded',async function() {
   try {
-    const { result } = await fetchJSON(SESSION_URL);
+    const {result} = await fetchJSON(SESSION_URL);
 
     if (result.authenticated !== true) {
       window.location.href = 'login.html';
@@ -1871,10 +2502,10 @@ document.addEventListener('DOMContentLoaded', async function() {
 
     startGramiteRealtime();
 
-    console.log('Gramite Home automatic and live updates are running.');
+    console.log('Gramite Home automatic, live and Reels updates are running.');
 
   } catch (error) {
-    console.error('Session check error:', error);
+    console.error('Session check error:',error);
 
     if (error.message !== 'Your session has expired.') {
       showFeedMessage('Unable to verify your login. Please refresh.');
@@ -1882,5 +2513,6 @@ document.addEventListener('DOMContentLoaded', async function() {
   }
 });
 </script>
+
 </body>
 </html>
