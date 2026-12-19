@@ -1,10 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0c0c10">
-    <title>Gramite · My Profile</title>
+    <title>Gramite · Profile</title>
 
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -418,7 +419,7 @@
 
 <div class="loading-screen" id="loadingScreen">
     <i class="fas fa-circle-notch fa-spin"></i>
-    <p>Loading your Gramite profile...</p>
+    <p id="loadingText">Loading Gramite profile...</p>
 </div>
 
 <div class="app-wrapper">
@@ -441,7 +442,7 @@
 
             <a
                 href="edit-profile.html"
-                class="edit-profile-btn"
+                class="edit-profile-btn own-profile-control"
                 title="Edit Profile"
                 aria-label="Edit Profile"
             >
@@ -480,7 +481,7 @@
         </div>
 
         <div class="action-row">
-            <a href="edit-profile.html" class="btn btn-primary">
+            <a href="edit-profile.html" class="btn btn-primary own-profile-control">
                 <i class="fas fa-pen"></i> Edit Profile
             </a>
 
@@ -509,7 +510,7 @@
         <div class="empty-state">
             <i class="fas fa-images"></i>
             <h3>No posts yet</h3>
-            <p>Your posts will appear here when you start sharing on Gramite.</p>
+            <p>This user's posts will appear here when available.</p>
         </div>
     </div>
 
@@ -517,7 +518,7 @@
         <div class="empty-state">
             <i class="fas fa-film"></i>
             <h3>No reels yet</h3>
-            <p>Your reels will appear here when you start creating them.</p>
+            <p>This user's reels will appear here when available.</p>
         </div>
     </div>
 
@@ -534,7 +535,7 @@
     </div>
 
     <div class="error-message" id="profileError">
-        We couldn't load your profile. Please check your connection and try again.
+        We couldn't load this profile. Please check your connection and try again.
         <br><br>
         <button onclick="loadUserProfile()" class="btn btn-primary">
             Try again
@@ -573,6 +574,26 @@
     const API_URL =
         'https://api.gramite.online/auth/get-profile.php';
 
+    // READ THE USER ID FROM THE PROFILE URL.
+    // Example: profile.html?user_id=2
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const requestedUserId = urlParams.get('user_id');
+
+    // If a user_id was supplied, validate it.
+    // Never silently fall back to the logged-in user's profile.
+
+    let profileRequestURL = API_URL;
+
+    if (requestedUserId !== null) {
+        if (!/^[1-9]\d*$/.test(requestedUserId)) {
+            profileRequestURL = null;
+        } else {
+            profileRequestURL =
+                API_URL + '?user_id=' + encodeURIComponent(requestedUserId);
+        }
+    }
+
     const loadingScreen =
         document.getElementById('loadingScreen');
 
@@ -599,6 +620,19 @@
         }
     }
 
+    function setOwnProfileControls(isOwnProfile) {
+        document.querySelectorAll('.own-profile-control')
+            .forEach(function(element) {
+                element.style.display = isOwnProfile
+                    ? ''
+                    : 'none';
+            });
+
+        document.title = isOwnProfile
+            ? 'Gramite · My Profile'
+            : 'Gramite · Profile';
+    }
+
     function showProfile(profile) {
 
         setText(
@@ -622,10 +656,10 @@
         );
 
         // PROFILE PICTURE
+
         const picture =
             document.getElementById('profilePicture');
 
-        // Set fallback before attempting to load uploaded image.
         picture.onerror = function() {
             this.onerror = null;
             this.src =
@@ -661,6 +695,7 @@
         }
 
         // WEBSITE
+
         const websiteContainer =
             document.getElementById('profileWebsite');
 
@@ -668,7 +703,13 @@
 
         if (profile.website) {
             try {
-                const websiteURL = new URL(profile.website);
+                let websiteValue = profile.website;
+
+                if (!/^https?:\/\//i.test(websiteValue)) {
+                    websiteValue = 'https://' + websiteValue;
+                }
+
+                const websiteURL = new URL(websiteValue);
 
                 if (
                     websiteURL.protocol === 'https:' ||
@@ -690,6 +731,7 @@
         }
 
         // INTERESTS AND GOALS
+
         const interests = Array.isArray(profile.interests)
             ? profile.interests
             : [];
@@ -713,6 +755,7 @@
         );
 
         // ABOUT SECTION
+
         setText(
             'aboutName',
             'Name: ' + (profile.full_name || 'Not added')
@@ -744,6 +787,10 @@
             'Goals: ' +
             (goals.length ? goals.join(', ') : 'Not added')
         );
+
+        // SHOW EDIT BUTTONS ONLY ON YOUR OWN PROFILE.
+
+        setOwnProfileControls(profile.is_own_profile === true);
     }
 
     window.loadUserProfile = async function() {
@@ -752,7 +799,12 @@
         errorBox.style.display = 'none';
 
         try {
-            const response = await fetch(API_URL, {
+
+            if (!profileRequestURL) {
+                throw new Error('Invalid profile user ID in the URL.');
+            }
+
+            const response = await fetch(profileRequestURL, {
                 method: 'GET',
                 credentials: 'include',
                 headers: {
@@ -783,16 +835,19 @@
             showProfile(result.profile);
 
         } catch (error) {
+
             console.error('Gramite profile error:', error);
 
             errorBox.style.display = 'block';
 
         } finally {
+
             loadingScreen.style.display = 'none';
         }
     };
 
     // PROFILE TABS
+
     const tabs = document.querySelectorAll('.tab');
 
     const sections = {
@@ -802,6 +857,7 @@
     };
 
     tabs.forEach(function(tab) {
+
         tab.addEventListener('click', function() {
 
             const selected = this.dataset.tab;
@@ -822,12 +878,20 @@
     });
 
     // CREATE BUTTON
+
     document.getElementById('fabBtn')
         .addEventListener('click', function() {
+
+            if (requestedUserId !== null) {
+                showToast('You can only create posts from your own profile.');
+                return;
+            }
+
             showToast('Post and reel creation is coming soon!');
         });
 
-    // LOAD PROFILE
+    // LOAD THE REQUESTED PROFILE
+
     loadUserProfile();
 
 })();
