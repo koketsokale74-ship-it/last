@@ -489,6 +489,56 @@
       margin-top: 5px;
     }
 
+    /* COMMENT REACTIONS */
+
+    .comment-reactions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .comment-reaction-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 9px;
+      border: 1px solid #444;
+      border-radius: 18px;
+      background: #171717;
+      color: #ccc;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .comment-reaction-btn:hover {
+      border-color: var(--primary);
+      background: #303030;
+      transform: translateY(-1px);
+    }
+
+    .comment-reaction-btn.active {
+      border-color: var(--primary);
+      background: rgba(255, 0, 0, .15);
+      color: white;
+    }
+
+    .comment-reaction-btn:disabled {
+      opacity: .5;
+      cursor: wait;
+    }
+
+    .comment-reaction-emoji {
+      font-size: 14px;
+    }
+
+    .comment-reaction-count {
+      font-size: 10px;
+      font-weight: 700;
+    }
+
     .delete-comment-btn {
       display: inline-flex;
       align-items: center;
@@ -766,11 +816,21 @@ const ADD_COMMENT_URL = API_BASE + '/auth/add-comment.php';
 const GET_COMMENTS_URL = API_BASE + '/auth/get-comments.php';
 const SESSION_URL = API_BASE + '/auth/check-session.php';
 const DELETE_COMMENT_URL = API_BASE + '/auth/delete-comment.php';
+const REACT_COMMENT_URL = API_BASE + '/auth/react-comment.php';
 
 const FRIEND_STATUS_URL = API_BASE + '/friends/friend-status.php';
 const FRIEND_ACTIONS_URL = API_BASE + '/friends/friend-actions.php';
 
 let currentUserId = null;
+
+const COMMENT_REACTIONS = [
+  { type: 'like', emoji: '👍', label: 'Like' },
+  { type: 'love', emoji: '❤️', label: 'Love' },
+  { type: 'haha', emoji: '😂', label: 'Haha' },
+  { type: 'wow', emoji: '😮', label: 'Wow' },
+  { type: 'sad', emoji: '😢', label: 'Sad' },
+  { type: 'angry', emoji: '😡', label: 'Angry' }
+];
 
 function escapeHTML(value) {
   return String(value ?? '').replace(/[&<>"']/g, char => ({
@@ -1077,7 +1137,6 @@ function relationshipButtonsHTML(userId, relationship) {
   `;
 }
 
-
 /* LOAD ONE USER'S RELATIONSHIP */
 
 async function loadRelationshipForUser(userId) {
@@ -1128,7 +1187,6 @@ async function loadRelationshipForUser(userId) {
   }
 }
 
-
 /* LOAD RELATIONSHIPS FOR ALL POST AUTHORS */
 
 async function loadPostRelationships() {
@@ -1146,7 +1204,6 @@ async function loadPostRelationships() {
     userIds.map(userId => loadRelationshipForUser(userId))
   );
 }
-
 
 /* FOLLOW / UNFOLLOW / FRIEND REQUEST ACTIONS */
 
@@ -1238,7 +1295,6 @@ document.getElementById('postGrid').addEventListener(
   }
 );
 
-
 /* RENDER ONE COMMENT */
 
 function createCommentHTML(comment) {
@@ -1255,6 +1311,28 @@ function createCommentHTML(comment) {
     currentUserId !== null &&
     Number(comment.user_id) === Number(currentUserId);
 
+  const counts = comment.reaction_counts || {};
+  const myReaction = comment.my_reaction || null;
+
+  const reactionsHTML = COMMENT_REACTIONS.map(reaction => {
+    const count = Number(counts[reaction.type]) || 0;
+    const active = myReaction === reaction.type;
+
+    return `
+      <button
+        type="button"
+        class="comment-reaction-btn ${active ? 'active' : ''}"
+        data-comment-id="${escapeHTML(comment.id)}"
+        data-reaction="${reaction.type}"
+        aria-label="${reaction.label}: ${count}"
+        aria-pressed="${active ? 'true' : 'false'}">
+
+        <span class="comment-reaction-emoji">${reaction.emoji}</span>
+        <span class="comment-reaction-count">${count}</span>
+      </button>
+    `;
+  }).join('');
+
   return `
     <div class="comment-item" data-comment-id="${escapeHTML(comment.id)}">
       ${avatar}
@@ -1269,6 +1347,10 @@ function createCommentHTML(comment) {
 
         <div class="comment-date">${escapeHTML(date)}</div>
 
+        <div class="comment-reactions">
+          ${reactionsHTML}
+        </div>
+
         ${isOwner ? `
           <button
             type="button"
@@ -1282,7 +1364,6 @@ function createCommentHTML(comment) {
     </div>
   `;
 }
-
 
 /* LOAD COMMENTS FOR A POST */
 
@@ -1331,7 +1412,6 @@ async function loadComments(postId) {
   }
 }
 
-
 /* UPDATE COMMENT COUNT */
 
 function updateCommentCount(postId, count) {
@@ -1347,7 +1427,6 @@ function updateCommentCount(postId, count) {
     counter.textContent = Number(count) || 0;
   }
 }
-
 
 /* LIKE AND UNLIKE POSTS */
 
@@ -1419,7 +1498,6 @@ document.getElementById('postGrid').addEventListener('click', async function(eve
   }
 });
 
-
 /* OPEN AND CLOSE COMMENTS */
 
 document.getElementById('postGrid').addEventListener('click', function(event) {
@@ -1442,7 +1520,6 @@ document.getElementById('postGrid').addEventListener('click', function(event) {
     });
   }
 });
-
 
 /* SUBMIT A COMMENT */
 
@@ -1519,6 +1596,147 @@ document.getElementById('postGrid').addEventListener('submit', async function(ev
   }
 });
 
+/* REACT TO COMMENTS */
+
+document.getElementById('postGrid').addEventListener(
+  'click',
+  async function(event) {
+
+    const button = event.target.closest('.comment-reaction-btn');
+
+    if (!button || button.disabled) return;
+
+    const commentId = Number(button.dataset.commentId);
+    const reaction = button.dataset.reaction;
+
+    if (!Number.isSafeInteger(commentId) || commentId < 1) {
+      alert('Invalid comment.');
+      return;
+    }
+
+    const validReactions = [
+      'like',
+      'love',
+      'haha',
+      'wow',
+      'sad',
+      'angry'
+    ];
+
+    if (!validReactions.includes(reaction)) return;
+
+    const commentItem = button.closest('.comment-item');
+
+    if (!commentItem) return;
+
+    const reactionButtons = Array.from(
+      commentItem.querySelectorAll('.comment-reaction-btn')
+    );
+
+    const previousState = reactionButtons.map(item => ({
+      reaction: item.dataset.reaction,
+      count: Number(
+        item.querySelector('.comment-reaction-count').textContent
+      ) || 0,
+      active: item.classList.contains('active')
+    }));
+
+    const wasActive = button.classList.contains('active');
+
+    reactionButtons.forEach(item => {
+      item.disabled = true;
+    });
+
+    try {
+      const response = await fetch(REACT_COMMENT_URL, {
+        method: 'POST',
+        credentials: 'include',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          comment_id: commentId,
+          reaction: wasActive ? 'remove' : reaction
+        })
+      });
+
+      if (response.status === 401) {
+        window.location.href = 'login.html';
+        return;
+      }
+
+      const result = await response.json();
+
+      if (!response.ok || result.status !== 'success') {
+        throw new Error(
+          result.message || 'Unable to update your reaction.'
+        );
+      }
+
+      const counts = result.reaction_counts || {};
+      const myReaction = result.my_reaction || null;
+
+      reactionButtons.forEach(item => {
+        const type = item.dataset.reaction;
+        const countElement = item.querySelector(
+          '.comment-reaction-count'
+        );
+
+        const count = Number(counts[type]) || 0;
+        const active = myReaction === type;
+
+        countElement.textContent = count;
+
+        item.classList.toggle('active', active);
+        item.setAttribute(
+          'aria-pressed',
+          active ? 'true' : 'false'
+        );
+
+        const definition = COMMENT_REACTIONS.find(
+          reactionItem => reactionItem.type === type
+        );
+
+        if (definition) {
+          item.setAttribute(
+            'aria-label',
+            definition.label + ': ' + count
+          );
+        }
+      });
+
+    } catch (error) {
+      console.error('Comment reaction error:', error);
+
+      previousState.forEach(previous => {
+        const item = reactionButtons.find(
+          reactionButton => reactionButton.dataset.reaction === previous.reaction
+        );
+
+        if (!item) return;
+
+        item.querySelector(
+          '.comment-reaction-count'
+        ).textContent = previous.count;
+
+        item.classList.toggle('active', previous.active);
+
+        item.setAttribute(
+          'aria-pressed',
+          previous.active ? 'true' : 'false'
+        );
+      });
+
+      alert(error.message || 'Unable to react to this comment. Please try again.');
+
+    } finally {
+      reactionButtons.forEach(item => {
+        item.disabled = false;
+      });
+    }
+  }
+);
 
 /* DELETE YOUR OWN COMMENT */
 
@@ -1586,7 +1804,6 @@ document.getElementById('postGrid').addEventListener('click', async function(eve
   }
 });
 
-
 /* SHARE POSTS */
 
 document.getElementById('postGrid').addEventListener('click', async function(event) {
@@ -1619,7 +1836,6 @@ document.getElementById('postGrid').addEventListener('click', async function(eve
   }
 });
 
-
 /* FLOATING MENU */
 
 document.getElementById('toggleIcon').addEventListener('click', function() {
@@ -1636,7 +1852,6 @@ document.getElementById('toggleIcon').addEventListener('click', function() {
     });
   }
 });
-
 
 /* VERIFY SESSION AND LOAD FEED */
 
