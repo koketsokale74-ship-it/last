@@ -301,6 +301,33 @@ a {text-decoration:none;color:inherit}
 }
 .live-status.disconnected .live-dot {background:#ff4444}
 
+/* INSTANT BACK TO TOP BUTTON */
+#backToTop {
+  position:fixed;
+  bottom:70px;
+  right:15px;
+  z-index:130;
+  width:48px;
+  height:48px;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  background:var(--primary);
+  color:#fff;
+  border:none;
+  border-radius:50%;
+  font-size:20px;
+  cursor:pointer;
+  box-shadow:0 4px 15px rgba(255,0,0,.4);
+  transition:background .2s, transform .2s;
+}
+#backToTop.show {display:flex}
+#backToTop:hover {
+  background:var(--primary-dark);
+  transform:scale(1.08);
+}
+#backToTop:active {transform:scale(.9)}
+
 @media(max-width:768px) {
   .sidebar {width:50px;padding-top:15px}
   .sidebar h3 {font-size:1.2rem;margin-bottom:20px}
@@ -431,6 +458,13 @@ a {text-decoration:none;color:inherit}
   <span class="live-dot"></span>
   <span id="liveStatusText">Connecting...</span>
 </div>
+
+<!-- INSTANT BACK TO TOP BUTTON -->
+<button id="backToTop" type="button"
+        aria-label="Back to top"
+        title="Back to top">
+  <i class="fas fa-arrow-up"></i>
+</button>
 
 <script>
 'use strict';
@@ -1609,6 +1643,25 @@ document.getElementById('toggleIcon').addEventListener('click', function() {
 });
 
 /* =====================================================
+   INSTANT BACK TO TOP
+===================================================== */
+
+const backToTopButton = document.getElementById('backToTop');
+
+window.addEventListener('scroll', function() {
+  if (window.scrollY > 300) {
+    backToTopButton.classList.add('show');
+  } else {
+    backToTopButton.classList.remove('show');
+  }
+}, { passive: true });
+
+backToTopButton.addEventListener('click', function() {
+  // Instant jump. No animation and no page reload.
+  window.scrollTo(0, 0);
+});
+
+/* =====================================================
    SERVER-SENT EVENTS (SSE)
 ===================================================== */
 
@@ -1629,10 +1682,6 @@ function setRealtimeStatus(status, message) {
   text.textContent = message;
 }
 
-/*
-  Schedule refreshes instead of running several overlapping
-  requests if multiple SSE events arrive close together.
-*/
 function scheduleRealtimeRefresh(eventData) {
   if (currentUserId === null || document.hidden) return;
 
@@ -1660,7 +1709,6 @@ function scheduleRealtimeRefresh(eventData) {
   realtimeRefreshTimer = setTimeout(async function() {
     realtimeRefreshTimer = null;
 
-    // Avoid unnecessary repeated refreshes.
     const now = Date.now();
     if (now - lastRealtimeRefresh < 500) return;
     lastRealtimeRefresh = now;
@@ -1741,10 +1789,7 @@ function startGramiteRealtime() {
       console.log('Gramite SSE connection established.');
     };
 
-    // Standard SSE messages.
     realtimeConnection.onmessage = handleRealtimeEvent;
-
-    // Custom named Gramite events.
     realtimeConnection.addEventListener('gramite', handleRealtimeEvent);
 
     realtimeConnection.onerror = function(error) {
@@ -1778,7 +1823,6 @@ document.addEventListener('visibilitychange', function() {
   syncPostActivity();
   updateMessageBadge();
 
-  // Reopen SSE if the browser has been in the background.
   if (!realtimeConnection) {
     startGramiteRealtime();
   }
@@ -1825,7 +1869,6 @@ document.addEventListener('DOMContentLoaded', async function() {
 
     startAutomaticFeedUpdates();
 
-    // Start the live connection after the user session is verified.
     startGramiteRealtime();
 
     console.log('Gramite Home automatic and live updates are running.');
