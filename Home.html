@@ -477,8 +477,7 @@ body.reels-open {overflow:hidden}
   .reel-mute {right:calc(50% - 230px)}
   .reel-progress {left:50%;transform:translateX(-50%);width:min(480px,100%)}
 }
-  /* GRAMITE REELS — FULL SCREEN TABLET & DESKTOP FIX */
-
+/* GRAMITE REELS — FULL SCREEN TABLET & DESKTOP FIX */
 .reels-viewer {
     position: fixed !important;
     inset: 0 !important;
@@ -492,7 +491,6 @@ body.reels-open {overflow:hidden}
     z-index: 999999 !important;
     overflow: hidden !important;
 }
-
 .reels-feed {
     position: absolute !important;
     inset: 0 !important;
@@ -502,7 +500,6 @@ body.reels-open {overflow:hidden}
     overflow-y: auto !important;
     scroll-snap-type: y mandatory;
 }
-
 .reel-item {
     position: relative !important;
     width: 100% !important;
@@ -517,7 +514,6 @@ body.reels-open {overflow:hidden}
     overflow: hidden !important;
     scroll-snap-align: start;
 }
-
 .reel-video {
     position: absolute !important;
     inset: 0 !important;
@@ -528,8 +524,6 @@ body.reels-open {overflow:hidden}
     object-fit: contain !important;
     background: #000 !important;
 }
-
-/* Put action buttons over the video */
 .reel-actions {
     position: absolute !important;
     right: 22px !important;
@@ -540,8 +534,6 @@ body.reels-open {overflow:hidden}
     align-items: center !important;
     background: transparent !important;
 }
-
-/* Keep creator information over the video */
 .reel-info {
     position: absolute !important;
     left: 25px !important;
@@ -549,8 +541,6 @@ body.reels-open {overflow:hidden}
     z-index: 20 !important;
     max-width: 75% !important;
 }
-
-/* Keep the Reels header above the video */
 .reels-header {
     position: absolute !important;
     top: 15px !important;
@@ -559,26 +549,120 @@ body.reels-open {overflow:hidden}
     z-index: 30 !important;
     pointer-events: none;
 }
-
 .reels-header button {
     pointer-events: auto;
 }
-
-/* Tablet and laptop adjustments */
 @media (min-width: 600px) {
     .reel-video {
         object-fit: contain !important;
     }
-
     .reel-actions {
         right: 35px !important;
         bottom: 150px !important;
     }
-
     .reel-info {
         left: 40px !important;
         bottom: 65px !important;
     }
+}
+
+/* REELS COMMENTS BOTTOM PANEL */
+.reel-comments-panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100;
+  height: 68%;
+  max-height: 680px;
+  min-height: 300px;
+  background: #151515;
+  border-radius: 20px 20px 0 0;
+  display: flex;
+  flex-direction: column;
+  transform: translateY(110%);
+  transition: transform 0.3s ease;
+  box-shadow: 0 -10px 35px rgba(0,0,0,0.45);
+  overflow: hidden;
+}
+.reel-comments-panel.open { transform: translateY(0); }
+.reel-comments-header {
+  min-height: 55px;
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #303030;
+  color: white;
+  flex-shrink: 0;
+}
+.reel-comments-header strong { font-size: 16px; }
+.reel-comments-header button {
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 20px;
+  padding: 8px;
+  cursor: pointer;
+}
+.reel-comments-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 15px;
+  color: white;
+  overscroll-behavior: contain;
+}
+.reel-comments-list .comment-item { margin-bottom: 15px; }
+.reel-comments-loading,
+.reel-comments-empty {
+  color: #999;
+  text-align: center;
+  padding: 25px 10px;
+  font-size: 14px;
+}
+.reel-comment-form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 15px;
+  padding-bottom: calc(12px + env(safe-area-inset-bottom));
+  border-top: 1px solid #303030;
+  background: #151515;
+  flex-shrink: 0;
+}
+.reel-comment-form input {
+  flex: 1;
+  min-width: 0;
+  background: #252525;
+  border: 1px solid #383838;
+  border-radius: 25px;
+  padding: 13px 16px;
+  color: white;
+  outline: none;
+  font-size: 14px;
+  font-family: 'Montserrat', sans-serif;
+}
+.reel-comment-form input:focus { border-color: var(--primary); }
+.reel-comment-form button {
+  width: 43px;
+  height: 43px;
+  border: none;
+  border-radius: 50%;
+  background: var(--primary);
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.reel-comment-form button:disabled { opacity: 0.5; cursor: not-allowed; }
+@media (min-width: 700px) {
+  .reel-comments-panel {
+    left: 50%;
+    right: auto;
+    width: 480px;
+    transform: translate(-50%, 110%);
+  }
+  .reel-comments-panel.open { transform: translate(-50%, 0); }
 }
 </style>
 </head>
@@ -708,6 +792,25 @@ body.reels-open {overflow:hidden}
     </button>
   </div>
   <div class="reels-feed" id="reelsFeed"></div>
+
+  <!-- REELS COMMENTS PANEL -->
+  <div class="reel-comments-panel" id="reelCommentsPanel" aria-hidden="true">
+    <div class="reel-comments-header">
+      <strong>Comments</strong>
+      <button type="button" id="closeReelComments" aria-label="Close comments">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div class="reel-comments-list" id="reelCommentsList">
+      <p class="reel-comments-loading">Loading comments...</p>
+    </div>
+    <form class="reel-comment-form" id="reelCommentForm">
+      <input type="text" id="reelCommentInput" placeholder="Write a comment..." maxlength="2000" autocomplete="off" required>
+      <button type="submit" id="reelCommentSubmit">
+        <i class="fas fa-paper-plane"></i>
+      </button>
+    </form>
+  </div>
 </div>
 
 <script>
@@ -1039,7 +1142,6 @@ function openGramiteReels(postId) {
 
   startReelObserver();
 
-  // Explicitly attempt playback after the viewer is opened.
   const target = selectedItem || reelsFeed.querySelector('.reel-item');
   if (target) playVisibleReel(target);
 }
@@ -1054,6 +1156,7 @@ function closeGramiteReels() {
     reelsObserver = null;
   }
 
+  closeReelComments();
   stopAllReels();
   activeReelPostId = null;
 }
@@ -1209,27 +1312,18 @@ reelsFeed.addEventListener('click',async function(event) {
   }
 });
 
-/* Comment from Reels: return to the original post and open comments */
+/* Comment from Reels: open the bottom comments panel */
 reelsFeed.addEventListener('click',function(event) {
   const button = event.target.closest('.reel-comment');
   if (!button) return;
 
-  const postId = button.dataset.postId;
-  closeGramiteReels();
+  event.preventDefault();
+  event.stopPropagation();
 
-  setTimeout(() => {
-    const card = getPostCard(postId);
-    if (!card) return;
+  const reelItem = button.closest('.reel-item');
+  const postId = button.dataset.postId || reelItem?.dataset.reelPostId;
 
-    const section = document.getElementById('comments-' + postId);
-    const toggle = card.querySelector('.comment-toggle');
-
-    if (section && !section.classList.contains('open') && toggle) {
-      toggle.click();
-    }
-
-    card.scrollIntoView({behavior:'smooth',block:'center'});
-  },100);
+  if (postId) openReelComments(postId);
 });
 
 /* Share from Reels */
@@ -1677,7 +1771,6 @@ async function syncPostActivity() {
 
     const posts = Array.isArray(result.posts) ? result.posts : [];
 
-    // Keep the Reels list updated with current video posts.
     rememberVideoPosts(posts);
 
     const openPostIds = [];
@@ -2573,6 +2666,137 @@ window.addEventListener('pagehide',function() {
   }
 
   stopAllReels();
+});
+
+/* =====================================================
+   GRAMITE REELS COMMENTS
+===================================================== */
+
+const reelCommentsPanel = document.getElementById('reelCommentsPanel');
+const reelCommentsList = document.getElementById('reelCommentsList');
+const reelCommentForm = document.getElementById('reelCommentForm');
+const reelCommentInput = document.getElementById('reelCommentInput');
+const reelCommentSubmit = document.getElementById('reelCommentSubmit');
+
+let activeReelCommentPostId = null;
+
+async function openReelComments(postId) {
+  if (!postId) return;
+
+  activeReelCommentPostId = String(postId);
+  reelCommentsPanel.classList.add('open');
+  reelCommentsPanel.setAttribute('aria-hidden', 'false');
+  reelCommentsList.innerHTML =
+    '<p class="reel-comments-loading">Loading comments...</p>';
+  reelCommentInput.value = '';
+
+  await loadReelComments(postId);
+}
+
+function closeReelComments() {
+  reelCommentsPanel.classList.remove('open');
+  reelCommentsPanel.setAttribute('aria-hidden', 'true');
+  activeReelCommentPostId = null;
+}
+
+async function loadReelComments(postId) {
+  try {
+    const {result} = await fetchJSON(
+      GET_COMMENTS_URL + '?post_id=' + encodeURIComponent(postId)
+    );
+
+    if (String(activeReelCommentPostId) !== String(postId)) return;
+
+    if (result.status !== 'success') {
+      throw new Error(result.message || 'Could not load comments.');
+    }
+
+    const comments = Array.isArray(result.comments) ? result.comments : [];
+
+    if (comments.length === 0) {
+      reelCommentsList.innerHTML =
+        '<p class="reel-comments-empty">No comments yet. Be the first to comment!</p>';
+      return;
+    }
+
+    reelCommentsList.innerHTML = comments.map(createCommentHTML).join('');
+  } catch (error) {
+    console.error('Reels comments error:', error);
+
+    if (String(activeReelCommentPostId) === String(postId)) {
+      reelCommentsList.innerHTML =
+        '<p class="reel-comments-empty">Unable to load comments. Please try again.</p>';
+    }
+  }
+}
+
+reelCommentForm.addEventListener('submit', async function(event) {
+  event.preventDefault();
+
+  const postId = activeReelCommentPostId;
+  const content = reelCommentInput.value.trim();
+
+  if (!postId || !content) return;
+
+  reelCommentSubmit.disabled = true;
+
+  try {
+    const {result} = await fetchJSON(ADD_COMMENT_URL, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({post_id: postId, content: content})
+    });
+
+    if (result.status !== 'success' || !result.comment) {
+      throw new Error(result.message || 'Comment could not be submitted.');
+    }
+
+    if (String(activeReelCommentPostId) !== String(postId)) return;
+
+    reelCommentInput.value = '';
+
+    const emptyMessage = reelCommentsList.querySelector('.reel-comments-empty');
+    if (emptyMessage) reelCommentsList.innerHTML = '';
+
+    const newCommentId = String(result.comment.id);
+    const alreadyExists = reelCommentsList.querySelector(
+      `.comment-item[data-comment-id="${CSS.escape(newCommentId)}"]`
+    );
+
+    if (!alreadyExists) {
+      reelCommentsList.insertAdjacentHTML(
+        'beforeend',
+        createCommentHTML(result.comment)
+      );
+    }
+
+    reelCommentsList.scrollTop = reelCommentsList.scrollHeight;
+
+    if (result.comments_count !== undefined) {
+      updateCommentCount(postId, result.comments_count);
+    } else {
+      const card = getPostCard(postId);
+      if (card) {
+        const countElement = card.querySelector('.comment-count');
+        if (countElement) {
+          const currentCount = parseInt(countElement.textContent, 10) || 0;
+          updateCommentCount(postId, currentCount + 1);
+        }
+      }
+    }
+  } catch (error) {
+    console.error('Reels comment submission error:', error);
+    alert(error.message || 'Unable to submit your comment.');
+  } finally {
+    reelCommentSubmit.disabled = false;
+  }
+});
+
+document.getElementById('closeReelComments')
+  .addEventListener('click', closeReelComments);
+
+reelCommentsPanel.addEventListener('click', function(event) {
+  if (event.target === reelCommentsPanel) closeReelComments();
 });
 
 /* =====================================================
