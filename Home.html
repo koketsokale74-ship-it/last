@@ -296,8 +296,6 @@
       margin-top: 4px;
     }
 
-    /* FOLLOW AND FRIEND BUTTONS */
-
     .post-relationship-actions {
       display: flex;
       flex-wrap: wrap;
@@ -489,54 +487,90 @@
       margin-top: 5px;
     }
 
-    /* COMMENT REACTIONS */
+    /* COMPACT COMMENT REACTIONS */
 
-    .comment-reactions {
+    .comment-reaction-area {
       display: flex;
+      align-items: center;
       flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 10px;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .comment-react-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: transparent;
+      border: 1px solid #444;
+      border-radius: 18px;
+      color: var(--gray);
+      padding: 5px 10px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .comment-react-toggle:hover,
+    .comment-react-toggle.active {
+      border-color: var(--primary);
+      color: white;
+      background: rgba(255, 0, 0, .12);
+    }
+
+    .comment-reaction-total {
+      font-size: 10px;
+      color: var(--gray);
+    }
+
+    .comment-reaction-picker {
+      display: none;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 8px;
+      padding: 7px;
+      background: #171717;
+      border: 1px solid #444;
+      border-radius: 20px;
+      width: fit-content;
+      max-width: 100%;
+    }
+
+    .comment-reaction-picker.open {
+      display: flex;
     }
 
     .comment-reaction-btn {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 5px 9px;
-      border: 1px solid #444;
-      border-radius: 18px;
-      background: #171717;
-      color: #ccc;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 11px;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border: 1px solid transparent;
+      border-radius: 50%;
+      background: transparent;
+      font-size: 19px;
       cursor: pointer;
       transition: .2s;
     }
 
     .comment-reaction-btn:hover {
-      border-color: var(--primary);
-      background: #303030;
-      transform: translateY(-1px);
+      background: #333;
+      transform: scale(1.15);
     }
 
     .comment-reaction-btn.active {
+      background: rgba(255, 0, 0, .2);
       border-color: var(--primary);
-      background: rgba(255, 0, 0, .15);
-      color: white;
+      transform: scale(1.08);
     }
 
     .comment-reaction-btn:disabled {
       opacity: .5;
       cursor: wait;
-    }
-
-    .comment-reaction-emoji {
-      font-size: 14px;
-    }
-
-    .comment-reaction-count {
-      font-size: 10px;
-      font-weight: 700;
     }
 
     .delete-comment-btn {
@@ -1066,9 +1100,7 @@ async function loadPosts() {
   }
 }
 
-/* =====================================
-   FOLLOW AND BE MY FRIEND
-===================================== */
+/* FOLLOW AND BE MY FRIEND */
 
 function relationshipButtonsHTML(userId, relationship) {
   const following =
@@ -1314,8 +1346,20 @@ function createCommentHTML(comment) {
   const counts = comment.reaction_counts || {};
   const myReaction = comment.my_reaction || null;
 
+  const totalReactions = COMMENT_REACTIONS.reduce(
+    (total, reaction) => total + (Number(counts[reaction.type]) || 0),
+    0
+  );
+
+  const selectedReaction = COMMENT_REACTIONS.find(
+    reaction => reaction.type === myReaction
+  );
+
+  const toggleEmoji = selectedReaction
+    ? selectedReaction.emoji
+    : '😊';
+
   const reactionsHTML = COMMENT_REACTIONS.map(reaction => {
-    const count = Number(counts[reaction.type]) || 0;
     const active = myReaction === reaction.type;
 
     return `
@@ -1324,11 +1368,10 @@ function createCommentHTML(comment) {
         class="comment-reaction-btn ${active ? 'active' : ''}"
         data-comment-id="${escapeHTML(comment.id)}"
         data-reaction="${reaction.type}"
-        aria-label="${reaction.label}: ${count}"
-        aria-pressed="${active ? 'true' : 'false'}">
-
-        <span class="comment-reaction-emoji">${reaction.emoji}</span>
-        <span class="comment-reaction-count">${count}</span>
+        aria-label="${reaction.label}"
+        aria-pressed="${active ? 'true' : 'false'}"
+        title="${reaction.label}">
+        ${reaction.emoji}
       </button>
     `;
   }).join('');
@@ -1347,7 +1390,24 @@ function createCommentHTML(comment) {
 
         <div class="comment-date">${escapeHTML(date)}</div>
 
-        <div class="comment-reactions">
+        <div class="comment-reaction-area">
+
+          <button
+            type="button"
+            class="comment-react-toggle ${myReaction ? 'active' : ''}"
+            aria-expanded="false"
+            aria-label="Open comment reactions">
+            <span class="react-toggle-emoji">${toggleEmoji}</span>
+            <span>React</span>
+          </button>
+
+          <span class="comment-reaction-total">
+            ${totalReactions > 0 ? totalReactions + ' reactions' : ''}
+          </span>
+
+        </div>
+
+        <div class="comment-reaction-picker">
           ${reactionsHTML}
         </div>
 
@@ -1596,11 +1656,33 @@ document.getElementById('postGrid').addEventListener('submit', async function(ev
   }
 });
 
-/* REACT TO COMMENTS */
+/* REACT TO COMMENTS - COMPACT PICKER */
 
 document.getElementById('postGrid').addEventListener(
   'click',
   async function(event) {
+
+    /* OPEN OR CLOSE THE REACTION PICKER */
+
+    const toggle = event.target.closest('.comment-react-toggle');
+
+    if (toggle) {
+      const commentItem = toggle.closest('.comment-item');
+      const picker = commentItem.querySelector('.comment-reaction-picker');
+
+      if (!picker) return;
+
+      const isOpen = picker.classList.toggle('open');
+
+      toggle.setAttribute(
+        'aria-expanded',
+        isOpen ? 'true' : 'false'
+      );
+
+      return;
+    }
+
+    /* SELECT A REACTION */
 
     const button = event.target.closest('.comment-reaction-btn');
 
@@ -1629,17 +1711,33 @@ document.getElementById('postGrid').addEventListener(
 
     if (!commentItem) return;
 
+    const picker = commentItem.querySelector(
+      '.comment-reaction-picker'
+    );
+
+    const toggleButton = commentItem.querySelector(
+      '.comment-react-toggle'
+    );
+
+    const emojiElement = toggleButton.querySelector(
+      '.react-toggle-emoji'
+    );
+
+    const totalElement = commentItem.querySelector(
+      '.comment-reaction-total'
+    );
+
     const reactionButtons = Array.from(
       commentItem.querySelectorAll('.comment-reaction-btn')
     );
 
     const previousState = reactionButtons.map(item => ({
       reaction: item.dataset.reaction,
-      count: Number(
-        item.querySelector('.comment-reaction-count').textContent
-      ) || 0,
       active: item.classList.contains('active')
     }));
+
+    const previousEmoji = emojiElement.textContent;
+    const previousTotal = totalElement.textContent;
 
     const wasActive = button.classList.contains('active');
 
@@ -1677,48 +1775,56 @@ document.getElementById('postGrid').addEventListener(
       const counts = result.reaction_counts || {};
       const myReaction = result.my_reaction || null;
 
+      let total = 0;
+
       reactionButtons.forEach(item => {
         const type = item.dataset.reaction;
-        const countElement = item.querySelector(
-          '.comment-reaction-count'
-        );
-
         const count = Number(counts[type]) || 0;
         const active = myReaction === type;
 
-        countElement.textContent = count;
+        total += count;
 
         item.classList.toggle('active', active);
+
         item.setAttribute(
           'aria-pressed',
           active ? 'true' : 'false'
         );
-
-        const definition = COMMENT_REACTIONS.find(
-          reactionItem => reactionItem.type === type
-        );
-
-        if (definition) {
-          item.setAttribute(
-            'aria-label',
-            definition.label + ': ' + count
-          );
-        }
       });
+
+      const selectedReaction = COMMENT_REACTIONS.find(
+        item => item.type === myReaction
+      );
+
+      emojiElement.textContent = selectedReaction
+        ? selectedReaction.emoji
+        : '😊';
+
+      toggleButton.classList.toggle(
+        'active',
+        Boolean(myReaction)
+      );
+
+      totalElement.textContent = total > 0
+        ? total + ' reactions'
+        : '';
+
+      /* CLOSE PICKER AFTER SUCCESSFUL REACTION */
+
+      picker.classList.remove('open');
+
+      toggleButton.setAttribute('aria-expanded', 'false');
 
     } catch (error) {
       console.error('Comment reaction error:', error);
 
       previousState.forEach(previous => {
         const item = reactionButtons.find(
-          reactionButton => reactionButton.dataset.reaction === previous.reaction
+          reactionButton =>
+            reactionButton.dataset.reaction === previous.reaction
         );
 
         if (!item) return;
-
-        item.querySelector(
-          '.comment-reaction-count'
-        ).textContent = previous.count;
 
         item.classList.toggle('active', previous.active);
 
@@ -1728,7 +1834,13 @@ document.getElementById('postGrid').addEventListener(
         );
       });
 
-      alert(error.message || 'Unable to react to this comment. Please try again.');
+      emojiElement.textContent = previousEmoji;
+      totalElement.textContent = previousTotal;
+
+      alert(
+        error.message ||
+        'Unable to react to this comment. Please try again.'
+      );
 
     } finally {
       reactionButtons.forEach(item => {
