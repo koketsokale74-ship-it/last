@@ -115,12 +115,6 @@ body {
     color: white;
     text-decoration: none;
     box-shadow: 0 0 20px var(--primary-glow);
-    transition: .2s;
-}
-
-.edit-profile-btn:hover {
-    transform: scale(1.1);
-    background: var(--primary-soft);
 }
 
 .user-info {
@@ -158,10 +152,6 @@ body {
 .profile-details a {
     color: var(--primary-soft);
     text-decoration: none;
-}
-
-.profile-details a:hover {
-    text-decoration: underline;
 }
 
 .follow-stats {
@@ -225,10 +215,6 @@ body {
     background: transparent;
     color: var(--text);
     border: 1px solid var(--border);
-}
-
-.btn-outline:hover {
-    background: var(--hover);
 }
 
 .relationship-actions {
@@ -308,6 +294,115 @@ body {
     color: var(--muted);
     font-size: 13px;
     line-height: 1.6;
+}
+
+/* PROFILE POSTS */
+
+.posts-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.post-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    overflow: hidden;
+}
+
+.post-author {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 14px;
+}
+
+.post-author img {
+    width: 43px;
+    height: 43px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid var(--primary);
+    background: var(--darker);
+}
+
+.post-author-info {
+    min-width: 0;
+    flex: 1;
+}
+
+.post-author-name {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.post-author-handle {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 3px;
+}
+
+.post-date {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+.post-content {
+    padding: 0 15px 15px;
+    font-size: 14px;
+    line-height: 1.65;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.post-media {
+    width: 100%;
+    display: block;
+    max-height: 520px;
+    object-fit: contain;
+    background: #050505;
+}
+
+.post-video {
+    width: 100%;
+    max-height: 520px;
+    display: block;
+    background: #000;
+}
+
+.post-footer {
+    display: flex;
+    gap: 22px;
+    padding: 14px 15px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.post-footer span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.post-footer .fa-heart {
+    color: var(--primary);
+}
+
+.post-footer .fa-comment {
+    color: #8c8cfa;
+}
+
+.post-load-error {
+    padding: 22px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    background: var(--card);
+    border-radius: 15px;
+    border: 1px solid var(--border);
 }
 
 .bottom-nav {
@@ -439,7 +534,7 @@ body {
 
 <div class="loading-screen" id="loadingScreen">
     <i class="fas fa-circle-notch fa-spin"></i>
-    <p id="loadingText">Loading Gramite profile...</p>
+    <p>Loading Gramite profile...</p>
 </div>
 
 <div class="app-wrapper">
@@ -465,7 +560,6 @@ body {
                 href="edit-profile.html"
                 class="edit-profile-btn own-profile-control"
                 title="Edit Profile"
-                aria-label="Edit Profile"
             >
                 <i class="fas fa-pen"></i>
             </a>
@@ -565,10 +659,14 @@ body {
     </div>
 
     <div class="content-section active" id="posts-section">
-        <div class="empty-state">
-            <i class="fas fa-images"></i>
-            <h3>No posts yet</h3>
-            <p>This user's posts will appear here when available.</p>
+        <div id="userPostsContainer">
+
+            <div class="empty-state">
+                <i class="fas fa-spinner fa-spin"></i>
+                <h3>Loading posts...</h3>
+                <p>Please wait while Gramite loads this user's posts.</p>
+            </div>
+
         </div>
     </div>
 
@@ -638,14 +736,10 @@ body {
 
 const API_BASE = 'https://api.gramite.online';
 
-const PROFILE_API =
-    API_BASE + '/auth/get-profile.php';
-
-const STATUS_API =
-    API_BASE + '/friends/friend-status.php';
-
-const ACTION_API =
-    API_BASE + '/friends/friend-actions.php';
+const PROFILE_API = API_BASE + '/auth/get-profile.php';
+const POSTS_API = API_BASE + '/get-user-posts.php';
+const STATUS_API = API_BASE + '/friends/friend-status.php';
+const ACTION_API = API_BASE + '/friends/friend-actions.php';
 
 const urlParams = new URLSearchParams(window.location.search);
 const requestedUserId = urlParams.get('user_id');
@@ -666,29 +760,18 @@ if (requestedUserId !== null) {
     }
 }
 
-const loadingScreen =
-    document.getElementById('loadingScreen');
+const loadingScreen = document.getElementById('loadingScreen');
+const errorBox = document.getElementById('profileError');
+const toast = document.getElementById('toast');
 
-const errorBox =
-    document.getElementById('profileError');
+const followBtn = document.getElementById('followBtn');
+const friendBtn = document.getElementById('friendBtn');
+const acceptFriendBtn = document.getElementById('acceptFriendBtn');
+const declineFriendBtn = document.getElementById('declineFriendBtn');
+const relationshipActions = document.getElementById('relationshipActions');
 
-const toast =
-    document.getElementById('toast');
-
-const followBtn =
-    document.getElementById('followBtn');
-
-const friendBtn =
-    document.getElementById('friendBtn');
-
-const acceptFriendBtn =
-    document.getElementById('acceptFriendBtn');
-
-const declineFriendBtn =
-    document.getElementById('declineFriendBtn');
-
-const relationshipActions =
-    document.getElementById('relationshipActions');
+const userPostsContainer =
+    document.getElementById('userPostsContainer');
 
 function showToast(message) {
     toast.textContent = message;
@@ -720,16 +803,6 @@ function setOwnProfileControls(own) {
         : 'Gramite · Profile';
 }
 
-function setButtonBusy(button, busy) {
-    button.disabled = busy;
-
-    if (busy) {
-        button.dataset.oldText =
-            button.querySelector('span')?.textContent ||
-            button.textContent.trim();
-    }
-}
-
 function updateCounts(counts) {
     if (!counts) return;
 
@@ -749,8 +822,6 @@ function renderRelationship() {
     const relationship = relationshipData.relationship;
     const friendStatus = relationship.friend_status;
 
-    // FOLLOW BUTTON
-
     if (relationship.is_following) {
         followBtn.innerHTML =
             '<i class="fas fa-user-check"></i><span>Following</span>';
@@ -760,8 +831,6 @@ function renderRelationship() {
             '<i class="fas fa-user-plus"></i><span>Follow</span>';
         followBtn.className = 'btn btn-primary';
     }
-
-    // FRIEND BUTTON STATES
 
     acceptFriendBtn.style.display = 'none';
     declineFriendBtn.style.display = 'none';
@@ -858,7 +927,6 @@ async function performFriendAction(action) {
 
         showToast(result.message || 'Updated successfully.');
 
-        // Refresh relationship and all counts from the server.
         await loadRelationship();
 
     } catch (error) {
@@ -874,8 +942,6 @@ async function performFriendAction(action) {
     }
 }
 
-// FOLLOW / UNFOLLOW
-
 followBtn.addEventListener('click', function() {
     if (!relationshipData) return;
 
@@ -887,8 +953,6 @@ followBtn.addEventListener('click', function() {
     performFriendAction(action);
 });
 
-// FRIEND REQUEST / CANCEL / REMOVE
-
 friendBtn.addEventListener('click', function() {
     if (!relationshipData) return;
 
@@ -898,11 +962,7 @@ friendBtn.addEventListener('click', function() {
         performFriendAction('cancel_request');
 
     } else if (status === 'friends') {
-        const confirmed = confirm(
-            'Are you sure you want to remove this friend?'
-        );
-
-        if (confirmed) {
+        if (confirm('Are you sure you want to remove this friend?')) {
             performFriendAction('remove_friend');
         }
 
@@ -911,17 +971,247 @@ friendBtn.addEventListener('click', function() {
     }
 });
 
-// ACCEPT REQUEST
-
 acceptFriendBtn.addEventListener('click', function() {
     performFriendAction('accept_request');
 });
 
-// DECLINE REQUEST
-
 declineFriendBtn.addEventListener('click', function() {
     performFriendAction('decline_request');
 });
+
+// SAFE MEDIA URL HANDLING
+
+function getMediaURL(path) {
+    if (!path) return null;
+
+    try {
+        const url = new URL(path, API_BASE);
+
+        if (url.protocol !== 'https:' && url.protocol !== 'http:') {
+            return null;
+        }
+
+        return url.href;
+
+    } catch (error) {
+        return null;
+    }
+}
+
+function formatPostDate(value) {
+    if (!value) return '';
+
+    const date = new Date(value.replace(' ', 'T'));
+
+    if (Number.isNaN(date.getTime())) {
+        return value;
+    }
+
+    return date.toLocaleString(undefined, {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+    });
+}
+
+// BUILD ONE POST
+
+function createPostElement(post) {
+    const card = document.createElement('article');
+    card.className = 'post-card';
+
+    const author = document.createElement('div');
+    author.className = 'post-author';
+
+    const authorPicture = document.createElement('img');
+
+    authorPicture.alt = 'Profile picture';
+    authorPicture.src = getMediaURL(post.profile_picture) ||
+        'https://placehold.co/100x100/16161e/ff3333?text=G';
+
+    authorPicture.onerror = function() {
+        this.onerror = null;
+        this.src =
+            'https://placehold.co/100x100/16161e/ff3333?text=G';
+    };
+
+    const authorInfo = document.createElement('div');
+    authorInfo.className = 'post-author-info';
+
+    const authorName = document.createElement('div');
+    authorName.className = 'post-author-name';
+    authorName.textContent =
+        post.full_name || post.username || 'Gramite User';
+
+    const authorHandle = document.createElement('div');
+    authorHandle.className = 'post-author-handle';
+    authorHandle.textContent = '@' + (post.username || '');
+
+    const postDate = document.createElement('div');
+    postDate.className = 'post-date';
+    postDate.textContent = formatPostDate(post.created_at);
+
+    authorInfo.appendChild(authorName);
+    authorInfo.appendChild(authorHandle);
+    authorInfo.appendChild(postDate);
+
+    author.appendChild(authorPicture);
+    author.appendChild(authorInfo);
+
+    card.appendChild(author);
+
+    if (post.content) {
+        const content = document.createElement('div');
+        content.className = 'post-content';
+        content.textContent = post.content;
+        card.appendChild(content);
+    }
+
+    // IMAGE OR VIDEO
+
+    if (post.media_url) {
+        const mediaURL = getMediaURL(post.media_url);
+
+        if (mediaURL) {
+            if (post.media_type === 'video') {
+                const video = document.createElement('video');
+
+                video.className = 'post-video';
+                video.src = mediaURL;
+                video.controls = true;
+                video.preload = 'metadata';
+                video.playsInline = true;
+
+                card.appendChild(video);
+
+            } else if (post.media_type === 'image') {
+                const image = document.createElement('img');
+
+                image.className = 'post-media';
+                image.src = mediaURL;
+                image.alt = 'Post image';
+                image.loading = 'lazy';
+
+                image.onerror = function() {
+                    this.style.display = 'none';
+                };
+
+                card.appendChild(image);
+            }
+        }
+    }
+
+    // POST COUNTS
+
+    const footer = document.createElement('div');
+    footer.className = 'post-footer';
+
+    const likes = document.createElement('span');
+    likes.innerHTML = '<i class="fas fa-heart"></i>';
+    likes.appendChild(
+        document.createTextNode(
+            ' ' + Number(post.likes_count || 0) + ' Likes'
+        )
+    );
+
+    const comments = document.createElement('span');
+    comments.innerHTML = '<i class="fas fa-comment"></i>';
+    comments.appendChild(
+        document.createTextNode(
+            ' ' + Number(post.comments_count || 0) + ' Comments'
+        )
+    );
+
+    footer.appendChild(likes);
+    footer.appendChild(comments);
+
+    card.appendChild(footer);
+
+    return card;
+}
+
+// LOAD USER POSTS
+
+async function loadUserPosts() {
+    if (!currentProfileId) return;
+
+    userPostsContainer.innerHTML = `
+        <div class="empty-state">
+            <i class="fas fa-spinner fa-spin"></i>
+            <h3>Loading posts...</h3>
+            <p>Please wait while Gramite loads this user's posts.</p>
+        </div>
+    `;
+
+    try {
+        const response = await fetch(
+            POSTS_API + '?user_id=' +
+            encodeURIComponent(currentProfileId),
+            {
+                method: 'GET',
+                credentials: 'include',
+                headers: {
+                    'Accept': 'application/json'
+                }
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || result.status !== 'success') {
+            throw new Error(
+                result.message || 'Unable to load posts.'
+            );
+        }
+
+        userPostsContainer.innerHTML = '';
+
+        const posts = Array.isArray(result.posts)
+            ? result.posts
+            : [];
+
+        setText('postsCount', result.posts_count ?? posts.length);
+
+        if (posts.length === 0) {
+            userPostsContainer.innerHTML = `
+                <div class="empty-state">
+                    <i class="fas fa-images"></i>
+                    <h3>No posts yet</h3>
+                    <p>This user has not published any posts yet.</p>
+                </div>
+            `;
+
+            return;
+        }
+
+        const postsList = document.createElement('div');
+        postsList.className = 'posts-list';
+
+        posts.forEach(function(post) {
+            postsList.appendChild(createPostElement(post));
+        });
+
+        userPostsContainer.appendChild(postsList);
+
+    } catch (error) {
+        console.error('Gramite posts error:', error);
+
+        userPostsContainer.innerHTML = `
+            <div class="post-load-error">
+                <i class="fas fa-exclamation-circle"></i>
+                <p style="margin:10px 0;">Unable to load posts.</p>
+                <button id="retryPostsBtn" class="btn btn-primary">
+                    Try again
+                </button>
+            </div>
+        `;
+
+        document.getElementById('retryPostsBtn')
+            .addEventListener('click', loadUserPosts);
+    }
+}
 
 // DISPLAY PROFILE INFORMATION
 
@@ -950,10 +1240,7 @@ function showProfile(profile) {
         profile.location ? '📍 ' + profile.location : ''
     );
 
-    // PROFILE PICTURE
-
-    const picture =
-        document.getElementById('profilePicture');
+    const picture = document.getElementById('profilePicture');
 
     picture.onerror = function() {
         this.onerror = null;
@@ -961,32 +1248,8 @@ function showProfile(profile) {
             'https://placehold.co/300x300/16161e/ff3333?text=G';
     };
 
-    if (profile.profile_picture) {
-        try {
-            const pictureURL = new URL(
-                profile.profile_picture,
-                API_BASE
-            );
-
-            if (
-                pictureURL.protocol === 'https:' ||
-                pictureURL.protocol === 'http:'
-            ) {
-                picture.src = pictureURL.href;
-            } else {
-                picture.src =
-                    'https://placehold.co/300x300/16161e/ff3333?text=G';
-            }
-
-        } catch (error) {
-            picture.src =
-                'https://placehold.co/300x300/16161e/ff3333?text=G';
-        }
-
-    } else {
-        picture.src =
-            'https://placehold.co/300x300/16161e/ff3333?text=G';
-    }
+    picture.src = getMediaURL(profile.profile_picture) ||
+        'https://placehold.co/300x300/16161e/ff3333?text=G';
 
     // WEBSITE
 
@@ -1024,8 +1287,6 @@ function showProfile(profile) {
         }
     }
 
-    // INTERESTS AND GOALS
-
     const interests = Array.isArray(profile.interests)
         ? profile.interests
         : [];
@@ -1047,8 +1308,6 @@ function showProfile(profile) {
             ? 'Goals: ' + goals.join(', ')
             : 'Goals: Not added yet'
     );
-
-    // ABOUT SECTION
 
     setText(
         'aboutName',
@@ -1125,13 +1384,21 @@ window.loadUserProfile = async function() {
 
         showProfile(result.profile);
 
-        // Load relationship information after profile is loaded.
-        await loadRelationship();
+        // Load these independently so one failure does not hide the profile.
+        const results = await Promise.allSettled([
+            loadRelationship(),
+            loadUserPosts()
+        ]);
+
+        results.forEach(function(item) {
+            if (item.status === 'rejected') {
+                console.error(item.reason);
+            }
+        });
 
     } catch (error) {
 
         console.error('Gramite profile error:', error);
-
         errorBox.style.display = 'block';
 
     } finally {
@@ -1185,8 +1452,6 @@ document.getElementById('fabBtn')
 
         showToast('Post and reel creation is coming soon!');
     });
-
-// LOAD THE PROFILE
 
 loadUserProfile();
 
