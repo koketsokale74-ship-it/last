@@ -109,6 +109,9 @@
       border-radius: 50%;
       padding: 0 4px;
       box-shadow: 0 0 0 2px var(--darker);
+      text-align: center;
+      align-items: center;
+      justify-content: center;
     }
 
     .nav-link.pencil-link::after {
@@ -737,7 +740,7 @@
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12.75a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
         </svg>
-        <span class="badge">9+</span>
+        <span class="badge" id="messageBadge" style="display:none;"></span>
       </a>
 
       <a class="nav-link" href="callcenter.html" aria-label="Calls">
@@ -855,7 +858,97 @@ const REACT_COMMENT_URL = API_BASE + '/auth/react-comment.php';
 const FRIEND_STATUS_URL = API_BASE + '/friends/friend-status.php';
 const FRIEND_ACTIONS_URL = API_BASE + '/friends/friend-actions.php';
 
+/* MESSAGE BADGE */
+
+const CONVERSATIONS_URL = API_BASE + '/auth/get-conversations.php';
+
 let currentUserId = null;
+let messageBadgeInterval = null;
+
+async function updateMessageBadge() {
+  const badge = document.getElementById('messageBadge');
+
+  if (!badge) return;
+
+  try {
+    const response = await fetch(CONVERSATIONS_URL, {
+      method: 'GET',
+      credentials: 'include',
+      headers: {
+        'Accept': 'application/json'
+      },
+      cache: 'no-store'
+    });
+
+    if (!response.ok) {
+      badge.textContent = '';
+      badge.style.display = 'none';
+      return;
+    }
+
+    const result = await response.json();
+
+    if (
+      result.status !== 'success' ||
+      !Array.isArray(result.conversations)
+    ) {
+      badge.textContent = '';
+      badge.style.display = 'none';
+      return;
+    }
+
+    const unreadTotal = result.conversations.reduce(
+      (total, conversation) => {
+        const unread = Math.max(
+          0,
+          Number(conversation.unread_count) || 0
+        );
+
+        return total + unread;
+      },
+      0
+    );
+
+    if (unreadTotal > 0) {
+      badge.textContent = unreadTotal > 99
+        ? '99+'
+        : String(unreadTotal);
+
+      badge.style.display = 'flex';
+    } else {
+      badge.textContent = '';
+      badge.style.display = 'none';
+    }
+
+  } catch (error) {
+    console.error('Unread message badge error:', error);
+
+    badge.textContent = '';
+    badge.style.display = 'none';
+  }
+}
+
+function startMessageBadgeUpdates() {
+  updateMessageBadge();
+
+  if (messageBadgeInterval !== null) {
+    clearInterval(messageBadgeInterval);
+  }
+
+  messageBadgeInterval = setInterval(function() {
+    if (!document.hidden) {
+      updateMessageBadge();
+    }
+  }, 5000);
+}
+
+document.addEventListener('visibilitychange', function() {
+  if (!document.hidden && currentUserId !== null) {
+    updateMessageBadge();
+  }
+});
+
+/* END MESSAGE BADGE */
 
 const COMMENT_REACTIONS = [
   { type: 'like', emoji: '👍', label: 'Like' },
@@ -1984,6 +2077,9 @@ document.addEventListener('DOMContentLoaded', async function() {
     }
 
     currentUserId = Number(result.user_id);
+
+    /* START UPDATING THE REAL UNREAD MESSAGE COUNT */
+    startMessageBadgeUpdates();
 
     await loadPosts();
 
