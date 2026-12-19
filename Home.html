@@ -1193,6 +1193,139 @@ async function loadPosts() {
   }
 }
 
+/* AUTOMATIC NEW POST UPDATES */
+
+let feedRefreshInterval = null;
+let feedRefreshInProgress = false;
+
+async function refreshNewPosts() {
+  if (
+    feedRefreshInProgress ||
+    document.hidden ||
+    currentUserId === null
+  ) {
+    return;
+  }
+
+  feedRefreshInProgress = true;
+
+  try {
+    const response = await fetch(POSTS_URL, {
+      method: 'GET',
+      credentials: 'include',
+      headers: {
+        'Accept': 'application/json'
+      },
+      cache: 'no-store'
+    });
+
+    if (response.status === 401) {
+      window.location.href = 'login.html';
+      return;
+    }
+
+    const result = await response.json();
+
+    if (!response.ok || result.status !== 'success') {
+      return;
+    }
+
+    const posts = Array.isArray(result.posts) ? result.posts : [];
+    const postGrid = document.getElementById('postGrid');
+
+    // Find posts that are already displayed.
+    const existingIds = new Set(
+      Array.from(
+        postGrid.querySelectorAll('.card[data-post-id]')
+      ).map(card => String(card.dataset.postId))
+    );
+
+    // Identify genuinely new posts.
+    const newPosts = posts.filter(post =>
+      post.id !== undefined &&
+      post.id !== null &&
+      !existingIds.has(String(post.id))
+    );
+
+    if (newPosts.length === 0) {
+      return;
+    }
+
+    // Preserve the reader's current position.
+    const wasNearTop = window.scrollY < 180;
+    const previousHeight = document.documentElement.scrollHeight;
+
+    // Remove the empty feed message, if present.
+    const emptyMessage = postGrid.querySelector(
+      '.empty-state, .feed-message'
+    );
+
+    if (emptyMessage) {
+      emptyMessage.remove();
+    }
+
+    // Insert new posts at the beginning of the feed.
+    postGrid.insertAdjacentHTML(
+      'afterbegin',
+      newPosts.map(createPostCard).join('')
+    );
+
+    // Load relationship information for new post authors.
+    const newAuthorIds = [
+      ...new Set(
+        newPosts
+          .filter(post =>
+            Number(post.user_id) !== Number(currentUserId)
+          )
+          .map(post => String(post.user_id))
+      )
+    ];
+
+    await Promise.all(
+      newAuthorIds.map(userId =>
+        loadRelationshipForUser(userId)
+      )
+    );
+
+    // Keep the user's reading position stable.
+    if (!wasNearTop) {
+      const newHeight = document.documentElement.scrollHeight;
+      window.scrollBy(0, newHeight - previousHeight);
+    }
+
+    console.log(
+      newPosts.length + ' new Gramite post(s) received.'
+    );
+
+  } catch (error) {
+    console.error('Automatic feed update error:', error);
+
+  } finally {
+    feedRefreshInProgress = false;
+  }
+}
+
+function startAutomaticFeedUpdates() {
+  if (feedRefreshInterval !== null) {
+    clearInterval(feedRefreshInterval);
+  }
+
+  // Check for new posts every 3 seconds.
+  feedRefreshInterval = setInterval(function() {
+    refreshNewPosts();
+  }, 3000);
+}
+
+/* Check immediately when the user returns to Home. */
+
+document.addEventListener('visibilitychange', function() {
+  if (!document.hidden && currentUserId !== null) {
+    refreshNewPosts();
+  }
+});
+
+/* END AUTOMATIC NEW POST UPDATES */
+
 /* FOLLOW AND BE MY FRIEND */
 
 function relationshipButtonsHTML(userId, relationship) {
@@ -1902,8 +2035,6 @@ document.getElementById('postGrid').addEventListener(
         ? total + ' reactions'
         : '';
 
-      /* CLOSE PICKER AFTER SUCCESSFUL REACTION */
-
       picker.classList.remove('open');
 
       toggleButton.setAttribute('aria-expanded', 'false');
@@ -2081,7 +2212,11 @@ document.addEventListener('DOMContentLoaded', async function() {
     /* START UPDATING THE REAL UNREAD MESSAGE COUNT */
     startMessageBadgeUpdates();
 
+    /* LOAD THE INITIAL FEED */
     await loadPosts();
+
+    /* START AUTOMATIC NEW POST UPDATES */
+    startAutomaticFeedUpdates();
 
   } catch (error) {
     console.error('Session check error:', error);
