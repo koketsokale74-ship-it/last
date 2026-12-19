@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -264,34 +263,6 @@
       color: var(--light);
       font-size: 14px;
       overflow-wrap: anywhere;
-    }
-
-    /* CLICKABLE POST AUTHOR PROFILE */
-    .post-author-link {
-      display: inline-flex;
-      align-items: center;
-      color: inherit;
-      text-decoration: none;
-      min-width: 0;
-    }
-
-    .post-author-link:hover .username-small {
-      color: var(--primary);
-    }
-
-    .post-author-link:focus-visible {
-      outline: 2px solid var(--primary);
-      outline-offset: 4px;
-      border-radius: 5px;
-    }
-
-    .post-author-link .profile-pic-small {
-      transition: .2s;
-    }
-
-    .post-author-link:hover .profile-pic-small {
-      border-color: white;
-      transform: scale(1.04);
     }
 
     .post-date {
@@ -759,7 +730,6 @@ function showFeedMessage(message) {
   `;
 }
 
-/* CREATE POST CARD */
 function createPostCard(post) {
   const name = post.full_name || post.username || 'Gramite user';
   const username = post.username ? '@' + post.username : '';
@@ -769,36 +739,9 @@ function createPostCard(post) {
   const avatarURL = getMediaURL(post.profile_picture);
   const mediaURL = getMediaURL(post.media_url);
 
-  /*
-   * The API must return post.user_id.
-   * This is the ID of the person who created the post.
-   */
-  const authorId = Number(post.user_id);
-
-  const validAuthorId =
-    Number.isSafeInteger(authorId) && authorId > 0;
-
-  const authorProfileURL = validAuthorId
-    ? 'profile.html?user_id=' + encodeURIComponent(authorId)
-    : null;
-
   const avatar = avatarURL
     ? `<img class="profile-pic-small" src="${escapeHTML(avatarURL)}" alt="Profile picture" loading="lazy" onerror="this.style.display='none'">`
     : `<div class="profile-pic-small" style="display:flex;align-items:center;justify-content:center;color:white;background:#444;font-weight:bold;">${escapeHTML(name.charAt(0).toUpperCase())}</div>`;
-
-  /*
-   * Make the avatar clickable when a valid author ID exists.
-   */
-  const clickableAvatar = authorProfileURL
-    ? `<a class="post-author-link" href="${escapeHTML(authorProfileURL)}" aria-label="View ${escapeHTML(name)}'s profile">${avatar}</a>`
-    : avatar;
-
-  /*
-   * Make the author's name clickable when a valid author ID exists.
-   */
-  const authorName = authorProfileURL
-    ? `<a class="post-author-link" href="${escapeHTML(authorProfileURL)}"><span class="username-small">${escapeHTML(name)}</span></a>`
-    : `<span class="username-small">${escapeHTML(name)}</span>`;
 
   let mediaHTML = '';
 
@@ -827,11 +770,9 @@ function createPostCard(post) {
     <article class="card" data-post-id="${escapeHTML(post.id)}">
 
       <div class="card-header">
-        ${clickableAvatar}
-
+        ${avatar}
         <div>
-          ${authorName}
-
+          <div class="username-small">${escapeHTML(name)}</div>
           <div class="post-date">
             ${escapeHTML(username)}
             ${username && date ? ' · ' : ''}
