@@ -266,7 +266,6 @@
       overflow-wrap: anywhere;
     }
 
-    /* CLICKABLE POST AUTHOR */
     .post-author-avatar {
       display: flex;
       flex-shrink: 0;
@@ -295,6 +294,61 @@
       color: var(--gray);
       font-size: 11px;
       margin-top: 4px;
+    }
+
+    /* FOLLOW AND FRIEND BUTTONS */
+
+    .post-relationship-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 14px 50px;
+    }
+
+    .relationship-btn {
+      border: 1px solid var(--primary);
+      border-radius: 20px;
+      padding: 7px 15px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .follow-user-btn {
+      background: var(--primary);
+      color: white;
+    }
+
+    .follow-user-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .follow-user-btn.is-following {
+      background: transparent;
+      color: white;
+      border-color: #777;
+    }
+
+    .friend-user-btn {
+      background: transparent;
+      color: white;
+    }
+
+    .friend-user-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .relationship-btn:disabled {
+      opacity: .6;
+      cursor: wait;
+    }
+
+    .relationship-status {
+      color: var(--gray);
+      font-size: 11px;
+      align-self: center;
     }
 
     .post-media {
@@ -363,6 +417,7 @@
     }
 
     /* COMMENTS */
+
     .comments-section {
       display: none;
       border-top: 1px solid #444;
@@ -579,6 +634,10 @@
       .icons { gap: 8px; padding: 8px; }
       .icon { width: 35px; height: 35px; }
       .empty-state { padding: 40px 15px; }
+
+      .post-relationship-actions {
+        margin-left: 0;
+      }
     }
   </style>
 </head>
@@ -708,6 +767,9 @@ const GET_COMMENTS_URL = API_BASE + '/auth/get-comments.php';
 const SESSION_URL = API_BASE + '/auth/check-session.php';
 const DELETE_COMMENT_URL = API_BASE + '/auth/delete-comment.php';
 
+const FRIEND_STATUS_URL = API_BASE + '/friends/friend-status.php';
+const FRIEND_ACTIONS_URL = API_BASE + '/friends/friend-actions.php';
+
 let currentUserId = null;
 
 function escapeHTML(value) {
@@ -764,6 +826,7 @@ function showFeedMessage(message) {
 }
 
 /* CREATE POST CARD */
+
 function createPostCard(post) {
   const name = post.full_name || post.username || 'Gramite user';
   const username = post.username ? '@' + post.username : '';
@@ -802,6 +865,8 @@ function createPostCard(post) {
   const liked = Number(post.liked_by_me) === 1 ||
                 post.liked_by_me === true;
 
+  const isOwnPost = Number(post.user_id) === Number(currentUserId);
+
   return `
     <article class="card" data-post-id="${escapeHTML(post.id)}">
 
@@ -830,6 +895,13 @@ function createPostCard(post) {
         </div>
 
       </div>
+
+      ${!isOwnPost ? `
+        <div class="post-relationship-actions"
+             data-user-id="${escapeHTML(post.user_id)}">
+          <span class="relationship-status">Loading relationship...</span>
+        </div>
+      ` : ''}
 
       ${content ? `<div class="post-content">${escapeHTML(content)}</div>` : ''}
 
@@ -889,6 +961,7 @@ function createPostCard(post) {
 }
 
 /* LOAD POSTS */
+
 async function loadPosts() {
   try {
     const response = await fetch(POSTS_URL, {
@@ -925,13 +998,249 @@ async function loadPosts() {
     document.getElementById('postGrid').innerHTML =
       posts.map(createPostCard).join('');
 
+    await loadPostRelationships();
+
   } catch (error) {
     console.error('Gramite feed error:', error);
     showFeedMessage('Could not connect to Gramite. Please try again.');
   }
 }
 
+/* =====================================
+   FOLLOW AND BE MY FRIEND
+===================================== */
+
+function relationshipButtonsHTML(userId, relationship) {
+  const following =
+    relationship.is_following === true ||
+    Number(relationship.is_following) === 1;
+
+  const friendStatus = relationship.friend_status || 'none';
+
+  let friendButton = '';
+
+  if (friendStatus === 'friends') {
+    friendButton = `
+      <button type="button"
+              class="relationship-btn friend-user-btn"
+              disabled>
+        <i class="fas fa-user-check"></i> Friends
+      </button>
+    `;
+  } else if (friendStatus === 'request_sent') {
+    friendButton = `
+      <button type="button"
+              class="relationship-btn friend-user-btn"
+              data-relationship-action="cancel_request"
+              data-user-id="${escapeHTML(userId)}">
+        <i class="fas fa-clock"></i> Request Sent
+      </button>
+    `;
+  } else if (friendStatus === 'request_received') {
+    friendButton = `
+      <button type="button"
+              class="relationship-btn friend-user-btn"
+              data-relationship-action="accept_request"
+              data-user-id="${escapeHTML(userId)}">
+        <i class="fas fa-user-check"></i> Accept Request
+      </button>
+
+      <button type="button"
+              class="relationship-btn friend-user-btn"
+              data-relationship-action="decline_request"
+              data-user-id="${escapeHTML(userId)}">
+        Decline
+      </button>
+    `;
+  } else {
+    friendButton = `
+      <button type="button"
+              class="relationship-btn friend-user-btn"
+              data-relationship-action="send_request"
+              data-user-id="${escapeHTML(userId)}">
+        <i class="fas fa-user-plus"></i> Be My Friend
+      </button>
+    `;
+  }
+
+  return `
+    <button type="button"
+            class="relationship-btn follow-user-btn ${following ? 'is-following' : ''}"
+            data-relationship-action="${following ? 'unfollow' : 'follow'}"
+            data-user-id="${escapeHTML(userId)}">
+
+      <i class="fas ${following ? 'fa-user-check' : 'fa-user-plus'}"></i>
+      ${following ? 'Following' : 'Follow'}
+    </button>
+
+    ${friendButton}
+  `;
+}
+
+
+/* LOAD ONE USER'S RELATIONSHIP */
+
+async function loadRelationshipForUser(userId) {
+  const containers = document.querySelectorAll(
+    `.post-relationship-actions[data-user-id="${CSS.escape(String(userId))}"]`
+  );
+
+  if (!containers.length) return;
+
+  try {
+    const response = await fetch(
+      FRIEND_STATUS_URL + '?user_id=' + encodeURIComponent(userId),
+      {
+        method: 'GET',
+        credentials: 'include',
+        headers: { 'Accept': 'application/json' },
+        cache: 'no-store'
+      }
+    );
+
+    if (response.status === 401) {
+      window.location.href = 'login.html';
+      return;
+    }
+
+    const result = await response.json();
+
+    if (!response.ok || result.status !== 'success') {
+      throw new Error(result.message || 'Unable to load relationship.');
+    }
+
+    const relationship = result.relationship || {};
+
+    containers.forEach(container => {
+      container.innerHTML = relationshipButtonsHTML(
+        userId,
+        relationship
+      );
+    });
+
+  } catch (error) {
+    console.error('Relationship loading error:', error);
+
+    containers.forEach(container => {
+      container.innerHTML =
+        '<span class="relationship-status">Relationship unavailable</span>';
+    });
+  }
+}
+
+
+/* LOAD RELATIONSHIPS FOR ALL POST AUTHORS */
+
+async function loadPostRelationships() {
+  const containers = document.querySelectorAll(
+    '.post-relationship-actions[data-user-id]'
+  );
+
+  const userIds = [
+    ...new Set(
+      Array.from(containers).map(container => container.dataset.userId)
+    )
+  ];
+
+  await Promise.all(
+    userIds.map(userId => loadRelationshipForUser(userId))
+  );
+}
+
+
+/* FOLLOW / UNFOLLOW / FRIEND REQUEST ACTIONS */
+
+document.getElementById('postGrid').addEventListener(
+  'click',
+  async function(event) {
+
+    const button = event.target.closest('[data-relationship-action]');
+
+    if (!button || button.disabled) return;
+
+    const action = button.dataset.relationshipAction;
+    const userId = Number(button.dataset.userId);
+
+    if (!Number.isSafeInteger(userId) || userId < 1) {
+      alert('Invalid user.');
+      return;
+    }
+
+    if (userId === Number(currentUserId)) {
+      return;
+    }
+
+    const validActions = [
+      'follow',
+      'unfollow',
+      'send_request',
+      'accept_request',
+      'decline_request',
+      'cancel_request'
+    ];
+
+    if (!validActions.includes(action)) return;
+
+    const containers = document.querySelectorAll(
+      `.post-relationship-actions[data-user-id="${CSS.escape(String(userId))}"]`
+    );
+
+    const buttons = [];
+
+    containers.forEach(container => {
+      container.querySelectorAll('button').forEach(item => {
+        buttons.push(item);
+        item.disabled = true;
+      });
+    });
+
+    try {
+      const response = await fetch(FRIEND_ACTIONS_URL, {
+        method: 'POST',
+        credentials: 'include',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          action: action,
+          user_id: userId
+        })
+      });
+
+      if (response.status === 401) {
+        window.location.href = 'login.html';
+        return;
+      }
+
+      const result = await response.json();
+
+      if (!response.ok || result.status !== 'success') {
+        throw new Error(
+          result.message || 'Unable to complete this action.'
+        );
+      }
+
+      await loadRelationshipForUser(userId);
+
+    } catch (error) {
+      console.error('Relationship action error:', error);
+
+      alert(error.message || 'Something went wrong. Please try again.');
+
+      await loadRelationshipForUser(userId);
+
+    } finally {
+      buttons.forEach(item => {
+        item.disabled = false;
+      });
+    }
+  }
+);
+
+
 /* RENDER ONE COMMENT */
+
 function createCommentHTML(comment) {
   const name = comment.full_name || comment.username || 'Gramite user';
   const username = comment.username ? '@' + comment.username : '';
@@ -974,7 +1283,9 @@ function createCommentHTML(comment) {
   `;
 }
 
+
 /* LOAD COMMENTS FOR A POST */
+
 async function loadComments(postId) {
   const section = document.getElementById('comments-' + postId);
   if (!section) return;
@@ -1020,7 +1331,9 @@ async function loadComments(postId) {
   }
 }
 
+
 /* UPDATE COMMENT COUNT */
+
 function updateCommentCount(postId, count) {
   const card = document.querySelector(
     `.card[data-post-id="${CSS.escape(String(postId))}"]`
@@ -1035,7 +1348,9 @@ function updateCommentCount(postId, count) {
   }
 }
 
-/* LIKE AND UNLIKE */
+
+/* LIKE AND UNLIKE POSTS */
+
 document.getElementById('postGrid').addEventListener('click', async function(event) {
   const button = event.target.closest('.like-btn');
 
@@ -1104,7 +1419,9 @@ document.getElementById('postGrid').addEventListener('click', async function(eve
   }
 });
 
+
 /* OPEN AND CLOSE COMMENTS */
+
 document.getElementById('postGrid').addEventListener('click', function(event) {
   const button = event.target.closest('.comment-toggle');
 
@@ -1126,7 +1443,9 @@ document.getElementById('postGrid').addEventListener('click', function(event) {
   }
 });
 
+
 /* SUBMIT A COMMENT */
+
 document.getElementById('postGrid').addEventListener('submit', async function(event) {
   const form = event.target.closest('.comment-form');
 
@@ -1200,7 +1519,9 @@ document.getElementById('postGrid').addEventListener('submit', async function(ev
   }
 });
 
+
 /* DELETE YOUR OWN COMMENT */
+
 document.getElementById('postGrid').addEventListener('click', async function(event) {
   const button = event.target.closest('.delete-comment-btn');
 
@@ -1265,7 +1586,9 @@ document.getElementById('postGrid').addEventListener('click', async function(eve
   }
 });
 
+
 /* SHARE POSTS */
+
 document.getElementById('postGrid').addEventListener('click', async function(event) {
   const button = event.target.closest('.share-btn');
 
@@ -1296,7 +1619,9 @@ document.getElementById('postGrid').addEventListener('click', async function(eve
   }
 });
 
+
 /* FLOATING MENU */
+
 document.getElementById('toggleIcon').addEventListener('click', function() {
   const icons = document.querySelector('.icons');
 
@@ -1312,7 +1637,9 @@ document.getElementById('toggleIcon').addEventListener('click', function() {
   }
 });
 
+
 /* VERIFY SESSION AND LOAD FEED */
+
 document.addEventListener('DOMContentLoaded', async function() {
   try {
     const response = await fetch(SESSION_URL, {
