@@ -89,15 +89,16 @@ body {
     position: absolute;
     bottom: 6px;
     right: 6px;
-    background: #00cc66;
-    width: 22px;
-    height: 22px;
+    background: #00d26a;
+    width: 19px;
+    height: 19px;
     border-radius: 50%;
     border: 3px solid var(--dark);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 10px;
+    display: none;
+}
+
+.profile-status-ring.online {
+    display: block;
 }
 
 .edit-profile-btn {
@@ -126,6 +127,18 @@ body {
     font-size: 26px;
     font-weight: 800;
     overflow-wrap: anywhere;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.verified-badge {
+    color: #2997ff;
+    font-size: 19px;
+    display: inline-flex;
+    align-items: center;
 }
 
 .user-handle {
@@ -262,6 +275,12 @@ body {
     border-radius: 5px;
 }
 
+.tab-count {
+    color: var(--muted);
+    font-size: 11px;
+    margin-left: 3px;
+}
+
 .content-section {
     display: none;
     padding: 0 18px 30px;
@@ -295,8 +314,6 @@ body {
     font-size: 13px;
     line-height: 1.6;
 }
-
-/* PROFILE POSTS */
 
 .posts-list {
     display: flex;
@@ -347,6 +364,21 @@ body {
     font-size: 11px;
     color: var(--muted);
     margin-top: 4px;
+}
+
+.delete-post-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: #ff7777;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.delete-post-btn:hover {
+    background: #351313;
 }
 
 .post-content {
@@ -526,6 +558,10 @@ body {
     .btn {
         padding: 10px 16px;
     }
+
+    .tab {
+        font-size: 11px;
+    }
 }
 </style>
 </head>
@@ -552,9 +588,12 @@ body {
                 class="profile-pic"
             >
 
-            <div class="profile-status-ring">
-                <i class="fas fa-check"></i>
-            </div>
+            <div
+                class="profile-status-ring"
+                id="profileOnlineDot"
+                title="Online"
+                aria-label="Online"
+            ></div>
 
             <a
                 href="edit-profile.html"
@@ -568,8 +607,14 @@ body {
 
         <div class="user-info">
 
-            <div class="username" id="profileName">Loading...</div>
-            <div class="user-handle" id="profileUsername">@loading</div>
+            <div class="username" id="profileName">
+                Loading...
+            </div>
+
+            <div class="user-handle" id="profileUsername">
+                @loading
+            </div>
+
             <div class="user-bio" id="profileBio"></div>
 
             <div class="profile-details">
@@ -645,11 +690,13 @@ body {
     <div class="tabs">
 
         <div class="tab active" data-tab="posts">
-            <i class="fas fa-grip"></i> Posts
+            <i class="fas fa-grip"></i>
+            Posts <span class="tab-count" id="postsTabCount">(0)</span>
         </div>
 
         <div class="tab" data-tab="reels">
-            <i class="fas fa-film"></i> Reels
+            <i class="fas fa-film"></i>
+            Reels <span class="tab-count" id="reelsTabCount">(0)</span>
         </div>
 
         <div class="tab" data-tab="about">
@@ -660,21 +707,21 @@ body {
 
     <div class="content-section active" id="posts-section">
         <div id="userPostsContainer">
-
             <div class="empty-state">
                 <i class="fas fa-spinner fa-spin"></i>
                 <h3>Loading posts...</h3>
                 <p>Please wait while Gramite loads this user's posts.</p>
             </div>
-
         </div>
     </div>
 
     <div class="content-section" id="reels-section">
-        <div class="empty-state">
-            <i class="fas fa-film"></i>
-            <h3>No reels yet</h3>
-            <p>This user's reels will appear here when available.</p>
+        <div id="userReelsContainer">
+            <div class="empty-state">
+                <i class="fas fa-spinner fa-spin"></i>
+                <h3>Loading reels...</h3>
+                <p>Please wait while Gramite loads this user's reels.</p>
+            </div>
         </div>
     </div>
 
@@ -741,6 +788,9 @@ const POSTS_API = API_BASE + '/get-user-posts.php';
 const STATUS_API = API_BASE + '/friends/friend-status.php';
 const ACTION_API = API_BASE + '/friends/friend-actions.php';
 
+const DELETE_API = API_BASE + '/delete-post.php';
+const HEARTBEAT_API = API_BASE + '/heartbeat.php';
+
 const urlParams = new URLSearchParams(window.location.search);
 const requestedUserId = urlParams.get('user_id');
 
@@ -749,6 +799,7 @@ let currentProfileId = null;
 let isOwnProfile = false;
 let relationshipData = null;
 let actionInProgress = false;
+let postsData = [];
 
 if (requestedUserId !== null) {
     if (!/^[1-9]\d*$/.test(requestedUserId)) {
@@ -773,6 +824,9 @@ const relationshipActions = document.getElementById('relationshipActions');
 const userPostsContainer =
     document.getElementById('userPostsContainer');
 
+const userReelsContainer =
+    document.getElementById('userReelsContainer');
+
 function showToast(message) {
     toast.textContent = message;
     toast.style.display = 'block';
@@ -788,7 +842,7 @@ function setText(id, value) {
     const element = document.getElementById(id);
 
     if (element) {
-        element.textContent = value || '';
+        element.textContent = value ?? '';
     }
 }
 
@@ -1016,7 +1070,147 @@ function formatPostDate(value) {
     });
 }
 
-// BUILD ONE POST
+// VERIFICATION BADGE
+
+function renderVerifiedBadge(container, verified) {
+    container.querySelectorAll('.verified-badge')
+        .forEach(function(badge) {
+            badge.remove();
+        });
+
+    if (!verified) return;
+
+    const badge = document.createElement('span');
+    badge.className = 'verified-badge';
+    badge.title = 'Verified by Gramite';
+    badge.setAttribute('aria-label', 'Verified account');
+
+    const icon = document.createElement('i');
+    icon.className = 'fas fa-circle-check';
+
+    badge.appendChild(icon);
+    container.appendChild(badge);
+}
+
+// ONLINE STATUS
+
+function updateOnlineStatus(isOnline) {
+    const dot = document.getElementById('profileOnlineDot');
+
+    if (!dot) return;
+
+    dot.classList.toggle('online', isOnline === true);
+}
+
+// HEARTBEAT
+
+async function sendHeartbeat() {
+    if (document.visibilityState !== 'visible') return;
+
+    try {
+        const response = await fetch(HEARTBEAT_API, {
+            method: 'POST',
+            credentials: 'include',
+            headers: {
+                'Accept': 'application/json'
+            }
+        });
+
+        if (!response.ok) {
+            console.warn('Gramite heartbeat was not accepted.');
+        }
+
+    } catch (error) {
+        console.warn('Gramite heartbeat error:', error);
+    }
+}
+
+// Refresh the viewed profile's online status.
+async function refreshViewedProfileStatus() {
+    if (!profileRequestURL || !currentProfileId) return;
+
+    try {
+        const response = await fetch(profileRequestURL, {
+            method: 'GET',
+            credentials: 'include',
+            headers: {
+                'Accept': 'application/json'
+            }
+        });
+
+        if (!response.ok) return;
+
+        const result = await response.json();
+
+        if (
+            result.status === 'success' &&
+            result.profile &&
+            Number(result.profile.id) === currentProfileId
+        ) {
+            updateOnlineStatus(result.profile.is_online === true);
+        }
+
+    } catch (error) {
+        console.warn('Could not refresh online status:', error);
+    }
+}
+
+// DELETE POST
+
+async function deletePost(postId, button) {
+    if (!isOwnProfile) {
+        showToast('You can only delete your own posts.');
+        return;
+    }
+
+    const confirmed = confirm(
+        'Are you sure you want to delete this post?\n\n' +
+        'This will also remove its likes, comments and reactions. ' +
+        'This action cannot be undone.'
+    );
+
+    if (!confirmed) return;
+
+    button.disabled = true;
+    button.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+
+    try {
+        const response = await fetch(DELETE_API, {
+            method: 'POST',
+            credentials: 'include',
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+            },
+            body: JSON.stringify({
+                post_id: postId
+            })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || result.status !== 'success') {
+            throw new Error(
+                result.message || 'Unable to delete this post.'
+            );
+        }
+
+        showToast('Post deleted successfully.');
+
+        // Reload both lists and their accurate counts.
+        await loadUserPosts();
+
+    } catch (error) {
+        console.error('Gramite delete post:', error);
+
+        showToast(error.message || 'Post deletion failed.');
+
+        button.disabled = false;
+        button.innerHTML = '<i class="fas fa-trash"></i>';
+    }
+}
+
+// BUILD ONE POST OR REEL
 
 function createPostElement(post) {
     const card = document.createElement('article');
@@ -1059,6 +1253,26 @@ function createPostElement(post) {
 
     author.appendChild(authorPicture);
     author.appendChild(authorInfo);
+
+    // Only the owner sees the delete button.
+    if (
+        isOwnProfile &&
+        Number(post.user_id) === currentProfileId
+    ) {
+        const deleteButton = document.createElement('button');
+
+        deleteButton.type = 'button';
+        deleteButton.className = 'delete-post-btn';
+        deleteButton.title = 'Delete post';
+        deleteButton.setAttribute('aria-label', 'Delete post');
+        deleteButton.innerHTML = '<i class="fas fa-trash"></i>';
+
+        deleteButton.addEventListener('click', function() {
+            deletePost(Number(post.id), deleteButton);
+        });
+
+        author.appendChild(deleteButton);
+    }
 
     card.appendChild(author);
 
@@ -1132,7 +1346,57 @@ function createPostElement(post) {
     return card;
 }
 
-// LOAD USER POSTS
+// EMPTY STATE
+
+function showEmptyState(container, type) {
+    const isReel = type === 'reels';
+
+    container.innerHTML = '';
+
+    const empty = document.createElement('div');
+    empty.className = 'empty-state';
+
+    const icon = document.createElement('i');
+    icon.className = isReel
+        ? 'fas fa-film'
+        : 'fas fa-images';
+
+    const heading = document.createElement('h3');
+    heading.textContent = isReel ? 'No reels yet' : 'No posts yet';
+
+    const description = document.createElement('p');
+    description.textContent = isReel
+        ? 'This user has not published any reels yet.'
+        : 'This user has not published any posts yet.';
+
+    empty.appendChild(icon);
+    empty.appendChild(heading);
+    empty.appendChild(description);
+
+    container.appendChild(empty);
+}
+
+// RENDER POST LIST
+
+function renderPostList(container, posts, type) {
+    container.innerHTML = '';
+
+    if (posts.length === 0) {
+        showEmptyState(container, type);
+        return;
+    }
+
+    const list = document.createElement('div');
+    list.className = 'posts-list';
+
+    posts.forEach(function(post) {
+        list.appendChild(createPostElement(post));
+    });
+
+    container.appendChild(list);
+}
+
+// LOAD USER POSTS AND REELS
 
 async function loadUserPosts() {
     if (!currentProfileId) return;
@@ -1142,6 +1406,14 @@ async function loadUserPosts() {
             <i class="fas fa-spinner fa-spin"></i>
             <h3>Loading posts...</h3>
             <p>Please wait while Gramite loads this user's posts.</p>
+        </div>
+    `;
+
+    userReelsContainer.innerHTML = `
+        <div class="empty-state">
+            <i class="fas fa-spinner fa-spin"></i>
+            <h3>Loading reels...</h3>
+            <p>Please wait while Gramite loads this user's reels.</p>
         </div>
     `;
 
@@ -1166,34 +1438,45 @@ async function loadUserPosts() {
             );
         }
 
-        userPostsContainer.innerHTML = '';
-
-        const posts = Array.isArray(result.posts)
+        postsData = Array.isArray(result.posts)
             ? result.posts
             : [];
 
-        setText('postsCount', result.posts_count ?? posts.length);
-
-        if (posts.length === 0) {
-            userPostsContainer.innerHTML = `
-                <div class="empty-state">
-                    <i class="fas fa-images"></i>
-                    <h3>No posts yet</h3>
-                    <p>This user has not published any posts yet.</p>
-                </div>
-            `;
-
-            return;
-        }
-
-        const postsList = document.createElement('div');
-        postsList.className = 'posts-list';
-
-        posts.forEach(function(post) {
-            postsList.appendChild(createPostElement(post));
+        // Split videos from images and text-only posts.
+        const reels = postsData.filter(function(post) {
+            return post.media_type === 'video';
         });
 
-        userPostsContainer.appendChild(postsList);
+        const regularPosts = postsData.filter(function(post) {
+            return post.media_type !== 'video';
+        });
+
+        const regularCount = Number(
+            result.regular_posts_count ?? regularPosts.length
+        );
+
+        const reelsCount = Number(
+            result.reels_count ?? reels.length
+        );
+
+        // Profile statistic represents regular posts.
+        setText('postsCount', regularCount);
+
+        // Tab counts.
+        setText('postsTabCount', '(' + regularCount + ')');
+        setText('reelsTabCount', '(' + reelsCount + ')');
+
+        renderPostList(
+            userPostsContainer,
+            regularPosts,
+            'posts'
+        );
+
+        renderPostList(
+            userReelsContainer,
+            reels,
+            'reels'
+        );
 
     } catch (error) {
         console.error('Gramite posts error:', error);
@@ -1205,6 +1488,12 @@ async function loadUserPosts() {
                 <button id="retryPostsBtn" class="btn btn-primary">
                     Try again
                 </button>
+            </div>
+        `;
+
+        userReelsContainer.innerHTML = `
+            <div class="post-load-error">
+                Unable to load reels.
             </div>
         `;
 
@@ -1220,9 +1509,15 @@ function showProfile(profile) {
     currentProfileId = Number(profile.id);
     isOwnProfile = profile.is_own_profile === true;
 
-    setText(
-        'profileName',
-        profile.full_name || profile.username || 'Gramite User'
+    const profileName = document.getElementById('profileName');
+
+    profileName.textContent =
+        profile.full_name || profile.username || 'Gramite User';
+
+    // Show the blue badge only when Gramite marks the account verified.
+    renderVerifiedBadge(
+        profileName,
+        profile.is_verified === true
     );
 
     setText(
@@ -1239,6 +1534,9 @@ function showProfile(profile) {
         'profileLocation',
         profile.location ? '📍 ' + profile.location : ''
     );
+
+    // Online indicator.
+    updateOnlineStatus(profile.is_online === true);
 
     const picture = document.getElementById('profilePicture');
 
@@ -1357,6 +1655,9 @@ window.loadUserProfile = async function() {
             throw new Error('Invalid profile user ID in the URL.');
         }
 
+        // Update the logged-in viewer's activity first.
+        await sendHeartbeat();
+
         const response = await fetch(profileRequestURL, {
             method: 'GET',
             credentials: 'include',
@@ -1384,7 +1685,6 @@ window.loadUserProfile = async function() {
 
         showProfile(result.profile);
 
-        // Load these independently so one failure does not hide the profile.
         const results = await Promise.allSettled([
             loadRelationship(),
             loadUserPosts()
@@ -1452,6 +1752,28 @@ document.getElementById('fabBtn')
 
         showToast('Post and reel creation is coming soon!');
     });
+
+// HEARTBEAT AND PRESENCE REFRESH
+
+sendHeartbeat();
+
+const heartbeatTimer = setInterval(function() {
+    if (document.visibilityState === 'visible') {
+        sendHeartbeat();
+        refreshViewedProfileStatus();
+    }
+}, 60000);
+
+document.addEventListener('visibilitychange', function() {
+    if (document.visibilityState === 'visible') {
+        sendHeartbeat();
+        refreshViewedProfileStatus();
+    }
+});
+
+window.addEventListener('beforeunload', function() {
+    clearInterval(heartbeatTimer);
+});
 
 loadUserProfile();
 
