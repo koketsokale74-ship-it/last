@@ -11,623 +11,606 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-:root {
-    --primary:#ff0000;
-    --primary-dark:#cc0000;
-    --dark:#121212;
-    --darker:#0a0a0a;
-    --light:#f8f8f8;
-    --gray:#808080;
-    --dark-gray:#2e2e2e;
-    --card-bg:#1a1a1a;
-    --card-border:#333;
-    --success:#00ff88;
-    --danger:#ff0044;
-    --font-family:'Poppins',sans-serif;
+:root{
+--primary:#ff0000;--primary-dark:#cc0000;--dark:#121212;
+--darker:#0a0a0a;--light:#f8f8f8;--gray:#808080;
+--dark-gray:#2e2e2e;--card-bg:#1a1a1a;
+--card-border:#333;--success:#00ff88;--danger:#ff0044;
+--font-family:'Poppins',sans-serif
 }
 *{margin:0;padding:0;box-sizing:border-box}
-body{
-    font-family:var(--font-family);
-    background:var(--dark);
-    color:var(--light);
-    min-height:100vh;
-    display:flex;
-}
-::-webkit-scrollbar{width:6px}
-::-webkit-scrollbar-track{background:var(--darker)}
-::-webkit-scrollbar-thumb{background:var(--primary);border-radius:3px}
-
-.sidebar{
-    width:72px;background:var(--darker);height:100vh;
-    position:fixed;left:0;top:0;display:flex;
-    flex-direction:column;align-items:center;padding:20px 0;
-    border-right:1px solid var(--dark-gray);z-index:100;
-}
-.sidebar .logo{
-    font-size:22px;font-weight:700;color:var(--primary);
-    margin-bottom:30px;
-}
+body{font-family:var(--font-family);background:var(--dark);color:var(--light);min-height:100vh;display:flex}
+button,input,select,textarea{font-family:inherit}
+.sidebar{width:72px;background:var(--darker);height:100vh;position:fixed;left:0;top:0;display:flex;flex-direction:column;align-items:center;padding:20px 0;border-right:1px solid var(--dark-gray);z-index:100}
+.sidebar .logo{font-size:22px;font-weight:700;color:var(--primary);margin-bottom:30px}
 .nav-items,.bottom-nav{display:flex;flex-direction:column;gap:8px}
 .nav-items{flex:1}
-.nav-item{
-    width:44px;height:44px;border-radius:12px;
-    display:flex;align-items:center;justify-content:center;
-    color:var(--gray);cursor:pointer;position:relative;
-    transition:.3s;
-}
+.nav-item{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--gray);cursor:pointer;transition:.3s}
 .nav-item:hover{background:#ffffff0d;color:white}
 .nav-item.active{background:var(--primary);color:white}
 .nav-item i{font-size:20px}
-.nav-item .badge{
-    position:absolute;top:-4px;right:-4px;
-    background:var(--primary);color:white;font-size:9px;
-    padding:2px 6px;border-radius:10px;
-}
-
-.main-container{
-    margin-left:72px;flex:1;padding:30px 40px;
-    max-width:calc(100% - 72px);overflow-y:auto;height:100vh;
-}
+.main-container{margin-left:72px;flex:1;padding:30px 40px;max-width:calc(100% - 72px);overflow-y:auto;height:100vh}
 .page-header{margin-bottom:30px}
-.page-header h1{font-size:28px;font-weight:700}
+.page-header h1{font-size:28px}
 .subtitle{color:var(--gray);font-size:14px}
 .post-form-container{max-width:700px;margin:0 auto}
-.post-form{
-    background:var(--card-bg);border-radius:20px;
-    border:1px solid var(--card-border);padding:30px;
-}
+.post-form{background:var(--card-bg);border-radius:20px;border:1px solid var(--card-border);padding:30px}
 .user-info{display:flex;align-items:center;gap:14px;margin-bottom:20px}
-.avatar{
-    width:48px;height:48px;border-radius:50%;
-    background:var(--primary);display:flex;
-    align-items:center;justify-content:center;
-    font-weight:700;font-size:18px;flex-shrink:0;
-    object-fit:cover;
-}
+.avatar{width:48px;height:48px;border-radius:50%;background:var(--primary);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;flex-shrink:0;object-fit:cover}
 .details .name{font-weight:600;font-size:15px}
 .details .username{color:var(--gray);font-size:13px}
-
-.post-textarea{
-    width:100%;min-height:120px;background:var(--darker);
-    border:1px solid var(--card-border);border-radius:12px;
-    padding:16px;color:var(--light);
-    font-family:var(--font-family);font-size:15px;
-    resize:vertical;outline:none;margin-bottom:16px;
-}
+.post-textarea{width:100%;min-height:120px;background:var(--darker);border:1px solid var(--card-border);border-radius:12px;padding:16px;color:var(--light);font-size:15px;resize:vertical;outline:none;margin-bottom:16px}
 .post-textarea:focus{border-color:var(--primary)}
 .post-textarea::placeholder{color:var(--gray)}
-
-.media-upload{
-    border:2px dashed var(--card-border);border-radius:12px;
-    padding:30px;text-align:center;margin-bottom:16px;
-    cursor:pointer;transition:.3s;
-}
+.media-upload{border:2px dashed var(--card-border);border-radius:12px;padding:30px;text-align:center;margin-bottom:16px;cursor:pointer;transition:.3s}
 .media-upload:hover{border-color:var(--primary);background:#ff000008}
 .media-upload i{font-size:32px;color:var(--gray);margin-bottom:8px}
 .media-upload p{color:var(--gray);font-size:14px}
 .upload-hint{font-size:12px;color:var(--gray);margin-top:4px}
-
 .media-preview{display:none;margin-bottom:16px}
 .media-preview.active{display:block}
-.preview-item{
-    position:relative;border-radius:10px;overflow:hidden;
-    max-width:100%;max-height:350px;background:var(--darker);
-    border:1px solid var(--card-border);
-}
-.preview-item img,.preview-item video{
-    display:block;width:100%;max-height:350px;object-fit:contain;
-}
-.remove-btn{
-    position:absolute;top:8px;right:8px;width:32px;height:32px;
-    border-radius:50%;border:none;background:#000b;color:white;
-    cursor:pointer;
-}
-.remove-btn:hover{background:var(--danger)}
-
-.post-options{
-    display:grid;grid-template-columns:1fr 1fr;
-    gap:12px;margin-bottom:16px;
-}
-.option-group{
-    background:var(--darker);border-radius:10px;
-    padding:12px 16px;border:1px solid var(--card-border);
-}
-.option-group label{
-    display:block;font-size:12px;color:var(--gray);
-    margin-bottom:4px;text-transform:uppercase;
-}
-.option-group select{
-    width:100%;background:transparent;border:none;
-    color:var(--light);font-family:var(--font-family);
-    font-size:14px;outline:none;
-}
+.preview-item{position:relative;border-radius:10px;overflow:hidden;max-width:100%;max-height:350px;background:var(--darker);border:1px solid var(--card-border)}
+.preview-item img,.preview-item video{display:block;width:100%;max-height:350px;object-fit:contain}
+.remove-btn{position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:50%;border:none;background:#000b;color:white;cursor:pointer}
+.preview-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.action-btn,.editor-btn{padding:9px 14px;border:1px solid var(--card-border);border-radius:8px;background:transparent;color:var(--gray);font-size:13px;cursor:pointer}
+.action-btn:hover,.editor-btn:hover{border-color:var(--primary);color:white}
+.editor-btn.primary{background:var(--primary);border-color:var(--primary);color:white}
+.editor-btn:disabled{opacity:.4;cursor:not-allowed}
+.editor-panel{display:none;background:var(--darker);border:1px solid var(--card-border);border-radius:12px;padding:18px;margin:14px 0}
+.editor-panel.open{display:block}
+.editor-panel h3{font-size:16px;margin-bottom:14px}
+.editor-preview{background:#050505;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center;min-height:160px;margin-bottom:15px}
+.editor-preview img{display:block;max-width:100%;max-height:320px;object-fit:contain}
+.editor-section{margin:14px 0}
+.editor-section label{display:block;color:var(--gray);font-size:12px;margin-bottom:8px}
+.editor-controls{display:flex;gap:8px;flex-wrap:wrap}
+.editor-controls button{flex:1;min-width:75px}
+.crop-choice{padding:8px 10px;background:#202020;border:1px solid #444;color:white;border-radius:8px;cursor:pointer}
+.crop-choice.active{border-color:var(--primary);background:#ff000022}
+.range-row{display:grid;grid-template-columns:1fr 42px;gap:10px;align-items:center;margin:10px 0}
+.range-row input{width:100%;accent-color:var(--primary)}
+.range-value{text-align:right;font-size:12px;color:var(--gray)}
+.post-options{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.option-group{background:var(--darker);border-radius:10px;padding:12px 16px;border:1px solid var(--card-border)}
+.option-group label{display:block;font-size:12px;color:var(--gray);margin-bottom:4px;text-transform:uppercase}
+.option-group select{width:100%;background:transparent;border:none;color:var(--light);font-size:14px;outline:none}
 .option-group select option{background:var(--darker);color:white}
 .option-note{font-size:10px;color:var(--gray);margin-top:5px}
-
-.post-actions{
-    display:flex;gap:12px;flex-wrap:wrap;padding-top:16px;
-    border-top:1px solid var(--card-border);
-}
-.action-btn{
-    padding:8px 16px;border:1px solid var(--card-border);
-    border-radius:8px;background:transparent;color:var(--gray);
-    font-family:var(--font-family);font-size:13px;
-    cursor:pointer;display:flex;align-items:center;gap:6px;
-}
-.action-btn:hover{border-color:var(--primary);color:white}
+.post-actions{display:flex;gap:12px;flex-wrap:wrap;padding-top:16px;border-top:1px solid var(--card-border)}
 .spacer{flex:1}
-.submit-btn{
-    padding:10px 28px;background:var(--primary);color:white;
-    border:none;border-radius:10px;font-family:var(--font-family);
-    font-weight:600;font-size:14px;cursor:pointer;
-    display:flex;align-items:center;gap:8px;
-}
+.submit-btn{padding:10px 28px;background:var(--primary);color:white;border:none;border-radius:10px;font-weight:600;font-size:14px;cursor:pointer;display:flex;align-items:center;gap:8px}
 .submit-btn:hover{background:var(--primary-dark)}
 .submit-btn:disabled{opacity:.5;cursor:not-allowed}
-
-.draft-indicator{
-    display:none;align-items:center;gap:8px;padding:8px 12px;
-    background:#00ff881a;border-radius:8px;color:var(--success);
-    font-size:13px;margin-top:12px;
-}
+.draft-indicator{display:none;align-items:center;gap:8px;padding:8px 12px;background:#00ff881a;border-radius:8px;color:var(--success);font-size:13px;margin-top:12px}
 .draft-indicator.show{display:flex}
-
-.toast{
-    position:fixed;bottom:30px;right:30px;
-    background:var(--card-bg);border:1px solid var(--primary);
-    padding:16px 24px;border-radius:12px;
-    display:flex;align-items:center;gap:12px;
-    transform:translateY(100px);opacity:0;
-    transition:.4s;z-index:1001;max-width:400px;
-}
+.toast{position:fixed;bottom:30px;right:30px;background:var(--card-bg);border:1px solid var(--primary);padding:16px 24px;border-radius:12px;display:flex;align-items:center;gap:12px;transform:translateY(100px);opacity:0;transition:.4s;z-index:1001;max-width:400px}
 .toast.show{transform:translateY(0);opacity:1}
 .toast i{color:var(--success);font-size:20px}
 .toast.error i{color:var(--danger)}
-
 @media(max-width:768px){
-    .sidebar{width:60px}
-    .sidebar .logo{font-size:18px}
-    .nav-item{width:40px;height:40px}
-    .nav-item i{font-size:17px}
-    .main-container{margin-left:60px;max-width:calc(100% - 60px);padding:16px}
-    .page-header h1{font-size:22px}
-    .post-form{padding:20px}
-    .post-options{grid-template-columns:1fr}
-    .post-actions{flex-direction:column}
-    .spacer{display:none}
-    .submit-btn{width:100%;justify-content:center}
+.sidebar{width:60px}.sidebar .logo{font-size:18px}
+.nav-item{width:40px;height:40px}.nav-item i{font-size:17px}
+.main-container{margin-left:60px;max-width:calc(100% - 60px);padding:16px}
+.page-header h1{font-size:22px}.post-form{padding:20px}
+.post-options{grid-template-columns:1fr}
+.post-actions{flex-direction:column}.spacer{display:none}
+.submit-btn{width:100%;justify-content:center}
 }
-@media(max-width:480px){
-    .post-form{padding:16px}
-    .media-upload{padding:20px}
-}
+@media(max-width:480px){.post-form{padding:16px}.media-upload{padding:20px}}
 </style>
 </head>
 
 <body>
 
 <div class="sidebar">
-    <div class="logo">G</div>
-    <div class="nav-items">
-        <div class="nav-item" onclick="location.href='Home.html'"><i class="fas fa-home"></i></div>
-        <div class="nav-item" onclick="location.href='chating.html'"><i class="fas fa-comment-dots"></i></div>
-        <div class="nav-item active" onclick="location.href='posting.html'"><i class="fas fa-plus-square"></i></div>
-        <div class="nav-item" onclick="location.href='notification.html'"><i class="fas fa-bell"></i></div>
-        <div class="nav-item" onclick="location.href='profile.html'"><i class="fas fa-user"></i></div>
-    </div>
-    <div class="bottom-nav">
-        <div class="nav-item" onclick="location.href='settings.html'"><i class="fas fa-cog"></i></div>
-        <div class="nav-item" onclick="location.href='menu.html'"><i class="fas fa-bars"></i></div>
-    </div>
+<div class="logo">G</div>
+<div class="nav-items">
+<div class="nav-item" onclick="location.href='Home.html'"><i class="fas fa-home"></i></div>
+<div class="nav-item" onclick="location.href='chating.html'"><i class="fas fa-comment-dots"></i></div>
+<div class="nav-item active"><i class="fas fa-plus-square"></i></div>
+<div class="nav-item" onclick="location.href='notification.html'"><i class="fas fa-bell"></i></div>
+<div class="nav-item" onclick="location.href='profile.html'"><i class="fas fa-user"></i></div>
+</div>
+<div class="bottom-nav">
+<div class="nav-item" onclick="location.href='settings.html'"><i class="fas fa-cog"></i></div>
+<div class="nav-item" onclick="location.href='menu.html'"><i class="fas fa-bars"></i></div>
+</div>
 </div>
 
 <div class="main-container">
-    <div class="page-header">
-        <h1>Create Post</h1>
-        <div class="subtitle">Share your thoughts with the world</div>
-    </div>
+<div class="page-header">
+<h1>Create Post</h1>
+<div class="subtitle">Share your thoughts with the world</div>
+</div>
 
-    <div class="post-form-container">
-        <div class="post-form">
+<div class="post-form-container">
+<div class="post-form">
 
-            <div class="user-info">
-                <div id="userAvatar" class="avatar">G</div>
-                <div class="details">
-                    <div class="name" id="userName">Loading profile...</div>
-                    <div class="username" id="userUsername">@loading</div>
-                </div>
-            </div>
+<div class="user-info">
+<div id="userAvatar" class="avatar">G</div>
+<div class="details">
+<div class="name" id="userName">Loading profile...</div>
+<div class="username" id="userUsername">@loading</div>
+</div>
+</div>
 
-            <textarea class="post-textarea" id="postContent"
-                placeholder="What's on your mind?"
-                maxlength="5000"></textarea>
+<textarea class="post-textarea" id="postContent" placeholder="What's on your mind?" maxlength="5000"></textarea>
 
-            <div class="media-upload" id="mediaUpload"
-                 onclick="document.getElementById('fileInput').click()">
-                <i class="fas fa-cloud-upload-alt"></i>
-                <p>Click to upload a photo or video</p>
-                <div class="upload-hint">PNG, JPG, WEBP, GIF, MP4, WEBM or MOV · Up to 50MB</div>
-                <input type="file" id="fileInput"
-                    accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime"
-                    hidden>
-            </div>
+<div class="media-upload" id="mediaUpload" onclick="document.getElementById('fileInput').click()">
+<i class="fas fa-cloud-upload-alt"></i>
+<p>Click to upload a photo or video</p>
+<div class="upload-hint">PNG, JPG, WEBP, GIF, MP4, WEBM or MOV · Up to 50MB</div>
+<input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime" hidden>
+</div>
 
-            <div class="media-preview" id="mediaPreview"></div>
+<div class="media-preview" id="mediaPreview"></div>
 
-            <div class="post-options">
-                <div class="option-group">
-                    <label><i class="fas fa-globe"></i> Privacy</label>
-                    <select id="postPrivacy">
-                        <option value="public">🌍 Public</option>
-                        <option value="friends">👥 Friends</option>
-                        <option value="private">🔒 Private (Only Me)</option>
-                    </select>
-                    <div class="option-note">Privacy settings are not active yet.</div>
-                </div>
+<div class="editor-panel" id="editorPanel">
+<h3><i class="fas fa-sliders-h"></i> Gramite Photo Editor</h3>
+<div class="editor-preview">
+<img id="editorImage" alt="Photo editing preview">
+</div>
 
-                <div class="option-group">
-                    <label><i class="fas fa-clock"></i> Schedule</label>
-                    <select id="postSchedule">
-                        <option value="now">Post Now</option>
-                    </select>
-                    <div class="option-note">Scheduled publishing is coming later.</div>
-                </div>
-            </div>
+<div class="editor-section">
+<label>Crop format</label>
+<div class="editor-controls">
+<button class="crop-choice active" data-crop="original" type="button">Original</button>
+<button class="crop-choice" data-crop="square" type="button">Square</button>
+<button class="crop-choice" data-crop="portrait" type="button">Portrait</button>
+<button class="crop-choice" data-crop="landscape" type="button">Landscape</button>
+</div>
+</div>
 
-            <div class="post-actions">
-                <button class="action-btn" onclick="toggleEmoji()">
-                    <i class="fas fa-smile"></i> Emoji
-                </button>
-                <button class="action-btn" onclick="document.getElementById('fileInput').click()">
-                    <i class="fas fa-image"></i> Media
-                </button>
-                <button class="action-btn" onclick="addLocation()">
-                    <i class="fas fa-map-pin"></i> Location
-                </button>
-                <button class="action-btn" onclick="addHashtag()">
-                    <i class="fas fa-hashtag"></i> Hashtag
-                </button>
-                <button class="action-btn" onclick="toggleDraft()" id="draftBtn">
-                    <i class="fas fa-save"></i> Draft
-                </button>
-                <div class="spacer"></div>
-                <button class="submit-btn" id="submitBtn" onclick="submitPost()">
-                    <i class="fas fa-paper-plane"></i> Post
-                </button>
-            </div>
+<div class="editor-section">
+<label>Rotate</label>
+<div class="editor-controls">
+<button class="editor-btn" id="rotateLeft" type="button"><i class="fas fa-undo"></i> Left</button>
+<button class="editor-btn" id="rotateRight" type="button"><i class="fas fa-redo"></i> Right</button>
+</div>
+</div>
 
-            <div class="draft-indicator" id="draftIndicator">
-                <i class="fas fa-check-circle"></i>
-                <span>Draft saved successfully</span>
-            </div>
-        </div>
-    </div>
+<div class="editor-section">
+<label>Brightness</label>
+<div class="range-row">
+<input type="range" id="brightness" min="0" max="200" value="100">
+<span class="range-value" id="brightnessValue">100%</span>
+</div>
+<label>Contrast</label>
+<div class="range-row">
+<input type="range" id="contrast" min="0" max="200" value="100">
+<span class="range-value" id="contrastValue">100%</span>
+</div>
+<label>Saturation</label>
+<div class="range-row">
+<input type="range" id="saturation" min="0" max="200" value="100">
+<span class="range-value" id="saturationValue">100%</span>
+</div>
+</div>
+
+<div class="editor-controls">
+<button class="editor-btn" id="resetEditor" type="button">Reset</button>
+<button class="editor-btn primary" id="applyEditor" type="button"><i class="fas fa-check"></i> Apply edits</button>
+</div>
+</div>
+
+<div class="post-options">
+<div class="option-group">
+<label><i class="fas fa-globe"></i> Privacy</label>
+<select id="postPrivacy">
+<option value="public">🌍 Public</option>
+<option value="friends">👥 Friends</option>
+<option value="private">🔒 Private (Only Me)</option>
+</select>
+<div class="option-note">Privacy settings are not active yet.</div>
+</div>
+<div class="option-group">
+<label><i class="fas fa-clock"></i> Schedule</label>
+<select id="postSchedule"><option value="now">Post Now</option></select>
+<div class="option-note">Scheduled publishing is coming later.</div>
+</div>
+</div>
+
+<div class="post-actions">
+<button class="action-btn" onclick="toggleEmoji()"><i class="fas fa-smile"></i> Emoji</button>
+<button class="action-btn" onclick="document.getElementById('fileInput').click()"><i class="fas fa-image"></i> Media</button>
+<button class="action-btn" onclick="addLocation()"><i class="fas fa-map-pin"></i> Location</button>
+<button class="action-btn" onclick="addHashtag()"><i class="fas fa-hashtag"></i> Hashtag</button>
+<button class="action-btn" onclick="toggleDraft()" id="draftBtn"><i class="fas fa-save"></i> Draft</button>
+<div class="spacer"></div>
+<button class="submit-btn" id="submitBtn" onclick="submitPost()"><i class="fas fa-paper-plane"></i> Post</button>
+</div>
+
+<div class="draft-indicator" id="draftIndicator">
+<i class="fas fa-check-circle"></i><span>Draft saved successfully</span>
+</div>
+</div>
+</div>
 </div>
 
 <div class="toast" id="toast">
-    <i class="fas fa-check-circle" id="toastIcon"></i>
-    <span id="toastMessage">Action completed successfully!</span>
+<i class="fas fa-check-circle" id="toastIcon"></i>
+<span id="toastMessage">Action completed successfully!</span>
 </div>
 
 <script>
-const API_BASE = 'https://api.gramite.online';
-const PROFILE_URL = API_BASE + '/auth/get-profile.php';
-const CREATE_POST_URL = API_BASE + '/auth/create-post.php';
+const API_BASE='https://api.gramite.online';
+const PROFILE_URL=API_BASE+'/auth/get-profile.php';
+const CREATE_POST_URL=API_BASE+'/auth/create-post.php';
 
-let selectedFile = null;
-let draftSaved = false;
+let selectedFile=null;
+let originalImageFile=null;
+let originalImage=null;
+let previewURL=null;
+let rotation=0;
+let cropMode='original';
+let editedFile=null;
 
-function escapeHTML(value) {
-    return String(value ?? '').replace(/[&<>"']/g, char => ({
-        '&':'&amp;', '<':'&lt;', '>':'&gt;',
-        '"':'&quot;', "'":'&#039;'
-    })[char]);
+function showToast(message,isError=false){
+const toast=document.getElementById('toast');
+document.getElementById('toastMessage').textContent=message;
+document.getElementById('toastIcon').className=isError?'fas fa-exclamation-circle':'fas fa-check-circle';
+toast.className='toast'+(isError?' error':'')+' show';
+clearTimeout(window.toastTimer);
+window.toastTimer=setTimeout(()=>toast.classList.remove('show'),3500);
 }
 
-function showToast(message, isError = false) {
-    const toast = document.getElementById('toast');
-    document.getElementById('toastMessage').textContent = message;
-    document.getElementById('toastIcon').className =
-        isError ? 'fas fa-exclamation-circle' : 'fas fa-check-circle';
-
-    toast.className = 'toast' + (isError ? ' error' : '') + ' show';
-
-    clearTimeout(window.toastTimer);
-    window.toastTimer = setTimeout(() => {
-        toast.classList.remove('show');
-    }, 3500);
+async function loadUserProfile(){
+try{
+const response=await fetch(PROFILE_URL,{method:'GET',credentials:'include',cache:'no-store'});
+if(response.status===401){location.href='login.html';return;}
+const data=await response.json();
+if(data.status!=='success'||!data.profile)throw new Error(data.message||'Could not load your profile.');
+const profile=data.profile;
+const name=profile.full_name||profile.username||'Gramite User';
+document.getElementById('userName').textContent=name;
+document.getElementById('userUsername').textContent='@'+(profile.username||'');
+const avatar=document.getElementById('userAvatar');
+if(profile.profile_picture){
+const image=document.createElement('img');
+image.className='avatar';
+image.alt='Profile picture';
+image.src=new URL(profile.profile_picture,API_BASE).href;
+image.onerror=()=>{image.replaceWith(document.createTextNode(name.charAt(0).toUpperCase()));};
+avatar.replaceWith(image);
+image.id='userAvatar';
+}else{avatar.textContent=name.charAt(0).toUpperCase();}
+}catch(error){
+console.error('Profile error:',error);
+document.getElementById('userName').textContent='Gramite User';
+document.getElementById('userUsername').textContent='';
+showToast('Could not load profile information.',true);
+}
 }
 
-async function loadUserProfile() {
-    try {
-        const response = await fetch(PROFILE_URL, {
-            method:'GET',
-            credentials:'include',
-            cache:'no-store'
-        });
-
-        if (response.status === 401) {
-            location.href = 'login.html';
-            return;
-        }
-
-        const data = await response.json();
-
-        if (data.status !== 'success' || !data.profile) {
-            throw new Error(data.message || 'Could not load your profile.');
-        }
-
-        const profile = data.profile;
-        const name = profile.full_name || profile.username || 'Gramite User';
-
-        document.getElementById('userName').textContent = name;
-        document.getElementById('userUsername').textContent = '@' + profile.username;
-
-        const avatar = document.getElementById('userAvatar');
-
-        if (profile.profile_picture) {
-            const image = document.createElement('img');
-            image.className = 'avatar';
-            image.alt = 'Profile picture';
-            image.src = new URL(profile.profile_picture, API_BASE).href;
-            image.onerror = () => {
-                avatar.textContent = name.charAt(0).toUpperCase();
-            };
-            avatar.replaceWith(image);
-            image.id = 'userAvatar';
-        } else {
-            avatar.textContent = name.charAt(0).toUpperCase();
-        }
-
-    } catch (error) {
-        console.error('Profile error:', error);
-        document.getElementById('userName').textContent = 'Gramite User';
-        document.getElementById('userUsername').textContent = '';
-        showToast('Could not load profile information.', true);
-    }
+function releasePreviewURL(){
+if(previewURL){URL.revokeObjectURL(previewURL);previewURL=null;}
 }
 
-// MEDIA UPLOAD
+function renderPreview(file){
+const preview=document.getElementById('mediaPreview');
+preview.innerHTML='';
+releasePreviewURL();
+previewURL=URL.createObjectURL(file);
 
-document.getElementById('fileInput').addEventListener('change', function(event) {
-    const file = event.target.files[0];
-    if (!file) return;
+const item=document.createElement('div');
+item.className='preview-item';
+let media;
 
-    const allowedTypes = [
-        'image/jpeg','image/png','image/webp','image/gif',
-        'video/mp4','video/webm','video/quicktime'
-    ];
+if(file.type.startsWith('video/')){
+media=document.createElement('video');
+media.src=previewURL;
+media.controls=true;
+}else{
+media=document.createElement('img');
+media.src=previewURL;
+media.alt='Post preview';
+}
 
-    if (!allowedTypes.includes(file.type)) {
-        showToast('This file type is not supported.', true);
-        this.value = '';
-        return;
-    }
+const remove=document.createElement('button');
+remove.className='remove-btn';
+remove.innerHTML='<i class="fas fa-times"></i>';
+remove.type='button';
+remove.onclick=removeFile;
 
-    if (file.size > 50 * 1024 * 1024) {
-        showToast('The maximum file size is 50MB.', true);
-        this.value = '';
-        return;
-    }
+item.appendChild(media);
+item.appendChild(remove);
+preview.appendChild(item);
+preview.classList.add('active');
+document.getElementById('mediaUpload').style.display='none';
 
-    selectedFile = file;
-    renderPreview(file);
-    this.value = '';
+if(file.type.startsWith('image/')&&file.type!=='image/gif'){
+const tools=document.createElement('div');
+tools.className='preview-tools';
+const edit=document.createElement('button');
+edit.type='button';
+edit.className='editor-btn primary';
+edit.innerHTML='<i class="fas fa-edit"></i> Edit photo';
+edit.onclick=openEditor;
+tools.appendChild(edit);
+preview.appendChild(tools);
+}
+}
+
+document.getElementById('fileInput').addEventListener('change',function(event){
+const file=event.target.files[0];
+if(!file)return;
+const allowed=['image/jpeg','image/png','image/webp','image/gif','video/mp4','video/webm','video/quicktime'];
+if(!allowed.includes(file.type)){showToast('This file type is not supported.',true);this.value='';return;}
+if(file.size>50*1024*1024){showToast('The maximum file size is 50MB.',true);this.value='';return;}
+
+selectedFile=file;
+originalImageFile=file;
+editedFile=null;
+document.getElementById('editorPanel').classList.remove('open');
+renderPreview(file);
+this.value='';
 });
 
-function renderPreview(file) {
-    const preview = document.getElementById('mediaPreview');
-    preview.innerHTML = '';
-
-    const item = document.createElement('div');
-    item.className = 'preview-item';
-
-    const url = URL.createObjectURL(file);
-    let media;
-
-    if (file.type.startsWith('video/')) {
-        media = document.createElement('video');
-        media.src = url;
-        media.controls = true;
-    } else {
-        media = document.createElement('img');
-        media.src = url;
-        media.alt = 'Post preview';
-    }
-
-    const remove = document.createElement('button');
-    remove.className = 'remove-btn';
-    remove.innerHTML = '<i class="fas fa-times"></i>';
-    remove.type = 'button';
-    remove.onclick = removeFile;
-
-    item.appendChild(media);
-    item.appendChild(remove);
-    preview.appendChild(item);
-
-    preview.classList.add('active');
-    document.getElementById('mediaUpload').style.display = 'none';
+function removeFile(){
+selectedFile=null;
+originalImageFile=null;
+editedFile=null;
+originalImage=null;
+releasePreviewURL();
+document.getElementById('mediaPreview').innerHTML='';
+document.getElementById('mediaPreview').classList.remove('active');
+document.getElementById('mediaUpload').style.display='block';
+document.getElementById('editorPanel').classList.remove('open');
+showToast('Media removed.');
 }
 
-function removeFile() {
-    selectedFile = null;
-    document.getElementById('mediaPreview').innerHTML = '';
-    document.getElementById('mediaPreview').classList.remove('active');
-    document.getElementById('mediaUpload').style.display = 'block';
-    showToast('Media removed.');
+function openEditor(){
+if(!originalImageFile)return;
+if(originalImageFile.type==='image/gif'){showToast('GIF editing is disabled to preserve animation.',true);return;}
+
+const image=new Image();
+const url=URL.createObjectURL(originalImageFile);
+image.onload=()=>{
+originalImage=image;
+URL.revokeObjectURL(url);
+resetEditor(false);
+document.getElementById('editorImage').src=image.src;
+document.getElementById('editorPanel').classList.add('open');
+updateEditorPreview();
+};
+image.onerror=()=>{
+URL.revokeObjectURL(url);
+showToast('Could not open this image.',true);
+};
+image.src=url;
 }
+
+function getEditorSettings(){
+return{
+brightness:Number(document.getElementById('brightness').value),
+contrast:Number(document.getElementById('contrast').value),
+saturation:Number(document.getElementById('saturation').value)
+};
+}
+
+function updateEditorPreview(){
+if(!originalImage)return;
+const settings=getEditorSettings();
+const image=document.getElementById('editorImage');
+image.style.filter=`brightness(${settings.brightness}%) contrast(${settings.contrast}%) saturate(${settings.saturation}%)`;
+image.style.transform=`rotate(${rotation}deg)`;
+document.getElementById('brightnessValue').textContent=settings.brightness+'%';
+document.getElementById('contrastValue').textContent=settings.contrast+'%';
+document.getElementById('saturationValue').textContent=settings.saturation+'%';
+}
+
+['brightness','contrast','saturation'].forEach(id=>{
+document.getElementById(id).addEventListener('input',updateEditorPreview);
+});
+
+document.getElementById('rotateLeft').onclick=()=>{rotation=(rotation-90+360)%360;updateEditorPreview();};
+document.getElementById('rotateRight').onclick=()=>{rotation=(rotation+90)%360;updateEditorPreview();};
+
+document.querySelectorAll('.crop-choice').forEach(button=>{
+button.addEventListener('click',()=>{
+document.querySelectorAll('.crop-choice').forEach(item=>item.classList.remove('active'));
+button.classList.add('active');
+cropMode=button.dataset.crop;
+});
+});
+
+function resetEditor(showMessage=true){
+rotation=0;
+cropMode='original';
+['brightness','contrast','saturation'].forEach(id=>document.getElementById(id).value=100);
+document.querySelectorAll('.crop-choice').forEach(button=>{
+button.classList.toggle('active',button.dataset.crop==='original');
+});
+updateEditorPreview();
+if(showMessage)showToast('Photo edits reset.');
+}
+document.getElementById('resetEditor').onclick=()=>resetEditor();
+
+function getCropRect(width,height,mode){
+if(mode==='original')return{x:0,y:0,w:width,h:height};
+let ratio=1;
+if(mode==='portrait')ratio=4/5;
+if(mode==='landscape')ratio=16/9;
+const current=width/height;
+let w=width,h=height;
+if(current>ratio)w=height*ratio;
+else h=width/ratio;
+return{x:(width-w)/2,y:(height-h)/2,w,h};
+}
+
+document.getElementById('applyEditor').onclick=()=>{
+if(!originalImage||!originalImageFile)return;
+
+const button=document.getElementById('applyEditor');
+button.disabled=true;
+button.textContent='Processing...';
+
+try{
+const sourceWidth=originalImage.naturalWidth;
+const sourceHeight=originalImage.naturalHeight;
+const crop=getCropRect(sourceWidth,sourceHeight,cropMode);
+const sideways=rotation%180!==0;
+
+const canvas=document.createElement('canvas');
+canvas.width=Math.round(sideways?crop.h:crop.w);
+canvas.height=Math.round(sideways?crop.w:crop.h);
+
+const ctx=canvas.getContext('2d');
+const settings=getEditorSettings();
+ctx.filter=`brightness(${settings.brightness}%) contrast(${settings.contrast}%) saturate(${settings.saturation}%)`;
+
+ctx.translate(canvas.width/2,canvas.height/2);
+ctx.rotate(rotation*Math.PI/180);
+ctx.drawImage(
+originalImage,
+crop.x,crop.y,crop.w,crop.h,
+-crop.w/2,-crop.h/2,crop.w,crop.h
+);
+ctx.filter='none';
+
+const mime=originalImageFile.type==='image/png'?'image/png':'image/jpeg';
+const quality=mime==='image/jpeg'?0.92:undefined;
+
+canvas.toBlob(blob=>{
+if(!blob){
+showToast('Could not export edited photo.',true);
+button.disabled=false;
+button.innerHTML='<i class="fas fa-check"></i> Apply edits';
+return;
+}
+
+const extension=mime==='image/png'?'png':'jpg';
+editedFile=new File([blob],'gramite-edited-photo.'+extension,{type:mime});
+selectedFile=editedFile;
+renderPreview(editedFile);
+document.getElementById('editorPanel').classList.remove('open');
+showToast('Photo edits applied successfully!');
+button.disabled=false;
+button.innerHTML='<i class="fas fa-check"></i> Apply edits';
+},mime,quality);
+
+}catch(error){
+console.error('Photo editor error:',error);
+showToast('Photo editing failed.',true);
+button.disabled=false;
+button.innerHTML='<i class="fas fa-check"></i> Apply edits';
+}
+};
 
 // LOCATION
-
-function addLocation() {
-    const content = document.getElementById('postContent');
-    const location = prompt('Enter a location:');
-
-    if (location && location.trim()) {
-        const index = content.selectionStart;
-        content.setRangeText('📍 ' + location.trim(), index, index, 'end');
-        content.focus();
-    }
+function addLocation(){
+const content=document.getElementById('postContent');
+const locationText=prompt('Enter a location:');
+if(locationText&&locationText.trim()){
+const index=content.selectionStart;
+content.setRangeText('📍 '+locationText.trim(),index,index,'end');
+content.focus();
+}
 }
 
 // HASHTAG
-
-function addHashtag() {
-    const content = document.getElementById('postContent');
-    const hashtag = prompt('Enter a hashtag:');
-
-    if (hashtag && hashtag.trim()) {
-        const clean = hashtag.trim().replace(/^#/, '').replace(/\s+/g, '');
-        const index = content.selectionStart;
-        content.setRangeText('#' + clean, index, index, 'end');
-        content.focus();
-    }
+function addHashtag(){
+const content=document.getElementById('postContent');
+const hashtag=prompt('Enter a hashtag:');
+if(hashtag&&hashtag.trim()){
+const clean=hashtag.trim().replace(/^#/,'').replace(/\s+/g,'');
+const index=content.selectionStart;
+content.setRangeText('#'+clean,index,index,'end');
+content.focus();
+}
 }
 
 // EMOJI
-
-function toggleEmoji() {
-    const content = document.getElementById('postContent');
-    const emojis = ['😊','😂','❤️','🔥','✨','👏','💯','🙌','😍','🚀','🎯','💡'];
-    const emoji = emojis[Math.floor(Math.random() * emojis.length)];
-    const index = content.selectionStart;
-    content.setRangeText(emoji, index, index, 'end');
-    content.focus();
+function toggleEmoji(){
+const content=document.getElementById('postContent');
+const emojis=['😊','😂','❤️','🔥','✨','👏','💯','🙌','😍','🚀','🎯','💡'];
+const emoji=emojis[Math.floor(Math.random()*emojis.length)];
+const index=content.selectionStart;
+content.setRangeText(emoji,index,index,'end');
+content.focus();
 }
 
 // DRAFT
-
-function toggleDraft() {
-    const content = document.getElementById('postContent').value.trim();
-
-    if (!content && !selectedFile) {
-        showToast('Write something before saving a draft.', true);
-        return;
-    }
-
-    localStorage.setItem('gramite_draft', JSON.stringify({
-        content:content,
-        timestamp:Date.now()
-    }));
-
-    draftSaved = true;
-
-    document.getElementById('draftBtn').innerHTML =
-        '<i class="fas fa-check"></i> Draft Saved';
-
-    document.getElementById('draftIndicator').classList.add('show');
-
-    showToast('Draft saved. Media files are not saved in drafts.');
+function toggleDraft(){
+const content=document.getElementById('postContent').value.trim();
+if(!content&&!selectedFile){showToast('Write something before saving a draft.',true);return;}
+localStorage.setItem('gramite_draft',JSON.stringify({content,timestamp:Date.now()}));
+document.getElementById('draftBtn').innerHTML='<i class="fas fa-check"></i> Draft Saved';
+document.getElementById('draftIndicator').classList.add('show');
+showToast('Draft saved. Media files are not saved in drafts.');
 }
 
-function loadDraft() {
-    try {
-        const saved = localStorage.getItem('gramite_draft');
-        if (!saved) return;
-
-        const data = JSON.parse(saved);
-
-        if (data.content) {
-            document.getElementById('postContent').value = data.content;
-            draftSaved = true;
-            document.getElementById('draftBtn').innerHTML =
-                '<i class="fas fa-check"></i> Draft Saved';
-            document.getElementById('draftIndicator').classList.add('show');
-        }
-    } catch (error) {
-        localStorage.removeItem('gramite_draft');
-    }
+function loadDraft(){
+try{
+const saved=localStorage.getItem('gramite_draft');
+if(!saved)return;
+const data=JSON.parse(saved);
+if(data.content){
+document.getElementById('postContent').value=data.content;
+document.getElementById('draftBtn').innerHTML='<i class="fas fa-check"></i> Draft Saved';
+document.getElementById('draftIndicator').classList.add('show');
+}
+}catch(error){localStorage.removeItem('gramite_draft');}
 }
 
-// PUBLISH POST
+// PUBLISH
+async function submitPost(){
+const content=document.getElementById('postContent').value.trim();
+if(!content&&!selectedFile){showToast('Please write something or select a photo or video.',true);return;}
 
-async function submitPost() {
-    const content = document.getElementById('postContent').value.trim();
+const button=document.getElementById('submitBtn');
+button.disabled=true;
+button.innerHTML='<i class="fas fa-spinner fa-spin"></i> Publishing...';
 
-    if (!content && !selectedFile) {
-        showToast('Please write something or select a photo or video.', true);
-        return;
-    }
+try{
+const formData=new FormData();
+formData.append('content',content);
+if(selectedFile)formData.append('media',selectedFile);
 
-    const button = document.getElementById('submitBtn');
+const response=await fetch(CREATE_POST_URL,{
+method:'POST',
+credentials:'include',
+body:formData
+});
 
-    button.disabled = true;
-    button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Publishing...';
+const data=await response.json();
+if(response.status===401){location.href='login.html';return;}
+if(!response.ok||data.status!=='success')throw new Error(data.message||'Unable to publish your post.');
 
-    try {
-        const formData = new FormData();
-        formData.append('content', content);
+localStorage.removeItem('gramite_draft');
+showToast('Your post has been published successfully!');
+button.innerHTML='<i class="fas fa-check"></i> Published!';
+setTimeout(()=>location.href='Home.html',1200);
 
-        if (selectedFile) {
-            formData.append('media', selectedFile);
-        }
-
-        const response = await fetch(CREATE_POST_URL, {
-            method:'POST',
-            credentials:'include',
-            body:formData
-        });
-
-        const data = await response.json();
-
-        if (response.status === 401) {
-            location.href = 'login.html';
-            return;
-        }
-
-        if (!response.ok || data.status !== 'success') {
-            throw new Error(data.message || 'Unable to publish your post.');
-        }
-
-        localStorage.removeItem('gramite_draft');
-        showToast('Your post has been published successfully!');
-
-        button.innerHTML = '<i class="fas fa-check"></i> Published!';
-
-        setTimeout(() => {
-            location.href = 'Home.html';
-        }, 1200);
-
-    } catch (error) {
-        console.error('Create post error:', error);
-        showToast(error.message || 'Something went wrong.', true);
-
-        button.disabled = false;
-        button.innerHTML = '<i class="fas fa-paper-plane"></i> Post';
-    }
+}catch(error){
+console.error('Create post error:',error);
+showToast(error.message||'Something went wrong.',true);
+button.disabled=false;
+button.innerHTML='<i class="fas fa-paper-plane"></i> Post';
+}
 }
 
 // KEYBOARD SHORTCUTS
-
-document.addEventListener('keydown', function(event) {
-    if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') {
-        event.preventDefault();
-        if (!document.getElementById('submitBtn').disabled) {
-            submitPost();
-        }
-    }
-
-    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'd') {
-        event.preventDefault();
-        toggleDraft();
-    }
-
-    if (event.key === 'Escape') {
-        if (confirm('Clear this post?')) {
-            document.getElementById('postContent').value = '';
-            removeFile();
-            showToast('Post cleared.');
-        }
-    }
+document.addEventListener('keydown',event=>{
+if((event.ctrlKey||event.metaKey)&&event.key==='Enter'){
+event.preventDefault();
+if(!document.getElementById('submitBtn').disabled)submitPost();
+}
+if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='d'){
+event.preventDefault();
+toggleDraft();
+}
+if(event.key==='Escape'&&document.getElementById('editorPanel').classList.contains('open')){
+document.getElementById('editorPanel').classList.remove('open');
+}
 });
 
 // START
-
-document.addEventListener('DOMContentLoaded', () => {
-    loadUserProfile();
-    loadDraft();
+document.addEventListener('DOMContentLoaded',()=>{
+loadUserProfile();
+loadDraft();
 });
 </script>
-
 </body>
 </html>
