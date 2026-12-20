@@ -163,6 +163,196 @@ a {text-decoration:none;color:inherit}
   background:#111;border-radius:8px;margin:12px 0;border:1px solid var(--dark);
 }
 
+/* =====================================================
+   FULL-SCREEN MEDIA + MULTI-PHOTO CAROUSEL
+===================================================== */
+.post-media-carousel {
+  position:relative;
+  width:100%;
+  margin:12px 0;
+  border-radius:12px;
+  overflow:hidden;
+  background:#050505;
+  border:1px solid #2a2a2a;
+  touch-action:pan-y;
+}
+.carousel-track {
+  display:flex;
+  width:100%;
+  overflow-x:auto;
+  overflow-y:hidden;
+  scroll-snap-type:x mandatory;
+  scroll-behavior:smooth;
+  scrollbar-width:none;
+  -ms-overflow-style:none;
+  -webkit-overflow-scrolling:touch;
+}
+.carousel-track::-webkit-scrollbar {display:none}
+.carousel-slide {
+  flex:0 0 100%;
+  width:100%;
+  min-width:100%;
+  scroll-snap-align:center;
+  scroll-snap-stop:always;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#000;
+  position:relative;
+}
+.carousel-slide img,
+.carousel-slide video {
+  display:block;
+  width:100%;
+  height:auto;
+  max-width:100%;
+  max-height:min(80vh, 900px);
+  object-fit:contain;
+  background:#000;
+}
+.carousel-slide video {
+  height:min(80vh, 900px);
+}
+.carousel-nav {
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  z-index:5;
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  border:0;
+  background:rgba(0,0,0,.55);
+  color:#fff;
+  font-size:16px;
+  cursor:pointer;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  transition:.2s;
+  -webkit-tap-highlight-color:transparent;
+}
+.carousel-nav:hover {background:rgba(255,0,0,.85)}
+.carousel-nav:disabled {opacity:.3;cursor:default}
+.carousel-prev {left:10px}
+.carousel-next {right:10px}
+.carousel-counter {
+  position:absolute;
+  top:10px;
+  right:10px;
+  z-index:5;
+  background:rgba(0,0,0,.65);
+  color:#fff;
+  font-size:11px;
+  font-weight:700;
+  padding:4px 10px;
+  border-radius:20px;
+  letter-spacing:.5px;
+  pointer-events:none;
+  backdrop-filter:blur(4px);
+  -webkit-backdrop-filter:blur(4px);
+}
+.carousel-dots {
+  position:absolute;
+  bottom:12px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:5;
+  display:flex;
+  gap:6px;
+  padding:5px 9px;
+  background:rgba(0,0,0,.45);
+  border-radius:20px;
+  pointer-events:none;
+  backdrop-filter:blur(4px);
+  -webkit-backdrop-filter:blur(4px);
+}
+.carousel-dot {
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:rgba(255,255,255,.45);
+  transition:background .2s, transform .2s;
+}
+.carousel-dot.active {
+  background:var(--primary);
+  transform:scale(1.3);
+}
+
+/* Single media: immersive but no carousel chrome */
+.post-media-single {
+  position:relative;
+  width:100%;
+  margin:12px 0;
+  border-radius:12px;
+  overflow:hidden;
+  background:#050505;
+  border:1px solid #2a2a2a;
+}
+.post-media-single img,
+.post-media-single video {
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:min(80vh, 900px);
+  object-fit:contain;
+  background:#000;
+}
+.post-media-single video {
+  height:min(80vh, 900px);
+}
+
+/* Desktop: show arrows on multi-media carousels; immersive feed column */
+@media (min-width: 768px) {
+  .post-media-carousel[data-count]:not([data-count="1"]) .carousel-nav {
+    display:flex;
+  }
+  .carousel-nav {
+    width:48px;
+    height:48px;
+    font-size:18px;
+  }
+  .carousel-prev {left:14px}
+  .carousel-next {right:14px}
+  .main-content {
+    padding:24px 32px;
+  }
+  .grid {
+    grid-template-columns:repeat(auto-fill,minmax(340px,1fr));
+  }
+  #postGrid {
+    grid-template-columns:minmax(0,1fr);
+    max-width:780px;
+    margin-left:auto;
+    margin-right:auto;
+  }
+  #postGrid .card {
+    padding:24px;
+  }
+}
+
+/* Mobile: hide counter/dots for single media */
+@media (max-width: 767px) {
+  .post-media-carousel[data-count="1"] .carousel-counter,
+  .post-media-carousel[data-count="1"] .carousel-dots {
+    display:none;
+  }
+  .carousel-slide img,
+  .carousel-slide video {
+    max-height:75vh;
+  }
+  .carousel-slide video {
+    height:75vh;
+  }
+  .post-media-single img,
+  .post-media-single video {
+    max-height:75vh;
+  }
+  .post-media-single video {
+    height:75vh;
+  }
+}
+
 /* VIDEO PREVIEW ON POSTS */
 .video-preview {
   position:relative;width:100%;margin:12px 0;
@@ -191,77 +381,153 @@ a {text-decoration:none;color:inherit}
   border-radius:20px;font-size:10px;font-weight:700;
 }
 
-/* REELS VIEWER */
+/* =====================================================
+   REELS VIEWER (consolidated)
+===================================================== */
 .reels-viewer {
-  position:fixed;inset:0;z-index:9999;
-  display:none;background:#000;color:#fff;
+  position:fixed;
+  inset:0;
+  width:100vw;
+  height:100vh;
+  height:100dvh;
+  z-index:999999;
+  display:none;
+  background:#000;
+  color:#fff;
+  overflow:hidden;
 }
 .reels-viewer.open {display:block}
+body.reels-open {overflow:hidden}
+
 .reels-header {
-  position:absolute;top:0;left:0;right:0;height:65px;
-  z-index:20;display:flex;align-items:center;
-  justify-content:space-between;padding:0 18px;
-  background:linear-gradient(to bottom,rgba(0,0,0,.75),transparent);
+  position:absolute;
+  top:15px;
+  left:20px;
+  right:20px;
+  z-index:30;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
   pointer-events:none;
 }
 .reels-title {
-  font-family:'Bebas Neue',sans-serif;font-size:27px;
-  letter-spacing:2px;color:#fff;text-shadow:0 2px 10px #000;
+  font-family:'Bebas Neue',sans-serif;
+  font-size:27px;
+  letter-spacing:2px;
+  color:#fff;
+  text-shadow:0 2px 10px #000;
 }
 .reels-title span {color:var(--primary)}
 .reels-close {
-  pointer-events:auto;width:42px;height:42px;border:0;
-  border-radius:50%;background:rgba(30,30,30,.75);
-  color:#fff;font-size:20px;cursor:pointer;
+  pointer-events:auto;
+  width:42px;
+  height:42px;
+  border:0;
+  border-radius:50%;
+  background:rgba(30,30,30,.75);
+  color:#fff;
+  font-size:20px;
+  cursor:pointer;
 }
 .reels-close:hover {background:var(--primary)}
+
 .reels-feed {
-  width:100%;height:100%;overflow-y:auto;
-  scroll-snap-type:y mandatory;overscroll-behavior:contain;
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  overflow-y:auto;
+  scroll-snap-type:y mandatory;
+  overscroll-behavior:contain;
   scrollbar-width:none;
 }
 .reels-feed::-webkit-scrollbar {display:none}
+
 .reel-item {
-  position:relative;width:100%;height:100dvh;min-height:100%;
-  background:#000;scroll-snap-align:start;scroll-snap-stop:always;
-  overflow:hidden;display:flex;align-items:center;justify-content:center;
+  position:relative;
+  width:100%;
+  min-width:100%;
+  height:100%;
+  min-height:100%;
+  background:#000;
+  scroll-snap-align:start;
+  scroll-snap-stop:always;
+  overflow:hidden;
+  display:block;
 }
 .reel-video {
-  position:absolute;inset:0;width:100%;height:100%;
-  object-fit:contain;background:#000;
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  max-width:none;
+  max-height:none;
+  object-fit:contain;
+  background:#000;
 }
 .reel-shade {
-  position:absolute;inset:0;pointer-events:none;
+  position:absolute;
+  inset:0;
+  pointer-events:none;
   background:linear-gradient(to bottom,rgba(0,0,0,.25),transparent 20%,transparent 55%,rgba(0,0,0,.78));
 }
 .reel-bottom {
-  position:absolute;left:18px;right:85px;bottom:45px;
-  z-index:5;pointer-events:none;
+  position:absolute;
+  left:25px;
+  bottom:55px;
+  z-index:20;
+  max-width:75%;
+  pointer-events:none;
 }
 .reel-author {
-  display:flex;align-items:center;gap:10px;margin-bottom:12px;
-  pointer-events:auto;width:fit-content;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:12px;
+  pointer-events:auto;
+  width:fit-content;
 }
 .reel-avatar {
-  width:42px;height:42px;border-radius:50%;
-  object-fit:cover;border:2px solid var(--primary);
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  object-fit:cover;
+  border:2px solid var(--primary);
   background:#333;
 }
 .reel-author-name {font-size:14px;font-weight:700;color:#fff}
 .reel-author-handle {font-size:11px;color:#ddd;margin-top:3px}
 .reel-caption {
-  font-size:14px;line-height:1.5;color:#fff;
-  white-space:pre-wrap;overflow-wrap:anywhere;
-  max-height:110px;overflow:auto;text-shadow:0 1px 4px #000;
+  font-size:14px;
+  line-height:1.5;
+  color:#fff;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  max-height:110px;
+  overflow:auto;
+  text-shadow:0 1px 4px #000;
 }
 .reel-actions {
-  position:absolute;right:15px;bottom:65px;z-index:6;
-  display:flex;flex-direction:column;align-items:center;gap:20px;
+  position:absolute;
+  right:22px;
+  bottom:130px;
+  z-index:20;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:20px;
+  background:transparent;
 }
 .reel-action {
-  border:0;background:transparent;color:#fff;
-  display:flex;flex-direction:column;align-items:center;
-  gap:5px;font-size:23px;cursor:pointer;
+  border:0;
+  background:transparent;
+  color:#fff;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:5px;
+  font-size:23px;
+  cursor:pointer;
   text-shadow:0 2px 5px #000;
 }
 .reel-action span {font-size:11px;font-weight:700}
@@ -269,37 +535,188 @@ a {text-decoration:none;color:inherit}
 .reel-action.liked {color:var(--primary)}
 .reel-action:disabled {opacity:.5;cursor:wait}
 .reel-play-indicator {
-  position:absolute;z-index:4;left:50%;top:50%;
-  transform:translate(-50%,-50%);width:75px;height:75px;
-  border-radius:50%;background:rgba(0,0,0,.55);
-  display:flex;align-items:center;justify-content:center;
-  font-size:28px;opacity:0;pointer-events:none;transition:.2s;
+  position:absolute;
+  z-index:4;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  width:75px;
+  height:75px;
+  border-radius:50%;
+  background:rgba(0,0,0,.55);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:28px;
+  opacity:0;
+  pointer-events:none;
+  transition:.2s;
 }
 .reel-item.paused .reel-play-indicator {opacity:1}
 .reel-progress {
-  position:absolute;left:0;right:0;bottom:0;height:3px;
-  background:rgba(255,255,255,.25);z-index:10;
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  height:3px;
+  background:rgba(255,255,255,.25);
+  z-index:10;
 }
 .reel-progress-fill {
-  height:100%;width:0;background:var(--primary);
+  height:100%;
+  width:0;
+  background:var(--primary);
 }
 .reel-mute {
-  position:absolute;right:18px;top:75px;z-index:10;
-  width:40px;height:40px;border:0;border-radius:50%;
-  background:rgba(0,0,0,.55);color:#fff;font-size:16px;
+  position:absolute;
+  right:22px;
+  top:75px;
+  z-index:20;
+  width:40px;
+  height:40px;
+  border:0;
+  border-radius:50%;
+  background:rgba(0,0,0,.55);
+  color:#fff;
+  font-size:16px;
   cursor:pointer;
 }
 .reel-mute:hover {background:var(--primary)}
 .reel-loading {
-  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
-  color:#fff;font-size:13px;background:rgba(0,0,0,.6);
-  padding:10px 15px;border-radius:20px;z-index:3;
+  position:absolute;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  color:#fff;
+  font-size:13px;
+  background:rgba(0,0,0,.6);
+  padding:10px 15px;
+  border-radius:20px;
+  z-index:3;
 }
 .reel-empty {
-  height:100%;display:flex;align-items:center;justify-content:center;
-  text-align:center;padding:30px;color:#ccc;
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:30px;
+  color:#ccc;
 }
-body.reels-open {overflow:hidden}
+
+@media (min-width: 600px) {
+  .reel-actions {
+    right:35px;
+    bottom:150px;
+  }
+  .reel-bottom {
+    left:40px;
+    bottom:65px;
+  }
+  .reel-mute {
+    right:35px;
+    top:85px;
+  }
+}
+
+/* REELS COMMENTS BOTTOM PANEL */
+.reel-comments-panel {
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  z-index:100;
+  height:68%;
+  max-height:680px;
+  min-height:300px;
+  background:#151515;
+  border-radius:20px 20px 0 0;
+  display:flex;
+  flex-direction:column;
+  transform:translateY(110%);
+  transition:transform 0.3s ease;
+  box-shadow:0 -10px 35px rgba(0,0,0,0.45);
+  overflow:hidden;
+}
+.reel-comments-panel.open {transform:translateY(0)}
+.reel-comments-header {
+  min-height:55px;
+  padding:0 18px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid #303030;
+  color:white;
+  flex-shrink:0;
+}
+.reel-comments-header strong {font-size:16px}
+.reel-comments-header button {
+  background:transparent;
+  border:none;
+  color:white;
+  font-size:20px;
+  padding:8px;
+  cursor:pointer;
+}
+.reel-comments-list {
+  flex:1;
+  overflow-y:auto;
+  padding:15px;
+  color:white;
+  overscroll-behavior:contain;
+}
+.reel-comments-list .comment-item {margin-bottom:15px}
+.reel-comments-loading,
+.reel-comments-empty {
+  color:#999;
+  text-align:center;
+  padding:25px 10px;
+  font-size:14px;
+}
+.reel-comment-form {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:12px 15px;
+  padding-bottom:calc(12px + env(safe-area-inset-bottom));
+  border-top:1px solid #303030;
+  background:#151515;
+  flex-shrink:0;
+}
+.reel-comment-form input {
+  flex:1;
+  min-width:0;
+  background:#252525;
+  border:1px solid #383838;
+  border-radius:25px;
+  padding:13px 16px;
+  color:white;
+  outline:none;
+  font-size:14px;
+  font-family:'Montserrat',sans-serif;
+}
+.reel-comment-form input:focus {border-color:var(--primary)}
+.reel-comment-form button {
+  width:43px;
+  height:43px;
+  border:none;
+  border-radius:50%;
+  background:var(--primary);
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+  flex-shrink:0;
+}
+.reel-comment-form button:disabled {opacity:0.5;cursor:not-allowed}
+@media (min-width: 700px) {
+  .reel-comments-panel {
+    left:50%;
+    right:auto;
+    width:480px;
+    transform:translate(-50%,110%);
+  }
+  .reel-comments-panel.open {transform:translate(-50%,0)}
+}
 
 .post-content {
   font-size:14px;color:var(--light);line-height:1.6;
@@ -467,202 +884,6 @@ body.reels-open {overflow:hidden}
   .icon {width:35px;height:35px}
   .empty-state {padding:40px 15px}
   .post-relationship-actions {margin-left:0}
-}
-@media(min-width:700px) {
-  .reel-item {background:#080808}
-  .reel-video {max-width:480px}
-  .reel-shade {max-width:480px;left:50%;transform:translateX(-50%)}
-  .reel-bottom {left:calc(50% - 220px);right:calc(50% - 130px)}
-  .reel-actions {right:calc(50% - 230px)}
-  .reel-mute {right:calc(50% - 230px)}
-  .reel-progress {left:50%;transform:translateX(-50%);width:min(480px,100%)}
-}
-/* GRAMITE REELS — FULL SCREEN TABLET & DESKTOP FIX */
-.reels-viewer {
-    position: fixed !important;
-    inset: 0 !important;
-    width: 100vw !important;
-    height: 100vh !important;
-    height: 100dvh !important;
-    max-width: none !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    background: #000 !important;
-    z-index: 999999 !important;
-    overflow: hidden !important;
-}
-.reels-feed {
-    position: absolute !important;
-    inset: 0 !important;
-    width: 100% !important;
-    height: 100% !important;
-    max-width: none !important;
-    overflow-y: auto !important;
-    scroll-snap-type: y mandatory;
-}
-.reel-item {
-    position: relative !important;
-    width: 100% !important;
-    min-width: 100% !important;
-    max-width: none !important;
-    height: 100% !important;
-    min-height: 100% !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    display: block !important;
-    background: #000 !important;
-    overflow: hidden !important;
-    scroll-snap-align: start;
-}
-.reel-video {
-    position: absolute !important;
-    inset: 0 !important;
-    width: 100% !important;
-    height: 100% !important;
-    max-width: none !important;
-    max-height: none !important;
-    object-fit: contain !important;
-    background: #000 !important;
-}
-.reel-actions {
-    position: absolute !important;
-    right: 22px !important;
-    bottom: 130px !important;
-    z-index: 20 !important;
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    background: transparent !important;
-}
-.reel-info {
-    position: absolute !important;
-    left: 25px !important;
-    bottom: 55px !important;
-    z-index: 20 !important;
-    max-width: 75% !important;
-}
-.reels-header {
-    position: absolute !important;
-    top: 15px !important;
-    left: 20px !important;
-    right: 20px !important;
-    z-index: 30 !important;
-    pointer-events: none;
-}
-.reels-header button {
-    pointer-events: auto;
-}
-@media (min-width: 600px) {
-    .reel-video {
-        object-fit: contain !important;
-    }
-    .reel-actions {
-        right: 35px !important;
-        bottom: 150px !important;
-    }
-    .reel-info {
-        left: 40px !important;
-        bottom: 65px !important;
-    }
-}
-
-/* REELS COMMENTS BOTTOM PANEL */
-.reel-comments-panel {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 100;
-  height: 68%;
-  max-height: 680px;
-  min-height: 300px;
-  background: #151515;
-  border-radius: 20px 20px 0 0;
-  display: flex;
-  flex-direction: column;
-  transform: translateY(110%);
-  transition: transform 0.3s ease;
-  box-shadow: 0 -10px 35px rgba(0,0,0,0.45);
-  overflow: hidden;
-}
-.reel-comments-panel.open { transform: translateY(0); }
-.reel-comments-header {
-  min-height: 55px;
-  padding: 0 18px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid #303030;
-  color: white;
-  flex-shrink: 0;
-}
-.reel-comments-header strong { font-size: 16px; }
-.reel-comments-header button {
-  background: transparent;
-  border: none;
-  color: white;
-  font-size: 20px;
-  padding: 8px;
-  cursor: pointer;
-}
-.reel-comments-list {
-  flex: 1;
-  overflow-y: auto;
-  padding: 15px;
-  color: white;
-  overscroll-behavior: contain;
-}
-.reel-comments-list .comment-item { margin-bottom: 15px; }
-.reel-comments-loading,
-.reel-comments-empty {
-  color: #999;
-  text-align: center;
-  padding: 25px 10px;
-  font-size: 14px;
-}
-.reel-comment-form {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 15px;
-  padding-bottom: calc(12px + env(safe-area-inset-bottom));
-  border-top: 1px solid #303030;
-  background: #151515;
-  flex-shrink: 0;
-}
-.reel-comment-form input {
-  flex: 1;
-  min-width: 0;
-  background: #252525;
-  border: 1px solid #383838;
-  border-radius: 25px;
-  padding: 13px 16px;
-  color: white;
-  outline: none;
-  font-size: 14px;
-  font-family: 'Montserrat', sans-serif;
-}
-.reel-comment-form input:focus { border-color: var(--primary); }
-.reel-comment-form button {
-  width: 43px;
-  height: 43px;
-  border: none;
-  border-radius: 50%;
-  background: var(--primary);
-  color: white;
-  font-size: 16px;
-  cursor: pointer;
-  flex-shrink: 0;
-}
-.reel-comment-form button:disabled { opacity: 0.5; cursor: not-allowed; }
-@media (min-width: 700px) {
-  .reel-comments-panel {
-    left: 50%;
-    right: auto;
-    width: 480px;
-    transform: translate(-50%, 110%);
-  }
-  .reel-comments-panel.open { transform: translate(-50%, 0); }
 }
 </style>
 </head>
@@ -839,6 +1060,7 @@ let activitySyncInProgress = false;
 let realtimeConnection = null;
 let realtimeRefreshTimer = null;
 let lastRealtimeRefresh = 0;
+let intervalsStarted = false;
 
 /* =====================================================
    SHARED HELPERS
@@ -863,13 +1085,18 @@ async function fetchJSON(url, options = {}) {
     throw new Error('The server returned an invalid response.');
   }
 
-  if (response.status === 401 || result.authenticated === false) {
+  const isSessionEndpoint = url === SESSION_URL;
+
+  if (
+    response.status === 401 ||
+    (isSessionEndpoint && result && result.authenticated === false)
+  ) {
     window.location.href = 'login.html';
     throw new Error('Your session has expired.');
   }
 
   if (!response.ok) {
-    throw new Error(result.message || 'The request failed.');
+    throw new Error(result && result.message ? result.message : 'The request failed.');
   }
 
   return {response,result};
@@ -890,6 +1117,9 @@ function getMediaURL(path) {
 
   try {
     const url = new URL(path, API_BASE + '/');
+    if (url.protocol === 'http:' && window.location.protocol === 'https:') {
+      url.protocol = 'https:';
+    }
     if (!['https:','http:'].includes(url.protocol)) return '';
     return url.href;
   } catch (error) {
@@ -927,6 +1157,248 @@ function getPostCard(postId) {
 }
 
 /* =====================================================
+   MEDIA NORMALISATION
+===================================================== */
+
+const MAX_MEDIA_PER_POST = 5;
+
+function normalisePostMedia(post) {
+  const items = [];
+  const seen = new Set();
+
+  const pushItem = (rawURL, rawType) => {
+    if (items.length >= MAX_MEDIA_PER_POST) return;
+
+    const url = getMediaURL(rawURL);
+    if (!url) return;
+    if (seen.has(url)) return;
+    seen.add(url);
+
+    const lower = String(rawType || '').toLowerCase();
+    const type = lower === 'video' ? 'video' : 'image';
+
+    items.push({ url, type });
+  };
+
+  if (Array.isArray(post.media)) {
+    post.media.forEach(entry => {
+      if (!entry) return;
+      const rawURL = entry.media_url ?? entry.url ?? entry.file_path ?? '';
+      const rawType = entry.media_type ?? entry.type ?? '';
+      pushItem(rawURL, rawType);
+    });
+  }
+
+  if (items.length === 0 && Array.isArray(post.media_files)) {
+    post.media_files.forEach(entry => {
+      if (!entry) return;
+      const rawURL = entry.media_url ?? entry.url ?? entry.file_path ?? '';
+      const rawType = entry.media_type ?? entry.type ?? '';
+      pushItem(rawURL, rawType);
+    });
+  }
+
+  if (items.length === 0 && post.media_url) {
+    pushItem(post.media_url, post.media_type);
+  }
+
+  return items;
+}
+
+function renderSingleMedia(item, post) {
+  if (!item) return '';
+
+  if (item.type === 'video') {
+    return `
+      <div class="video-preview"
+           role="button"
+           tabindex="0"
+           data-open-reel="${escapeHTML(post.id)}"
+           aria-label="Watch video as a Reel">
+        <video muted playsinline preload="metadata">
+          <source src="${escapeHTML(item.url)}">
+        </video>
+        <div class="video-preview-overlay">
+          <div class="video-preview-play"><i class="fas fa-play"></i></div>
+        </div>
+        <div class="video-preview-label">
+          <i class="fas fa-film"></i> WATCH AS REEL
+        </div>
+      </div>
+    `;
+  }
+
+  return `
+    <div class="post-media-single">
+      <img src="${escapeHTML(item.url)}" alt="Post image" loading="lazy">
+    </div>
+  `;
+}
+
+function renderMediaCarousel(items, post) {
+  const count = items.length;
+
+  const slides = items.map((item, index) => {
+    if (item.type === 'video') {
+      return `
+        <div class="carousel-slide" data-slide-index="${index}">
+          <video controls playsinline preload="metadata" webkit-playsinline>
+            <source src="${escapeHTML(item.url)}">
+          </video>
+        </div>
+      `;
+    }
+
+    return `
+      <div class="carousel-slide" data-slide-index="${index}">
+        <img src="${escapeHTML(item.url)}" alt="Post image ${index + 1}" loading="lazy">
+      </div>
+    `;
+  }).join('');
+
+  const dots = items.map((_, index) => `
+    <span class="carousel-dot ${index === 0 ? 'active' : ''}" data-dot-index="${index}"></span>
+  `).join('');
+
+  return `
+    <div class="post-media-carousel"
+         data-count="${count}"
+         data-current-index="0"
+         data-post-id="${escapeHTML(post.id)}"
+         aria-label="Post media carousel">
+      <div class="carousel-track">
+        ${slides}
+      </div>
+
+      <button type="button" class="carousel-nav carousel-prev" aria-label="Previous media">
+        <i class="fas fa-chevron-left"></i>
+      </button>
+      <button type="button" class="carousel-nav carousel-next" aria-label="Next media">
+        <i class="fas fa-chevron-right"></i>
+      </button>
+
+      <div class="carousel-counter"><span class="carousel-counter-current">1</span>/${count}</div>
+      <div class="carousel-dots">${dots}</div>
+    </div>
+  `;
+}
+
+function buildMediaHTML(post) {
+  const items = normalisePostMedia(post);
+
+  if (items.length === 0) return '';
+  if (items.length === 1) return renderSingleMedia(items[0], post);
+  return renderMediaCarousel(items, post);
+}
+
+/* =====================================================
+   CAROUSEL BEHAVIOUR
+===================================================== */
+
+function updateCarouselState(carousel, index) {
+  if (!carousel) return;
+
+  const count = Number(carousel.dataset.count) || 0;
+  if (count <= 0) return;
+
+  const safeIndex = Math.max(0, Math.min(count - 1, index));
+  carousel.dataset.currentIndex = String(safeIndex);
+
+  const currentEl = carousel.querySelector('.carousel-counter-current');
+  if (currentEl) currentEl.textContent = String(safeIndex + 1);
+
+  carousel.querySelectorAll('.carousel-dot').forEach(dot => {
+    const dotIndex = Number(dot.dataset.dotIndex);
+    dot.classList.toggle('active', dotIndex === safeIndex);
+  });
+
+  const prevButton = carousel.querySelector('.carousel-prev');
+  const nextButton = carousel.querySelector('.carousel-next');
+
+  if (prevButton) prevButton.disabled = safeIndex === 0;
+  if (nextButton) nextButton.disabled = safeIndex === count - 1;
+
+  carousel.querySelectorAll('.carousel-slide').forEach((slide, slideIndex) => {
+    if (slideIndex === safeIndex) return;
+    slide.querySelectorAll('video').forEach(video => {
+      if (!video.paused) video.pause();
+    });
+  });
+}
+
+function scrollCarouselTo(carousel, index) {
+  if (!carousel) return;
+
+  const count = Number(carousel.dataset.count) || 0;
+  if (count <= 0) return;
+
+  const safeIndex = Math.max(0, Math.min(count - 1, index));
+  const track = carousel.querySelector('.carousel-track');
+  if (!track) return;
+
+  const slide = track.querySelector(
+    `.carousel-slide[data-slide-index="${safeIndex}"]`
+  );
+  if (!slide) return;
+
+  track.scrollTo({ left: slide.offsetLeft, behavior: 'smooth' });
+  updateCarouselState(carousel, safeIndex);
+}
+
+function initAllCarousels(root = document) {
+  root.querySelectorAll('.post-media-carousel').forEach(carousel => {
+    if (carousel.dataset.carouselReady === 'true') return;
+
+    const count = Number(carousel.dataset.count) || 0;
+    if (count <= 1) return;
+
+    carousel.dataset.carouselReady = 'true';
+
+    const track = carousel.querySelector('.carousel-track');
+    if (!track) return;
+
+    let scrollTimer = null;
+    let lastIndex = 0;
+
+    track.addEventListener('scroll', () => {
+      if (scrollTimer !== null) clearTimeout(scrollTimer);
+
+      scrollTimer = setTimeout(() => {
+        const slideWidth = track.clientWidth || 1;
+        const index = Math.round(track.scrollLeft / slideWidth);
+        const safeIndex = Math.max(0, Math.min(count - 1, index));
+
+        if (safeIndex !== lastIndex) {
+          lastIndex = safeIndex;
+          updateCarouselState(carousel, safeIndex);
+        }
+      }, 80);
+    }, { passive: true });
+
+    updateCarouselState(carousel, 0);
+  });
+}
+
+document.getElementById('postGrid').addEventListener('click', function(event) {
+  const navButton = event.target.closest('.carousel-nav');
+  if (!navButton) return;
+
+  const carousel = navButton.closest('.post-media-carousel');
+  if (!carousel) return;
+
+  event.preventDefault();
+  event.stopPropagation();
+
+  const current = Number(carousel.dataset.currentIndex) || 0;
+
+  if (navButton.classList.contains('carousel-prev')) {
+    scrollCarouselTo(carousel, current - 1);
+  } else if (navButton.classList.contains('carousel-next')) {
+    scrollCarouselTo(carousel, current + 1);
+  }
+});
+
+/* =====================================================
    REELS SYSTEM
 ===================================================== */
 
@@ -939,13 +1411,37 @@ const reelsViewer = document.getElementById('reelsViewer');
 const reelsFeed = document.getElementById('reelsFeed');
 const closeReelsButton = document.getElementById('closeReels');
 
+function getPrimaryVideoURL(post) {
+  if (!post) return '';
+
+  if (Array.isArray(post.media) && post.media.length) {
+    const videoEntry = post.media.find(entry => {
+      if (!entry) return false;
+      const type = String(entry.media_type ?? entry.type ?? '').toLowerCase();
+      return type === 'video';
+    });
+
+    if (videoEntry) {
+      const url = getMediaURL(
+        videoEntry.media_url ?? videoEntry.url ?? videoEntry.file_path ?? ''
+      );
+      if (url) return url;
+    }
+  }
+
+  if (post.media_type === 'video') {
+    return getMediaURL(post.media_url);
+  }
+
+  return '';
+}
+
 function rememberVideoPosts(posts) {
   gramiteVideoPosts = (Array.isArray(posts) ? posts : []).filter(post => {
     return post &&
       post.id !== undefined &&
       post.id !== null &&
-      post.media_type === 'video' &&
-      getMediaURL(post.media_url);
+      getPrimaryVideoURL(post);
   });
 }
 
@@ -955,11 +1451,9 @@ function createReelHTML(post) {
   const content = post.content || '';
   const profileLink = getProfileLink(post.user_id);
   const avatarURL = getMediaURL(post.profile_picture);
-  const videoURL = getMediaURL(post.media_url);
+  const videoURL = getPrimaryVideoURL(post);
 
-  const avatar = avatarURL
-    ? escapeHTML(avatarURL)
-    : '';
+  const avatar = avatarURL ? escapeHTML(avatarURL) : '';
 
   const likes = Number(post.likes_count) || 0;
   const liked = Number(post.liked_by_me) === 1 || post.liked_by_me === true;
@@ -1116,7 +1610,9 @@ function openGramiteReels(postId) {
     post => String(post.id) === String(postId)
   );
 
-  const startIndex = selectedIndex >= 0 ? selectedIndex : 0;
+  if (selectedIndex < 0) {
+    console.warn('Requested video is not in the cached Reels list; opening first available.');
+  }
 
   reelsFeed.innerHTML = gramiteVideoPosts.map(createReelHTML).join('');
 
@@ -1134,10 +1630,10 @@ function openGramiteReels(postId) {
   );
 
   if (selectedItem) {
-    selectedItem.scrollIntoView({behavior:'instant',block:'start'});
+    selectedItem.scrollIntoView({behavior:'auto',block:'start'});
   } else {
     const firstItem = reelsFeed.querySelector('.reel-item');
-    if (firstItem) firstItem.scrollIntoView({behavior:'instant',block:'start'});
+    if (firstItem) firstItem.scrollIntoView({behavior:'auto',block:'start'});
   }
 
   startReelObserver();
@@ -1173,50 +1669,159 @@ document.addEventListener('keydown',function(event) {
   }
 });
 
-/* Tap video to pause or resume */
-reelsFeed.addEventListener('click',function(event) {
-  const video = event.target.closest('.reel-video');
-  if (!video) return;
+/* Consolidated Reels feed click handler */
+reelsFeed.addEventListener('click', async function(event) {
+  const muteButton = event.target.closest('.reel-mute');
+  if (muteButton) {
+    reelsMuted = !reelsMuted;
 
-  const item = video.closest('.reel-item');
-  if (!item) return;
-
-  if (video.paused) {
-    video.play().then(() => {
-      item.classList.remove('paused');
-    }).catch(() => {
-      item.classList.add('paused');
+    reelsFeed.querySelectorAll('.reel-video').forEach(video => {
+      video.muted = reelsMuted;
     });
-  } else {
-    video.pause();
-    item.classList.add('paused');
+
+    reelsFeed.querySelectorAll('.reel-mute').forEach(btn => {
+      btn.innerHTML = reelsMuted
+        ? '<i class="fas fa-volume-mute"></i>'
+        : '<i class="fas fa-volume-up"></i>';
+
+      btn.setAttribute(
+        'aria-label',
+        reelsMuted ? 'Unmute video' : 'Mute video'
+      );
+    });
+    return;
+  }
+
+  const likeButton = event.target.closest('.reel-like');
+  if (likeButton) {
+    if (likeButton.disabled) return;
+
+    const postId = likeButton.dataset.postId;
+    const previousLiked = likeButton.dataset.liked === 'true';
+    const countElement = likeButton.querySelector('.reel-like-count');
+    const heart = likeButton.querySelector('.fa-heart');
+    const previousCount = Number(countElement.textContent) || 0;
+
+    likeButton.disabled = true;
+
+    try {
+      const {result} = await fetchJSON(LIKE_URL,{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({post_id:postId})
+      });
+
+      if (result.status !== 'success') {
+        throw new Error(result.message || 'Unable to update like.');
+      }
+
+      const liked = result.liked === true || Number(result.liked) === 1;
+      const count = Number(result.likes_count) || 0;
+
+      likeButton.dataset.liked = liked ? 'true' : 'false';
+      likeButton.classList.toggle('liked',liked);
+      heart.classList.toggle('fas',liked);
+      heart.classList.toggle('far',!liked);
+      countElement.textContent = count;
+
+      const card = getPostCard(postId);
+      if (card) {
+        const cardButton = card.querySelector('.like-btn');
+        if (cardButton) {
+          cardButton.dataset.liked = liked ? 'true' : 'false';
+          cardButton.setAttribute('aria-pressed',liked ? 'true' : 'false');
+          cardButton.classList.toggle('liked',liked);
+
+          const cardHeart = cardButton.querySelector('.fa-heart');
+          const cardCount = cardButton.querySelector('.like-count');
+
+          if (cardHeart) {
+            cardHeart.classList.toggle('fas',liked);
+            cardHeart.classList.toggle('far',!liked);
+            cardHeart.classList.toggle('liked',liked);
+          }
+
+          if (cardCount) cardCount.textContent = count;
+        }
+      }
+
+      const cachedPost = gramiteVideoPosts.find(
+        post => String(post.id) === String(postId)
+      );
+
+      if (cachedPost) {
+        cachedPost.liked_by_me = liked ? 1 : 0;
+        cachedPost.likes_count = count;
+      }
+    } catch (error) {
+      console.error('Reels like error:',error);
+      alert(error.message || 'Unable to like this video.');
+      countElement.textContent = previousCount;
+      likeButton.dataset.liked = previousLiked ? 'true' : 'false';
+    } finally {
+      likeButton.disabled = false;
+    }
+    return;
+  }
+
+  const commentButton = event.target.closest('.reel-comment');
+  if (commentButton) {
+    event.preventDefault();
+    event.stopPropagation();
+
+    const reelItem = commentButton.closest('.reel-item');
+    const postId = commentButton.dataset.postId || (reelItem ? reelItem.dataset.reelPostId : null);
+
+    if (postId) openReelComments(postId);
+    return;
+  }
+
+  const shareButton = event.target.closest('.reel-share');
+  if (shareButton) {
+    const postId = shareButton.dataset.postId;
+    const shareURL = window.location.origin +
+      window.location.pathname +
+      '?post=' + encodeURIComponent(postId);
+
+    try {
+      if (navigator.share) {
+        await navigator.share({
+          title:'Gramite video',
+          text:'Watch this video on Gramite.',
+          url:shareURL
+        });
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(shareURL);
+        alert('Video link copied!');
+      } else {
+        prompt('Copy this video link:',shareURL);
+      }
+    } catch (error) {
+      if (error.name !== 'AbortError') {
+        console.error('Reels share error:',error);
+      }
+    }
+    return;
+  }
+
+  const video = event.target.closest('.reel-video');
+  if (video) {
+    const item = video.closest('.reel-item');
+    if (!item) return;
+
+    if (video.paused) {
+      video.play().then(() => {
+        item.classList.remove('paused');
+      }).catch(() => {
+        item.classList.add('paused');
+      });
+    } else {
+      video.pause();
+      item.classList.add('paused');
+    }
   }
 });
 
-/* Mute and unmute */
-reelsFeed.addEventListener('click',function(event) {
-  const button = event.target.closest('.reel-mute');
-  if (!button) return;
-
-  reelsMuted = !reelsMuted;
-
-  reelsFeed.querySelectorAll('.reel-video').forEach(video => {
-    video.muted = reelsMuted;
-  });
-
-  reelsFeed.querySelectorAll('.reel-mute').forEach(muteButton => {
-    muteButton.innerHTML = reelsMuted
-      ? '<i class="fas fa-volume-mute"></i>'
-      : '<i class="fas fa-volume-up"></i>';
-
-    muteButton.setAttribute(
-      'aria-label',
-      reelsMuted ? 'Unmute video' : 'Mute video'
-    );
-  });
-});
-
-/* Hide loading label when video is ready */
 reelsFeed.addEventListener('loadeddata',function(event) {
   if (!event.target.matches('.reel-video')) return;
 
@@ -1226,7 +1831,6 @@ reelsFeed.addEventListener('loadeddata',function(event) {
   if (loading) loading.style.display = 'none';
 },true);
 
-/* Video progress bar */
 reelsFeed.addEventListener('timeupdate',function(event) {
   if (!event.target.matches('.reel-video')) return;
 
@@ -1238,123 +1842,6 @@ reelsFeed.addEventListener('timeupdate',function(event) {
 
   fill.style.width = (video.currentTime / video.duration * 100) + '%';
 },true);
-
-/* Like from Reels */
-reelsFeed.addEventListener('click',async function(event) {
-  const button = event.target.closest('.reel-like');
-  if (!button || button.disabled) return;
-
-  const postId = button.dataset.postId;
-  const previousLiked = button.dataset.liked === 'true';
-  const countElement = button.querySelector('.reel-like-count');
-  const heart = button.querySelector('.fa-heart');
-  const previousCount = Number(countElement.textContent) || 0;
-
-  button.disabled = true;
-
-  try {
-    const {result} = await fetchJSON(LIKE_URL,{
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({post_id:postId})
-    });
-
-    if (result.status !== 'success') {
-      throw new Error(result.message || 'Unable to update like.');
-    }
-
-    const liked = result.liked === true || Number(result.liked) === 1;
-    const count = Number(result.likes_count) || 0;
-
-    button.dataset.liked = liked ? 'true' : 'false';
-    button.classList.toggle('liked',liked);
-    heart.classList.toggle('fas',liked);
-    heart.classList.toggle('far',!liked);
-    countElement.textContent = count;
-
-    const card = getPostCard(postId);
-    if (card) {
-      const cardButton = card.querySelector('.like-btn');
-      if (cardButton) {
-        cardButton.dataset.liked = liked ? 'true' : 'false';
-        cardButton.setAttribute('aria-pressed',liked ? 'true' : 'false');
-        cardButton.classList.toggle('liked',liked);
-
-        const cardHeart = cardButton.querySelector('.fa-heart');
-        const cardCount = cardButton.querySelector('.like-count');
-
-        if (cardHeart) {
-          cardHeart.classList.toggle('fas',liked);
-          cardHeart.classList.toggle('far',!liked);
-          cardHeart.classList.toggle('liked',liked);
-        }
-
-        if (cardCount) cardCount.textContent = count;
-      }
-    }
-
-    const cachedPost = gramiteVideoPosts.find(
-      post => String(post.id) === String(postId)
-    );
-
-    if (cachedPost) {
-      cachedPost.liked_by_me = liked ? 1 : 0;
-      cachedPost.likes_count = count;
-    }
-
-  } catch (error) {
-    console.error('Reels like error:',error);
-    alert(error.message || 'Unable to like this video.');
-    countElement.textContent = previousCount;
-    button.dataset.liked = previousLiked ? 'true' : 'false';
-  } finally {
-    button.disabled = false;
-  }
-});
-
-/* Comment from Reels: open the bottom comments panel */
-reelsFeed.addEventListener('click',function(event) {
-  const button = event.target.closest('.reel-comment');
-  if (!button) return;
-
-  event.preventDefault();
-  event.stopPropagation();
-
-  const reelItem = button.closest('.reel-item');
-  const postId = button.dataset.postId || reelItem?.dataset.reelPostId;
-
-  if (postId) openReelComments(postId);
-});
-
-/* Share from Reels */
-reelsFeed.addEventListener('click',async function(event) {
-  const button = event.target.closest('.reel-share');
-  if (!button) return;
-
-  const postId = button.dataset.postId;
-  const shareURL = window.location.origin +
-    window.location.pathname +
-    '?post=' + encodeURIComponent(postId);
-
-  try {
-    if (navigator.share) {
-      await navigator.share({
-        title:'Gramite video',
-        text:'Watch this video on Gramite.',
-        url:shareURL
-      });
-    } else if (navigator.clipboard && navigator.clipboard.writeText) {
-      await navigator.clipboard.writeText(shareURL);
-      alert('Video link copied!');
-    } else {
-      prompt('Copy this video link:',shareURL);
-    }
-  } catch (error) {
-    if (error.name !== 'AbortError') {
-      console.error('Reels share error:',error);
-    }
-  }
-});
 
 /* =====================================================
    MESSAGE BADGE
@@ -1396,7 +1883,7 @@ function startMessageBadgeUpdates() {
 
   messageBadgeInterval = setInterval(() => {
     if (!document.hidden) updateMessageBadge();
-  },5000);
+  },10000);
 }
 
 /* =====================================================
@@ -1423,35 +1910,12 @@ function createPostCard(post) {
   const date = formatPostDate(post.created_at);
   const profileLink = getProfileLink(post.user_id);
   const avatarURL = getMediaURL(post.profile_picture);
-  const mediaURL = getMediaURL(post.media_url);
 
   const avatar = avatarURL
     ? `<img class="profile-pic-small" src="${escapeHTML(avatarURL)}" alt="${escapeHTML(name)}'s profile picture" loading="lazy" onerror="this.style.display='none'">`
     : `<div class="profile-pic-small" style="display:flex;align-items:center;justify-content:center;color:white;background:#444;font-weight:bold;">${escapeHTML(name.charAt(0).toUpperCase())}</div>`;
 
-  let mediaHTML = '';
-
-  if (mediaURL && post.media_type === 'image') {
-    mediaHTML = `<img class="post-media" src="${escapeHTML(mediaURL)}" alt="Post image" loading="lazy">`;
-  } else if (mediaURL && post.media_type === 'video') {
-    mediaHTML = `
-      <div class="video-preview"
-           role="button"
-           tabindex="0"
-           data-open-reel="${escapeHTML(post.id)}"
-           aria-label="Watch video as a Reel">
-        <video muted playsinline preload="metadata">
-          <source src="${escapeHTML(mediaURL)}">
-        </video>
-        <div class="video-preview-overlay">
-          <div class="video-preview-play"><i class="fas fa-play"></i></div>
-        </div>
-        <div class="video-preview-label">
-          <i class="fas fa-film"></i> WATCH AS REEL
-        </div>
-      </div>
-    `;
-  }
+  const mediaHTML = buildMediaHTML(post);
 
   const likes = Number(post.likes_count) || 0;
   const comments = Number(post.comments_count) || 0;
@@ -1565,6 +2029,8 @@ async function loadPosts() {
     document.getElementById('postGrid').innerHTML =
       posts.map(createPostCard).join('');
 
+    initAllCarousels(document.getElementById('postGrid'));
+
     await loadPostRelationships();
   } catch (error) {
     console.error('Gramite feed error:',error);
@@ -1615,6 +2081,8 @@ async function refreshNewPosts() {
 
     postGrid.insertAdjacentHTML('afterbegin',newPosts.map(createPostCard).join(''));
 
+    initAllCarousels(postGrid);
+
     const newAuthorIds = [
       ...new Set(
         newPosts
@@ -1646,12 +2114,12 @@ function syncPostLike(post,card) {
   const button = card.querySelector('.like-btn');
   if (!button) return;
 
+  if (button.disabled) return;
+
   const countElement = button.querySelector('.like-count');
   const heart = button.querySelector('.fa-heart');
 
   const liked = Number(post.liked_by_me) === 1 || post.liked_by_me === true;
-
-  if (button.disabled && button.dataset.liked !== String(liked)) return;
 
   if (countElement && post.likes_count !== undefined) {
     countElement.textContent = Number(post.likes_count) || 0;
@@ -1800,8 +2268,32 @@ function startAutomaticFeedUpdates() {
   if (feedRefreshInterval !== null) clearInterval(feedRefreshInterval);
   if (activitySyncInterval !== null) clearInterval(activitySyncInterval);
 
-  feedRefreshInterval = setInterval(refreshNewPosts,3000);
-  activitySyncInterval = setInterval(syncPostActivity,3000);
+  /* SSE handles real-time updates when connected; these intervals are a fallback. */
+  feedRefreshInterval = setInterval(() => {
+    if (!realtimeConnection) refreshNewPosts();
+  },15000);
+
+  activitySyncInterval = setInterval(() => {
+    if (!realtimeConnection) syncPostActivity();
+  },15000);
+
+  intervalsStarted = true;
+}
+
+function stopAutomaticFeedUpdates() {
+  if (feedRefreshInterval !== null) {
+    clearInterval(feedRefreshInterval);
+    feedRefreshInterval = null;
+  }
+  if (activitySyncInterval !== null) {
+    clearInterval(activitySyncInterval);
+    activitySyncInterval = null;
+  }
+  if (messageBadgeInterval !== null) {
+    clearInterval(messageBadgeInterval);
+    messageBadgeInterval = null;
+  }
+  intervalsStarted = false;
 }
 
 /* =====================================================
@@ -2137,7 +2629,6 @@ document.getElementById('postGrid').addEventListener('click',async function(even
       cachedPost.liked_by_me = liked ? 1 : 0;
       cachedPost.likes_count = Number(result.likes_count) || 0;
     }
-
   } catch (error) {
     console.error('Gramite like error:',error);
 
@@ -2563,7 +3054,6 @@ function scheduleRealtimeRefresh(eventData) {
     ) {
       await loadPostRelationships();
     }
-
   },250);
 }
 
@@ -2616,7 +3106,6 @@ function startGramiteRealtime() {
       setRealtimeStatus('disconnected','Reconnecting...');
       console.warn('Gramite SSE connection interrupted. Browser will reconnect.',error);
     };
-
   } catch (error) {
     setRealtimeStatus('disconnected','Live connection unavailable');
     console.error('Unable to start Gramite SSE:',error);
@@ -2637,7 +3126,15 @@ function stopGramiteRealtime() {
 ===================================================== */
 
 document.addEventListener('visibilitychange',function() {
-  if (document.hidden || currentUserId === null) return;
+  if (document.hidden) {
+    if (realtimeRefreshTimer !== null) {
+      clearTimeout(realtimeRefreshTimer);
+      realtimeRefreshTimer = null;
+    }
+    return;
+  }
+
+  if (currentUserId === null) return;
 
   refreshNewPosts();
   syncPostActivity();
@@ -2646,14 +3143,20 @@ document.addEventListener('visibilitychange',function() {
   if (!realtimeConnection) {
     startGramiteRealtime();
   }
+
+  if (!intervalsStarted) {
+    startMessageBadgeUpdates();
+    startAutomaticFeedUpdates();
+  }
 });
 
 /* =====================================================
-   CLEAN UP CONNECTION
+   CLEAN UP CONNECTIONS
 ===================================================== */
 
 window.addEventListener('pagehide',function() {
   stopGramiteRealtime();
+  stopAutomaticFeedUpdates();
 
   if (realtimeRefreshTimer !== null) {
     clearTimeout(realtimeRefreshTimer);
@@ -2666,6 +3169,16 @@ window.addEventListener('pagehide',function() {
   }
 
   stopAllReels();
+});
+
+window.addEventListener('pageshow',function(event) {
+  if (!event.persisted) return;
+
+  if (currentUserId !== null) {
+    startMessageBadgeUpdates();
+    startAutomaticFeedUpdates();
+    startGramiteRealtime();
+  }
 });
 
 /* =====================================================
@@ -2685,7 +3198,7 @@ async function openReelComments(postId) {
 
   activeReelCommentPostId = String(postId);
   reelCommentsPanel.classList.add('open');
-  reelCommentsPanel.setAttribute('aria-hidden', 'false');
+  reelCommentsPanel.setAttribute('aria-hidden','false');
   reelCommentsList.innerHTML =
     '<p class="reel-comments-loading">Loading comments...</p>';
   reelCommentInput.value = '';
@@ -2695,7 +3208,7 @@ async function openReelComments(postId) {
 
 function closeReelComments() {
   reelCommentsPanel.classList.remove('open');
-  reelCommentsPanel.setAttribute('aria-hidden', 'true');
+  reelCommentsPanel.setAttribute('aria-hidden','true');
   activeReelCommentPostId = null;
 }
 
@@ -2721,7 +3234,7 @@ async function loadReelComments(postId) {
 
     reelCommentsList.innerHTML = comments.map(createCommentHTML).join('');
   } catch (error) {
-    console.error('Reels comments error:', error);
+    console.error('Reels comments error:',error);
 
     if (String(activeReelCommentPostId) === String(postId)) {
       reelCommentsList.innerHTML =
@@ -2730,7 +3243,7 @@ async function loadReelComments(postId) {
   }
 }
 
-reelCommentForm.addEventListener('submit', async function(event) {
+reelCommentForm.addEventListener('submit',async function(event) {
   event.preventDefault();
 
   const postId = activeReelCommentPostId;
@@ -2741,10 +3254,10 @@ reelCommentForm.addEventListener('submit', async function(event) {
   reelCommentSubmit.disabled = true;
 
   try {
-    const {result} = await fetchJSON(ADD_COMMENT_URL, {
-      method: 'POST',
-      headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({post_id: postId, content: content})
+    const {result} = await fetchJSON(ADD_COMMENT_URL,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({post_id:postId,content:content})
     });
 
     if (result.status !== 'success' || !result.comment) {
@@ -2773,19 +3286,19 @@ reelCommentForm.addEventListener('submit', async function(event) {
     reelCommentsList.scrollTop = reelCommentsList.scrollHeight;
 
     if (result.comments_count !== undefined) {
-      updateCommentCount(postId, result.comments_count);
+      updateCommentCount(postId,result.comments_count);
     } else {
       const card = getPostCard(postId);
       if (card) {
         const countElement = card.querySelector('.comment-count');
         if (countElement) {
-          const currentCount = parseInt(countElement.textContent, 10) || 0;
-          updateCommentCount(postId, currentCount + 1);
+          const currentCount = parseInt(countElement.textContent,10) || 0;
+          updateCommentCount(postId,currentCount + 1);
         }
       }
     }
   } catch (error) {
-    console.error('Reels comment submission error:', error);
+    console.error('Reels comment submission error:',error);
     alert(error.message || 'Unable to submit your comment.');
   } finally {
     reelCommentSubmit.disabled = false;
@@ -2793,9 +3306,9 @@ reelCommentForm.addEventListener('submit', async function(event) {
 });
 
 document.getElementById('closeReelComments')
-  .addEventListener('click', closeReelComments);
+  .addEventListener('click',closeReelComments);
 
-reelCommentsPanel.addEventListener('click', function(event) {
+reelCommentsPanel.addEventListener('click',function(event) {
   if (event.target === reelCommentsPanel) closeReelComments();
 });
 
@@ -2820,17 +3333,12 @@ document.addEventListener('DOMContentLoaded',async function() {
     }
 
     startMessageBadgeUpdates();
-
     await loadPosts();
-
     await syncPostActivity();
-
     startAutomaticFeedUpdates();
-
     startGramiteRealtime();
 
     console.log('Gramite Home automatic, live and Reels updates are running.');
-
   } catch (error) {
     console.error('Session check error:',error);
 
