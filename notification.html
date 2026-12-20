@@ -558,7 +558,6 @@ function getAvatar(user) {
     if (!user) return '';
 
     const path = String(user).trim();
-
     if (!path) return '';
 
     try {
@@ -580,14 +579,18 @@ function renderCard(n) {
     const avatar = getAvatar(n.actor_profile_picture);
     const verified = Number(n.actor_is_verified) === 1;
 
-    const isUnread = n.is_read === false || n.is_read === 0 || n.is_read === '0';
+    const isUnread =
+        n.is_read === false ||
+        n.is_read === 0 ||
+        n.is_read === '0';
 
     const type = n.type;
     const postContent = n.post_content
         ? escapeHTML(n.post_content)
         : '';
 
-    const profileLink = 'profile.html?username=' + encodeURIComponent(n.actor_username || '');
+    const profileLink = 'profile.html?username=' +
+        encodeURIComponent(n.actor_username || '');
 
     const postLink = n.post_id
         ? 'Home.html?post_id=' + encodeURIComponent(n.post_id)
@@ -676,7 +679,8 @@ function renderNotifications() {
         }
 
         if (activeFilter === 'unread' && !isUnread) return false;
-        if (['likes','comments','follows'].includes(activeFilter) &&
+
+        if (['likes', 'comments', 'follows'].includes(activeFilter) &&
             type !== activeFilter) {
             return false;
         }
@@ -703,7 +707,7 @@ function renderNotifications() {
 }
 
 async function loadNotifications() {
-    if (loading) return;
+    if (loading || document.hidden) return;
 
     loading = true;
 
@@ -714,6 +718,7 @@ async function loadNotifications() {
         const response = await fetch(API + '?limit=100', {
             method: 'GET',
             credentials: 'include',
+            cache: 'no-store',
             headers: {
                 'Accept': 'application/json'
             }
@@ -737,18 +742,20 @@ async function loadNotifications() {
     } catch (error) {
         console.error('Gramite notifications:', error);
 
-        const errorHTML = emptyState(
-            'Unable to load notifications',
-            error.message || 'Please check your internet connection.',
-            'fa-triangle-exclamation'
-        ) + `<div style="text-align:center">
-            <button class="retry-btn" onclick="loadNotifications()">
-                Try again
-            </button>
-        </div>`;
+        if (notifications.length === 0) {
+            const errorHTML = emptyState(
+                'Unable to load notifications',
+                error.message || 'Please check your internet connection.',
+                'fa-triangle-exclamation'
+            ) + `<div style="text-align:center">
+                <button class="retry-btn" onclick="loadNotifications()">
+                    Try again
+                </button>
+            </div>`;
 
-        allList.innerHTML = errorHTML;
-        verifiedList.innerHTML = errorHTML;
+            allList.innerHTML = errorHTML;
+            verifiedList.innerHTML = errorHTML;
+        }
 
     } finally {
         loading = false;
@@ -799,11 +806,13 @@ document.addEventListener('click', event => {
     }
 });
 
-// Refresh
-document.getElementById('refreshBtn').addEventListener('click', loadNotifications);
+// Manual refresh
+document.getElementById('refreshBtn').addEventListener(
+    'click',
+    loadNotifications
+);
 
-// Mark all read is intentionally not connected yet.
-// A separate authenticated PHP endpoint is required.
+// Mark all read (requires a separate PHP endpoint)
 document.getElementById('markAllBtn').addEventListener('click', () => {
     showToast('Mark as read will be enabled after the read-status API is added.');
 });
@@ -811,8 +820,19 @@ document.getElementById('markAllBtn').addEventListener('click', () => {
 // Initial load
 loadNotifications();
 
-// Automatic refresh
-setInterval(loadNotifications, 30000);
+// Automatic checking every 2 seconds
+setInterval(() => {
+    if (!document.hidden) {
+        loadNotifications();
+    }
+}, 2000);
+
+// Immediately check when returning to the page
+document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) {
+        loadNotifications();
+    }
+});
 
 console.log('Gramite Notifications connected.');
 </script>
