@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -23,6 +24,7 @@
 --muted:#9494a3;
 --like:#ed4956;
 --comment:#00bfff;
+--online:#22c55e;
 --unread:rgba(255,26,26,.09);
 --safe-bottom:env(safe-area-inset-bottom,0px)
 }
@@ -212,12 +214,19 @@ background:var(--unread);
 border-left:3px solid var(--primary)
 }
 
-.avatar-wrap{position:relative;flex-shrink:0}
+/* Profile picture and online indicator */
+.avatar-wrap{
+position:relative;
+flex-shrink:0;
+width:46px;
+height:46px
+}
 
 .avatar-link{
 display:block;
 width:46px;
-height:46px
+height:46px;
+border-radius:50%
 }
 
 .avatar{
@@ -243,6 +252,24 @@ font-weight:800;
 font-size:17px
 }
 
+.online-dot{
+position:absolute;
+right:0;
+bottom:0;
+width:13px;
+height:13px;
+background:var(--online);
+border:2px solid var(--card);
+border-radius:50%;
+z-index:3;
+pointer-events:none;
+box-shadow:0 0 5px rgba(34,197,94,.45)
+}
+
+.notification-card.unread .online-dot{
+border-color:#241316
+}
+
 .notification-content{flex:1;min-width:0}
 
 .notification-text{
@@ -264,7 +291,8 @@ text-decoration:none
 .verified{
 color:#339dff;
 font-size:12px;
-margin-left:3px
+margin-left:3px;
+vertical-align:middle
 }
 
 .notification-time{
@@ -299,6 +327,7 @@ overflow-wrap:anywhere
 .comment-actions{
 display:flex;
 flex-wrap:wrap;
+align-items:center;
 gap:7px;
 margin-top:10px
 }
@@ -316,6 +345,27 @@ cursor:pointer
 .comment-reaction.active{
 border-color:var(--primary);
 background:rgba(255,26,26,.15)
+}
+
+.comment-actions.collapsed .comment-reaction{
+display:none
+}
+
+.show-reactions{
+display:none;
+background:var(--darker);
+border:1px solid var(--border);
+border-radius:20px;
+padding:6px 12px;
+color:var(--muted);
+font-size:12px;
+cursor:pointer
+}
+
+.comment-actions.collapsed .show-reactions{
+display:inline-flex;
+align-items:center;
+gap:5px
 }
 
 .comment-reaction:disabled,
@@ -480,9 +530,13 @@ text-align:center
 
 @media(max-width:400px){
 .notification-card{padding:11px}
-.avatar,.avatar-fallback,.avatar-link{
+.avatar-wrap,.avatar,.avatar-fallback,.avatar-link{
 width:39px;
 height:39px
+}
+.online-dot{
+width:12px;
+height:12px
 }
 .notification-text{font-size:12px}
 .notification-icon{
@@ -503,10 +557,6 @@ Notifications
 </div>
 
 <div class="header-actions">
-<a href="searching.html" class="header-action-btn">
-<i class="fas fa-search"></i>
-</a>
-
 <button class="header-action-btn" id="refreshBtn" aria-label="Refresh notifications">
 <i class="fas fa-rotate-right"></i>
 </button>
@@ -553,8 +603,7 @@ Verified <span class="tab-count" id="verifiedCount">0</span>
 
 <nav class="bottom-nav">
 
-<!-- HOME: explicitly points to home.html -->
-<a href="home.html" class="nav-item">
+<a href="Home.html" class="nav-item">
 <i class="fas fa-home"></i>
 <span>Home</span>
 </a>
@@ -675,15 +724,13 @@ if(type==='follow')return 'started following you.';
 return 'interacted with you.';
 }
 
-/*
-FIXED:
-Profile pictures are stored and served from api.gramite.online.
-*/
-
+/* Profile pictures are served from the API domain. */
 function getAvatar(value){
+
 if(!value)return '';
 
 try{
+
 const raw=String(value).trim();
 
 if(!raw)return '';
@@ -699,8 +746,10 @@ return url.href;
 return 'https://api.gramite.online/' + raw.replace(/^\/+/,'');
 
 }catch(error){
+
 console.error('Avatar URL error:',error);
 return '';
+
 }
 }
 
@@ -724,10 +773,19 @@ onerror="this.outerHTML='<div class=&quot;avatar-fallback&quot;>${initial}</div>
 `;
 }
 
+function isVerified(n){
+return n.actor_is_verified===true ||
+Number(n.actor_is_verified)===1;
+}
+
+function isOnline(n){
+return n.actor_is_online===true ||
+Number(n.actor_is_online)===1;
+}
+
 function renderCard(n){
 
 const rawUsername=n.actor_username || '';
-
 const username=escapeHTML(rawUsername || 'Gramite user');
 const fullName=escapeHTML(n.actor_full_name || '');
 
@@ -738,9 +796,8 @@ n.actor_avatar ||
 ''
 );
 
-const verified=
-Number(n.actor_is_verified)===1 ||
-n.actor_is_verified===true;
+const verified=isVerified(n);
+const online=isOnline(n);
 
 const isUnread=
 n.is_read===false ||
@@ -748,7 +805,6 @@ n.is_read===0 ||
 n.is_read==='0';
 
 const type=n.type;
-
 const commentId=Number(n.comment_id||0);
 const postId=Number(n.post_id||0);
 
@@ -760,7 +816,7 @@ const profileLink=rawUsername
 : 'profile.html';
 
 const postLink=postId
-? 'home.html?post_id='+encodeURIComponent(postId)
+? 'Home.html?post='+encodeURIComponent(postId)
 : '';
 
 const picture=renderAvatar(avatar,rawUsername);
@@ -785,6 +841,10 @@ data-reaction="${key}"
 type="button"
 >${emoji}</button>
 `).join('')}
+
+<button type="button" class="show-reactions">
+<i class="fas fa-smile"></i> React
+</button>
 
 </div>
 
@@ -830,6 +890,8 @@ aria-label="View ${username}'s profile"
 ${picture}
 </a>
 
+${online ? '<span class="online-dot" title="Online" aria-label="Online"></span>' : ''}
+
 </div>
 
 <div class="notification-content">
@@ -840,7 +902,7 @@ ${picture}
 ${username}
 </a>
 
-${verified?'<i class="fas fa-check-circle verified"></i>':''}
+${verified?'<i class="fas fa-check-circle verified" title="Verified" aria-label="Verified"></i>':''}
 
 <span class="action">
 ${escapeHTML(getMessage(type))}
@@ -858,11 +920,9 @@ ${isUnread?' · <span style="color:var(--primary)">● New</span>':''}
 </div>
 
 ${preview}
-
 ${commentSection}
 
 ${type!=='follow' && postLink?`
-
 <button
 type="button"
 class="mark-all-btn open-post"
@@ -871,7 +931,6 @@ data-post="${escapeHTML(postLink)}"
 <i class="fas fa-arrow-up-right-from-square"></i>
 View original post
 </button>
-
 `:''}
 
 </div>
@@ -885,13 +944,9 @@ ${getIcon(type)}
 
 function updateCounts(){
 
-const verified=notifications.filter(n=>
-Number(n.actor_is_verified)===1 ||
-n.actor_is_verified===true
-).length;
+const verified=notifications.filter(isVerified).length;
 
 document.getElementById('allCount').textContent=notifications.length;
-
 document.getElementById('verifiedCount').textContent=verified;
 
 document.getElementById('unreadDot').style.display=
@@ -900,7 +955,6 @@ unreadCount>0?'inline-block':'none';
 const badge=document.getElementById('navBadge');
 
 badge.textContent=unreadCount>9?'9+':unreadCount;
-
 badge.style.display=unreadCount>0?'block':'none';
 }
 
@@ -908,12 +962,8 @@ function emptyState(title,message,icon='fa-bell'){
 
 return `
 <div class="empty-state">
-<div class="icon-big">
-<i class="fas ${icon}"></i>
-</div>
-
+<div class="icon-big"><i class="fas ${icon}"></i></div>
 <h3>${escapeHTML(title)}</h3>
-
 <p>${escapeHTML(message)}</p>
 </div>
 `;
@@ -930,11 +980,7 @@ n.is_read===false ||
 n.is_read===0 ||
 n.is_read==='0';
 
-if(
-activeTab==='verified' &&
-Number(n.actor_is_verified)!==1 &&
-n.actor_is_verified!==true
-)return false;
+if(activeTab==='verified'&&!isVerified(n))return false;
 
 if(activeFilter==='unread'&&!isUnread)return false;
 
@@ -969,7 +1015,6 @@ if(document.activeElement?.classList.contains('reply-input'))return;
 loading=true;
 
 const refreshIcon=document.querySelector('#refreshBtn i');
-
 refreshIcon.classList.add('fa-spin');
 
 try{
@@ -1008,9 +1053,7 @@ error.message||'Please check your internet connection.',
 'fa-triangle-exclamation'
 )+`
 <div style="text-align:center">
-<button class="retry-btn" onclick="loadNotifications()">
-Try again
-</button>
+<button class="retry-btn" onclick="loadNotifications()">Try again</button>
 </div>
 `;
 
@@ -1058,13 +1101,18 @@ throw new Error(result.message||'Reaction failed.');
 }
 
 const card=button.closest('.notification-card');
+const actions=button.closest('.comment-actions');
 
 card.querySelectorAll('.comment-reaction').forEach(item=>{
+
 item.classList.toggle(
 'active',
 item.dataset.reaction===result.my_reaction
 );
+
 });
+
+actions.classList.add('collapsed');
 
 showToast('Reaction updated.');
 
@@ -1091,7 +1139,6 @@ const content=input.value.trim();
 if(!commentId||!postId||!content)return;
 
 const button=form.querySelector('.reply-send');
-
 button.disabled=true;
 
 try{
@@ -1137,7 +1184,6 @@ button.disabled=false;
 async function markAllAsRead(){
 
 const button=document.getElementById('markAllBtn');
-
 button.disabled=true;
 
 try{
@@ -1176,7 +1222,6 @@ button.disabled=false;
 }
 
 /* Tabs */
-
 document.querySelectorAll('.notification-tab').forEach(button=>{
 
 button.addEventListener('click',()=>{
@@ -1186,7 +1231,6 @@ tab.classList.remove('active')
 );
 
 button.classList.add('active');
-
 activeTab=button.dataset.tab;
 
 renderNotifications();
@@ -1196,7 +1240,6 @@ renderNotifications();
 });
 
 /* Filters */
-
 document.querySelectorAll('.filter-chip').forEach(button=>{
 
 button.addEventListener('click',()=>{
@@ -1206,7 +1249,6 @@ chip.classList.remove('active')
 );
 
 button.classList.add('active');
-
 activeFilter=button.dataset.filter;
 
 renderNotifications();
@@ -1215,14 +1257,7 @@ renderNotifications();
 
 });
 
-/*
-Navigation:
-- Home icon opens home.html directly.
-- Profile links open the selected user's profile.
-- View original post opens home.html with post_id.
-- Notification card background does not navigate.
-*/
-
+/* Reactions, reopening picker, and post navigation */
 document.addEventListener('click',event=>{
 
 const reactionButton=event.target.closest('.comment-reaction');
@@ -1233,6 +1268,21 @@ event.preventDefault();
 event.stopPropagation();
 
 reactToComment(reactionButton);
+
+return;
+
+}
+
+const showReactions=event.target.closest('.show-reactions');
+
+if(showReactions){
+
+event.preventDefault();
+event.stopPropagation();
+
+const actions=showReactions.closest('.comment-actions');
+
+actions.classList.remove('collapsed');
 
 return;
 
@@ -1256,7 +1306,6 @@ window.location.assign(destination);
 });
 
 /* Reply submission */
-
 document.addEventListener('submit',event=>{
 
 const form=event.target.closest('.reply-area');
@@ -1271,19 +1320,15 @@ replyToComment(form);
 });
 
 /* Refresh */
-
 document.getElementById('refreshBtn').addEventListener('click',loadNotifications);
 
 /* Mark all as read */
-
 document.getElementById('markAllBtn').addEventListener('click',markAllAsRead);
 
-/* Initial loading */
-
+/* Initial load */
 loadNotifications();
 
 /* Automatic refresh */
-
 setInterval(()=>{
 
 if(!document.hidden){
