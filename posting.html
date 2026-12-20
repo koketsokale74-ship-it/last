@@ -78,130 +78,77 @@ button,input,select,textarea{font-family:inherit}
 
 /* FULL-SCREEN PHOTO EDITOR */
 .editor-panel{
-display:none;
-position:fixed;
-inset:0;
-z-index:2000;
-background:#080808;
-color:white;
-flex-direction:column;
-overflow:hidden;
+display:none;position:fixed;inset:0;z-index:2000;
+background:#080808;color:white;flex-direction:column;overflow:hidden;
 }
 .editor-panel.open{display:flex}
 .editor-header{
-height:64px;
-flex-shrink:0;
-display:flex;
-align-items:center;
-justify-content:space-between;
-padding:0 18px;
-border-bottom:1px solid #292929;
-background:#101010;
+height:64px;flex-shrink:0;display:flex;align-items:center;
+justify-content:space-between;padding:0 18px;
+border-bottom:1px solid #292929;background:#101010;
 }
 .editor-header h3{font-size:16px;font-weight:600}
-.editor-header button{
-background:transparent;
-border:0;
-color:white;
-font-size:18px;
-padding:10px;
-cursor:pointer;
-}
+.editor-header button{background:transparent;border:0;color:white;font-size:18px;padding:10px;cursor:pointer}
 .editor-header .cancel-editor{color:#ccc}
-.editor-header .apply-top{
-background:var(--primary);
-border-radius:9px;
-padding:9px 15px;
-font-size:13px;
-font-weight:600;
-}
-.editor-workspace{
-flex:1;
-min-height:0;
-display:flex;
-flex-direction:column;
-overflow:hidden;
-}
-.editor-preview-area{
-flex:1;
-min-height:180px;
-display:flex;
-align-items:center;
-justify-content:center;
-padding:15px;
-background:#050505;
-overflow:hidden;
-}
-.editor-canvas-wrap{
-width:100%;
-height:100%;
-display:flex;
-align-items:center;
-justify-content:center;
-overflow:hidden;
-}
-#editorCanvas{
-display:block;
-max-width:100%;
-max-height:100%;
-width:auto;
-height:auto;
-object-fit:contain;
-}
-.editor-placeholder{
-color:#777;
-font-size:13px;
-text-align:center;
-}
-.editor-tools{
-flex-shrink:0;
-max-height:48%;
-overflow-y:auto;
-background:#121212;
-border-top:1px solid #303030;
-padding:16px 18px calc(20px + env(safe-area-inset-bottom));
-}
+.editor-header .apply-top{background:var(--primary);border-radius:9px;padding:9px 15px;font-size:13px;font-weight:600}
+.editor-workspace{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.editor-preview-area{flex:1;min-height:180px;display:flex;align-items:center;justify-content:center;padding:15px;background:#050505;overflow:hidden}
+.editor-canvas-wrap{width:100%;height:100%;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#editorCanvas{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.editor-tools{flex-shrink:0;max-height:48%;overflow-y:auto;background:#121212;border-top:1px solid #303030;padding:16px 18px calc(20px + env(safe-area-inset-bottom))}
 .editor-section{margin-bottom:18px}
-.editor-section-title{
-display:block;
-color:#ddd;
-font-size:13px;
-font-weight:600;
-margin-bottom:10px;
-}
+.editor-section-title{display:block;color:#ddd;font-size:13px;font-weight:600;margin-bottom:10px}
 .editor-controls{display:flex;gap:8px;flex-wrap:wrap}
 .editor-controls button{flex:1;min-width:65px}
-.crop-choice{
-padding:9px 8px;
-background:#202020;
-border:1px solid #444;
-color:white;
-border-radius:8px;
-cursor:pointer;
-font-size:12px;
-}
+.crop-choice{padding:9px 8px;background:#202020;border:1px solid #444;color:white;border-radius:8px;cursor:pointer;font-size:12px}
 .crop-choice.active{border-color:var(--primary);background:#ff000022;color:white}
-.range-row{
-display:grid;
-grid-template-columns:1fr 45px;
-gap:10px;
-align-items:center;
-margin:9px 0;
-}
+.range-row{display:grid;grid-template-columns:1fr 45px;gap:10px;align-items:center;margin:9px 0}
 .range-row input{width:100%;accent-color:var(--primary)}
 .range-value{text-align:right;font-size:12px;color:#aaa}
-.editor-bottom-actions{
-display:flex;
-gap:10px;
-margin-top:14px;
-}
+.editor-bottom-actions{display:flex;gap:10px;margin-top:14px}
 .editor-bottom-actions button{flex:1}
-.editor-hint{
-font-size:11px;
-color:#777;
-text-align:center;
-margin-top:12px;
+.editor-hint{font-size:11px;color:#777;text-align:center;margin-top:12px}
+
+/* FILTERS */
+.filter-list{
+display:flex;gap:10px;overflow-x:auto;
+padding:3px 2px 12px;
+scrollbar-width:thin;
+scrollbar-color:#444 #151515;
 }
+.filter-choice{
+flex:0 0 82px;
+padding:9px 5px;
+background:#202020;
+border:1px solid #444;
+border-radius:9px;
+color:#ddd;
+font-size:11px;
+cursor:pointer;
+text-align:center;
+transition:.2s;
+}
+.filter-choice:hover{border-color:#888}
+.filter-choice.active{
+border-color:var(--primary);
+background:#ff000022;
+color:white;
+}
+.filter-swatch{
+width:48px;height:48px;
+margin:0 auto 7px;
+border-radius:7px;
+background:linear-gradient(135deg,#d88b55,#6d3428 48%,#e8bd83);
+}
+.filter-swatch.original{filter:none}
+.filter-swatch.vintage{filter:sepia(.55) contrast(.9) saturate(.8)}
+.filter-swatch.warm{filter:sepia(.25) saturate(1.4) hue-rotate(-10deg)}
+.filter-swatch.cool{filter:saturate(.9) hue-rotate(18deg) brightness(1.05)}
+.filter-swatch.bw{filter:grayscale(1)}
+.filter-swatch.sepia{filter:sepia(1)}
+.filter-swatch.dramatic{filter:contrast(1.5) saturate(1.2)}
+.filter-swatch.fade{filter:contrast(.8) brightness(1.12) saturate(.75)}
+
 @media(max-width:768px){
 .sidebar{width:60px}.sidebar .logo{font-size:18px}
 .nav-item{width:40px;height:40px}.nav-item i{font-size:17px}
@@ -322,6 +269,53 @@ margin-top:12px;
 <div class="editor-tools">
 
 <div class="editor-section">
+<span class="editor-section-title">Filters</span>
+<div class="filter-list" id="filterList">
+
+<button class="filter-choice active" data-filter="original" type="button">
+<div class="filter-swatch original"></div>
+Original
+</button>
+
+<button class="filter-choice" data-filter="vintage" type="button">
+<div class="filter-swatch vintage"></div>
+Vintage
+</button>
+
+<button class="filter-choice" data-filter="warm" type="button">
+<div class="filter-swatch warm"></div>
+Warm
+</button>
+
+<button class="filter-choice" data-filter="cool" type="button">
+<div class="filter-swatch cool"></div>
+Cool
+</button>
+
+<button class="filter-choice" data-filter="bw" type="button">
+<div class="filter-swatch bw"></div>
+B&W
+</button>
+
+<button class="filter-choice" data-filter="sepia" type="button">
+<div class="filter-swatch sepia"></div>
+Sepia
+</button>
+
+<button class="filter-choice" data-filter="dramatic" type="button">
+<div class="filter-swatch dramatic"></div>
+Dramatic
+</button>
+
+<button class="filter-choice" data-filter="fade" type="button">
+<div class="filter-swatch fade"></div>
+Fade
+</button>
+
+</div>
+</div>
+
+<div class="editor-section">
 <span class="editor-section-title">Crop format</span>
 <div class="editor-controls">
 <button class="crop-choice active" data-crop="original" type="button">Original</button>
@@ -369,7 +363,7 @@ margin-top:12px;
 </button>
 </div>
 
-<div class="editor-hint">Your changes appear in the photo preview above.</div>
+<div class="editor-hint">Filters and adjustments are included in your exported photo.</div>
 </div>
 </div>
 </div>
@@ -390,7 +384,7 @@ let originalImage=null;
 let previewURL=null;
 let rotation=0;
 let cropMode='original';
-let editorOriginalSettings=null;
+let filterMode='original';
 let isApplying=false;
 
 function showToast(message,isError=false){
@@ -552,6 +546,22 @@ saturation:Number(document.getElementById('saturation').value)
 };
 }
 
+/* FILTER PRESETS */
+function getFilterCSS(){
+const filters={
+original:'',
+vintage:'sepia(45%) contrast(90%) saturate(85%)',
+warm:'sepia(22%) saturate(140%) hue-rotate(-8deg)',
+cool:'saturate(90%) hue-rotate(18deg) brightness(105%)',
+bw:'grayscale(100%)',
+sepia:'sepia(100%)',
+dramatic:'contrast(145%) saturate(125%)',
+fade:'contrast(82%) brightness(112%) saturate(75%)'
+};
+
+return filters[filterMode]??'';
+}
+
 function getCropRect(width,height,mode){
 if(mode==='original')return{x:0,y:0,w:width,h:height};
 
@@ -573,7 +583,7 @@ h:h
 };
 }
 
-/* Draw the actual edited photo into the canvas. */
+/* DRAW PHOTO WITH FILTERS AND ADJUSTMENTS */
 function drawEditedImage(canvas,maxDimension){
 if(!originalImage)return;
 
@@ -597,8 +607,11 @@ const ctx=canvas.getContext('2d');
 ctx.clearRect(0,0,canvas.width,canvas.height);
 
 const settings=getEditorSettings();
-ctx.filter=
+const adjustments=
 `brightness(${settings.brightness}%) contrast(${settings.contrast}%) saturate(${settings.saturation}%)`;
+
+const preset=getFilterCSS();
+ctx.filter=[adjustments,preset].filter(Boolean).join(' ');
 
 ctx.translate(canvas.width/2,canvas.height/2);
 ctx.rotate(rotation*Math.PI/180);
@@ -628,10 +641,25 @@ showToast('Could not update the photo preview.',true);
 }
 }
 
+/* FILTER SELECTION */
+document.querySelectorAll('.filter-choice').forEach(button=>{
+button.addEventListener('click',()=>{
+filterMode=button.dataset.filter;
+
+document.querySelectorAll('.filter-choice').forEach(item=>{
+item.classList.toggle('active',item===button);
+});
+
+drawEditorPreview();
+});
+});
+
+/* SLIDER CONTROLS */
 ['brightness','contrast','saturation'].forEach(id=>{
 document.getElementById(id).addEventListener('input',drawEditorPreview);
 });
 
+/* ROTATION */
 document.getElementById('rotateLeft').onclick=()=>{
 rotation=(rotation-90+360)%360;
 drawEditorPreview();
@@ -642,6 +670,7 @@ rotation=(rotation+90)%360;
 drawEditorPreview();
 };
 
+/* CROP */
 document.querySelectorAll('.crop-choice').forEach(button=>{
 button.addEventListener('click',()=>{
 document.querySelectorAll('.crop-choice').forEach(item=>item.classList.remove('active'));
@@ -651,9 +680,11 @@ drawEditorPreview();
 });
 });
 
+/* RESET */
 function resetEditor(showMessage=true){
 rotation=0;
 cropMode='original';
+filterMode='original';
 
 ['brightness','contrast','saturation'].forEach(id=>{
 document.getElementById(id).value=100;
@@ -663,6 +694,10 @@ document.querySelectorAll('.crop-choice').forEach(button=>{
 button.classList.toggle('active',button.dataset.crop==='original');
 });
 
+document.querySelectorAll('.filter-choice').forEach(button=>{
+button.classList.toggle('active',button.dataset.filter==='original');
+});
+
 drawEditorPreview();
 
 if(showMessage)showToast('Photo edits reset.');
@@ -670,6 +705,7 @@ if(showMessage)showToast('Photo edits reset.');
 
 document.getElementById('resetEditor').onclick=()=>resetEditor();
 
+/* EXPORT EDITED PHOTO */
 async function applyPhotoEdits(){
 if(!originalImage||!originalImageFile||isApplying)return;
 
@@ -708,7 +744,7 @@ renderPreview(selectedFile);
 document.getElementById('editorPanel').classList.remove('open');
 document.body.classList.remove('editor-open');
 
-showToast('Your edited photo is ready to post!');
+showToast('Your filtered photo is ready to post!');
 
 }catch(error){
 console.error('Photo editor error:',error);
