@@ -85,6 +85,8 @@ body {
     box-shadow: 0 0 45px var(--primary-glow);
 }
 
+/* ONLINE INDICATOR */
+
 .profile-status-ring {
     position: absolute;
     bottom: 6px;
@@ -1125,7 +1127,8 @@ async function sendHeartbeat() {
     }
 }
 
-// Refresh the viewed profile's online status.
+// REFRESH VIEWED PROFILE ONLINE STATUS
+
 async function refreshViewedProfileStatus() {
     if (!profileRequestURL || !currentProfileId) return;
 
@@ -1197,7 +1200,6 @@ async function deletePost(postId, button) {
 
         showToast('Post deleted successfully.');
 
-        // Reload both lists and their accurate counts.
         await loadUserPosts();
 
     } catch (error) {
@@ -1255,6 +1257,7 @@ function createPostElement(post) {
     author.appendChild(authorInfo);
 
     // Only the owner sees the delete button.
+    // The API must also enforce ownership.
     if (
         isOwnProfile &&
         Number(post.user_id) === currentProfileId
@@ -1442,11 +1445,12 @@ async function loadUserPosts() {
             ? result.posts
             : [];
 
-        // Split videos from images and text-only posts.
+        // Videos go into Reels.
         const reels = postsData.filter(function(post) {
             return post.media_type === 'video';
         });
 
+        // Images and text-only posts go into Posts.
         const regularPosts = postsData.filter(function(post) {
             return post.media_type !== 'video';
         });
@@ -1459,10 +1463,8 @@ async function loadUserPosts() {
             result.reels_count ?? reels.length
         );
 
-        // Profile statistic represents regular posts.
         setText('postsCount', regularCount);
 
-        // Tab counts.
         setText('postsTabCount', '(' + regularCount + ')');
         setText('reelsTabCount', '(' + reelsCount + ')');
 
@@ -1762,7 +1764,7 @@ const heartbeatTimer = setInterval(function() {
         sendHeartbeat();
         refreshViewedProfileStatus();
     }
-}, 60000);
+}, 20000);
 
 document.addEventListener('visibilitychange', function() {
     if (document.visibilityState === 'visible') {
