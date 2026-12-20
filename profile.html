@@ -1107,7 +1107,7 @@ function updateOnlineStatus(isOnline) {
 // HEARTBEAT
 
 async function sendHeartbeat() {
-    if (document.visibilityState !== 'visible') return;
+    if (document.visibilityState !== 'visible') return false;
 
     try {
         const response = await fetch(HEARTBEAT_API, {
@@ -1120,10 +1120,14 @@ async function sendHeartbeat() {
 
         if (!response.ok) {
             console.warn('Gramite heartbeat was not accepted.');
+            return false;
         }
+
+        return true;
 
     } catch (error) {
         console.warn('Gramite heartbeat error:', error);
+        return false;
     }
 }
 
@@ -1657,9 +1661,6 @@ window.loadUserProfile = async function() {
             throw new Error('Invalid profile user ID in the URL.');
         }
 
-        // Update the logged-in viewer's activity first.
-        await sendHeartbeat();
-
         const response = await fetch(profileRequestURL, {
             method: 'GET',
             credentials: 'include',
@@ -1755,26 +1756,91 @@ document.getElementById('fabBtn')
         showToast('Post and reel creation is coming soon!');
     });
 
-// HEARTBEAT AND PRESENCE REFRESH
+// ONLINE STATUS: 10-SECOND START DELAY
 
-sendHeartbeat();
+let heartbeatTimer = null;
+let initialHeartbeatTimer = null;
+let heartbeatInProgress = false;
 
-const heartbeatTimer = setInterval(function() {
-    if (document.visibilityState === 'visible') {
-        sendHeartbeat();
-        refreshViewedProfileStatus();
+async function sendHeartbeatSafely() {
+
+    if (heartbeatInProgress) return false;
+
+    heartbeatInProgress = true;
+
+    try {
+        return await sendHeartbeat();
+    } finally {
+        heartbeatInProgress = false;
     }
-}, 20000);
+}
 
+function stopGramitePresence() {
+    clearTimeout(initialHeartbeatTimer);
+    clearInterval(heartbeatTimer);
+
+    initialHeartbeatTimer = null;
+    heartbeatTimer = null;
+}
+
+function startGramitePresence() {
+
+    stopGramitePresence();
+
+    if (document.visibilityState !== 'visible') {
+        return;
+    }
+
+    // Wait 10 seconds before the first heartbeat.
+    initialHeartbeatTimer = setTimeout(async function() {
+
+        if (document.visibilityState !== 'visible') {
+            return;
+        }
+
+        await sendHeartbeatSafely();
+        await refreshViewedProfileStatus();
+
+        // Continue sending heartbeats every 15 seconds.
+        heartbeatTimer = setInterval(async function() {
+
+            if (document.visibilityState !== 'visible') {
+                return;
+            }
+
+            await sendHeartbeatSafely();
+            await refreshViewedProfileStatus();
+
+        }, 15000);
+
+    }, 10000);
+}
+
+// Start presence tracking after the profile page loads.
+startGramitePresence();
+
+// Handle returning to the page.
 document.addEventListener('visibilitychange', function() {
+
     if (document.visibilityState === 'visible') {
-        sendHeartbeat();
-        refreshViewedProfileStatus();
+
+        // If the initial 10-second delay has already completed,
+        // resume heartbeat immediately.
+        if (heartbeatTimer) {
+            sendHeartbeatSafely();
+            refreshViewedProfileStatus();
+        } else {
+            startGramitePresence();
+        }
+
+    } else {
+        stopGramitePresence();
     }
 });
 
+// Clean up timers.
 window.addEventListener('beforeunload', function() {
-    clearInterval(heartbeatTimer);
+    stopGramitePresence();
 });
 
 loadUserProfile();
