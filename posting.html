@@ -27,7 +27,7 @@ button,input,select,textarea{font-family:inherit}
 .sidebar .logo{font-size:22px;font-weight:700;color:var(--primary);margin-bottom:30px}
 .nav-items,.bottom-nav{display:flex;flex-direction:column;gap:8px}
 .nav-items{flex:1}
-.nav-item{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--gray);cursor:pointer;transition:.3s}
+.nav-item{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--gray);cursor:pointer}
 .nav-item:hover{background:#ffffff0d;color:white}
 .nav-item.active{background:var(--primary);color:white}
 .nav-item i{font-size:20px}
@@ -45,21 +45,37 @@ button,input,select,textarea{font-family:inherit}
 .post-textarea{width:100%;min-height:120px;background:var(--darker);border:1px solid var(--card-border);border-radius:12px;padding:16px;color:var(--light);font-size:15px;resize:vertical;outline:none;margin-bottom:16px}
 .post-textarea:focus{border-color:var(--primary)}
 .post-textarea::placeholder{color:var(--gray)}
-.media-upload{border:2px dashed var(--card-border);border-radius:12px;padding:30px;text-align:center;margin-bottom:16px;cursor:pointer;transition:.3s}
+.media-upload{border:2px dashed var(--card-border);border-radius:12px;padding:30px;text-align:center;margin-bottom:16px;cursor:pointer}
 .media-upload:hover{border-color:var(--primary);background:#ff000008}
 .media-upload i{font-size:32px;color:var(--gray);margin-bottom:8px}
 .media-upload p{color:var(--gray);font-size:14px}
 .upload-hint{font-size:12px;color:var(--gray);margin-top:4px}
+
 .media-preview{display:none;margin-bottom:16px}
 .media-preview.active{display:block}
-.preview-item{position:relative;border-radius:10px;overflow:hidden;max-width:100%;max-height:350px;background:var(--darker);border:1px solid var(--card-border)}
-.preview-item img,.preview-item video{display:block;width:100%;max-height:350px;object-fit:contain}
-.remove-btn{position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:50%;border:none;background:#000b;color:white;cursor:pointer}
+.preview-item{position:relative;border-radius:10px;overflow:hidden;width:100%;height:min(65vh,600px);background:#000;border:1px solid var(--card-border)}
+.preview-item img,.preview-item video{display:block;width:100%;height:100%;object-fit:cover}
+.remove-btn{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;border:none;background:#000c;color:white;cursor:pointer;z-index:5}
+.carousel-arrow{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0;border-radius:50%;background:#0009;color:white;z-index:4;cursor:pointer}
+.carousel-arrow.prev{left:12px}
+.carousel-arrow.next{right:12px}
+.carousel-indicators{position:absolute;bottom:15px;left:0;right:0;display:flex;justify-content:center;gap:7px;z-index:4}
+.carousel-dot{width:7px;height:7px;border-radius:50%;background:#ffffff80;border:0;padding:0}
+.carousel-dot.active{background:#fff;width:20px;border-radius:8px}
+.photo-counter{position:absolute;top:14px;left:14px;background:#000a;color:#fff;padding:5px 10px;border-radius:20px;font-size:11px;z-index:4}
 .preview-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .action-btn,.editor-btn{padding:9px 14px;border:1px solid var(--card-border);border-radius:8px;background:transparent;color:var(--gray);font-size:13px;cursor:pointer}
 .action-btn:hover,.editor-btn:hover{border-color:var(--primary);color:white}
 .editor-btn.primary{background:var(--primary);border-color:var(--primary);color:white}
 .editor-btn:disabled{opacity:.4;cursor:not-allowed}
+.photo-thumbnails{display:flex;gap:9px;overflow-x:auto;margin-top:12px;padding:4px 2px}
+.photo-thumb{position:relative;flex:0 0 65px;height:65px;border:2px solid transparent;border-radius:9px;overflow:hidden;background:#000;cursor:pointer}
+.photo-thumb.active{border-color:var(--primary)}
+.photo-thumb img{width:100%;height:100%;object-fit:cover}
+.photo-thumb span{position:absolute;bottom:2px;right:4px;background:#000a;color:white;font-size:10px;padding:1px 5px;border-radius:5px}
+.add-more-btn{flex:0 0 65px;height:65px;border:1px dashed #555;border-radius:9px;background:#171717;color:#aaa;cursor:pointer}
+.add-more-btn:disabled{opacity:.3}
+
 .post-options{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
 .option-group{background:var(--darker);border-radius:10px;padding:12px 16px;border:1px solid var(--card-border)}
 .option-group label{display:block;font-size:12px;color:var(--gray);margin-bottom:4px;text-transform:uppercase}
@@ -104,15 +120,13 @@ button,input,select,textarea{font-family:inherit}
 .editor-hint{font-size:11px;color:#777;text-align:center;margin-top:12px}
 .crop-instruction{font-size:11px;color:#aaa;text-align:center;margin:0 0 12px;line-height:1.7}
 .crop-status{font-size:11px;color:#ff7777;text-align:center;margin-top:8px}
-.filter-list{display:flex;gap:10px;overflow-x:auto;padding:3px 2px 12px;scrollbar-width:thin;scrollbar-color:#444 #151515}
-.filter-choice{flex:0 0 82px;padding:9px 5px;background:#202020;border:1px solid #444;border-radius:9px;color:#ddd;font-size:11px;cursor:pointer;text-align:center;transition:.2s}
-.filter-choice:hover{border-color:#888}
+.filter-list{display:flex;gap:10px;overflow-x:auto;padding:3px 2px 12px}
+.filter-choice{flex:0 0 82px;padding:9px 5px;background:#202020;border:1px solid #444;border-radius:9px;color:#ddd;font-size:11px;cursor:pointer;text-align:center}
 .filter-choice.active{border-color:var(--primary);background:#ff000022;color:white}
 .filter-swatch{width:48px;height:48px;margin:0 auto 7px;border-radius:7px;background:linear-gradient(135deg,#d88b55,#6d3428 48%,#e8bd83)}
-.filter-swatch.original{filter:none}
 .filter-swatch.vintage{filter:sepia(.55) contrast(.9) saturate(.8)}
-.filter-swatch.warm{filter:sepia(.25) saturate(1.4) hue-rotate(-10deg)}
-.filter-swatch.cool{filter:saturate(.9) hue-rotate(18deg) brightness(1.05)}
+.filter-swatch.warm{filter:sepia(.25) saturate(1.4)}
+.filter-swatch.cool{filter:saturate(.9) hue-rotate(18deg)}
 .filter-swatch.bw{filter:grayscale(1)}
 .filter-swatch.sepia{filter:sepia(1)}
 .filter-swatch.dramatic{filter:contrast(1.5) saturate(1.2)}
@@ -139,6 +153,7 @@ button,input,select,textarea{font-family:inherit}
 </head>
 
 <body>
+
 <div class="sidebar">
 <div class="logo">G</div>
 <div class="nav-items">
@@ -162,6 +177,7 @@ button,input,select,textarea{font-family:inherit}
 
 <div class="post-form-container">
 <div class="post-form">
+
 <div class="user-info">
 <div id="userAvatar" class="avatar">G</div>
 <div class="details">
@@ -174,9 +190,9 @@ button,input,select,textarea{font-family:inherit}
 
 <div class="media-upload" id="mediaUpload" onclick="document.getElementById('fileInput').click()">
 <i class="fas fa-cloud-upload-alt"></i>
-<p>Click to upload a photo or video</p>
-<div class="upload-hint">PNG, JPG, WEBP, GIF, MP4, WEBM or MOV · Up to 50MB</div>
-<input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime" hidden>
+<p>Select photos or a video</p>
+<div class="upload-hint">Up to 5 photos per post · One video per post · 50MB maximum per file</div>
+<input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime" multiple hidden>
 </div>
 
 <div class="media-preview" id="mediaPreview"></div>
@@ -211,13 +227,14 @@ button,input,select,textarea{font-family:inherit}
 <div class="draft-indicator" id="draftIndicator">
 <i class="fas fa-check-circle"></i><span>Draft saved successfully</span>
 </div>
+
 </div>
 </div>
 </div>
 
 <div class="editor-panel" id="editorPanel">
 <div class="editor-header">
-<button class="cancel-editor" id="cancelEditor" type="button" aria-label="Close editor"><i class="fas fa-times"></i></button>
+<button class="cancel-editor" id="cancelEditor" type="button"><i class="fas fa-times"></i></button>
 <h3><i class="fas fa-sliders-h"></i> Edit photo</h3>
 <button class="apply-top" id="applyEditorTop" type="button">Apply</button>
 </div>
@@ -230,10 +247,11 @@ button,input,select,textarea{font-family:inherit}
 </div>
 
 <div class="editor-tools">
+
 <div class="editor-section">
 <span class="editor-section-title">Filters</span>
 <div class="filter-list" id="filterList">
-<button class="filter-choice active" data-filter="original" type="button"><div class="filter-swatch original"></div>Original</button>
+<button class="filter-choice active" data-filter="original" type="button"><div class="filter-swatch"></div>Original</button>
 <button class="filter-choice" data-filter="vintage" type="button"><div class="filter-swatch vintage"></div>Vintage</button>
 <button class="filter-choice" data-filter="warm" type="button"><div class="filter-swatch warm"></div>Warm</button>
 <button class="filter-choice" data-filter="cool" type="button"><div class="filter-swatch cool"></div>Cool</button>
@@ -252,10 +270,7 @@ button,input,select,textarea{font-family:inherit}
 <button class="crop-choice" data-crop="portrait" type="button">4:5</button>
 <button class="crop-choice" data-crop="landscape" type="button">16:9</button>
 </div>
-<p class="crop-instruction">
-Drag the white handles to cut any side or corner.
-Drag inside the frame to move the entire crop area.
-</p>
+<p class="crop-instruction">Drag the white handles to cut any side or corner. Drag inside the frame to move the entire crop area.</p>
 <div class="crop-status">The area outside the frame will be removed.</div>
 </div>
 
@@ -282,7 +297,7 @@ Drag inside the frame to move the entire crop area.
 <button class="editor-btn" id="cancelEditorBottom" type="button">Cancel</button>
 <button class="editor-btn primary" id="applyEditor" type="button"><i class="fas fa-check"></i> Apply edits</button>
 </div>
-<div class="editor-hint">Your exact crop, filters, rotation and adjustments will be included in the exported photo.</div>
+<div class="editor-hint">Your crop, filters, rotation and adjustments will be included in the exported photo.</div>
 </div>
 </div>
 </div>
@@ -297,15 +312,16 @@ const API_BASE='https://api.gramite.online';
 const PROFILE_URL=API_BASE+'/auth/get-profile.php';
 const CREATE_POST_URL=API_BASE+'/auth/create-post.php';
 
-let selectedFile=null;
+let selectedFiles=[];
+let activePhotoIndex=0;
 let originalImageFile=null;
 let originalImage=null;
-let previewURL=null;
 let rotation=0;
 let filterMode='original';
 let cropRect=null;
 let isApplying=false;
 let dragState=null;
+let editorPhotoIndex=-1;
 
 const editorCanvas=document.getElementById('editorCanvas');
 const editorContext=editorCanvas.getContext('2d');
@@ -338,7 +354,7 @@ image.src=new URL(profile.profile_picture,API_BASE).href;
 image.onerror=()=>{image.replaceWith(document.createTextNode(name.charAt(0).toUpperCase()));};
 avatar.replaceWith(image);
 image.id='userAvatar';
-}else{avatar.textContent=name.charAt(0).toUpperCase();}
+}else avatar.textContent=name.charAt(0).toUpperCase();
 }catch(error){
 console.error('Profile error:',error);
 document.getElementById('userName').textContent='Gramite User';
@@ -347,94 +363,230 @@ showToast('Could not load profile information.',true);
 }
 }
 
-function releasePreviewURL(){
-if(previewURL){URL.revokeObjectURL(previewURL);previewURL=null;}
+function isImage(file){return file.type.startsWith('image/');}
+function isVideo(file){return file.type.startsWith('video/');}
+
+function validateFiles(files){
+const allowed=['image/jpeg','image/png','image/webp','image/gif','video/mp4','video/webm','video/quicktime'];
+for(const file of files){
+if(!allowed.includes(file.type))return 'A selected file type is not supported.';
+if(file.size>50*1024*1024)return 'Each file must be 50MB or smaller.';
 }
-
-function renderPreview(file){
-const preview=document.getElementById('mediaPreview');
-preview.innerHTML='';
-releasePreviewURL();
-previewURL=URL.createObjectURL(file);
-
-const item=document.createElement('div');
-item.className='preview-item';
-let media;
-
-if(file.type.startsWith('video/')){
-media=document.createElement('video');
-media.src=previewURL;
-media.controls=true;
-}else{
-media=document.createElement('img');
-media.src=previewURL;
-media.alt='Post preview';
-}
-
-const remove=document.createElement('button');
-remove.className='remove-btn';
-remove.innerHTML='<i class="fas fa-times"></i>';
-remove.type='button';
-remove.onclick=removeFile;
-
-item.appendChild(media);
-item.appendChild(remove);
-preview.appendChild(item);
-preview.classList.add('active');
-document.getElementById('mediaUpload').style.display='none';
-
-if(file.type.startsWith('image/')&&file.type!=='image/gif'){
-const tools=document.createElement('div');
-tools.className='preview-tools';
-const edit=document.createElement('button');
-edit.type='button';
-edit.className='editor-btn primary';
-edit.innerHTML='<i class="fas fa-edit"></i> Edit photo';
-edit.onclick=openEditor;
-tools.appendChild(edit);
-preview.appendChild(tools);
-}
+return null;
 }
 
 document.getElementById('fileInput').addEventListener('change',function(event){
-const file=event.target.files[0];
-if(!file)return;
-const allowed=['image/jpeg','image/png','image/webp','image/gif','video/mp4','video/webm','video/quicktime'];
-if(!allowed.includes(file.type)){showToast('This file type is not supported.',true);this.value='';return;}
-if(file.size>50*1024*1024){showToast('The maximum file size is 50MB.',true);this.value='';return;}
-
-selectedFile=file;
-originalImageFile=file;
-document.getElementById('editorPanel').classList.remove('open');
-document.body.classList.remove('editor-open');
-renderPreview(file);
+const incoming=Array.from(event.target.files||[]);
 this.value='';
+if(!incoming.length)return;
+
+const error=validateFiles(incoming);
+if(error){showToast(error,true);return;}
+
+const existingVideo=selectedFiles.some(isVideo);
+const incomingVideos=incoming.filter(isVideo);
+const incomingImages=incoming.filter(isImage);
+
+if(existingVideo||incomingVideos.length){
+if(selectedFiles.length||incoming.length!==1||!isVideo(incoming[0])){
+showToast('A video must be posted alone. Remove existing media first.',true);
+return;
+}
+selectedFiles=[incoming[0]];
+activePhotoIndex=0;
+renderMediaPreview();
+return;
+}
+
+if(incomingImages.length!==incoming.length){
+showToast('Please select photos only.',true);
+return;
+}
+
+if(selectedFiles.length+incoming.length>5){
+showToast('You can select up to 5 photos per post.',true);
+return;
+}
+
+selectedFiles.push(...incoming);
+activePhotoIndex=selectedFiles.length-1;
+renderMediaPreview();
 });
 
-function removeFile(){
-selectedFile=null;
-originalImageFile=null;
-originalImage=null;
-cropRect=null;
-releasePreviewURL();
-document.getElementById('mediaPreview').innerHTML='';
-document.getElementById('mediaPreview').classList.remove('active');
+function renderMediaPreview(){
+const preview=document.getElementById('mediaPreview');
+preview.innerHTML='';
+
+if(!selectedFiles.length){
+preview.classList.remove('active');
 document.getElementById('mediaUpload').style.display='block';
-closeEditor();
+return;
+}
+
+preview.classList.add('active');
+document.getElementById('mediaUpload').style.display='none';
+
+const file=selectedFiles[activePhotoIndex];
+const item=document.createElement('div');
+item.className='preview-item';
+
+const url=URL.createObjectURL(file);
+let media;
+
+if(isVideo(file)){
+media=document.createElement('video');
+media.src=url;
+media.controls=true;
+media.playsInline=true;
+}else{
+media=document.createElement('img');
+media.src=url;
+media.alt='Post photo '+(activePhotoIndex+1);
+media.draggable=false;
+}
+
+item.appendChild(media);
+
+const remove=document.createElement('button');
+remove.className='remove-btn';
+remove.type='button';
+remove.innerHTML='<i class="fas fa-times"></i>';
+remove.title='Remove this media';
+remove.onclick=()=>removePhoto(activePhotoIndex);
+item.appendChild(remove);
+
+if(selectedFiles.length>1){
+const counter=document.createElement('div');
+counter.className='photo-counter';
+counter.textContent=(activePhotoIndex+1)+' / '+selectedFiles.length;
+item.appendChild(counter);
+
+const prev=document.createElement('button');
+prev.className='carousel-arrow prev';
+prev.type='button';
+prev.innerHTML='<i class="fas fa-chevron-left"></i>';
+prev.onclick=()=>showPhoto(activePhotoIndex-1);
+item.appendChild(prev);
+
+const next=document.createElement('button');
+next.className='carousel-arrow next';
+next.type='button';
+next.innerHTML='<i class="fas fa-chevron-right"></i>';
+next.onclick=()=>showPhoto(activePhotoIndex+1);
+item.appendChild(next);
+
+const indicators=document.createElement('div');
+indicators.className='carousel-indicators';
+selectedFiles.forEach((_,index)=>{
+const dot=document.createElement('button');
+dot.className='carousel-dot'+(index===activePhotoIndex?' active':'');
+dot.type='button';
+dot.onclick=()=>showPhoto(index);
+indicators.appendChild(dot);
+});
+item.appendChild(indicators);
+}
+
+preview.appendChild(item);
+
+const tools=document.createElement('div');
+tools.className='preview-tools';
+
+if(isImage(file)&&file.type!=='image/gif'){
+const edit=document.createElement('button');
+edit.type='button';
+edit.className='editor-btn primary';
+edit.innerHTML='<i class="fas fa-edit"></i> Edit this photo';
+edit.onclick=()=>openEditor(activePhotoIndex);
+tools.appendChild(edit);
+}
+
+const add=document.createElement('button');
+add.type='button';
+add.className='editor-btn';
+add.disabled=selectedFiles.length>=5||selectedFiles.some(isVideo);
+add.innerHTML='<i class="fas fa-plus"></i> Add photos';
+add.onclick=()=>document.getElementById('fileInput').click();
+tools.appendChild(add);
+
+preview.appendChild(tools);
+
+if(selectedFiles.length>1){
+const thumbnails=document.createElement('div');
+thumbnails.className='photo-thumbnails';
+
+selectedFiles.forEach((photo,index)=>{
+const thumb=document.createElement('button');
+thumb.type='button';
+thumb.className='photo-thumb'+(index===activePhotoIndex?' active':'');
+thumb.onclick=()=>showPhoto(index);
+
+const image=document.createElement('img');
+image.src=URL.createObjectURL(photo);
+image.alt='Photo '+(index+1);
+thumb.appendChild(image);
+
+const number=document.createElement('span');
+number.textContent=index+1;
+thumb.appendChild(number);
+
+thumbnails.appendChild(thumb);
+});
+
+preview.appendChild(thumbnails);
+}
+}
+
+function showPhoto(index){
+if(!selectedFiles.length)return;
+activePhotoIndex=(index+selectedFiles.length)%selectedFiles.length;
+renderMediaPreview();
+}
+
+function removePhoto(index){
+if(index<0||index>=selectedFiles.length)return;
+selectedFiles.splice(index,1);
+if(activePhotoIndex>=selectedFiles.length)activePhotoIndex=Math.max(0,selectedFiles.length-1);
+renderMediaPreview();
 showToast('Media removed.');
 }
 
-/* OPEN EDITOR */
-function openEditor(){
-if(!originalImageFile)return;
-if(originalImageFile.type==='image/gif'){
+function clearMedia(){
+selectedFiles=[];
+activePhotoIndex=0;
+originalImageFile=null;
+originalImage=null;
+renderMediaPreview();
+closeEditor();
+}
+
+let touchStartX=0;
+document.getElementById('mediaPreview').addEventListener('touchstart',event=>{
+if(event.touches.length===1)touchStartX=event.touches[0].clientX;
+},{passive:true});
+
+document.getElementById('mediaPreview').addEventListener('touchend',event=>{
+if(!selectedFiles.length||selectedFiles.length<2)return;
+const delta=event.changedTouches[0].clientX-touchStartX;
+if(Math.abs(delta)>45)showPhoto(activePhotoIndex+(delta<0?1:-1));
+},{passive:true});
+
+/* PHOTO EDITOR */
+
+function openEditor(index){
+const file=selectedFiles[index];
+if(!file||!isImage(file))return;
+if(file.type==='image/gif'){
 showToast('GIF editing is disabled to preserve animation.',true);
 return;
 }
 
+editorPhotoIndex=index;
+originalImageFile=file;
 showToast('Loading your photo...');
+
 const image=new Image();
-const url=URL.createObjectURL(originalImageFile);
+const url=URL.createObjectURL(file);
 
 image.onload=()=>{
 originalImage=image;
@@ -449,7 +601,6 @@ image.onerror=()=>{
 URL.revokeObjectURL(url);
 showToast('Could not open this image.',true);
 };
-
 image.src=url;
 }
 
@@ -463,7 +614,6 @@ dragState=null;
 document.getElementById('cancelEditor').onclick=closeEditor;
 document.getElementById('cancelEditorBottom').onclick=closeEditor;
 
-/* FILTERS AND ADJUSTMENTS */
 function getEditorSettings(){
 return{
 brightness:Number(document.getElementById('brightness').value),
@@ -496,39 +646,26 @@ getFilterCSS()
 ].filter(Boolean).join(' ');
 }
 
-/*
- * Create a rotated version of the complete original image.
- * The crop rectangle uses coordinates from this rotated image.
- */
 function createOrientedCanvas(){
 const sourceW=originalImage.naturalWidth;
 const sourceH=originalImage.naturalHeight;
 const sideways=rotation===90||rotation===270;
 const width=sideways?sourceH:sourceW;
 const height=sideways?sourceW:sourceH;
-
 const canvas=document.createElement('canvas');
 canvas.width=width;
 canvas.height=height;
 const ctx=canvas.getContext('2d');
 
-if(rotation===90){
-ctx.translate(width,0);
-ctx.rotate(Math.PI/2);
-}else if(rotation===180){
-ctx.translate(width,height);
-ctx.rotate(Math.PI);
-}else if(rotation===270){
-ctx.translate(0,height);
-ctx.rotate(-Math.PI/2);
-}
+if(rotation===90){ctx.translate(width,0);ctx.rotate(Math.PI/2);}
+else if(rotation===180){ctx.translate(width,height);ctx.rotate(Math.PI);}
+else if(rotation===270){ctx.translate(0,height);ctx.rotate(-Math.PI/2);}
 
 ctx.drawImage(originalImage,0,0);
 return canvas;
 }
 
 function getImageDimensions(){
-if(!originalImage)return{width:0,height:0};
 const sideways=rotation===90||rotation===270;
 return{
 width:sideways?originalImage.naturalHeight:originalImage.naturalWidth,
@@ -541,49 +678,32 @@ const d=getImageDimensions();
 cropRect={x:0,y:0,w:d.width,h:d.height};
 }
 
-/* Create centred crop presets. The resulting rectangle remains editable. */
 function setCropPreset(mode){
 const d=getImageDimensions();
 const W=d.width,H=d.height;
-
-if(mode==='free'){
-initializeCrop();
-return;
-}
-
+if(mode==='free'){initializeCrop();return;}
 let ratio=1;
 if(mode==='portrait')ratio=4/5;
 if(mode==='landscape')ratio=16/9;
-
 let w=W,h=H;
 if(W/H>ratio)w=H*ratio;
 else h=W/ratio;
-
-cropRect={
-x:(W-w)/2,
-y:(H-h)/2,
-w:w,
-h:h
-};
+cropRect={x:(W-w)/2,y:(H-h)/2,w,h};
 }
 
-/* Draw photo, dark outside area, crop outline and eight handles. */
 function drawEditorPreview(){
 if(!originalImage)return;
-
 try{
 const oriented=createOrientedCanvas();
 const W=oriented.width,H=oriented.height;
 if(!cropRect)initializeCrop();
 
-const maxDimension=1400;
-const scale=Math.min(1,maxDimension/Math.max(W,H));
+const scale=Math.min(1,1400/Math.max(W,H));
 editorCanvas.width=Math.max(1,Math.round(W*scale));
 editorCanvas.height=Math.max(1,Math.round(H*scale));
 
 const ctx=editorCanvas.getContext('2d');
 ctx.clearRect(0,0,editorCanvas.width,editorCanvas.height);
-
 const sx=editorCanvas.width/W;
 const sy=editorCanvas.height/H;
 
@@ -592,11 +712,8 @@ ctx.filter=getCombinedFilter();
 ctx.drawImage(oriented,0,0,editorCanvas.width,editorCanvas.height);
 ctx.restore();
 
-/* Darken everything outside the crop rectangle. */
-const x=cropRect.x*sx;
-const y=cropRect.y*sy;
-const w=cropRect.w*sx;
-const h=cropRect.h*sy;
+const x=cropRect.x*sx,y=cropRect.y*sy;
+const w=cropRect.w*sx,h=cropRect.h*sy;
 
 ctx.save();
 ctx.fillStyle='rgba(0,0,0,0.62)';
@@ -605,57 +722,43 @@ ctx.rect(0,0,editorCanvas.width,editorCanvas.height);
 ctx.rect(x,y,w,h);
 ctx.fill('evenodd');
 
-/* Crop border */
-ctx.strokeStyle='#ffffff';
+ctx.strokeStyle='#fff';
 ctx.lineWidth=Math.max(2,editorCanvas.width/600);
 ctx.strokeRect(x,y,w,h);
 
-/* Rule-of-thirds guide */
-ctx.strokeStyle='rgba(255,255,255,0.45)';
+ctx.strokeStyle='rgba(255,255,255,.45)';
 ctx.lineWidth=Math.max(1,editorCanvas.width/1200);
 ctx.beginPath();
-ctx.moveTo(x+w/3,y);
-ctx.lineTo(x+w/3,y+h);
-ctx.moveTo(x+2*w/3,y);
-ctx.lineTo(x+2*w/3,y+h);
-ctx.moveTo(x,y+h/3);
-ctx.lineTo(x+w,y+h/3);
-ctx.moveTo(x,y+2*h/3);
-ctx.lineTo(x+w,y+2*h/3);
+ctx.moveTo(x+w/3,y);ctx.lineTo(x+w/3,y+h);
+ctx.moveTo(x+2*w/3,y);ctx.lineTo(x+2*w/3,y+h);
+ctx.moveTo(x,y+h/3);ctx.lineTo(x+w,y+h/3);
+ctx.moveTo(x,y+2*h/3);ctx.lineTo(x+w,y+2*h/3);
 ctx.stroke();
 
-/* Eight crop handles */
 const handles=[
 {x:x,y:y},{x:x+w/2,y:y},{x:x+w,y:y},
 {x:x,y:y+h/2},{x:x+w,y:y+h/2},
 {x:x,y:y+h},{x:x+w/2,y:y+h},{x:x+w,y:y+h}
 ];
 const radius=Math.max(5,editorCanvas.width/150);
-
 handles.forEach(point=>{
-ctx.fillStyle='#ffffff';
-ctx.strokeStyle='#e00000';
+ctx.fillStyle='#fff';ctx.strokeStyle='#e00000';
 ctx.lineWidth=Math.max(2,editorCanvas.width/700);
-ctx.beginPath();
-ctx.arc(point.x,point.y,radius,0,Math.PI*2);
-ctx.fill();
-ctx.stroke();
+ctx.beginPath();ctx.arc(point.x,point.y,radius,0,Math.PI*2);
+ctx.fill();ctx.stroke();
 });
-
 ctx.restore();
 
 const settings=getEditorSettings();
 document.getElementById('brightnessValue').textContent=settings.brightness+'%';
 document.getElementById('contrastValue').textContent=settings.contrast+'%';
 document.getElementById('saturationValue').textContent=settings.saturation+'%';
-
 }catch(error){
-console.error('Preview error:',error);
+console.error(error);
 showToast('Could not update the photo preview.',true);
 }
 }
 
-/* FILTER SELECTION */
 document.querySelectorAll('.filter-choice').forEach(button=>{
 button.addEventListener('click',()=>{
 filterMode=button.dataset.filter;
@@ -664,25 +767,19 @@ drawEditorPreview();
 });
 });
 
-/* ADJUSTMENT SLIDERS */
 ['brightness','contrast','saturation'].forEach(id=>{
 document.getElementById(id).addEventListener('input',drawEditorPreview);
 });
 
-/* ROTATION */
 function rotatePhoto(amount){
 rotation=(rotation+amount+360)%360;
 initializeCrop();
-document.querySelectorAll('.crop-choice').forEach(button=>{
-button.classList.toggle('active',button.dataset.crop==='free');
-});
+document.querySelectorAll('.crop-choice').forEach(button=>button.classList.toggle('active',button.dataset.crop==='free'));
 drawEditorPreview();
 }
-
 document.getElementById('rotateLeft').onclick=()=>rotatePhoto(-90);
 document.getElementById('rotateRight').onclick=()=>rotatePhoto(90);
 
-/* CROP PRESETS */
 document.querySelectorAll('.crop-choice').forEach(button=>{
 button.addEventListener('click',()=>{
 document.querySelectorAll('.crop-choice').forEach(item=>item.classList.remove('active'));
@@ -692,11 +789,9 @@ drawEditorPreview();
 });
 });
 
-/* POINTER COORDINATES: screen position to original image coordinates */
 function getImagePoint(event){
 const rect=editorCanvas.getBoundingClientRect();
 const d=getImageDimensions();
-
 return{
 x:Math.max(0,Math.min(d.width,(event.clientX-rect.left)/rect.width*d.width)),
 y:Math.max(0,Math.min(d.height,(event.clientY-rect.top)/rect.height*d.height))
@@ -706,13 +801,9 @@ y:Math.max(0,Math.min(d.height,(event.clientY-rect.top)/rect.height*d.height))
 function getHandlePositions(){
 const r=cropRect;
 return{
-nw:{x:r.x,y:r.y},
-n:{x:r.x+r.w/2,y:r.y},
-ne:{x:r.x+r.w,y:r.y},
-e:{x:r.x+r.w,y:r.y+r.h/2},
-se:{x:r.x+r.w,y:r.y+r.h},
-s:{x:r.x+r.w/2,y:r.y+r.h},
-sw:{x:r.x,y:r.y+r.h},
+nw:{x:r.x,y:r.y},n:{x:r.x+r.w/2,y:r.y},ne:{x:r.x+r.w,y:r.y},
+e:{x:r.x+r.w,y:r.y+r.h/2},se:{x:r.x+r.w,y:r.y+r.h},
+s:{x:r.x+r.w/2,y:r.y+r.h},sw:{x:r.x,y:r.y+r.h},
 w:{x:r.x,y:r.y+r.h/2}
 };
 }
@@ -720,41 +811,24 @@ w:{x:r.x,y:r.y+r.h/2}
 function findCropTarget(point){
 const rect=editorCanvas.getBoundingClientRect();
 const d=getImageDimensions();
-
-/* Handle hit area is about 20 screen pixels. */
 const tolerance=22*d.width/rect.width;
 const handles=getHandlePositions();
-
 for(const name of ['nw','ne','sw','se','n','s','e','w']){
 const p=handles[name];
-if(Math.hypot(point.x-p.x,point.y-p.y)<=tolerance){
-return name;
+if(Math.hypot(point.x-p.x,point.y-p.y)<=tolerance)return name;
 }
-}
-
 const r=cropRect;
-if(point.x>=r.x&&point.x<=r.x+r.w&&point.y>=r.y&&point.y<=r.y+r.h){
-return'move';
-}
-
+if(point.x>=r.x&&point.x<=r.x+r.w&&point.y>=r.y&&point.y<=r.y+r.h)return'move';
 return null;
 }
 
-function clamp(value,min,max){
-return Math.max(min,Math.min(max,value));
-}
+function clamp(value,min,max){return Math.max(min,Math.min(max,value));}
 
-/* Update the crop frame without locking its aspect ratio. */
 function resizeCropRect(mode,dx,dy){
 const d=getImageDimensions();
 const W=d.width,H=d.height;
 const start=dragState.startRect;
-
-let left=start.x;
-let top=start.y;
-let right=start.x+start.w;
-let bottom=start.y+start.h;
-
+let left=start.x,top=start.y,right=start.x+start.w,bottom=start.y+start.h;
 const minSize=Math.max(20,Math.min(W,H)*0.02);
 
 if(mode.includes('w'))left=clamp(start.x+dx,0,right-minSize);
@@ -762,65 +836,37 @@ if(mode.includes('e'))right=clamp(start.x+start.w+dx,left+minSize,W);
 if(mode.includes('n'))top=clamp(start.y+dy,0,bottom-minSize);
 if(mode.includes('s'))bottom=clamp(start.y+start.h+dy,top+minSize,H);
 
-cropRect={
-x:left,
-y:top,
-w:right-left,
-h:bottom-top
-};
+cropRect={x:left,y:top,w:right-left,h:bottom-top};
 }
 
 editorCanvas.addEventListener('pointerdown',event=>{
 if(!originalImage||!cropRect)return;
 event.preventDefault();
-
 const point=getImagePoint(event);
 const target=findCropTarget(point);
 if(!target)return;
-
 editorCanvas.setPointerCapture(event.pointerId);
-
-dragState={
-pointerId:event.pointerId,
-mode:target,
-startX:point.x,
-startY:point.y,
-startRect:{...cropRect}
-};
-
+dragState={pointerId:event.pointerId,mode:target,startX:point.x,startY:point.y,startRect:{...cropRect}};
 editorCanvas.style.cursor=target==='move'?'grabbing':'crosshair';
 });
 
 editorCanvas.addEventListener('pointermove',event=>{
 if(!dragState||dragState.pointerId!==event.pointerId){
 if(originalImage&&cropRect){
-const point=getImagePoint(event);
-const target=findCropTarget(point);
+const target=findCropTarget(getImagePoint(event));
 editorCanvas.style.cursor=target==='move'?'move':target?'crosshair':'default';
 }
 return;
 }
-
 event.preventDefault();
-
 const point=getImagePoint(event);
 const dx=point.x-dragState.startX;
 const dy=point.y-dragState.startY;
-
 if(dragState.mode==='move'){
 const d=getImageDimensions();
 const r=dragState.startRect;
-
-cropRect={
-x:clamp(r.x+dx,0,d.width-r.w),
-y:clamp(r.y+dy,0,d.height-r.h),
-w:r.w,
-h:r.h
-};
-}else{
-resizeCropRect(dragState.mode,dx,dy);
-}
-
+cropRect={x:clamp(r.x+dx,0,d.width-r.w),y:clamp(r.y+dy,0,d.height-r.h),w:r.w,h:r.h};
+}else resizeCropRect(dragState.mode,dx,dy);
 drawEditorPreview();
 });
 
@@ -830,93 +876,57 @@ dragState=null;
 editorCanvas.style.cursor='crosshair';
 }
 }
-
 editorCanvas.addEventListener('pointerup',finishCropDrag);
 editorCanvas.addEventListener('pointercancel',finishCropDrag);
 editorCanvas.addEventListener('lostpointercapture',finishCropDrag);
 
-/* RESET */
 function resetEditor(showMessage=true){
 rotation=0;
 filterMode='original';
 initializeCrop();
-
-['brightness','contrast','saturation'].forEach(id=>{
-document.getElementById(id).value=100;
-});
-
-document.querySelectorAll('.crop-choice').forEach(button=>{
-button.classList.toggle('active',button.dataset.crop==='free');
-});
-
-document.querySelectorAll('.filter-choice').forEach(button=>{
-button.classList.toggle('active',button.dataset.filter==='original');
-});
-
+['brightness','contrast','saturation'].forEach(id=>document.getElementById(id).value=100);
+document.querySelectorAll('.crop-choice').forEach(button=>button.classList.toggle('active',button.dataset.crop==='free'));
+document.querySelectorAll('.filter-choice').forEach(button=>button.classList.toggle('active',button.dataset.filter==='original'));
 drawEditorPreview();
 if(showMessage)showToast('Photo edits reset.');
 }
-
 document.getElementById('resetEditor').onclick=()=>resetEditor();
 
-/* EXPORT: use the exact crop rectangle in original pixel coordinates. */
 async function applyPhotoEdits(){
 if(!originalImage||!originalImageFile||!cropRect||isApplying)return;
-
 isApplying=true;
-const buttons=[
-document.getElementById('applyEditor'),
-document.getElementById('applyEditorTop')
-];
-
-buttons.forEach(button=>{
-button.disabled=true;
-button.textContent='Processing...';
-});
+const buttons=[document.getElementById('applyEditor'),document.getElementById('applyEditorTop')];
+buttons.forEach(button=>{button.disabled=true;button.textContent='Processing...';});
 
 try{
 const oriented=createOrientedCanvas();
 const output=document.createElement('canvas');
-
 const cropX=Math.max(0,Math.floor(cropRect.x));
 const cropY=Math.max(0,Math.floor(cropRect.y));
 const cropW=Math.min(oriented.width-cropX,Math.ceil(cropRect.w));
 const cropH=Math.min(oriented.height-cropY,Math.ceil(cropRect.h));
-
 if(cropW<1||cropH<1)throw new Error('Please select a valid crop area.');
 
 output.width=cropW;
 output.height=cropH;
-
 const ctx=output.getContext('2d');
 ctx.filter=getCombinedFilter();
-ctx.drawImage(
-oriented,
-cropX,cropY,cropW,cropH,
-0,0,cropW,cropH
-);
+ctx.drawImage(oriented,cropX,cropY,cropW,cropH,0,0,cropW,cropH);
 ctx.filter='none';
 
 const mime=originalImageFile.type==='image/png'?'image/png':'image/jpeg';
-const quality=mime==='image/jpeg'?0.92:undefined;
-
 const blob=await new Promise((resolve,reject)=>{
-output.toBlob(result=>{
-if(result)resolve(result);
-else reject(new Error('Could not export the edited photo.'));
-},mime,quality);
+output.toBlob(result=>result?resolve(result):reject(new Error('Could not export the edited photo.')),mime,mime==='image/jpeg'?0.92:undefined);
 });
 
 const extension=mime==='image/png'?'png':'jpg';
-selectedFile=new File([blob],'gramite-edited-photo.'+extension,{type:mime});
+selectedFiles[editorPhotoIndex]=new File([blob],'gramite-edited-photo.'+extension,{type:mime});
 
-renderPreview(selectedFile);
-document.getElementById('editorPanel').classList.remove('open');
-document.body.classList.remove('editor-open');
-
-showToast('Your cropped and edited photo is ready to post!');
+closeEditor();
+renderMediaPreview();
+showToast('Photo edits applied!');
 }catch(error){
-console.error('Photo editor error:',error);
+console.error(error);
 showToast(error.message||'Photo editing failed.',true);
 }finally{
 isApplying=false;
@@ -930,21 +940,23 @@ buttons[1].textContent='Apply';
 document.getElementById('applyEditor').onclick=applyPhotoEdits;
 document.getElementById('applyEditorTop').onclick=applyPhotoEdits;
 
+/* POST TOOLS */
+
 function addLocation(){
 const content=document.getElementById('postContent');
-const locationText=prompt('Enter a location:');
-if(locationText&&locationText.trim()){
+const value=prompt('Enter a location:');
+if(value&&value.trim()){
 const index=content.selectionStart;
-content.setRangeText('📍 '+locationText.trim(),index,index,'end');
+content.setRangeText('📍 '+value.trim(),index,index,'end');
 content.focus();
 }
 }
 
 function addHashtag(){
 const content=document.getElementById('postContent');
-const hashtag=prompt('Enter a hashtag:');
-if(hashtag&&hashtag.trim()){
-const clean=hashtag.trim().replace(/^#/,'').replace(/\s+/g,'');
+const value=prompt('Enter a hashtag:');
+if(value&&value.trim()){
+const clean=value.trim().replace(/^#/,'').replace(/\s+/g,'');
 const index=content.selectionStart;
 content.setRangeText('#'+clean,index,index,'end');
 content.focus();
@@ -962,16 +974,11 @@ content.focus();
 
 function toggleDraft(){
 const content=document.getElementById('postContent').value.trim();
-if(!content&&!selectedFile){
+if(!content&&!selectedFiles.length){
 showToast('Write something before saving a draft.',true);
 return;
 }
-
-localStorage.setItem('gramite_draft',JSON.stringify({
-content:content,
-timestamp:Date.now()
-}));
-
+localStorage.setItem('gramite_draft',JSON.stringify({content,timestamp:Date.now()}));
 document.getElementById('draftBtn').innerHTML='<i class="fas fa-check"></i> Draft Saved';
 document.getElementById('draftIndicator').classList.add('show');
 showToast('Draft saved. Media files are not saved in drafts.');
@@ -987,20 +994,17 @@ document.getElementById('postContent').value=data.content;
 document.getElementById('draftBtn').innerHTML='<i class="fas fa-check"></i> Draft Saved';
 document.getElementById('draftIndicator').classList.add('show');
 }
-}catch(error){
-localStorage.removeItem('gramite_draft');
-}
+}catch(error){localStorage.removeItem('gramite_draft');}
 }
 
 /* PUBLISH */
+
 async function submitPost(){
 const content=document.getElementById('postContent').value.trim();
-
-if(!content&&!selectedFile){
-showToast('Please write something or select a photo or video.',true);
+if(!content&&!selectedFiles.length){
+showToast('Please write something or select media.',true);
 return;
 }
-
 if(document.getElementById('editorPanel').classList.contains('open')){
 showToast('Apply or cancel your photo edits first.',true);
 return;
@@ -1013,7 +1017,10 @@ button.innerHTML='<i class="fas fa-spinner fa-spin"></i> Publishing...';
 try{
 const formData=new FormData();
 formData.append('content',content);
-if(selectedFile)formData.append('media',selectedFile);
+
+selectedFiles.forEach(file=>{
+formData.append('media[]',file);
+});
 
 const response=await fetch(CREATE_POST_URL,{
 method:'POST',
@@ -1027,7 +1034,6 @@ if(response.status===401){
 location.href='login.html';
 return;
 }
-
 if(!response.ok||data.status!=='success'){
 throw new Error(data.message||'Unable to publish your post.');
 }
@@ -1045,26 +1051,20 @@ button.innerHTML='<i class="fas fa-paper-plane"></i> Post';
 }
 }
 
-/* KEYBOARD SHORTCUTS */
 document.addEventListener('keydown',event=>{
 if(event.key==='Escape'&&document.getElementById('editorPanel').classList.contains('open')){
-closeEditor();
-return;
+closeEditor();return;
 }
 if(document.getElementById('editorPanel').classList.contains('open'))return;
-
 if((event.ctrlKey||event.metaKey)&&event.key==='Enter'){
 event.preventDefault();
 if(!document.getElementById('submitBtn').disabled)submitPost();
 }
-
 if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='d'){
-event.preventDefault();
-toggleDraft();
+event.preventDefault();toggleDraft();
 }
 });
 
-/* START */
 document.addEventListener('DOMContentLoaded',()=>{
 loadUserProfile();
 loadDraft();
