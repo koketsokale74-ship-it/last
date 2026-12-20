@@ -5,135 +5,490 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0c0c10">
 <title>Gramite · Notifications</title>
+
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
+
 :root{
---primary:#ff1a1a;--dark:#0c0c10;--darker:#07070a;
---card:#16161e;--hover:#20202a;--border:#2a2a36;
---text:#f0f0f8;--muted:#9494a3;--like:#ed4956;
---comment:#00bfff;--unread:rgba(255,26,26,.09);
+--primary:#ff1a1a;
+--dark:#0c0c10;
+--darker:#07070a;
+--card:#16161e;
+--hover:#20202a;
+--border:#2a2a36;
+--text:#f0f0f8;
+--muted:#9494a3;
+--like:#ed4956;
+--comment:#00bfff;
+--unread:rgba(255,26,26,.09);
 --safe-bottom:env(safe-area-inset-bottom,0px)
 }
+
 body{
-font-family:Inter,sans-serif;background:var(--dark);color:var(--text);
-min-height:100vh;padding-bottom:90px;
+font-family:Inter,sans-serif;
+background:var(--dark);
+color:var(--text);
+min-height:100vh;
+padding-bottom:90px;
 background-image:radial-gradient(circle at 30% 5%,#1a0e0e 0%,#0c0c10 75%)
 }
+
 button,input{font-family:inherit}
+
 .header{
-position:sticky;top:0;z-index:100;background:rgba(7,7,10,.94);
-backdrop-filter:blur(14px);padding:16px 20px;display:flex;
-align-items:center;justify-content:space-between;border-bottom:1px solid var(--border)
+position:sticky;
+top:0;
+z-index:100;
+background:rgba(7,7,10,.94);
+backdrop-filter:blur(14px);
+padding:16px 20px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+border-bottom:1px solid var(--border)
 }
-.header-title{font-size:20px;font-weight:800;display:flex;align-items:center;gap:9px}
-.unread-dot{width:8px;height:8px;background:var(--primary);border-radius:50%;display:none;animation:pulse 1.5s infinite}
-@keyframes pulse{50%{opacity:.3;transform:scale(.7)}}
+
+.header-title{
+font-size:20px;
+font-weight:800;
+display:flex;
+align-items:center;
+gap:9px
+}
+
+.unread-dot{
+width:8px;
+height:8px;
+background:var(--primary);
+border-radius:50%;
+display:none;
+animation:pulse 1.5s infinite
+}
+
+@keyframes pulse{
+50%{opacity:.3;transform:scale(.7)}
+}
+
 .header-actions{display:flex;gap:18px}
-.header-action-btn{background:none;border:0;color:var(--muted);font-size:18px;cursor:pointer;text-decoration:none}
+
+.header-action-btn{
+background:none;
+border:0;
+color:var(--muted);
+font-size:18px;
+cursor:pointer;
+text-decoration:none
+}
+
 .header-action-btn:hover{color:var(--primary)}
-.notification-container{max-width:640px;margin:auto;padding:18px 15px}
-.notification-tabs{display:flex;border-bottom:1px solid var(--border);margin-bottom:18px}
-.notification-tab{flex:1;background:none;border:0;padding:13px 5px;color:var(--muted);font-weight:700;font-size:13px;cursor:pointer;position:relative}
+
+.notification-container{
+max-width:640px;
+margin:auto;
+padding:18px 15px
+}
+
+.notification-tabs{
+display:flex;
+border-bottom:1px solid var(--border);
+margin-bottom:18px
+}
+
+.notification-tab{
+flex:1;
+background:none;
+border:0;
+padding:13px 5px;
+color:var(--muted);
+font-weight:700;
+font-size:13px;
+cursor:pointer;
+position:relative
+}
+
 .notification-tab.active{color:var(--primary)}
-.notification-tab.active:after{content:"";position:absolute;bottom:-1px;left:20%;width:60%;height:3px;background:var(--primary);border-radius:5px}
-.tab-count{background:var(--primary);color:white;padding:2px 7px;border-radius:12px;font-size:10px;margin-left:4px}
-.filter-row{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px;margin-bottom:12px;scrollbar-width:none}
+
+.notification-tab.active:after{
+content:"";
+position:absolute;
+bottom:-1px;
+left:20%;
+width:60%;
+height:3px;
+background:var(--primary);
+border-radius:5px
+}
+
+.tab-count{
+background:var(--primary);
+color:white;
+padding:2px 7px;
+border-radius:12px;
+font-size:10px;
+margin-left:4px
+}
+
+.filter-row{
+display:flex;
+gap:8px;
+overflow-x:auto;
+padding-bottom:12px;
+margin-bottom:12px;
+scrollbar-width:none
+}
+
 .filter-row::-webkit-scrollbar{display:none}
-.filter-chip{white-space:nowrap;padding:7px 14px;border-radius:30px;font-size:11px;font-weight:600;background:var(--card);border:1px solid var(--border);color:var(--muted);cursor:pointer}
-.filter-chip.active{background:var(--primary);border-color:var(--primary);color:white}
-.mark-all-row{display:flex;justify-content:flex-end;margin-bottom:14px}
-.mark-all-btn{background:none;border:0;color:var(--muted);font-size:12px;cursor:pointer}
+
+.filter-chip{
+white-space:nowrap;
+padding:7px 14px;
+border-radius:30px;
+font-size:11px;
+font-weight:600;
+background:var(--card);
+border:1px solid var(--border);
+color:var(--muted);
+cursor:pointer
+}
+
+.filter-chip.active{
+background:var(--primary);
+border-color:var(--primary);
+color:white
+}
+
+.mark-all-row{
+display:flex;
+justify-content:flex-end;
+margin-bottom:14px
+}
+
+.mark-all-btn{
+background:none;
+border:0;
+color:var(--muted);
+font-size:12px;
+cursor:pointer
+}
+
 .mark-all-btn:hover{color:var(--primary)}
-.notification-list{display:flex;flex-direction:column;gap:10px;animation:fade .25s ease}
+
+.notification-list{
+display:flex;
+flex-direction:column;
+gap:10px;
+animation:fade .25s ease
+}
+
 .notification-list.hidden{display:none}
-@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(8px)}
+to{opacity:1;transform:translateY(0)}
+}
+
 .notification-card{
-display:flex;align-items:flex-start;gap:12px;padding:14px;
-background:var(--card);border:1px solid var(--border);
-border-radius:14px;position:relative;transition:.2s
+display:flex;
+align-items:flex-start;
+gap:12px;
+padding:14px;
+background:var(--card);
+border:1px solid var(--border);
+border-radius:14px;
+position:relative;
+transition:.2s
 }
-.notification-card:hover{background:var(--hover);border-color:#444}
-.notification-card.unread{background:var(--unread);border-left:3px solid var(--primary)}
+
+.notification-card:hover{
+background:var(--hover);
+border-color:#444
+}
+
+.notification-card.unread{
+background:var(--unread);
+border-left:3px solid var(--primary)
+}
+
 .avatar-wrap{position:relative;flex-shrink:0}
-.avatar-link{display:block;width:46px;height:46px}
+
+.avatar-link{
+display:block;
+width:46px;
+height:46px
+}
+
 .avatar{
-width:46px;height:46px;border-radius:50%;object-fit:cover;
-background:var(--hover);border:2px solid var(--primary)
+width:46px;
+height:46px;
+border-radius:50%;
+object-fit:cover;
+background:var(--hover);
+border:2px solid var(--primary)
 }
+
 .avatar-fallback{
-width:46px;height:46px;border-radius:50%;background:var(--hover);
-border:2px solid var(--primary);display:flex;align-items:center;
-justify-content:center;color:var(--primary);font-weight:800;font-size:17px
+width:46px;
+height:46px;
+border-radius:50%;
+background:var(--hover);
+border:2px solid var(--primary);
+display:flex;
+align-items:center;
+justify-content:center;
+color:var(--primary);
+font-weight:800;
+font-size:17px
 }
+
 .notification-content{flex:1;min-width:0}
-.notification-text{font-size:13px;line-height:1.6;overflow-wrap:anywhere}
-.user{font-weight:800;color:var(--text);text-decoration:none}
+
+.notification-text{
+font-size:13px;
+line-height:1.6;
+overflow-wrap:anywhere
+}
+
+.user{
+font-weight:800;
+color:var(--text);
+text-decoration:none
+}
+
 .user:hover{color:var(--primary)}
+
 .action{color:var(--muted)}
-.verified{color:#339dff;font-size:12px;margin-left:3px}
-.notification-time{font-size:10px;color:var(--muted);margin-top:5px}
+
+.verified{
+color:#339dff;
+font-size:12px;
+margin-left:3px
+}
+
+.notification-time{
+font-size:10px;
+color:var(--muted);
+margin-top:5px
+}
+
 .notification-preview{
-margin-top:8px;padding:9px 11px;background:var(--darker);
-border-left:2px solid var(--primary);border-radius:7px;
-font-size:12px;color:var(--muted);line-height:1.5;overflow-wrap:anywhere
+margin-top:8px;
+padding:9px 11px;
+background:var(--darker);
+border-left:2px solid var(--primary);
+border-radius:7px;
+font-size:12px;
+color:var(--muted);
+line-height:1.5;
+overflow-wrap:anywhere
 }
+
 .comment-preview{
-margin-top:9px;padding:10px;background:var(--darker);
-border-left:3px solid var(--comment);border-radius:8px;
-font-size:12px;line-height:1.6;overflow-wrap:anywhere
+margin-top:9px;
+padding:10px;
+background:var(--darker);
+border-left:3px solid var(--comment);
+border-radius:8px;
+font-size:12px;
+line-height:1.6;
+overflow-wrap:anywhere
 }
-.comment-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+
+.comment-actions{
+display:flex;
+flex-wrap:wrap;
+gap:7px;
+margin-top:10px
+}
+
 .comment-reaction{
-background:var(--darker);border:1px solid var(--border);
-border-radius:20px;padding:6px 9px;color:var(--text);
-font-size:13px;cursor:pointer
+background:var(--darker);
+border:1px solid var(--border);
+border-radius:20px;
+padding:6px 9px;
+color:var(--text);
+font-size:13px;
+cursor:pointer
 }
-.comment-reaction.active{border-color:var(--primary);background:rgba(255,26,26,.15)}
-.comment-reaction:disabled,.reply-send:disabled{opacity:.5;cursor:not-allowed}
-.reply-area{display:flex;gap:7px;margin-top:10px}
+
+.comment-reaction.active{
+border-color:var(--primary);
+background:rgba(255,26,26,.15)
+}
+
+.comment-reaction:disabled,
+.reply-send:disabled{
+opacity:.5;
+cursor:not-allowed
+}
+
+.reply-area{
+display:flex;
+gap:7px;
+margin-top:10px
+}
+
 .reply-input{
-flex:1;min-width:0;background:var(--darker);border:1px solid var(--border);
-border-radius:20px;padding:10px 12px;color:var(--text);outline:none;font-size:12px
+flex:1;
+min-width:0;
+background:var(--darker);
+border:1px solid var(--border);
+border-radius:20px;
+padding:10px 12px;
+color:var(--text);
+outline:none;
+font-size:12px
 }
+
 .reply-input:focus{border-color:var(--primary)}
-.reply-send{background:var(--primary);border:0;border-radius:20px;padding:0 13px;color:white;cursor:pointer;font-weight:700}
-.open-post{margin-top:10px}
-.notification-icon{
-width:31px;height:31px;border-radius:50%;display:flex;
-align-items:center;justify-content:center;flex-shrink:0;font-size:13px
+
+.reply-send{
+background:var(--primary);
+border:0;
+border-radius:20px;
+padding:0 13px;
+color:white;
+cursor:pointer;
+font-weight:700
 }
-.icon-like{background:rgba(237,73,86,.15);color:var(--like)}
-.icon-comment{background:rgba(0,191,255,.15);color:var(--comment)}
-.icon-follow{background:rgba(255,26,26,.15);color:var(--primary)}
-.empty-state{text-align:center;padding:55px 20px;color:var(--muted)}
-.empty-state .icon-big{font-size:42px;color:var(--primary);opacity:.6;margin-bottom:17px}
-.empty-state h3{font-size:17px;color:var(--text);margin-bottom:8px}
-.empty-state p{font-size:13px;line-height:1.6;max-width:290px;margin:auto}
-.retry-btn{margin-top:17px;padding:10px 22px;border:0;border-radius:30px;background:var(--primary);color:white;font-weight:700;cursor:pointer}
+
+.open-post{margin-top:10px}
+
+.notification-icon{
+width:31px;
+height:31px;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+flex-shrink:0;
+font-size:13px
+}
+
+.icon-like{
+background:rgba(237,73,86,.15);
+color:var(--like)
+}
+
+.icon-comment{
+background:rgba(0,191,255,.15);
+color:var(--comment)
+}
+
+.icon-follow{
+background:rgba(255,26,26,.15);
+color:var(--primary)
+}
+
+.empty-state{
+text-align:center;
+padding:55px 20px;
+color:var(--muted)
+}
+
+.empty-state .icon-big{
+font-size:42px;
+color:var(--primary);
+opacity:.6;
+margin-bottom:17px
+}
+
+.empty-state h3{
+font-size:17px;
+color:var(--text);
+margin-bottom:8px
+}
+
+.empty-state p{
+font-size:13px;
+line-height:1.6;
+max-width:290px;
+margin:auto
+}
+
+.retry-btn{
+margin-top:17px;
+padding:10px 22px;
+border:0;
+border-radius:30px;
+background:var(--primary);
+color:white;
+font-weight:700;
+cursor:pointer
+}
+
 .bottom-nav{
-position:fixed;bottom:0;left:0;right:0;max-width:640px;margin:auto;
-z-index:200;background:rgba(7,7,10,.97);border-top:1px solid var(--border);
-display:flex;justify-content:space-around;padding:10px 0 calc(12px + var(--safe-bottom));
+position:fixed;
+bottom:0;
+left:0;
+right:0;
+max-width:640px;
+margin:auto;
+z-index:200;
+background:rgba(7,7,10,.97);
+border-top:1px solid var(--border);
+display:flex;
+justify-content:space-around;
+padding:10px 0 calc(12px + var(--safe-bottom));
 backdrop-filter:blur(12px)
 }
-.nav-item{text-decoration:none;color:var(--muted);font-size:10px;display:flex;flex-direction:column;align-items:center;gap:4px;position:relative}
-.nav-item i{font-size:21px}
-.nav-item.active{color:var(--primary)}
-.nav-badge{position:absolute;top:-5px;right:-9px;background:var(--primary);color:white;font-size:9px;padding:2px 5px;border-radius:10px;display:none}
-.toast{
-position:fixed;bottom:100px;left:50%;transform:translateX(-50%);
-background:#24242e;border:1px solid var(--border);padding:12px 18px;
-border-radius:12px;font-size:12px;z-index:1000;display:none;
-max-width:90%;text-align:center
+
+.nav-item{
+text-decoration:none;
+color:var(--muted);
+font-size:10px;
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:4px;
+position:relative
 }
+
+.nav-item i{font-size:21px}
+
+.nav-item.active{color:var(--primary)}
+
+.nav-badge{
+position:absolute;
+top:-5px;
+right:-9px;
+background:var(--primary);
+color:white;
+font-size:9px;
+padding:2px 5px;
+border-radius:10px;
+display:none
+}
+
+.toast{
+position:fixed;
+bottom:100px;
+left:50%;
+transform:translateX(-50%);
+background:#24242e;
+border:1px solid var(--border);
+padding:12px 18px;
+border-radius:12px;
+font-size:12px;
+z-index:1000;
+display:none;
+max-width:90%;
+text-align:center
+}
+
 @media(max-width:400px){
 .notification-card{padding:11px}
-.avatar,.avatar-fallback,.avatar-link{width:39px;height:39px}
+.avatar,.avatar-fallback,.avatar-link{
+width:39px;
+height:39px
+}
 .notification-text{font-size:12px}
-.notification-icon{width:27px;height:27px}
+.notification-icon{
+width:27px;
+height:27px
+}
 .header-title{font-size:18px}
 }
 </style>
@@ -142,9 +497,16 @@ max-width:90%;text-align:center
 <body>
 
 <header class="header">
-<div class="header-title">Notifications <span class="unread-dot" id="unreadDot"></span></div>
+<div class="header-title">
+Notifications
+<span class="unread-dot" id="unreadDot"></span>
+</div>
+
 <div class="header-actions">
-<a href="searching.html" class="header-action-btn"><i class="fas fa-search"></i></a>
+<a href="searching.html" class="header-action-btn">
+<i class="fas fa-search"></i>
+</a>
+
 <button class="header-action-btn" id="refreshBtn" aria-label="Refresh notifications">
 <i class="fas fa-rotate-right"></i>
 </button>
@@ -152,9 +514,15 @@ max-width:90%;text-align:center
 </header>
 
 <main class="notification-container">
+
 <div class="notification-tabs">
-<button class="notification-tab active" data-tab="all">All <span class="tab-count" id="allCount">0</span></button>
-<button class="notification-tab" data-tab="verified">Verified <span class="tab-count" id="verifiedCount">0</span></button>
+<button class="notification-tab active" data-tab="all">
+All <span class="tab-count" id="allCount">0</span>
+</button>
+
+<button class="notification-tab" data-tab="verified">
+Verified <span class="tab-count" id="verifiedCount">0</span>
+</button>
 </div>
 
 <div class="filter-row">
@@ -174,19 +542,44 @@ max-width:90%;text-align:center
 <div class="notification-list" id="all-notifications">
 <div class="empty-state">
 <div class="icon-big"><i class="fas fa-spinner fa-spin"></i></div>
-<h3>Loading notifications...</h3><p>Please wait.</p>
+<h3>Loading notifications...</h3>
+<p>Please wait.</p>
 </div>
 </div>
 
 <div class="notification-list hidden" id="verified-notifications"></div>
+
 </main>
 
 <nav class="bottom-nav">
-<a href="home.html" class="nav-item"><i class="fas fa-home"></i><span>Home</span></a>
-<a href="chating.html" class="nav-item"><i class="fas fa-message"></i><span>Message</span></a>
-<a href="posting.html" class="nav-item"><i class="fas fa-plus-square"></i><span>Create</span></a>
-<a href="notification.html" class="nav-item active"><i class="fas fa-bell"></i><span>Notifications</span><span class="nav-badge" id="navBadge"></span></a>
-<a href="profile.html" class="nav-item"><i class="fas fa-user"></i><span>Profile</span></a>
+
+<!-- HOME: explicitly points to home.html -->
+<a href="home.html" class="nav-item">
+<i class="fas fa-home"></i>
+<span>Home</span>
+</a>
+
+<a href="chating.html" class="nav-item">
+<i class="fas fa-message"></i>
+<span>Message</span>
+</a>
+
+<a href="posting.html" class="nav-item">
+<i class="fas fa-plus-square"></i>
+<span>Create</span>
+</a>
+
+<a href="notification.html" class="nav-item active">
+<i class="fas fa-bell"></i>
+<span>Notifications</span>
+<span class="nav-badge" id="navBadge"></span>
+</a>
+
+<a href="profile.html" class="nav-item">
+<i class="fas fa-user"></i>
+<span>Profile</span>
+</a>
+
 </nav>
 
 <div class="toast" id="toast"></div>
@@ -209,12 +602,21 @@ const allList = document.getElementById('all-notifications');
 const verifiedList = document.getElementById('verified-notifications');
 
 const reactions = {
-like:'👍',love:'❤️',haha:'😂',wow:'😮',sad:'😢',angry:'😡'
+like:'👍',
+love:'❤️',
+haha:'😂',
+wow:'😮',
+sad:'😢',
+angry:'😡'
 };
 
 function escapeHTML(value){
 return String(value ?? '').replace(/[&<>"']/g,char=>({
-'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'
+'&':'&amp;',
+'<':'&lt;',
+'>':'&gt;',
+'"':'&quot;',
+"'":'&#039;'
 })[char]);
 }
 
@@ -222,19 +624,28 @@ function showToast(message){
 const toast=document.getElementById('toast');
 toast.textContent=message;
 toast.style.display='block';
+
 clearTimeout(showToast.timer);
-showToast.timer=setTimeout(()=>toast.style.display='none',3000);
+
+showToast.timer=setTimeout(()=>{
+toast.style.display='none';
+},3000);
 }
 
 function relativeTime(dateString){
 if(!dateString)return '';
+
 const date=new Date(String(dateString).replace(' ','T'));
+
 if(isNaN(date.getTime()))return '';
+
 const seconds=Math.max(0,(Date.now()-date.getTime())/1000);
+
 if(seconds<60)return 'Just now';
 if(seconds<3600)return Math.floor(seconds/60)+'m ago';
 if(seconds<86400)return Math.floor(seconds/3600)+'h ago';
 if(seconds<604800)return Math.floor(seconds/86400)+'d ago';
+
 return date.toLocaleDateString();
 }
 
@@ -246,8 +657,14 @@ return 'all';
 }
 
 function getIcon(type){
-if(type==='like')return '<div class="notification-icon icon-like"><i class="fas fa-heart"></i></div>';
-if(type==='comment')return '<div class="notification-icon icon-comment"><i class="fas fa-comment"></i></div>';
+if(type==='like'){
+return '<div class="notification-icon icon-like"><i class="fas fa-heart"></i></div>';
+}
+
+if(type==='comment'){
+return '<div class="notification-icon icon-comment"><i class="fas fa-comment"></i></div>';
+}
+
 return '<div class="notification-icon icon-follow"><i class="fas fa-user-plus"></i></div>';
 }
 
@@ -258,50 +675,80 @@ if(type==='follow')return 'started following you.';
 return 'interacted with you.';
 }
 
-/* Resolve stored profile-picture paths safely. */
+/*
+FIXED:
+Profile pictures are stored and served from api.gramite.online.
+*/
+
 function getAvatar(value){
 if(!value)return '';
+
 try{
 const raw=String(value).trim();
+
 if(!raw)return '';
-const url=new URL(raw,'https://gramite.online/');
+
+if(/^https?:\/\//i.test(raw)){
+const url=new URL(raw);
+
 if(!['https:','http:'].includes(url.protocol))return '';
+
 return url.href;
+}
+
+return 'https://api.gramite.online/' + raw.replace(/^\/+/,'');
+
 }catch(error){
+console.error('Avatar URL error:',error);
 return '';
 }
 }
 
 function renderAvatar(avatar,username){
-const initial=escapeHTML((username||'G').trim().charAt(0).toUpperCase()||'G');
+
+const initial=escapeHTML(
+(username||'G').trim().charAt(0).toUpperCase()||'G'
+);
 
 if(!avatar){
 return `<div class="avatar-fallback">${initial}</div>`;
 }
 
 return `
-<img class="avatar"
+<img
+class="avatar"
 src="${escapeHTML(avatar)}"
 alt="${escapeHTML(username)}"
-onerror="this.outerHTML='<div class=&quot;avatar-fallback&quot;>${initial}</div>'">
+onerror="this.outerHTML='<div class=&quot;avatar-fallback&quot;>${initial}</div>'"
+>
 `;
 }
 
 function renderCard(n){
+
 const rawUsername=n.actor_username || '';
+
 const username=escapeHTML(rawUsername || 'Gramite user');
 const fullName=escapeHTML(n.actor_full_name || '');
 
 const avatar=getAvatar(
-n.actor_profile_picture || n.profile_picture || n.actor_avatar || ''
+n.actor_profile_picture ||
+n.profile_picture ||
+n.actor_avatar ||
+''
 );
 
-const verified=Number(n.actor_is_verified)===1;
+const verified=
+Number(n.actor_is_verified)===1 ||
+n.actor_is_verified===true;
 
 const isUnread=
-n.is_read===false || n.is_read===0 || n.is_read==='0';
+n.is_read===false ||
+n.is_read===0 ||
+n.is_read==='0';
 
 const type=n.type;
+
 const commentId=Number(n.comment_id||0);
 const postId=Number(n.post_id||0);
 
@@ -319,52 +766,91 @@ const postLink=postId
 const picture=renderAvatar(avatar,rawUsername);
 
 const commentSection=type==='comment' && commentId>0 ? `
+
 ${commentContent?`
 <div class="comment-preview">
-<strong>Comment:</strong><br>${commentContent}
-</div>`:''}
+<strong>Comment:</strong><br>
+${commentContent}
+</div>
+`:''}
 
 <div class="comment-actions">
+
 ${Object.entries(reactions).map(([key,emoji])=>`
-<button class="comment-reaction"
+<button
+class="comment-reaction"
 data-action="react"
 data-comment-id="${commentId}"
 data-reaction="${key}"
-type="button">${emoji}</button>
+type="button"
+>${emoji}</button>
 `).join('')}
+
 </div>
 
-<form class="reply-area" data-comment-id="${commentId}" data-post-id="${postId}">
-<input class="reply-input" type="text" maxlength="2000"
-placeholder="Reply to this comment..." required>
+<form class="reply-area"
+data-comment-id="${commentId}"
+data-post-id="${postId}">
+
+<input
+class="reply-input"
+type="text"
+maxlength="2000"
+placeholder="Reply to this comment..."
+required
+>
+
 <button class="reply-send" type="submit" aria-label="Send reply">
 <i class="fas fa-paper-plane"></i>
 </button>
+
 </form>
-`:'';
+
+`: '';
 
 const preview=type!=='follow' && postContent
-? `<div class="notification-preview">${postContent}</div>`:'';
+? `<div class="notification-preview">${postContent}</div>`
+: '';
 
 return `
-<article class="notification-card ${isUnread?'unread':''}"
+
+<article
+class="notification-card ${isUnread?'unread':''}"
 data-id="${escapeHTML(n.id)}"
-data-type="${getNotificationType(type)}">
+data-type="${getNotificationType(type)}"
+>
 
 <div class="avatar-wrap">
-<a class="avatar-link" href="${escapeHTML(profileLink)}" aria-label="View ${username}'s profile">
+
+<a
+class="avatar-link"
+href="${escapeHTML(profileLink)}"
+aria-label="View ${username}'s profile"
+>
 ${picture}
 </a>
+
 </div>
 
 <div class="notification-content">
+
 <div class="notification-text">
-<a class="user" href="${escapeHTML(profileLink)}">${username}</a>
+
+<a class="user" href="${escapeHTML(profileLink)}">
+${username}
+</a>
+
 ${verified?'<i class="fas fa-check-circle verified"></i>':''}
-<span class="action">${escapeHTML(getMessage(type))}</span>
+
+<span class="action">
+${escapeHTML(getMessage(type))}
+</span>
+
 </div>
 
-${fullName?`<div class="notification-time">${fullName}</div>`:''}
+${fullName?`
+<div class="notification-time">${fullName}</div>
+`:''}
 
 <div class="notification-time">
 ${escapeHTML(relativeTime(n.created_at))}
@@ -372,56 +858,100 @@ ${isUnread?' · <span style="color:var(--primary)">● New</span>':''}
 </div>
 
 ${preview}
+
 ${commentSection}
 
 ${type!=='follow' && postLink?`
-<button type="button" class="mark-all-btn open-post"
-data-post="${escapeHTML(postLink)}">
+
+<button
+type="button"
+class="mark-all-btn open-post"
+data-post="${escapeHTML(postLink)}"
+>
 <i class="fas fa-arrow-up-right-from-square"></i>
 View original post
-</button>`:''}
+</button>
+
+`:''}
+
 </div>
 
 ${getIcon(type)}
-</article>`;
+
+</article>
+
+`;
 }
 
 function updateCounts(){
-const verified=notifications.filter(n=>Number(n.actor_is_verified)===1).length;
+
+const verified=notifications.filter(n=>
+Number(n.actor_is_verified)===1 ||
+n.actor_is_verified===true
+).length;
 
 document.getElementById('allCount').textContent=notifications.length;
+
 document.getElementById('verifiedCount').textContent=verified;
-document.getElementById('unreadDot').style.display=unreadCount>0?'inline-block':'none';
+
+document.getElementById('unreadDot').style.display=
+unreadCount>0?'inline-block':'none';
 
 const badge=document.getElementById('navBadge');
+
 badge.textContent=unreadCount>9?'9+':unreadCount;
+
 badge.style.display=unreadCount>0?'block':'none';
 }
 
 function emptyState(title,message,icon='fa-bell'){
+
 return `
 <div class="empty-state">
-<div class="icon-big"><i class="fas ${icon}"></i></div>
+<div class="icon-big">
+<i class="fas ${icon}"></i>
+</div>
+
 <h3>${escapeHTML(title)}</h3>
+
 <p>${escapeHTML(message)}</p>
-</div>`;
+</div>
+`;
 }
 
 function renderNotifications(){
-const filtered=notifications.filter(n=>{
-const type=getNotificationType(n.type);
-const isUnread=n.is_read===false||n.is_read===0||n.is_read==='0';
 
-if(activeTab==='verified'&&Number(n.actor_is_verified)!==1)return false;
+const filtered=notifications.filter(n=>{
+
+const type=getNotificationType(n.type);
+
+const isUnread=
+n.is_read===false ||
+n.is_read===0 ||
+n.is_read==='0';
+
+if(
+activeTab==='verified' &&
+Number(n.actor_is_verified)!==1 &&
+n.actor_is_verified!==true
+)return false;
+
 if(activeFilter==='unread'&&!isUnread)return false;
 
-if(['likes','comments','follows'].includes(activeFilter)&&type!==activeFilter)return false;
+if(
+['likes','comments','follows'].includes(activeFilter) &&
+type!==activeFilter
+)return false;
+
 return true;
 });
 
 const html=filtered.length
 ?filtered.map(renderCard).join('')
-:emptyState('No notifications yet','When someone interacts with you on Gramite, you will see it here.');
+:emptyState(
+'No notifications yet',
+'When someone interacts with you on Gramite, you will see it here.'
+);
 
 allList.innerHTML=html;
 verifiedList.innerHTML=html;
@@ -431,14 +961,19 @@ verifiedList.classList.toggle('hidden',activeTab!=='verified');
 }
 
 async function loadNotifications(){
+
 if(loading||document.hidden)return;
+
 if(document.activeElement?.classList.contains('reply-input'))return;
 
 loading=true;
+
 const refreshIcon=document.querySelector('#refreshBtn i');
+
 refreshIcon.classList.add('fa-spin');
 
 try{
+
 const response=await fetch(NOTIFICATIONS_API+'?limit=100',{
 method:'GET',
 credentials:'include',
@@ -452,44 +987,68 @@ if(!response.ok||!result.success){
 throw new Error(result.message||'Unable to load notifications.');
 }
 
-notifications=Array.isArray(result.notifications)?result.notifications:[];
+notifications=Array.isArray(result.notifications)
+?result.notifications
+:[];
+
 unreadCount=Number(result.unread_count||0);
 
 updateCounts();
 renderNotifications();
 
 }catch(error){
+
 console.error('Gramite notifications:',error);
+
 if(notifications.length===0){
+
 const errorHTML=emptyState(
 'Unable to load notifications',
 error.message||'Please check your internet connection.',
 'fa-triangle-exclamation'
-)+`<div style="text-align:center">
-<button class="retry-btn" onclick="loadNotifications()">Try again</button>
-</div>`;
+)+`
+<div style="text-align:center">
+<button class="retry-btn" onclick="loadNotifications()">
+Try again
+</button>
+</div>
+`;
+
 allList.innerHTML=errorHTML;
 verifiedList.innerHTML=errorHTML;
+
 }
+
 }finally{
+
 loading=false;
 refreshIcon.classList.remove('fa-spin');
+
 }
 }
 
 async function reactToComment(button){
+
 const commentId=Number(button.dataset.commentId);
 const reaction=button.dataset.reaction;
+
 if(!commentId||!reactions[reaction])return;
 
 button.disabled=true;
 
 try{
+
 const response=await fetch(REACT_API,{
 method:'POST',
 credentials:'include',
-headers:{'Content-Type':'application/json','Accept':'application/json'},
-body:JSON.stringify({comment_id:commentId,reaction:reaction})
+headers:{
+'Content-Type':'application/json',
+'Accept':'application/json'
+},
+body:JSON.stringify({
+comment_id:commentId,
+reaction:reaction
+})
 });
 
 const result=await response.json();
@@ -499,35 +1058,51 @@ throw new Error(result.message||'Reaction failed.');
 }
 
 const card=button.closest('.notification-card');
+
 card.querySelectorAll('.comment-reaction').forEach(item=>{
-item.classList.toggle('active',item.dataset.reaction===result.my_reaction);
+item.classList.toggle(
+'active',
+item.dataset.reaction===result.my_reaction
+);
 });
 
 showToast('Reaction updated.');
+
 }catch(error){
+
 console.error(error);
 showToast(error.message||'Unable to react.');
+
 }finally{
+
 button.disabled=false;
+
 }
 }
 
 async function replyToComment(form){
+
 const commentId=Number(form.dataset.commentId);
 const postId=Number(form.dataset.postId);
+
 const input=form.querySelector('.reply-input');
 const content=input.value.trim();
 
 if(!commentId||!postId||!content)return;
 
 const button=form.querySelector('.reply-send');
+
 button.disabled=true;
 
 try{
+
 const response=await fetch(COMMENT_API,{
 method:'POST',
 credentials:'include',
-headers:{'Content-Type':'application/json','Accept':'application/json'},
+headers:{
+'Content-Type':'application/json',
+'Accept':'application/json'
+},
 body:JSON.stringify({
 post_id:postId,
 parent_comment_id:commentId,
@@ -542,23 +1117,31 @@ throw new Error(result.message||'Unable to send reply.');
 }
 
 input.value='';
+
 showToast('Your reply was sent.');
+
 await loadNotifications();
 
 }catch(error){
+
 console.error(error);
 showToast(error.message||'Unable to send reply.');
+
 }finally{
+
 button.disabled=false;
+
 }
 }
 
-/* Mark all notifications as read using the existing PHP endpoint. */
 async function markAllAsRead(){
+
 const button=document.getElementById('markAllBtn');
+
 button.disabled=true;
 
 try{
+
 const response=await fetch(MARK_ALL_READ_API,{
 method:'POST',
 credentials:'include',
@@ -572,91 +1155,153 @@ throw new Error(result.message||'Unable to mark notifications as read.');
 }
 
 notifications=notifications.map(n=>({...n,is_read:1}));
+
 unreadCount=0;
+
 updateCounts();
 renderNotifications();
+
 showToast('All notifications marked as read.');
 
 }catch(error){
+
 console.error(error);
 showToast(error.message||'Unable to mark notifications as read.');
+
 }finally{
+
 button.disabled=false;
+
 }
 }
 
 /* Tabs */
+
 document.querySelectorAll('.notification-tab').forEach(button=>{
+
 button.addEventListener('click',()=>{
-document.querySelectorAll('.notification-tab').forEach(tab=>tab.classList.remove('active'));
+
+document.querySelectorAll('.notification-tab').forEach(tab=>
+tab.classList.remove('active')
+);
+
 button.classList.add('active');
+
 activeTab=button.dataset.tab;
+
 renderNotifications();
+
 });
+
 });
 
 /* Filters */
+
 document.querySelectorAll('.filter-chip').forEach(button=>{
+
 button.addEventListener('click',()=>{
-document.querySelectorAll('.filter-chip').forEach(chip=>chip.classList.remove('active'));
+
+document.querySelectorAll('.filter-chip').forEach(chip=>
+chip.classList.remove('active')
+);
+
 button.classList.add('active');
+
 activeFilter=button.dataset.filter;
+
 renderNotifications();
+
 });
+
 });
 
 /*
-IMPORTANT:
-There is deliberately NO click handler on the notification card.
-Only explicit links and buttons navigate.
+Navigation:
+- Home icon opens home.html directly.
+- Profile links open the selected user's profile.
+- View original post opens home.html with post_id.
+- Notification card background does not navigate.
 */
 
-/* Reactions and View original post */
 document.addEventListener('click',event=>{
+
 const reactionButton=event.target.closest('.comment-reaction');
 
 if(reactionButton){
+
 event.preventDefault();
 event.stopPropagation();
+
 reactToComment(reactionButton);
+
 return;
+
 }
 
 const postButton=event.target.closest('.open-post');
 
 if(postButton){
+
 event.preventDefault();
 event.stopPropagation();
 
 const destination=postButton.dataset.post;
-if(destination)window.location.href=destination;
+
+if(destination){
+window.location.assign(destination);
 }
+
+}
+
 });
 
 /* Reply submission */
+
 document.addEventListener('submit',event=>{
+
 const form=event.target.closest('.reply-area');
+
 if(!form)return;
 
 event.preventDefault();
 event.stopPropagation();
+
 replyToComment(form);
+
 });
 
+/* Refresh */
+
 document.getElementById('refreshBtn').addEventListener('click',loadNotifications);
+
+/* Mark all as read */
+
 document.getElementById('markAllBtn').addEventListener('click',markAllAsRead);
+
+/* Initial loading */
 
 loadNotifications();
 
+/* Automatic refresh */
+
 setInterval(()=>{
-if(!document.hidden)loadNotifications();
+
+if(!document.hidden){
+loadNotifications();
+}
+
 },2000);
 
 document.addEventListener('visibilitychange',()=>{
-if(!document.hidden)loadNotifications();
+
+if(!document.hidden){
+loadNotifications();
+}
+
 });
 
 console.log('Gramite Notifications connected.');
+
 </script>
 
 </body>
