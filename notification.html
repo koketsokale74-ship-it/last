@@ -214,7 +214,6 @@ background:var(--unread);
 border-left:3px solid var(--primary)
 }
 
-/* Profile picture and online indicator */
 .avatar-wrap{
 position:relative;
 flex-shrink:0;
@@ -366,6 +365,42 @@ cursor:pointer
 display:inline-flex;
 align-items:center;
 gap:5px
+}
+
+/* Database-backed reaction counts */
+.reaction-summary{
+display:flex;
+flex-wrap:wrap;
+align-items:center;
+gap:7px;
+margin-top:9px
+}
+
+.reaction-summary:empty{
+display:none
+}
+
+.reaction-count{
+display:inline-flex;
+align-items:center;
+gap:5px;
+padding:5px 9px;
+border-radius:20px;
+background:var(--darker);
+border:1px solid var(--border);
+color:var(--text);
+font-size:12px;
+font-weight:600
+}
+
+.reaction-count.mine{
+border-color:var(--primary);
+background:rgba(255,26,26,.13)
+}
+
+.reaction-count .count{
+color:var(--muted);
+font-size:11px
 }
 
 .comment-reaction:disabled,
@@ -647,6 +682,12 @@ let activeTab = 'all';
 let activeFilter = 'all';
 let loading = false;
 
+/*
+ * Keeps reaction counts and picker state during automatic
+ * notification refreshes while this page remains open.
+ */
+const commentReactionStates = {};
+
 const allList = document.getElementById('all-notifications');
 const verifiedList = document.getElementById('verified-notifications');
 
@@ -783,6 +824,39 @@ return n.actor_is_online===true ||
 Number(n.actor_is_online)===1;
 }
 
+/*
+ * Builds the reaction-count display from the database response.
+ * Only reactions with a count greater than zero are displayed.
+ */
+function renderReactionSummary(commentId){
+
+const state=commentReactionStates[commentId];
+
+if(!state || !state.reaction_counts){
+return '';
+}
+
+const counts=state.reaction_counts;
+const myReaction=state.my_reaction;
+
+return Object.entries(reactions).map(([key,emoji])=>{
+
+const count=Number(counts[key]||0);
+
+if(count<=0)return '';
+
+const mine=myReaction===key;
+
+return `
+<span class="reaction-count ${mine?'mine':''}">
+<span>${emoji}</span>
+<span class="count">${count}</span>
+</span>
+`;
+
+}).join('');
+}
+
 function renderCard(n){
 
 const rawUsername=n.actor_username || '';
@@ -821,6 +895,14 @@ const postLink=postId
 
 const picture=renderAvatar(avatar,rawUsername);
 
+const reactionState=commentReactionStates[commentId];
+
+const pickerCollapsed=
+reactionState ? reactionState.collapsed : false;
+
+const reactionSummary=
+commentId>0 ? renderReactionSummary(commentId) : '';
+
 const commentSection=type==='comment' && commentId>0 ? `
 
 ${commentContent?`
@@ -830,11 +912,13 @@ ${commentContent}
 </div>
 `:''}
 
-<div class="comment-actions">
+<div class="comment-actions ${pickerCollapsed?'collapsed':''}">
 
 ${Object.entries(reactions).map(([key,emoji])=>`
 <button
-class="comment-reaction"
+class="comment-reaction ${
+reactionState && reactionState.my_reaction===key?'active':''
+}"
 data-action="react"
 data-comment-id="${commentId}"
 data-reaction="${key}"
@@ -846,6 +930,10 @@ type="button"
 <i class="fas fa-smile"></i> React
 </button>
 
+</div>
+
+<div class="reaction-summary" data-reaction-summary="${commentId}">
+${reactionSummary}
 </div>
 
 <form class="reply-area"
@@ -1070,6 +1158,9 @@ refreshIcon.classList.remove('fa-spin');
 }
 }
 
+/*
+ * Sends a reaction and displays the updated database counts.
+ */
 async function reactToComment(button){
 
 const commentId=Number(button.dataset.commentId);
@@ -1077,7 +1168,13 @@ const reaction=button.dataset.reaction;
 
 if(!commentId||!reactions[reaction])return;
 
-button.disabled=true;
+const actions=button.closest('.comment-actions');
+
+if(!actions)return;
+
+const buttons=actions.querySelectorAll('.comment-reaction');
+
+buttons.forEach(item=>item.disabled=true);
 
 try{
 
@@ -1100,10 +1197,24 @@ if(!response.ok||result.status!=='success'){
 throw new Error(result.message||'Reaction failed.');
 }
 
-const card=button.closest('.notification-card');
-const actions=button.closest('.comment-actions');
+/*
+ * The API returns:
+ * result.my_reaction
+ * result.reaction_counts
+ */
 
-card.querySelectorAll('.comment-reaction').forEach(item=>{
+if(!result.reaction_counts){
+throw new Error('The server did not return reaction counts.');
+}
+
+commentReactionStates[commentId]={
+my_reaction:result.my_reaction || null,
+reaction_counts:result.reaction_counts,
+collapsed:true
+};
+
+/* Update selected emoji. */
+actions.querySelectorAll('.comment-reaction').forEach(item=>{
 
 item.classList.toggle(
 'active',
@@ -1112,18 +1223,41 @@ item.dataset.reaction===result.my_reaction
 
 });
 
+/* Close the emoji picker. */
 actions.classList.add('collapsed');
 
-showToast('Reaction updated.');
+/* Display updated database counts. */
+const card=button.closest('.notification-card');
+
+const summary=card.querySelector(
+`[data-reaction-summary="${commentId}"]`
+);
+
+if(summary){
+summary.innerHTML=renderReactionSummary(commentId);
+}
+
+/* Update the duplicate notification card if visible. */
+document.querySelectorAll(
+`.notification-card [data-reaction-summary="${commentId}"]`
+).forEach(item=>{
+item.innerHTML=renderReactionSummary(commentId);
+});
+
+showToast(
+result.my_reaction
+? 'Reaction updated.'
+: 'Reaction removed.'
+);
 
 }catch(error){
 
-console.error(error);
+console.error('Comment reaction error:',error);
 showToast(error.message||'Unable to react.');
 
 }finally{
 
-button.disabled=false;
+buttons.forEach(item=>item.disabled=false);
 
 }
 }
@@ -1283,6 +1417,14 @@ event.stopPropagation();
 const actions=showReactions.closest('.comment-actions');
 
 actions.classList.remove('collapsed');
+
+const commentId=Number(
+actions.querySelector('.comment-reaction')?.dataset.commentId||0
+);
+
+if(commentId && commentReactionStates[commentId]){
+commentReactionStates[commentId].collapsed=false;
+}
 
 return;
 
