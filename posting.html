@@ -22,6 +22,7 @@
 body{font-family:var(--font-family);background:var(--dark);color:var(--light);min-height:100vh;display:flex}
 body.editor-open{overflow:hidden}
 button,input,select,textarea{font-family:inherit}
+
 .sidebar{width:72px;background:var(--darker);height:100vh;position:fixed;left:0;top:0;display:flex;flex-direction:column;align-items:center;padding:20px 0;border-right:1px solid var(--dark-gray);z-index:100}
 .sidebar .logo{font-size:22px;font-weight:700;color:var(--primary);margin-bottom:30px}
 .nav-items,.bottom-nav{display:flex;flex-direction:column;gap:8px}
@@ -30,6 +31,7 @@ button,input,select,textarea{font-family:inherit}
 .nav-item:hover{background:#ffffff0d;color:white}
 .nav-item.active{background:var(--primary);color:white}
 .nav-item i{font-size:20px}
+
 .main-container{margin-left:72px;flex:1;padding:30px 40px;max-width:calc(100% - 72px);overflow-y:auto;height:100vh}
 .page-header{margin-bottom:30px}
 .page-header h1{font-size:28px}
@@ -86,8 +88,7 @@ button,input,select,textarea{font-family:inherit}
 .editor-workspace{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
 .editor-preview-area{flex:1;min-height:180px;display:flex;align-items:center;justify-content:center;padding:15px;background:#050505;overflow:hidden}
 .editor-canvas-wrap{width:100%;height:100%;display:flex;align-items:center;justify-content:center;overflow:hidden}
-#editorCanvas{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
-#editorCanvas:active{cursor:grabbing}
+#editorCanvas{display:block;max-width:100%;max-height:100%;width:auto;height:auto;touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none}
 .editor-tools{flex-shrink:0;max-height:48%;overflow-y:auto;background:#121212;border-top:1px solid #303030;padding:16px 18px calc(20px + env(safe-area-inset-bottom))}
 .editor-section{margin-bottom:18px}
 .editor-section-title{display:block;color:#ddd;font-size:13px;font-weight:600;margin-bottom:10px}
@@ -101,11 +102,8 @@ button,input,select,textarea{font-family:inherit}
 .editor-bottom-actions{display:flex;gap:10px;margin-top:14px}
 .editor-bottom-actions button{flex:1}
 .editor-hint{font-size:11px;color:#777;text-align:center;margin-top:12px}
-.crop-instruction{font-size:11px;color:#aaa;text-align:center;margin:0 0 12px}
-.zoom-row{display:grid;grid-template-columns:1fr 45px;gap:10px;align-items:center}
-.zoom-row input{width:100%;accent-color:var(--primary)}
-.zoom-value{text-align:right;font-size:12px;color:#aaa}
-
+.crop-instruction{font-size:11px;color:#aaa;text-align:center;margin:0 0 12px;line-height:1.7}
+.crop-status{font-size:11px;color:#ff7777;text-align:center;margin-top:8px}
 .filter-list{display:flex;gap:10px;overflow-x:auto;padding:3px 2px 12px;scrollbar-width:thin;scrollbar-color:#444 #151515}
 .filter-choice{flex:0 0 82px;padding:9px 5px;background:#202020;border:1px solid #444;border-radius:9px;color:#ddd;font-size:11px;cursor:pointer;text-align:center;transition:.2s}
 .filter-choice:hover{border-color:#888}
@@ -249,20 +247,16 @@ button,input,select,textarea{font-family:inherit}
 <div class="editor-section">
 <span class="editor-section-title">Crop format</span>
 <div class="editor-controls">
-<button class="crop-choice active" data-crop="original" type="button">Original</button>
+<button class="crop-choice active" data-crop="free" type="button">Free</button>
 <button class="crop-choice" data-crop="square" type="button">Square</button>
-<button class="crop-choice" data-crop="portrait" type="button">Portrait</button>
-<button class="crop-choice" data-crop="landscape" type="button">Landscape</button>
+<button class="crop-choice" data-crop="portrait" type="button">4:5</button>
+<button class="crop-choice" data-crop="landscape" type="button">16:9</button>
 </div>
-</div>
-
-<div class="editor-section">
-<span class="editor-section-title">Manual crop</span>
-<p class="crop-instruction">Drag the photo to reposition it. Pinch with two fingers to zoom.</p>
-<div class="zoom-row">
-<input type="range" id="cropZoom" min="1" max="4" step="0.01" value="1">
-<span class="zoom-value" id="cropZoomValue">1.00×</span>
-</div>
+<p class="crop-instruction">
+Drag the white handles to cut any side or corner.
+Drag inside the frame to move the entire crop area.
+</p>
+<div class="crop-status">The area outside the frame will be removed.</div>
 </div>
 
 <div class="editor-section">
@@ -288,7 +282,7 @@ button,input,select,textarea{font-family:inherit}
 <button class="editor-btn" id="cancelEditorBottom" type="button">Cancel</button>
 <button class="editor-btn primary" id="applyEditor" type="button"><i class="fas fa-check"></i> Apply edits</button>
 </div>
-<div class="editor-hint">Your crop, filters and adjustments are included in the exported photo.</div>
+<div class="editor-hint">Your exact crop, filters, rotation and adjustments will be included in the exported photo.</div>
 </div>
 </div>
 </div>
@@ -308,12 +302,13 @@ let originalImageFile=null;
 let originalImage=null;
 let previewURL=null;
 let rotation=0;
-let cropMode='original';
 let filterMode='original';
-let cropZoom=1;
-let cropPanX=0;
-let cropPanY=0;
+let cropRect=null;
 let isApplying=false;
+let dragState=null;
+
+const editorCanvas=document.getElementById('editorCanvas');
+const editorContext=editorCanvas.getContext('2d');
 
 function showToast(message,isError=false){
 const toast=document.getElementById('toast');
@@ -420,6 +415,7 @@ function removeFile(){
 selectedFile=null;
 originalImageFile=null;
 originalImage=null;
+cropRect=null;
 releasePreviewURL();
 document.getElementById('mediaPreview').innerHTML='';
 document.getElementById('mediaPreview').classList.remove('active');
@@ -428,6 +424,7 @@ closeEditor();
 showToast('Media removed.');
 }
 
+/* OPEN EDITOR */
 function openEditor(){
 if(!originalImageFile)return;
 if(originalImageFile.type==='image/gif'){
@@ -445,7 +442,7 @@ URL.revokeObjectURL(url);
 resetEditor(false);
 document.getElementById('editorPanel').classList.add('open');
 document.body.classList.add('editor-open');
-drawEditorPreview();
+requestAnimationFrame(drawEditorPreview);
 };
 
 image.onerror=()=>{
@@ -460,11 +457,13 @@ function closeEditor(){
 if(isApplying)return;
 document.getElementById('editorPanel').classList.remove('open');
 document.body.classList.remove('editor-open');
+dragState=null;
 }
 
 document.getElementById('cancelEditor').onclick=closeEditor;
 document.getElementById('cancelEditorBottom').onclick=closeEditor;
 
+/* FILTERS AND ADJUSTMENTS */
 function getEditorSettings(){
 return{
 brightness:Number(document.getElementById('brightness').value),
@@ -487,89 +486,169 @@ fade:'contrast(82%) brightness(112%) saturate(75%)'
 return filters[filterMode]??'';
 }
 
-/* Calculate the crop area, including zoom and repositioning. */
-function getCropRect(width,height,mode){
-let ratio=width/height;
+function getCombinedFilter(){
+const s=getEditorSettings();
+return[
+`brightness(${s.brightness}%)`,
+`contrast(${s.contrast}%)`,
+`saturate(${s.saturation}%)`,
+getFilterCSS()
+].filter(Boolean).join(' ');
+}
 
-if(mode==='square')ratio=1;
+/*
+ * Create a rotated version of the complete original image.
+ * The crop rectangle uses coordinates from this rotated image.
+ */
+function createOrientedCanvas(){
+const sourceW=originalImage.naturalWidth;
+const sourceH=originalImage.naturalHeight;
+const sideways=rotation===90||rotation===270;
+const width=sideways?sourceH:sourceW;
+const height=sideways?sourceW:sourceH;
+
+const canvas=document.createElement('canvas');
+canvas.width=width;
+canvas.height=height;
+const ctx=canvas.getContext('2d');
+
+if(rotation===90){
+ctx.translate(width,0);
+ctx.rotate(Math.PI/2);
+}else if(rotation===180){
+ctx.translate(width,height);
+ctx.rotate(Math.PI);
+}else if(rotation===270){
+ctx.translate(0,height);
+ctx.rotate(-Math.PI/2);
+}
+
+ctx.drawImage(originalImage,0,0);
+return canvas;
+}
+
+function getImageDimensions(){
+if(!originalImage)return{width:0,height:0};
+const sideways=rotation===90||rotation===270;
+return{
+width:sideways?originalImage.naturalHeight:originalImage.naturalWidth,
+height:sideways?originalImage.naturalWidth:originalImage.naturalHeight
+};
+}
+
+function initializeCrop(){
+const d=getImageDimensions();
+cropRect={x:0,y:0,w:d.width,h:d.height};
+}
+
+/* Create centred crop presets. The resulting rectangle remains editable. */
+function setCropPreset(mode){
+const d=getImageDimensions();
+const W=d.width,H=d.height;
+
+if(mode==='free'){
+initializeCrop();
+return;
+}
+
+let ratio=1;
 if(mode==='portrait')ratio=4/5;
 if(mode==='landscape')ratio=16/9;
 
-let baseW=width;
-let baseH=height;
+let w=W,h=H;
+if(W/H>ratio)w=H*ratio;
+else h=W/ratio;
 
-if(width/height>ratio)baseW=height*ratio;
-else baseH=width/ratio;
-
-const zoom=Math.max(1,Math.min(4,cropZoom));
-const w=baseW/zoom;
-const h=baseH/zoom;
-
-const availableX=baseW-w;
-const availableY=baseH-h;
-
-const x=(width-baseW)/2+availableX*(cropPanX+1)/2;
-const y=(height-baseH)/2+availableY*(cropPanY+1)/2;
-
-return{x,y,w,h};
+cropRect={
+x:(W-w)/2,
+y:(H-h)/2,
+w:w,
+h:h
+};
 }
 
-/* Draw the exact crop, rotation and effects into the canvas. */
-function drawEditedImage(canvas,maxDimension){
-if(!originalImage)return;
-
-const width=originalImage.naturalWidth;
-const height=originalImage.naturalHeight;
-const crop=getCropRect(width,height,cropMode);
-const sideways=rotation%180!==0;
-
-let scale=1;
-if(maxDimension>0){
-scale=Math.min(1,maxDimension/Math.max(crop.w,crop.h));
-}
-
-const drawWidth=Math.max(1,Math.round(crop.w*scale));
-const drawHeight=Math.max(1,Math.round(crop.h*scale));
-
-canvas.width=sideways?drawHeight:drawWidth;
-canvas.height=sideways?drawWidth:drawHeight;
-
-const ctx=canvas.getContext('2d');
-ctx.clearRect(0,0,canvas.width,canvas.height);
-
-const settings=getEditorSettings();
-const adjustments=
-`brightness(${settings.brightness}%) contrast(${settings.contrast}%) saturate(${settings.saturation}%)`;
-
-ctx.filter=[adjustments,getFilterCSS()].filter(Boolean).join(' ');
-ctx.translate(canvas.width/2,canvas.height/2);
-ctx.rotate(rotation*Math.PI/180);
-
-ctx.drawImage(
-originalImage,
-crop.x,crop.y,crop.w,crop.h,
--drawWidth/2,-drawHeight/2,drawWidth,drawHeight
-);
-
-ctx.filter='none';
-}
-
-function updateZoomLabel(){
-document.getElementById('cropZoomValue').textContent=cropZoom.toFixed(2)+'×';
-document.getElementById('cropZoom').value=cropZoom;
-}
-
+/* Draw photo, dark outside area, crop outline and eight handles. */
 function drawEditorPreview(){
 if(!originalImage)return;
 
 try{
-drawEditedImage(document.getElementById('editorCanvas'),1400);
+const oriented=createOrientedCanvas();
+const W=oriented.width,H=oriented.height;
+if(!cropRect)initializeCrop();
+
+const maxDimension=1400;
+const scale=Math.min(1,maxDimension/Math.max(W,H));
+editorCanvas.width=Math.max(1,Math.round(W*scale));
+editorCanvas.height=Math.max(1,Math.round(H*scale));
+
+const ctx=editorCanvas.getContext('2d');
+ctx.clearRect(0,0,editorCanvas.width,editorCanvas.height);
+
+const sx=editorCanvas.width/W;
+const sy=editorCanvas.height/H;
+
+ctx.save();
+ctx.filter=getCombinedFilter();
+ctx.drawImage(oriented,0,0,editorCanvas.width,editorCanvas.height);
+ctx.restore();
+
+/* Darken everything outside the crop rectangle. */
+const x=cropRect.x*sx;
+const y=cropRect.y*sy;
+const w=cropRect.w*sx;
+const h=cropRect.h*sy;
+
+ctx.save();
+ctx.fillStyle='rgba(0,0,0,0.62)';
+ctx.beginPath();
+ctx.rect(0,0,editorCanvas.width,editorCanvas.height);
+ctx.rect(x,y,w,h);
+ctx.fill('evenodd');
+
+/* Crop border */
+ctx.strokeStyle='#ffffff';
+ctx.lineWidth=Math.max(2,editorCanvas.width/600);
+ctx.strokeRect(x,y,w,h);
+
+/* Rule-of-thirds guide */
+ctx.strokeStyle='rgba(255,255,255,0.45)';
+ctx.lineWidth=Math.max(1,editorCanvas.width/1200);
+ctx.beginPath();
+ctx.moveTo(x+w/3,y);
+ctx.lineTo(x+w/3,y+h);
+ctx.moveTo(x+2*w/3,y);
+ctx.lineTo(x+2*w/3,y+h);
+ctx.moveTo(x,y+h/3);
+ctx.lineTo(x+w,y+h/3);
+ctx.moveTo(x,y+2*h/3);
+ctx.lineTo(x+w,y+2*h/3);
+ctx.stroke();
+
+/* Eight crop handles */
+const handles=[
+{x:x,y:y},{x:x+w/2,y:y},{x:x+w,y:y},
+{x:x,y:y+h/2},{x:x+w,y:y+h/2},
+{x:x,y:y+h},{x:x+w/2,y:y+h},{x:x+w,y:y+h}
+];
+const radius=Math.max(5,editorCanvas.width/150);
+
+handles.forEach(point=>{
+ctx.fillStyle='#ffffff';
+ctx.strokeStyle='#e00000';
+ctx.lineWidth=Math.max(2,editorCanvas.width/700);
+ctx.beginPath();
+ctx.arc(point.x,point.y,radius,0,Math.PI*2);
+ctx.fill();
+ctx.stroke();
+});
+
+ctx.restore();
 
 const settings=getEditorSettings();
 document.getElementById('brightnessValue').textContent=settings.brightness+'%';
 document.getElementById('contrastValue').textContent=settings.contrast+'%';
 document.getElementById('saturationValue').textContent=settings.saturation+'%';
-updateZoomLabel();
+
 }catch(error){
 console.error('Preview error:',error);
 showToast('Could not update the photo preview.',true);
@@ -585,163 +664,189 @@ drawEditorPreview();
 });
 });
 
-/* SLIDERS */
+/* ADJUSTMENT SLIDERS */
 ['brightness','contrast','saturation'].forEach(id=>{
 document.getElementById(id).addEventListener('input',drawEditorPreview);
 });
 
-document.getElementById('cropZoom').addEventListener('input',event=>{
-cropZoom=Number(event.target.value);
-drawEditorPreview();
-});
-
 /* ROTATION */
-document.getElementById('rotateLeft').onclick=()=>{
-rotation=(rotation-90+360)%360;
+function rotatePhoto(amount){
+rotation=(rotation+amount+360)%360;
+initializeCrop();
+document.querySelectorAll('.crop-choice').forEach(button=>{
+button.classList.toggle('active',button.dataset.crop==='free');
+});
 drawEditorPreview();
-};
+}
 
-document.getElementById('rotateRight').onclick=()=>{
-rotation=(rotation+90)%360;
-drawEditorPreview();
-};
+document.getElementById('rotateLeft').onclick=()=>rotatePhoto(-90);
+document.getElementById('rotateRight').onclick=()=>rotatePhoto(90);
 
 /* CROP PRESETS */
 document.querySelectorAll('.crop-choice').forEach(button=>{
 button.addEventListener('click',()=>{
 document.querySelectorAll('.crop-choice').forEach(item=>item.classList.remove('active'));
 button.classList.add('active');
-cropMode=button.dataset.crop;
-cropZoom=1;
-cropPanX=0;
-cropPanY=0;
+setCropPreset(button.dataset.crop);
 drawEditorPreview();
 });
 });
 
-/* MANUAL DRAG AND PINCH CROP */
-const editorCanvas=document.getElementById('editorCanvas');
-const activePointers=new Map();
-let lastDragX=0;
-let lastDragY=0;
-let lastPinchDistance=0;
+/* POINTER COORDINATES: screen position to original image coordinates */
+function getImagePoint(event){
+const rect=editorCanvas.getBoundingClientRect();
+const d=getImageDimensions();
 
-function clampPan(){
-cropPanX=Math.max(-1,Math.min(1,cropPanX));
-cropPanY=Math.max(-1,Math.min(1,cropPanY));
+return{
+x:Math.max(0,Math.min(d.width,(event.clientX-rect.left)/rect.width*d.width)),
+y:Math.max(0,Math.min(d.height,(event.clientY-rect.top)/rect.height*d.height))
+};
 }
 
-function getPointerDistance(){
-const points=[...activePointers.values()];
-if(points.length<2)return 0;
-return Math.hypot(points[0].x-points[1].x,points[0].y-points[1].y);
+function getHandlePositions(){
+const r=cropRect;
+return{
+nw:{x:r.x,y:r.y},
+n:{x:r.x+r.w/2,y:r.y},
+ne:{x:r.x+r.w,y:r.y},
+e:{x:r.x+r.w,y:r.y+r.h/2},
+se:{x:r.x+r.w,y:r.y+r.h},
+s:{x:r.x+r.w/2,y:r.y+r.h},
+sw:{x:r.x,y:r.y+r.h},
+w:{x:r.x,y:r.y+r.h/2}
+};
+}
+
+function findCropTarget(point){
+const rect=editorCanvas.getBoundingClientRect();
+const d=getImageDimensions();
+
+/* Handle hit area is about 20 screen pixels. */
+const tolerance=22*d.width/rect.width;
+const handles=getHandlePositions();
+
+for(const name of ['nw','ne','sw','se','n','s','e','w']){
+const p=handles[name];
+if(Math.hypot(point.x-p.x,point.y-p.y)<=tolerance){
+return name;
+}
+}
+
+const r=cropRect;
+if(point.x>=r.x&&point.x<=r.x+r.w&&point.y>=r.y&&point.y<=r.y+r.h){
+return'move';
+}
+
+return null;
+}
+
+function clamp(value,min,max){
+return Math.max(min,Math.min(max,value));
+}
+
+/* Update the crop frame without locking its aspect ratio. */
+function resizeCropRect(mode,dx,dy){
+const d=getImageDimensions();
+const W=d.width,H=d.height;
+const start=dragState.startRect;
+
+let left=start.x;
+let top=start.y;
+let right=start.x+start.w;
+let bottom=start.y+start.h;
+
+const minSize=Math.max(20,Math.min(W,H)*0.02);
+
+if(mode.includes('w'))left=clamp(start.x+dx,0,right-minSize);
+if(mode.includes('e'))right=clamp(start.x+start.w+dx,left+minSize,W);
+if(mode.includes('n'))top=clamp(start.y+dy,0,bottom-minSize);
+if(mode.includes('s'))bottom=clamp(start.y+start.h+dy,top+minSize,H);
+
+cropRect={
+x:left,
+y:top,
+w:right-left,
+h:bottom-top
+};
 }
 
 editorCanvas.addEventListener('pointerdown',event=>{
+if(!originalImage||!cropRect)return;
 event.preventDefault();
-editorCanvas.setPointerCapture(event.pointerId);
-activePointers.set(event.pointerId,{x:event.clientX,y:event.clientY});
 
-if(activePointers.size===1){
-lastDragX=event.clientX;
-lastDragY=event.clientY;
-}else if(activePointers.size===2){
-lastPinchDistance=getPointerDistance();
-}
+const point=getImagePoint(event);
+const target=findCropTarget(point);
+if(!target)return;
+
+editorCanvas.setPointerCapture(event.pointerId);
+
+dragState={
+pointerId:event.pointerId,
+mode:target,
+startX:point.x,
+startY:point.y,
+startRect:{...cropRect}
+};
+
+editorCanvas.style.cursor=target==='move'?'grabbing':'crosshair';
 });
 
 editorCanvas.addEventListener('pointermove',event=>{
-if(!activePointers.has(event.pointerId))return;
-event.preventDefault();
-
-const previous=activePointers.get(event.pointerId);
-activePointers.set(event.pointerId,{x:event.clientX,y:event.clientY});
-
-if(activePointers.size>=2){
-const distance=getPointerDistance();
-
-if(lastPinchDistance>0&&distance>0){
-const factor=distance/lastPinchDistance;
-cropZoom=Math.max(1,Math.min(4,cropZoom*factor));
-clampPan();
-drawEditorPreview();
+if(!dragState||dragState.pointerId!==event.pointerId){
+if(originalImage&&cropRect){
+const point=getImagePoint(event);
+const target=findCropTarget(point);
+editorCanvas.style.cursor=target==='move'?'move':target?'crosshair':'default';
 }
-lastPinchDistance=distance;
 return;
 }
 
-const rect=editorCanvas.getBoundingClientRect();
-if(!rect.width||!rect.height)return;
+event.preventDefault();
 
-const dx=event.clientX-lastDragX;
-const dy=event.clientY-lastDragY;
-lastDragX=event.clientX;
-lastDragY=event.clientY;
+const point=getImagePoint(event);
+const dx=point.x-dragState.startX;
+const dy=point.y-dragState.startY;
 
-const crop=getCropRect(originalImage.naturalWidth,originalImage.naturalHeight,cropMode);
-const base=getCropRect(originalImage.naturalWidth,originalImage.naturalHeight,cropMode);
+if(dragState.mode==='move'){
+const d=getImageDimensions();
+const r=dragState.startRect;
 
-const baseZoom=cropZoom;
-if(baseZoom<=1)return;
+cropRect={
+x:clamp(r.x+dx,0,d.width-r.w),
+y:clamp(r.y+dy,0,d.height-r.h),
+w:r.w,
+h:r.h
+};
+}else{
+resizeCropRect(dragState.mode,dx,dy);
+}
 
-/* Convert finger movement into crop movement. */
-const sideways=rotation%180!==0;
-const displayW=sideways?rect.height:rect.width;
-const displayH=sideways?rect.width:rect.height;
-
-const sourceDX=dx*(crop.w/displayW);
-const sourceDY=dy*(crop.h/displayH);
-
-const radians=rotation*Math.PI/180;
-const rotatedDX=Math.cos(radians)*sourceDX+Math.sin(radians)*sourceDY;
-const rotatedDY=-Math.sin(radians)*sourceDX+Math.cos(radians)*sourceDY;
-
-const fullW=originalImage.naturalWidth;
-const fullH=originalImage.naturalHeight;
-
-let ratio=fullW/fullH;
-if(cropMode==='square')ratio=1;
-if(cropMode==='portrait')ratio=4/5;
-if(cropMode==='landscape')ratio=16/9;
-
-let baseW=fullW,baseH=fullH;
-if(fullW/fullH>ratio)baseW=fullH*ratio;
-else baseH=fullW/ratio;
-
-const excessX=baseW-crop.w;
-const excessY=baseH-crop.h;
-
-if(excessX>0)cropPanX-=2*rotatedDX/excessX;
-if(excessY>0)cropPanY-=2*rotatedDY/excessY;
-
-clampPan();
 drawEditorPreview();
 });
 
-function finishPointer(event){
-activePointers.delete(event.pointerId);
-if(activePointers.size<2)lastPinchDistance=0;
+function finishCropDrag(event){
+if(dragState&&dragState.pointerId===event.pointerId){
+dragState=null;
+editorCanvas.style.cursor='crosshair';
+}
 }
 
-editorCanvas.addEventListener('pointerup',finishPointer);
-editorCanvas.addEventListener('pointercancel',finishPointer);
-editorCanvas.addEventListener('lostpointercapture',finishPointer);
+editorCanvas.addEventListener('pointerup',finishCropDrag);
+editorCanvas.addEventListener('pointercancel',finishCropDrag);
+editorCanvas.addEventListener('lostpointercapture',finishCropDrag);
 
 /* RESET */
 function resetEditor(showMessage=true){
 rotation=0;
-cropMode='original';
 filterMode='original';
-cropZoom=1;
-cropPanX=0;
-cropPanY=0;
+initializeCrop();
 
 ['brightness','contrast','saturation'].forEach(id=>{
 document.getElementById(id).value=100;
 });
 
 document.querySelectorAll('.crop-choice').forEach(button=>{
-button.classList.toggle('active',button.dataset.crop==='original');
+button.classList.toggle('active',button.dataset.crop==='free');
 });
 
 document.querySelectorAll('.filter-choice').forEach(button=>{
@@ -754,9 +859,9 @@ if(showMessage)showToast('Photo edits reset.');
 
 document.getElementById('resetEditor').onclick=()=>resetEditor();
 
-/* EXPORT EDITED PHOTO */
+/* EXPORT: use the exact crop rectangle in original pixel coordinates. */
 async function applyPhotoEdits(){
-if(!originalImage||!originalImageFile||isApplying)return;
+if(!originalImage||!originalImageFile||!cropRect||isApplying)return;
 
 isApplying=true;
 const buttons=[
@@ -770,14 +875,33 @@ button.textContent='Processing...';
 });
 
 try{
-const canvas=document.createElement('canvas');
-drawEditedImage(canvas,0);
+const oriented=createOrientedCanvas();
+const output=document.createElement('canvas');
+
+const cropX=Math.max(0,Math.floor(cropRect.x));
+const cropY=Math.max(0,Math.floor(cropRect.y));
+const cropW=Math.min(oriented.width-cropX,Math.ceil(cropRect.w));
+const cropH=Math.min(oriented.height-cropY,Math.ceil(cropRect.h));
+
+if(cropW<1||cropH<1)throw new Error('Please select a valid crop area.');
+
+output.width=cropW;
+output.height=cropH;
+
+const ctx=output.getContext('2d');
+ctx.filter=getCombinedFilter();
+ctx.drawImage(
+oriented,
+cropX,cropY,cropW,cropH,
+0,0,cropW,cropH
+);
+ctx.filter='none';
 
 const mime=originalImageFile.type==='image/png'?'image/png':'image/jpeg';
 const quality=mime==='image/jpeg'?0.92:undefined;
 
 const blob=await new Promise((resolve,reject)=>{
-canvas.toBlob(result=>{
+output.toBlob(result=>{
 if(result)resolve(result);
 else reject(new Error('Could not export the edited photo.'));
 },mime,quality);
