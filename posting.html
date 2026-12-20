@@ -76,17 +76,9 @@ button,input,select,textarea{font-family:inherit}
 .toast i{color:var(--success);font-size:20px}
 .toast.error i{color:var(--danger)}
 
-/* FULL-SCREEN PHOTO EDITOR */
-.editor-panel{
-display:none;position:fixed;inset:0;z-index:2000;
-background:#080808;color:white;flex-direction:column;overflow:hidden;
-}
+.editor-panel{display:none;position:fixed;inset:0;z-index:2000;background:#080808;color:white;flex-direction:column;overflow:hidden}
 .editor-panel.open{display:flex}
-.editor-header{
-height:64px;flex-shrink:0;display:flex;align-items:center;
-justify-content:space-between;padding:0 18px;
-border-bottom:1px solid #292929;background:#101010;
-}
+.editor-header{height:64px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:0 18px;border-bottom:1px solid #292929;background:#101010}
 .editor-header h3{font-size:16px;font-weight:600}
 .editor-header button{background:transparent;border:0;color:white;font-size:18px;padding:10px;cursor:pointer}
 .editor-header .cancel-editor{color:#ccc}
@@ -94,7 +86,8 @@ border-bottom:1px solid #292929;background:#101010;
 .editor-workspace{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
 .editor-preview-area{flex:1;min-height:180px;display:flex;align-items:center;justify-content:center;padding:15px;background:#050505;overflow:hidden}
 .editor-canvas-wrap{width:100%;height:100%;display:flex;align-items:center;justify-content:center;overflow:hidden}
-#editorCanvas{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+#editorCanvas{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#editorCanvas:active{cursor:grabbing}
 .editor-tools{flex-shrink:0;max-height:48%;overflow-y:auto;background:#121212;border-top:1px solid #303030;padding:16px 18px calc(20px + env(safe-area-inset-bottom))}
 .editor-section{margin-bottom:18px}
 .editor-section-title{display:block;color:#ddd;font-size:13px;font-weight:600;margin-bottom:10px}
@@ -108,38 +101,16 @@ border-bottom:1px solid #292929;background:#101010;
 .editor-bottom-actions{display:flex;gap:10px;margin-top:14px}
 .editor-bottom-actions button{flex:1}
 .editor-hint{font-size:11px;color:#777;text-align:center;margin-top:12px}
+.crop-instruction{font-size:11px;color:#aaa;text-align:center;margin:0 0 12px}
+.zoom-row{display:grid;grid-template-columns:1fr 45px;gap:10px;align-items:center}
+.zoom-row input{width:100%;accent-color:var(--primary)}
+.zoom-value{text-align:right;font-size:12px;color:#aaa}
 
-/* FILTERS */
-.filter-list{
-display:flex;gap:10px;overflow-x:auto;
-padding:3px 2px 12px;
-scrollbar-width:thin;
-scrollbar-color:#444 #151515;
-}
-.filter-choice{
-flex:0 0 82px;
-padding:9px 5px;
-background:#202020;
-border:1px solid #444;
-border-radius:9px;
-color:#ddd;
-font-size:11px;
-cursor:pointer;
-text-align:center;
-transition:.2s;
-}
+.filter-list{display:flex;gap:10px;overflow-x:auto;padding:3px 2px 12px;scrollbar-width:thin;scrollbar-color:#444 #151515}
+.filter-choice{flex:0 0 82px;padding:9px 5px;background:#202020;border:1px solid #444;border-radius:9px;color:#ddd;font-size:11px;cursor:pointer;text-align:center;transition:.2s}
 .filter-choice:hover{border-color:#888}
-.filter-choice.active{
-border-color:var(--primary);
-background:#ff000022;
-color:white;
-}
-.filter-swatch{
-width:48px;height:48px;
-margin:0 auto 7px;
-border-radius:7px;
-background:linear-gradient(135deg,#d88b55,#6d3428 48%,#e8bd83);
-}
+.filter-choice.active{border-color:var(--primary);background:#ff000022;color:white}
+.filter-swatch{width:48px;height:48px;margin:0 auto 7px;border-radius:7px;background:linear-gradient(135deg,#d88b55,#6d3428 48%,#e8bd83)}
 .filter-swatch.original{filter:none}
 .filter-swatch.vintage{filter:sepia(.55) contrast(.9) saturate(.8)}
 .filter-swatch.warm{filter:sepia(.25) saturate(1.4) hue-rotate(-10deg)}
@@ -170,7 +141,6 @@ background:linear-gradient(135deg,#d88b55,#6d3428 48%,#e8bd83);
 </head>
 
 <body>
-
 <div class="sidebar">
 <div class="logo">G</div>
 <div class="nav-items">
@@ -194,7 +164,6 @@ background:linear-gradient(135deg,#d88b55,#6d3428 48%,#e8bd83);
 
 <div class="post-form-container">
 <div class="post-form">
-
 <div class="user-info">
 <div id="userAvatar" class="avatar">G</div>
 <div class="details">
@@ -248,13 +217,9 @@ background:linear-gradient(135deg,#d88b55,#6d3428 48%,#e8bd83);
 </div>
 </div>
 
-<!-- FULL-SCREEN EDITOR -->
 <div class="editor-panel" id="editorPanel">
-
 <div class="editor-header">
-<button class="cancel-editor" id="cancelEditor" type="button" aria-label="Close editor">
-<i class="fas fa-times"></i>
-</button>
+<button class="cancel-editor" id="cancelEditor" type="button" aria-label="Close editor"><i class="fas fa-times"></i></button>
 <h3><i class="fas fa-sliders-h"></i> Edit photo</h3>
 <button class="apply-top" id="applyEditorTop" type="button">Apply</button>
 </div>
@@ -267,51 +232,17 @@ background:linear-gradient(135deg,#d88b55,#6d3428 48%,#e8bd83);
 </div>
 
 <div class="editor-tools">
-
 <div class="editor-section">
 <span class="editor-section-title">Filters</span>
 <div class="filter-list" id="filterList">
-
-<button class="filter-choice active" data-filter="original" type="button">
-<div class="filter-swatch original"></div>
-Original
-</button>
-
-<button class="filter-choice" data-filter="vintage" type="button">
-<div class="filter-swatch vintage"></div>
-Vintage
-</button>
-
-<button class="filter-choice" data-filter="warm" type="button">
-<div class="filter-swatch warm"></div>
-Warm
-</button>
-
-<button class="filter-choice" data-filter="cool" type="button">
-<div class="filter-swatch cool"></div>
-Cool
-</button>
-
-<button class="filter-choice" data-filter="bw" type="button">
-<div class="filter-swatch bw"></div>
-B&W
-</button>
-
-<button class="filter-choice" data-filter="sepia" type="button">
-<div class="filter-swatch sepia"></div>
-Sepia
-</button>
-
-<button class="filter-choice" data-filter="dramatic" type="button">
-<div class="filter-swatch dramatic"></div>
-Dramatic
-</button>
-
-<button class="filter-choice" data-filter="fade" type="button">
-<div class="filter-swatch fade"></div>
-Fade
-</button>
-
+<button class="filter-choice active" data-filter="original" type="button"><div class="filter-swatch original"></div>Original</button>
+<button class="filter-choice" data-filter="vintage" type="button"><div class="filter-swatch vintage"></div>Vintage</button>
+<button class="filter-choice" data-filter="warm" type="button"><div class="filter-swatch warm"></div>Warm</button>
+<button class="filter-choice" data-filter="cool" type="button"><div class="filter-swatch cool"></div>Cool</button>
+<button class="filter-choice" data-filter="bw" type="button"><div class="filter-swatch bw"></div>B&W</button>
+<button class="filter-choice" data-filter="sepia" type="button"><div class="filter-swatch sepia"></div>Sepia</button>
+<button class="filter-choice" data-filter="dramatic" type="button"><div class="filter-swatch dramatic"></div>Dramatic</button>
+<button class="filter-choice" data-filter="fade" type="button"><div class="filter-swatch fade"></div>Fade</button>
 </div>
 </div>
 
@@ -326,6 +257,15 @@ Fade
 </div>
 
 <div class="editor-section">
+<span class="editor-section-title">Manual crop</span>
+<p class="crop-instruction">Drag the photo to reposition it. Pinch with two fingers to zoom.</p>
+<div class="zoom-row">
+<input type="range" id="cropZoom" min="1" max="4" step="0.01" value="1">
+<span class="zoom-value" id="cropZoomValue">1.00×</span>
+</div>
+</div>
+
+<div class="editor-section">
 <span class="editor-section-title">Rotate photo</span>
 <div class="editor-controls">
 <button class="editor-btn" id="rotateLeft" type="button"><i class="fas fa-undo"></i> Left</button>
@@ -335,35 +275,20 @@ Fade
 
 <div class="editor-section">
 <span class="editor-section-title">Adjust photo</span>
-
 <label class="editor-section-title" for="brightness">Brightness</label>
-<div class="range-row">
-<input type="range" id="brightness" min="0" max="200" value="100">
-<span class="range-value" id="brightnessValue">100%</span>
-</div>
-
+<div class="range-row"><input type="range" id="brightness" min="0" max="200" value="100"><span class="range-value" id="brightnessValue">100%</span></div>
 <label class="editor-section-title" for="contrast">Contrast</label>
-<div class="range-row">
-<input type="range" id="contrast" min="0" max="200" value="100">
-<span class="range-value" id="contrastValue">100%</span>
-</div>
-
+<div class="range-row"><input type="range" id="contrast" min="0" max="200" value="100"><span class="range-value" id="contrastValue">100%</span></div>
 <label class="editor-section-title" for="saturation">Saturation</label>
-<div class="range-row">
-<input type="range" id="saturation" min="0" max="200" value="100">
-<span class="range-value" id="saturationValue">100%</span>
-</div>
+<div class="range-row"><input type="range" id="saturation" min="0" max="200" value="100"><span class="range-value" id="saturationValue">100%</span></div>
 </div>
 
 <div class="editor-bottom-actions">
 <button class="editor-btn" id="resetEditor" type="button">Reset</button>
 <button class="editor-btn" id="cancelEditorBottom" type="button">Cancel</button>
-<button class="editor-btn primary" id="applyEditor" type="button">
-<i class="fas fa-check"></i> Apply edits
-</button>
+<button class="editor-btn primary" id="applyEditor" type="button"><i class="fas fa-check"></i> Apply edits</button>
 </div>
-
-<div class="editor-hint">Filters and adjustments are included in your exported photo.</div>
+<div class="editor-hint">Your crop, filters and adjustments are included in the exported photo.</div>
 </div>
 </div>
 </div>
@@ -385,6 +310,9 @@ let previewURL=null;
 let rotation=0;
 let cropMode='original';
 let filterMode='original';
+let cropZoom=1;
+let cropPanX=0;
+let cropPanY=0;
 let isApplying=false;
 
 function showToast(message,isError=false){
@@ -508,7 +436,6 @@ return;
 }
 
 showToast('Loading your photo...');
-
 const image=new Image();
 const url=URL.createObjectURL(originalImageFile);
 
@@ -546,7 +473,6 @@ saturation:Number(document.getElementById('saturation').value)
 };
 }
 
-/* FILTER PRESETS */
 function getFilterCSS(){
 const filters={
 original:'',
@@ -558,32 +484,37 @@ sepia:'sepia(100%)',
 dramatic:'contrast(145%) saturate(125%)',
 fade:'contrast(82%) brightness(112%) saturate(75%)'
 };
-
 return filters[filterMode]??'';
 }
 
+/* Calculate the crop area, including zoom and repositioning. */
 function getCropRect(width,height,mode){
-if(mode==='original')return{x:0,y:0,w:width,h:height};
+let ratio=width/height;
 
-let ratio=1;
+if(mode==='square')ratio=1;
 if(mode==='portrait')ratio=4/5;
 if(mode==='landscape')ratio=16/9;
 
-const current=width/height;
-let w=width,h=height;
+let baseW=width;
+let baseH=height;
 
-if(current>ratio)w=height*ratio;
-else h=width/ratio;
+if(width/height>ratio)baseW=height*ratio;
+else baseH=width/ratio;
 
-return{
-x:(width-w)/2,
-y:(height-h)/2,
-w:w,
-h:h
-};
+const zoom=Math.max(1,Math.min(4,cropZoom));
+const w=baseW/zoom;
+const h=baseH/zoom;
+
+const availableX=baseW-w;
+const availableY=baseH-h;
+
+const x=(width-baseW)/2+availableX*(cropPanX+1)/2;
+const y=(height-baseH)/2+availableY*(cropPanY+1)/2;
+
+return{x,y,w,h};
 }
 
-/* DRAW PHOTO WITH FILTERS AND ADJUSTMENTS */
+/* Draw the exact crop, rotation and effects into the canvas. */
 function drawEditedImage(canvas,maxDimension){
 if(!originalImage)return;
 
@@ -610,9 +541,7 @@ const settings=getEditorSettings();
 const adjustments=
 `brightness(${settings.brightness}%) contrast(${settings.contrast}%) saturate(${settings.saturation}%)`;
 
-const preset=getFilterCSS();
-ctx.filter=[adjustments,preset].filter(Boolean).join(' ');
-
+ctx.filter=[adjustments,getFilterCSS()].filter(Boolean).join(' ');
 ctx.translate(canvas.width/2,canvas.height/2);
 ctx.rotate(rotation*Math.PI/180);
 
@@ -625,6 +554,11 @@ crop.x,crop.y,crop.w,crop.h,
 ctx.filter='none';
 }
 
+function updateZoomLabel(){
+document.getElementById('cropZoomValue').textContent=cropZoom.toFixed(2)+'×';
+document.getElementById('cropZoom').value=cropZoom;
+}
+
 function drawEditorPreview(){
 if(!originalImage)return;
 
@@ -635,6 +569,7 @@ const settings=getEditorSettings();
 document.getElementById('brightnessValue').textContent=settings.brightness+'%';
 document.getElementById('contrastValue').textContent=settings.contrast+'%';
 document.getElementById('saturationValue').textContent=settings.saturation+'%';
+updateZoomLabel();
 }catch(error){
 console.error('Preview error:',error);
 showToast('Could not update the photo preview.',true);
@@ -645,18 +580,19 @@ showToast('Could not update the photo preview.',true);
 document.querySelectorAll('.filter-choice').forEach(button=>{
 button.addEventListener('click',()=>{
 filterMode=button.dataset.filter;
-
-document.querySelectorAll('.filter-choice').forEach(item=>{
-item.classList.toggle('active',item===button);
-});
-
+document.querySelectorAll('.filter-choice').forEach(item=>item.classList.toggle('active',item===button));
 drawEditorPreview();
 });
 });
 
-/* SLIDER CONTROLS */
+/* SLIDERS */
 ['brightness','contrast','saturation'].forEach(id=>{
 document.getElementById(id).addEventListener('input',drawEditorPreview);
+});
+
+document.getElementById('cropZoom').addEventListener('input',event=>{
+cropZoom=Number(event.target.value);
+drawEditorPreview();
 });
 
 /* ROTATION */
@@ -670,21 +606,135 @@ rotation=(rotation+90)%360;
 drawEditorPreview();
 };
 
-/* CROP */
+/* CROP PRESETS */
 document.querySelectorAll('.crop-choice').forEach(button=>{
 button.addEventListener('click',()=>{
 document.querySelectorAll('.crop-choice').forEach(item=>item.classList.remove('active'));
 button.classList.add('active');
 cropMode=button.dataset.crop;
+cropZoom=1;
+cropPanX=0;
+cropPanY=0;
 drawEditorPreview();
 });
 });
+
+/* MANUAL DRAG AND PINCH CROP */
+const editorCanvas=document.getElementById('editorCanvas');
+const activePointers=new Map();
+let lastDragX=0;
+let lastDragY=0;
+let lastPinchDistance=0;
+
+function clampPan(){
+cropPanX=Math.max(-1,Math.min(1,cropPanX));
+cropPanY=Math.max(-1,Math.min(1,cropPanY));
+}
+
+function getPointerDistance(){
+const points=[...activePointers.values()];
+if(points.length<2)return 0;
+return Math.hypot(points[0].x-points[1].x,points[0].y-points[1].y);
+}
+
+editorCanvas.addEventListener('pointerdown',event=>{
+event.preventDefault();
+editorCanvas.setPointerCapture(event.pointerId);
+activePointers.set(event.pointerId,{x:event.clientX,y:event.clientY});
+
+if(activePointers.size===1){
+lastDragX=event.clientX;
+lastDragY=event.clientY;
+}else if(activePointers.size===2){
+lastPinchDistance=getPointerDistance();
+}
+});
+
+editorCanvas.addEventListener('pointermove',event=>{
+if(!activePointers.has(event.pointerId))return;
+event.preventDefault();
+
+const previous=activePointers.get(event.pointerId);
+activePointers.set(event.pointerId,{x:event.clientX,y:event.clientY});
+
+if(activePointers.size>=2){
+const distance=getPointerDistance();
+
+if(lastPinchDistance>0&&distance>0){
+const factor=distance/lastPinchDistance;
+cropZoom=Math.max(1,Math.min(4,cropZoom*factor));
+clampPan();
+drawEditorPreview();
+}
+lastPinchDistance=distance;
+return;
+}
+
+const rect=editorCanvas.getBoundingClientRect();
+if(!rect.width||!rect.height)return;
+
+const dx=event.clientX-lastDragX;
+const dy=event.clientY-lastDragY;
+lastDragX=event.clientX;
+lastDragY=event.clientY;
+
+const crop=getCropRect(originalImage.naturalWidth,originalImage.naturalHeight,cropMode);
+const base=getCropRect(originalImage.naturalWidth,originalImage.naturalHeight,cropMode);
+
+const baseZoom=cropZoom;
+if(baseZoom<=1)return;
+
+/* Convert finger movement into crop movement. */
+const sideways=rotation%180!==0;
+const displayW=sideways?rect.height:rect.width;
+const displayH=sideways?rect.width:rect.height;
+
+const sourceDX=dx*(crop.w/displayW);
+const sourceDY=dy*(crop.h/displayH);
+
+const radians=rotation*Math.PI/180;
+const rotatedDX=Math.cos(radians)*sourceDX+Math.sin(radians)*sourceDY;
+const rotatedDY=-Math.sin(radians)*sourceDX+Math.cos(radians)*sourceDY;
+
+const fullW=originalImage.naturalWidth;
+const fullH=originalImage.naturalHeight;
+
+let ratio=fullW/fullH;
+if(cropMode==='square')ratio=1;
+if(cropMode==='portrait')ratio=4/5;
+if(cropMode==='landscape')ratio=16/9;
+
+let baseW=fullW,baseH=fullH;
+if(fullW/fullH>ratio)baseW=fullH*ratio;
+else baseH=fullW/ratio;
+
+const excessX=baseW-crop.w;
+const excessY=baseH-crop.h;
+
+if(excessX>0)cropPanX-=2*rotatedDX/excessX;
+if(excessY>0)cropPanY-=2*rotatedDY/excessY;
+
+clampPan();
+drawEditorPreview();
+});
+
+function finishPointer(event){
+activePointers.delete(event.pointerId);
+if(activePointers.size<2)lastPinchDistance=0;
+}
+
+editorCanvas.addEventListener('pointerup',finishPointer);
+editorCanvas.addEventListener('pointercancel',finishPointer);
+editorCanvas.addEventListener('lostpointercapture',finishPointer);
 
 /* RESET */
 function resetEditor(showMessage=true){
 rotation=0;
 cropMode='original';
 filterMode='original';
+cropZoom=1;
+cropPanX=0;
+cropPanY=0;
 
 ['brightness','contrast','saturation'].forEach(id=>{
 document.getElementById(id).value=100;
@@ -699,7 +749,6 @@ button.classList.toggle('active',button.dataset.filter==='original');
 });
 
 drawEditorPreview();
-
 if(showMessage)showToast('Photo edits reset.');
 }
 
@@ -710,7 +759,6 @@ async function applyPhotoEdits(){
 if(!originalImage||!originalImageFile||isApplying)return;
 
 isApplying=true;
-
 const buttons=[
 document.getElementById('applyEditor'),
 document.getElementById('applyEditorTop')
@@ -723,8 +771,6 @@ button.textContent='Processing...';
 
 try{
 const canvas=document.createElement('canvas');
-
-/* Export at the original photo resolution. */
 drawEditedImage(canvas,0);
 
 const mime=originalImageFile.type==='image/png'?'image/png':'image/jpeg';
@@ -744,8 +790,7 @@ renderPreview(selectedFile);
 document.getElementById('editorPanel').classList.remove('open');
 document.body.classList.remove('editor-open');
 
-showToast('Your filtered photo is ready to post!');
-
+showToast('Your cropped and edited photo is ready to post!');
 }catch(error){
 console.error('Photo editor error:',error);
 showToast(error.message||'Photo editing failed.',true);
@@ -761,7 +806,6 @@ buttons[1].textContent='Apply';
 document.getElementById('applyEditor').onclick=applyPhotoEdits;
 document.getElementById('applyEditorTop').onclick=applyPhotoEdits;
 
-// LOCATION
 function addLocation(){
 const content=document.getElementById('postContent');
 const locationText=prompt('Enter a location:');
@@ -772,7 +816,6 @@ content.focus();
 }
 }
 
-// HASHTAG
 function addHashtag(){
 const content=document.getElementById('postContent');
 const hashtag=prompt('Enter a hashtag:');
@@ -784,7 +827,6 @@ content.focus();
 }
 }
 
-// EMOJI
 function toggleEmoji(){
 const content=document.getElementById('postContent');
 const emojis=['😊','😂','❤️','🔥','✨','👏','💯','🙌','😍','🚀','🎯','💡'];
@@ -794,7 +836,6 @@ content.setRangeText(emoji,index,index,'end');
 content.focus();
 }
 
-// DRAFT
 function toggleDraft(){
 const content=document.getElementById('postContent').value.trim();
 if(!content&&!selectedFile){
@@ -816,7 +857,6 @@ function loadDraft(){
 try{
 const saved=localStorage.getItem('gramite_draft');
 if(!saved)return;
-
 const data=JSON.parse(saved);
 if(data.content){
 document.getElementById('postContent').value=data.content;
@@ -828,7 +868,7 @@ localStorage.removeItem('gramite_draft');
 }
 }
 
-// PUBLISH
+/* PUBLISH */
 async function submitPost(){
 const content=document.getElementById('postContent').value.trim();
 
@@ -871,7 +911,6 @@ throw new Error(data.message||'Unable to publish your post.');
 localStorage.removeItem('gramite_draft');
 showToast('Your post has been published successfully!');
 button.innerHTML='<i class="fas fa-check"></i> Published!';
-
 setTimeout(()=>location.href='Home.html',1200);
 
 }catch(error){
@@ -882,13 +921,12 @@ button.innerHTML='<i class="fas fa-paper-plane"></i> Post';
 }
 }
 
-// KEYBOARD SHORTCUTS
+/* KEYBOARD SHORTCUTS */
 document.addEventListener('keydown',event=>{
 if(event.key==='Escape'&&document.getElementById('editorPanel').classList.contains('open')){
 closeEditor();
 return;
 }
-
 if(document.getElementById('editorPanel').classList.contains('open'))return;
 
 if((event.ctrlKey||event.metaKey)&&event.key==='Enter'){
@@ -902,7 +940,7 @@ toggleDraft();
 }
 });
 
-// START
+/* START */
 document.addEventListener('DOMContentLoaded',()=>{
 loadUserProfile();
 loadDraft();
