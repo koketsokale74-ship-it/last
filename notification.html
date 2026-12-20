@@ -37,7 +37,7 @@ padding-bottom:90px;
 background-image:radial-gradient(circle at 30% 5%,#1a0e0e 0%,#0c0c10 75%)
 }
 
-button{font-family:inherit}
+button,input{font-family:inherit}
 
 .header{
 position:sticky;
@@ -200,7 +200,6 @@ background:var(--card);
 border:1px solid var(--border);
 border-radius:14px;
 position:relative;
-cursor:pointer;
 transition:.2s
 }
 
@@ -241,8 +240,11 @@ overflow-wrap:anywhere
 
 .user{
 font-weight:800;
-color:var(--text)
+color:var(--text);
+text-decoration:none
 }
+
+.user:hover{color:var(--primary)}
 
 .action{color:var(--muted)}
 
@@ -268,6 +270,79 @@ font-size:12px;
 color:var(--muted);
 line-height:1.5;
 overflow-wrap:anywhere
+}
+
+.comment-preview{
+margin-top:9px;
+padding:10px;
+background:var(--darker);
+border-left:3px solid var(--comment);
+border-radius:8px;
+font-size:12px;
+line-height:1.6;
+overflow-wrap:anywhere
+}
+
+.comment-actions{
+display:flex;
+flex-wrap:wrap;
+gap:7px;
+margin-top:10px
+}
+
+.comment-reaction{
+background:var(--darker);
+border:1px solid var(--border);
+border-radius:20px;
+padding:6px 9px;
+color:var(--text);
+font-size:13px;
+cursor:pointer
+}
+
+.comment-reaction.active{
+border-color:var(--primary);
+background:rgba(255,26,26,.15)
+}
+
+.comment-reaction:disabled,
+.reply-send:disabled{
+opacity:.5;
+cursor:not-allowed
+}
+
+.reply-area{
+display:flex;
+gap:7px;
+margin-top:10px
+}
+
+.reply-input{
+flex:1;
+min-width:0;
+background:var(--darker);
+border:1px solid var(--border);
+border-radius:20px;
+padding:10px 12px;
+color:var(--text);
+outline:none;
+font-size:12px
+}
+
+.reply-input:focus{border-color:var(--primary)}
+
+.reply-send{
+background:var(--primary);
+border:0;
+border-radius:20px;
+padding:0 13px;
+color:white;
+cursor:pointer;
+font-weight:700
+}
+
+.open-post{
+margin-top:10px
 }
 
 .notification-icon{
@@ -403,7 +478,8 @@ text-align:center
             <i class="fas fa-search"></i>
         </a>
 
-        <button class="header-action-btn" id="refreshBtn" aria-label="Refresh notifications">
+        <button class="header-action-btn" id="refreshBtn"
+            aria-label="Refresh notifications">
             <i class="fas fa-rotate-right"></i>
         </button>
     </div>
@@ -438,7 +514,9 @@ text-align:center
 
     <div class="notification-list" id="all-notifications">
         <div class="empty-state">
-            <div class="icon-big"><i class="fas fa-spinner fa-spin"></i></div>
+            <div class="icon-big">
+                <i class="fas fa-spinner fa-spin"></i>
+            </div>
             <h3>Loading notifications...</h3>
             <p>Please wait.</p>
         </div>
@@ -446,7 +524,9 @@ text-align:center
 
     <div class="notification-list hidden" id="verified-notifications">
         <div class="empty-state">
-            <div class="icon-big"><i class="fas fa-spinner fa-spin"></i></div>
+            <div class="icon-big">
+                <i class="fas fa-spinner fa-spin"></i>
+            </div>
             <h3>Loading notifications...</h3>
         </div>
     </div>
@@ -454,16 +534,20 @@ text-align:center
 </main>
 
 <nav class="bottom-nav">
+
     <a href="Home.html" class="nav-item">
-        <i class="fas fa-home"></i><span>Home</span>
+        <i class="fas fa-home"></i>
+        <span>Home</span>
     </a>
 
     <a href="chating.html" class="nav-item">
-        <i class="fas fa-message"></i><span>Message</span>
+        <i class="fas fa-message"></i>
+        <span>Message</span>
     </a>
 
     <a href="posting.html" class="nav-item">
-        <i class="fas fa-plus-square"></i><span>Create</span>
+        <i class="fas fa-plus-square"></i>
+        <span>Create</span>
     </a>
 
     <a href="notification.html" class="nav-item active">
@@ -473,14 +557,20 @@ text-align:center
     </a>
 
     <a href="profile.html" class="nav-item">
-        <i class="fas fa-user"></i><span>Profile</span>
+        <i class="fas fa-user"></i>
+        <span>Profile</span>
     </a>
+
 </nav>
 
 <div class="toast" id="toast"></div>
 
 <script>
-const API = 'https://api.gramite.online/auth/get-notifications.php';
+const API = 'https://api.gramite.online/auth/';
+
+const NOTIFICATIONS_API = API + 'get-notifications.php';
+const REACT_API = API + 'react-comment.php';
+const COMMENT_API = API + 'add-comment.php';
 
 let notifications = [];
 let unreadCount = 0;
@@ -490,6 +580,15 @@ let loading = false;
 
 const allList = document.getElementById('all-notifications');
 const verifiedList = document.getElementById('verified-notifications');
+
+const reactions = {
+    like: '👍',
+    love: '❤️',
+    haha: '😂',
+    wow: '😮',
+    sad: '😢',
+    angry: '😡'
+};
 
 function escapeHTML(value) {
     return String(value ?? '').replace(/[&<>"']/g, char => ({
@@ -507,6 +606,7 @@ function showToast(message) {
     toast.style.display = 'block';
 
     clearTimeout(showToast.timer);
+
     showToast.timer = setTimeout(() => {
         toast.style.display = 'none';
     }, 3000);
@@ -516,9 +616,13 @@ function relativeTime(dateString) {
     if (!dateString) return '';
 
     const date = new Date(String(dateString).replace(' ', 'T'));
+
     if (isNaN(date.getTime())) return '';
 
-    const seconds = Math.max(0, (Date.now() - date.getTime()) / 1000);
+    const seconds = Math.max(
+        0,
+        (Date.now() - date.getTime()) / 1000
+    );
 
     if (seconds < 60) return 'Just now';
     if (seconds < 3600) return Math.floor(seconds / 60) + 'm ago';
@@ -549,7 +653,7 @@ function getIcon(type) {
 
 function getMessage(type) {
     if (type === 'like') return 'liked your post.';
-    if (type === 'comment') return 'commented on your post.';
+    if (type === 'comment') return 'commented or replied.';
     if (type === 'follow') return 'started following you.';
     return 'interacted with you.';
 }
@@ -557,13 +661,16 @@ function getMessage(type) {
 function getAvatar(user) {
     if (!user) return '';
 
-    const path = String(user).trim();
-    if (!path) return '';
-
     try {
-        const url = new URL(path, 'https://gramite.online/');
+        const url = new URL(
+            String(user).trim(),
+            'https://gramite.online/'
+        );
 
-        if (url.protocol !== 'https:' && url.protocol !== 'http:') {
+        if (
+            url.protocol !== 'https:' &&
+            url.protocol !== 'http:'
+        ) {
             return '';
         }
 
@@ -577,6 +684,7 @@ function renderCard(n) {
     const username = escapeHTML(n.actor_username || 'Gramite user');
     const fullName = escapeHTML(n.actor_full_name || '');
     const avatar = getAvatar(n.actor_profile_picture);
+
     const verified = Number(n.actor_is_verified) === 1;
 
     const isUnread =
@@ -585,53 +693,130 @@ function renderCard(n) {
         n.is_read === '0';
 
     const type = n.type;
-    const postContent = n.post_content
-        ? escapeHTML(n.post_content)
-        : '';
+
+    const commentId = Number(n.comment_id || 0);
+    const postId = Number(n.post_id || 0);
+
+    const commentContent = escapeHTML(n.comment_content || '');
+    const postContent = escapeHTML(n.post_content || '');
 
     const profileLink = 'profile.html?username=' +
         encodeURIComponent(n.actor_username || '');
 
-    const postLink = n.post_id
-        ? 'Home.html?post_id=' + encodeURIComponent(n.post_id)
+    const postLink = postId
+        ? 'Home.html?post_id=' + encodeURIComponent(postId)
         : profileLink;
+
+    const picture = avatar
+        ? `<img class="avatar" src="${escapeHTML(avatar)}"
+             alt="${username}"
+             onerror="this.style.display='none'">`
+        : `<div class="avatar"
+             style="display:flex;align-items:center;justify-content:center;color:var(--primary);font-weight:800">
+             ${username.charAt(0).toUpperCase()}
+           </div>`;
+
+    const commentSection =
+        type === 'comment' && commentId > 0
+        ? `
+        ${commentContent ? `
+            <div class="comment-preview">
+                <strong>Comment:</strong><br>
+                ${commentContent}
+            </div>
+        ` : ''}
+
+        <div class="comment-actions">
+            ${Object.entries(reactions).map(([key, emoji]) => `
+                <button class="comment-reaction"
+                    data-action="react"
+                    data-comment-id="${commentId}"
+                    data-reaction="${key}"
+                    type="button">
+                    ${emoji}
+                </button>
+            `).join('')}
+        </div>
+
+        <form class="reply-area"
+            data-comment-id="${commentId}"
+            data-post-id="${postId}">
+
+            <input class="reply-input"
+                type="text"
+                maxlength="2000"
+                placeholder="Reply to this comment..."
+                required>
+
+            <button class="reply-send" type="submit"
+                aria-label="Send reply">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </form>
+        `
+        : '';
 
     const preview = type !== 'follow' && postContent
         ? `<div class="notification-preview">${postContent}</div>`
         : '';
-
-    const picture = avatar
-        ? `<img class="avatar" src="${escapeHTML(avatar)}" alt="${username}" onerror="this.style.display='none'">`
-        : `<div class="avatar" style="display:flex;align-items:center;justify-content:center;color:var(--primary);font-weight:800">${username.charAt(0).toUpperCase()}</div>`;
 
     return `
     <article class="notification-card ${isUnread ? 'unread' : ''}"
         data-id="${escapeHTML(n.id)}"
         data-type="${getNotificationType(type)}"
         data-verified="${verified ? 'true' : 'false'}"
-        data-read="${isUnread ? 'false' : 'true'}"
         data-profile="${escapeHTML(profileLink)}"
         data-post="${escapeHTML(postLink)}">
 
         <div class="avatar-wrap">
-            ${picture}
+            <a href="${escapeHTML(profileLink)}">
+                ${picture}
+            </a>
         </div>
 
         <div class="notification-content">
+
             <div class="notification-text">
-                <span class="user">${username}</span>
-                ${verified ? '<i class="fas fa-check-circle verified" title="Verified"></i>' : ''}
-                <span class="action">${escapeHTML(getMessage(type))}</span>
+                <a class="user" href="${escapeHTML(profileLink)}">
+                    ${username}
+                </a>
+
+                ${verified
+                    ? '<i class="fas fa-check-circle verified"></i>'
+                    : ''
+                }
+
+                <span class="action">
+                    ${escapeHTML(getMessage(type))}
+                </span>
             </div>
 
-            ${fullName ? `<div class="notification-time">${fullName}</div>` : ''}
+            ${fullName
+                ? `<div class="notification-time">${fullName}</div>`
+                : ''
+            }
 
             <div class="notification-time">
                 ${escapeHTML(relativeTime(n.created_at))}
-                ${isUnread ? ' · <span style="color:var(--primary)">● New</span>' : ''}
+                ${isUnread
+                    ? ' · <span style="color:var(--primary)">● New</span>'
+                    : ''
+                }
             </div>
 
             ${preview}
+            ${commentSection}
+
+            ${type !== 'follow'
+                ? `<button type="button"
+                    class="mark-all-btn open-post"
+                    data-post="${escapeHTML(postLink)}">
+                    <i class="fas fa-arrow-up-right-from-square"></i>
+                    View original post
+                   </button>`
+                : ''
+            }
+
         </div>
 
         ${getIcon(type)}
@@ -643,8 +828,11 @@ function updateCounts() {
         Number(n.actor_is_verified) === 1
     ).length;
 
-    document.getElementById('allCount').textContent = notifications.length;
-    document.getElementById('verifiedCount').textContent = verified;
+    document.getElementById('allCount').textContent =
+        notifications.length;
+
+    document.getElementById('verifiedCount').textContent =
+        verified;
 
     document.getElementById('unreadDot').style.display =
         unreadCount > 0 ? 'inline-block' : 'none';
@@ -652,13 +840,17 @@ function updateCounts() {
     const badge = document.getElementById('navBadge');
 
     badge.textContent = unreadCount > 9 ? '9+' : unreadCount;
-    badge.style.display = unreadCount > 0 ? 'block' : 'none';
+
+    badge.style.display =
+        unreadCount > 0 ? 'block' : 'none';
 }
 
 function emptyState(title, message, icon = 'fa-bell') {
     return `
     <div class="empty-state">
-        <div class="icon-big"><i class="fas ${icon}"></i></div>
+        <div class="icon-big">
+            <i class="fas ${icon}"></i>
+        </div>
         <h3>${escapeHTML(title)}</h3>
         <p>${escapeHTML(message)}</p>
     </div>`;
@@ -673,15 +865,21 @@ function renderNotifications() {
             n.is_read === 0 ||
             n.is_read === '0';
 
-        if (activeTab === 'verified' &&
-            Number(n.actor_is_verified) !== 1) {
+        if (
+            activeTab === 'verified' &&
+            Number(n.actor_is_verified) !== 1
+        ) {
             return false;
         }
 
-        if (activeFilter === 'unread' && !isUnread) return false;
+        if (activeFilter === 'unread' && !isUnread) {
+            return false;
+        }
 
-        if (['likes', 'comments', 'follows'].includes(activeFilter) &&
-            type !== activeFilter) {
+        if (
+            ['likes', 'comments', 'follows'].includes(activeFilter) &&
+            type !== activeFilter
+        ) {
             return false;
         }
 
@@ -692,15 +890,14 @@ function renderNotifications() {
         ? filtered.map(renderCard).join('')
         : emptyState(
             'No notifications yet',
-            'When someone interacts with you on Gramite, you will see it here.',
-            'fa-bell'
+            'When someone interacts with you on Gramite, you will see it here.'
         );
 
-    if (activeTab === 'all') {
-        allList.innerHTML = html;
-    } else {
-        verifiedList.innerHTML = html;
-    }
+    allList.innerHTML = activeTab === 'all' ? html : allList.innerHTML;
+
+    verifiedList.innerHTML = activeTab === 'verified'
+        ? html
+        : verifiedList.innerHTML;
 
     allList.classList.toggle('hidden', activeTab !== 'all');
     verifiedList.classList.toggle('hidden', activeTab !== 'verified');
@@ -709,25 +906,35 @@ function renderNotifications() {
 async function loadNotifications() {
     if (loading || document.hidden) return;
 
+    // Avoid replacing a reply field while the user is typing.
+    if (document.activeElement?.classList.contains('reply-input')) {
+        return;
+    }
+
     loading = true;
 
     const refreshIcon = document.querySelector('#refreshBtn i');
     refreshIcon.classList.add('fa-spin');
 
     try {
-        const response = await fetch(API + '?limit=100', {
-            method: 'GET',
-            credentials: 'include',
-            cache: 'no-store',
-            headers: {
-                'Accept': 'application/json'
+        const response = await fetch(
+            NOTIFICATIONS_API + '?limit=100',
+            {
+                method: 'GET',
+                credentials: 'include',
+                cache: 'no-store',
+                headers: {
+                    'Accept': 'application/json'
+                }
             }
-        });
+        );
 
         const result = await response.json();
 
         if (!response.ok || !result.success) {
-            throw new Error(result.message || 'Unable to load notifications.');
+            throw new Error(
+                result.message || 'Unable to load notifications.'
+            );
         }
 
         notifications = Array.isArray(result.notifications)
@@ -763,7 +970,103 @@ async function loadNotifications() {
     }
 }
 
-// Tabs
+// React to a specific comment.
+async function reactToComment(button) {
+    const commentId = Number(button.dataset.commentId);
+    const reaction = button.dataset.reaction;
+
+    if (!commentId || !reactions[reaction]) return;
+
+    button.disabled = true;
+
+    try {
+        const response = await fetch(REACT_API, {
+            method: 'POST',
+            credentials: 'include',
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+            },
+            body: JSON.stringify({
+                comment_id: commentId,
+                reaction: reaction
+            })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || result.status !== 'success') {
+            throw new Error(result.message || 'Reaction failed.');
+        }
+
+        const card = button.closest('.notification-card');
+
+        card.querySelectorAll('.comment-reaction').forEach(item => {
+            item.classList.toggle(
+                'active',
+                item.dataset.reaction === result.my_reaction
+            );
+        });
+
+        showToast('Reaction updated.');
+
+    } catch (error) {
+        console.error(error);
+        showToast(error.message || 'Unable to react.');
+    } finally {
+        button.disabled = false;
+    }
+}
+
+// Reply to the exact comment attached to the notification.
+async function replyToComment(form) {
+    const commentId = Number(form.dataset.commentId);
+    const postId = Number(form.dataset.postId);
+
+    const input = form.querySelector('.reply-input');
+    const content = input.value.trim();
+
+    if (!commentId || !postId || !content) return;
+
+    const button = form.querySelector('.reply-send');
+    button.disabled = true;
+
+    try {
+        const response = await fetch(COMMENT_API, {
+            method: 'POST',
+            credentials: 'include',
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+            },
+            body: JSON.stringify({
+                post_id: postId,
+                parent_comment_id: commentId,
+                content: content
+            })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || result.status !== 'success') {
+            throw new Error(result.message || 'Unable to send reply.');
+        }
+
+        input.value = '';
+
+        showToast('Your reply was sent.');
+
+        await loadNotifications();
+
+    } catch (error) {
+        console.error(error);
+        showToast(error.message || 'Unable to send reply.');
+    } finally {
+        button.disabled = false;
+    }
+}
+
+// Tabs.
 document.querySelectorAll('.notification-tab').forEach(button => {
     button.addEventListener('click', () => {
         document.querySelectorAll('.notification-tab').forEach(tab =>
@@ -777,7 +1080,7 @@ document.querySelectorAll('.notification-tab').forEach(button => {
     });
 });
 
-// Filters
+// Filters.
 document.querySelectorAll('.filter-chip').forEach(button => {
     button.addEventListener('click', () => {
         document.querySelectorAll('.filter-chip').forEach(chip =>
@@ -791,11 +1094,39 @@ document.querySelectorAll('.filter-chip').forEach(button => {
     });
 });
 
-// Notification clicks
+// Handle reactions and post navigation.
 document.addEventListener('click', event => {
+
+    const reactionButton = event.target.closest('.comment-reaction');
+
+    if (reactionButton) {
+        event.preventDefault();
+        event.stopPropagation();
+
+        reactToComment(reactionButton);
+        return;
+    }
+
+    const postButton = event.target.closest('.open-post');
+
+    if (postButton) {
+        event.preventDefault();
+        event.stopPropagation();
+
+        window.location.href = postButton.dataset.post;
+        return;
+    }
+
     const card = event.target.closest('.notification-card');
 
     if (!card) return;
+
+    if (
+        event.target.closest('a') ||
+        event.target.closest('form')
+    ) {
+        return;
+    }
 
     const destination = card.dataset.type === 'follows'
         ? card.dataset.profile
@@ -806,28 +1137,40 @@ document.addEventListener('click', event => {
     }
 });
 
-// Manual refresh
+// Reply submission.
+document.addEventListener('submit', event => {
+    const form = event.target.closest('.reply-area');
+
+    if (!form) return;
+
+    event.preventDefault();
+    event.stopPropagation();
+
+    replyToComment(form);
+});
+
+// Manual refresh.
 document.getElementById('refreshBtn').addEventListener(
     'click',
     loadNotifications
 );
 
-// Mark all read (requires a separate PHP endpoint)
+// Mark all read is not connected yet.
 document.getElementById('markAllBtn').addEventListener('click', () => {
     showToast('Mark as read will be enabled after the read-status API is added.');
 });
 
-// Initial load
+// Initial load.
 loadNotifications();
 
-// Automatic checking every 2 seconds
+// Automatic refresh every 2 seconds.
 setInterval(() => {
     if (!document.hidden) {
         loadNotifications();
     }
 }, 2000);
 
-// Immediately check when returning to the page
+// Refresh when returning to the page.
 document.addEventListener('visibilitychange', () => {
     if (!document.hidden) {
         loadNotifications();
