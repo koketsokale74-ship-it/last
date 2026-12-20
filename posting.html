@@ -20,6 +20,7 @@
 }
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:var(--font-family);background:var(--dark);color:var(--light);min-height:100vh;display:flex}
+body.editor-open{overflow:hidden}
 button,input,select,textarea{font-family:inherit}
 .sidebar{width:72px;background:var(--darker);height:100vh;position:fixed;left:0;top:0;display:flex;flex-direction:column;align-items:center;padding:20px 0;border-right:1px solid var(--dark-gray);z-index:100}
 .sidebar .logo{font-size:22px;font-weight:700;color:var(--primary);margin-bottom:30px}
@@ -57,20 +58,6 @@ button,input,select,textarea{font-family:inherit}
 .action-btn:hover,.editor-btn:hover{border-color:var(--primary);color:white}
 .editor-btn.primary{background:var(--primary);border-color:var(--primary);color:white}
 .editor-btn:disabled{opacity:.4;cursor:not-allowed}
-.editor-panel{display:none;background:var(--darker);border:1px solid var(--card-border);border-radius:12px;padding:18px;margin:14px 0}
-.editor-panel.open{display:block}
-.editor-panel h3{font-size:16px;margin-bottom:14px}
-.editor-preview{background:#050505;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center;min-height:160px;margin-bottom:15px}
-.editor-preview img{display:block;max-width:100%;max-height:320px;object-fit:contain}
-.editor-section{margin:14px 0}
-.editor-section label{display:block;color:var(--gray);font-size:12px;margin-bottom:8px}
-.editor-controls{display:flex;gap:8px;flex-wrap:wrap}
-.editor-controls button{flex:1;min-width:75px}
-.crop-choice{padding:8px 10px;background:#202020;border:1px solid #444;color:white;border-radius:8px;cursor:pointer}
-.crop-choice.active{border-color:var(--primary);background:#ff000022}
-.range-row{display:grid;grid-template-columns:1fr 42px;gap:10px;align-items:center;margin:10px 0}
-.range-row input{width:100%;accent-color:var(--primary)}
-.range-value{text-align:right;font-size:12px;color:var(--gray)}
 .post-options{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
 .option-group{background:var(--darker);border-radius:10px;padding:12px 16px;border:1px solid var(--card-border)}
 .option-group label{display:block;font-size:12px;color:var(--gray);margin-bottom:4px;text-transform:uppercase}
@@ -84,10 +71,137 @@ button,input,select,textarea{font-family:inherit}
 .submit-btn:disabled{opacity:.5;cursor:not-allowed}
 .draft-indicator{display:none;align-items:center;gap:8px;padding:8px 12px;background:#00ff881a;border-radius:8px;color:var(--success);font-size:13px;margin-top:12px}
 .draft-indicator.show{display:flex}
-.toast{position:fixed;bottom:30px;right:30px;background:var(--card-bg);border:1px solid var(--primary);padding:16px 24px;border-radius:12px;display:flex;align-items:center;gap:12px;transform:translateY(100px);opacity:0;transition:.4s;z-index:1001;max-width:400px}
+.toast{position:fixed;bottom:30px;right:30px;background:var(--card-bg);border:1px solid var(--primary);padding:16px 24px;border-radius:12px;display:flex;align-items:center;gap:12px;transform:translateY(100px);opacity:0;transition:.4s;z-index:3000;max-width:400px}
 .toast.show{transform:translateY(0);opacity:1}
 .toast i{color:var(--success);font-size:20px}
 .toast.error i{color:var(--danger)}
+
+/* FULL-SCREEN PHOTO EDITOR */
+.editor-panel{
+display:none;
+position:fixed;
+inset:0;
+z-index:2000;
+background:#080808;
+color:white;
+flex-direction:column;
+overflow:hidden;
+}
+.editor-panel.open{display:flex}
+.editor-header{
+height:64px;
+flex-shrink:0;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 18px;
+border-bottom:1px solid #292929;
+background:#101010;
+}
+.editor-header h3{font-size:16px;font-weight:600}
+.editor-header button{
+background:transparent;
+border:0;
+color:white;
+font-size:18px;
+padding:10px;
+cursor:pointer;
+}
+.editor-header .cancel-editor{color:#ccc}
+.editor-header .apply-top{
+background:var(--primary);
+border-radius:9px;
+padding:9px 15px;
+font-size:13px;
+font-weight:600;
+}
+.editor-workspace{
+flex:1;
+min-height:0;
+display:flex;
+flex-direction:column;
+overflow:hidden;
+}
+.editor-preview-area{
+flex:1;
+min-height:180px;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:15px;
+background:#050505;
+overflow:hidden;
+}
+.editor-canvas-wrap{
+width:100%;
+height:100%;
+display:flex;
+align-items:center;
+justify-content:center;
+overflow:hidden;
+}
+#editorCanvas{
+display:block;
+max-width:100%;
+max-height:100%;
+width:auto;
+height:auto;
+object-fit:contain;
+}
+.editor-placeholder{
+color:#777;
+font-size:13px;
+text-align:center;
+}
+.editor-tools{
+flex-shrink:0;
+max-height:48%;
+overflow-y:auto;
+background:#121212;
+border-top:1px solid #303030;
+padding:16px 18px calc(20px + env(safe-area-inset-bottom));
+}
+.editor-section{margin-bottom:18px}
+.editor-section-title{
+display:block;
+color:#ddd;
+font-size:13px;
+font-weight:600;
+margin-bottom:10px;
+}
+.editor-controls{display:flex;gap:8px;flex-wrap:wrap}
+.editor-controls button{flex:1;min-width:65px}
+.crop-choice{
+padding:9px 8px;
+background:#202020;
+border:1px solid #444;
+color:white;
+border-radius:8px;
+cursor:pointer;
+font-size:12px;
+}
+.crop-choice.active{border-color:var(--primary);background:#ff000022;color:white}
+.range-row{
+display:grid;
+grid-template-columns:1fr 45px;
+gap:10px;
+align-items:center;
+margin:9px 0;
+}
+.range-row input{width:100%;accent-color:var(--primary)}
+.range-value{text-align:right;font-size:12px;color:#aaa}
+.editor-bottom-actions{
+display:flex;
+gap:10px;
+margin-top:14px;
+}
+.editor-bottom-actions button{flex:1}
+.editor-hint{
+font-size:11px;
+color:#777;
+text-align:center;
+margin-top:12px;
+}
 @media(max-width:768px){
 .sidebar{width:60px}.sidebar .logo{font-size:18px}
 .nav-item{width:40px;height:40px}.nav-item i{font-size:17px}
@@ -96,8 +210,15 @@ button,input,select,textarea{font-family:inherit}
 .post-options{grid-template-columns:1fr}
 .post-actions{flex-direction:column}.spacer{display:none}
 .submit-btn{width:100%;justify-content:center}
+.editor-header{height:58px;padding:0 12px}
+.editor-header h3{font-size:14px}
+.editor-preview-area{padding:10px}
+.editor-tools{max-height:48%;padding:13px 14px calc(16px + env(safe-area-inset-bottom))}
 }
-@media(max-width:480px){.post-form{padding:16px}.media-upload{padding:20px}}
+@media(max-width:480px){
+.post-form{padding:16px}.media-upload{padding:20px}
+.editor-section{margin-bottom:15px}
+}
 </style>
 </head>
 
@@ -146,54 +267,6 @@ button,input,select,textarea{font-family:inherit}
 
 <div class="media-preview" id="mediaPreview"></div>
 
-<div class="editor-panel" id="editorPanel">
-<h3><i class="fas fa-sliders-h"></i> Gramite Photo Editor</h3>
-<div class="editor-preview">
-<img id="editorImage" alt="Photo editing preview">
-</div>
-
-<div class="editor-section">
-<label>Crop format</label>
-<div class="editor-controls">
-<button class="crop-choice active" data-crop="original" type="button">Original</button>
-<button class="crop-choice" data-crop="square" type="button">Square</button>
-<button class="crop-choice" data-crop="portrait" type="button">Portrait</button>
-<button class="crop-choice" data-crop="landscape" type="button">Landscape</button>
-</div>
-</div>
-
-<div class="editor-section">
-<label>Rotate</label>
-<div class="editor-controls">
-<button class="editor-btn" id="rotateLeft" type="button"><i class="fas fa-undo"></i> Left</button>
-<button class="editor-btn" id="rotateRight" type="button"><i class="fas fa-redo"></i> Right</button>
-</div>
-</div>
-
-<div class="editor-section">
-<label>Brightness</label>
-<div class="range-row">
-<input type="range" id="brightness" min="0" max="200" value="100">
-<span class="range-value" id="brightnessValue">100%</span>
-</div>
-<label>Contrast</label>
-<div class="range-row">
-<input type="range" id="contrast" min="0" max="200" value="100">
-<span class="range-value" id="contrastValue">100%</span>
-</div>
-<label>Saturation</label>
-<div class="range-row">
-<input type="range" id="saturation" min="0" max="200" value="100">
-<span class="range-value" id="saturationValue">100%</span>
-</div>
-</div>
-
-<div class="editor-controls">
-<button class="editor-btn" id="resetEditor" type="button">Reset</button>
-<button class="editor-btn primary" id="applyEditor" type="button"><i class="fas fa-check"></i> Apply edits</button>
-</div>
-</div>
-
 <div class="post-options">
 <div class="option-group">
 <label><i class="fas fa-globe"></i> Privacy</label>
@@ -228,6 +301,79 @@ button,input,select,textarea{font-family:inherit}
 </div>
 </div>
 
+<!-- FULL-SCREEN EDITOR -->
+<div class="editor-panel" id="editorPanel">
+
+<div class="editor-header">
+<button class="cancel-editor" id="cancelEditor" type="button" aria-label="Close editor">
+<i class="fas fa-times"></i>
+</button>
+<h3><i class="fas fa-sliders-h"></i> Edit photo</h3>
+<button class="apply-top" id="applyEditorTop" type="button">Apply</button>
+</div>
+
+<div class="editor-workspace">
+<div class="editor-preview-area">
+<div class="editor-canvas-wrap">
+<canvas id="editorCanvas"></canvas>
+</div>
+</div>
+
+<div class="editor-tools">
+
+<div class="editor-section">
+<span class="editor-section-title">Crop format</span>
+<div class="editor-controls">
+<button class="crop-choice active" data-crop="original" type="button">Original</button>
+<button class="crop-choice" data-crop="square" type="button">Square</button>
+<button class="crop-choice" data-crop="portrait" type="button">Portrait</button>
+<button class="crop-choice" data-crop="landscape" type="button">Landscape</button>
+</div>
+</div>
+
+<div class="editor-section">
+<span class="editor-section-title">Rotate photo</span>
+<div class="editor-controls">
+<button class="editor-btn" id="rotateLeft" type="button"><i class="fas fa-undo"></i> Left</button>
+<button class="editor-btn" id="rotateRight" type="button"><i class="fas fa-redo"></i> Right</button>
+</div>
+</div>
+
+<div class="editor-section">
+<span class="editor-section-title">Adjust photo</span>
+
+<label class="editor-section-title" for="brightness">Brightness</label>
+<div class="range-row">
+<input type="range" id="brightness" min="0" max="200" value="100">
+<span class="range-value" id="brightnessValue">100%</span>
+</div>
+
+<label class="editor-section-title" for="contrast">Contrast</label>
+<div class="range-row">
+<input type="range" id="contrast" min="0" max="200" value="100">
+<span class="range-value" id="contrastValue">100%</span>
+</div>
+
+<label class="editor-section-title" for="saturation">Saturation</label>
+<div class="range-row">
+<input type="range" id="saturation" min="0" max="200" value="100">
+<span class="range-value" id="saturationValue">100%</span>
+</div>
+</div>
+
+<div class="editor-bottom-actions">
+<button class="editor-btn" id="resetEditor" type="button">Reset</button>
+<button class="editor-btn" id="cancelEditorBottom" type="button">Cancel</button>
+<button class="editor-btn primary" id="applyEditor" type="button">
+<i class="fas fa-check"></i> Apply edits
+</button>
+</div>
+
+<div class="editor-hint">Your changes appear in the photo preview above.</div>
+</div>
+</div>
+</div>
+
 <div class="toast" id="toast">
 <i class="fas fa-check-circle" id="toastIcon"></i>
 <span id="toastMessage">Action completed successfully!</span>
@@ -244,7 +390,8 @@ let originalImage=null;
 let previewURL=null;
 let rotation=0;
 let cropMode='original';
-let editedFile=null;
+let editorOriginalSettings=null;
+let isApplying=false;
 
 function showToast(message,isError=false){
 const toast=document.getElementById('toast');
@@ -341,8 +488,8 @@ if(file.size>50*1024*1024){showToast('The maximum file size is 50MB.',true);this
 
 selectedFile=file;
 originalImageFile=file;
-editedFile=null;
 document.getElementById('editorPanel').classList.remove('open');
+document.body.classList.remove('editor-open');
 renderPreview(file);
 this.value='';
 });
@@ -350,36 +497,52 @@ this.value='';
 function removeFile(){
 selectedFile=null;
 originalImageFile=null;
-editedFile=null;
 originalImage=null;
 releasePreviewURL();
 document.getElementById('mediaPreview').innerHTML='';
 document.getElementById('mediaPreview').classList.remove('active');
 document.getElementById('mediaUpload').style.display='block';
-document.getElementById('editorPanel').classList.remove('open');
+closeEditor();
 showToast('Media removed.');
 }
 
 function openEditor(){
 if(!originalImageFile)return;
-if(originalImageFile.type==='image/gif'){showToast('GIF editing is disabled to preserve animation.',true);return;}
+if(originalImageFile.type==='image/gif'){
+showToast('GIF editing is disabled to preserve animation.',true);
+return;
+}
+
+showToast('Loading your photo...');
 
 const image=new Image();
 const url=URL.createObjectURL(originalImageFile);
+
 image.onload=()=>{
 originalImage=image;
 URL.revokeObjectURL(url);
 resetEditor(false);
-document.getElementById('editorImage').src=image.src;
 document.getElementById('editorPanel').classList.add('open');
-updateEditorPreview();
+document.body.classList.add('editor-open');
+drawEditorPreview();
 };
+
 image.onerror=()=>{
 URL.revokeObjectURL(url);
 showToast('Could not open this image.',true);
 };
+
 image.src=url;
 }
+
+function closeEditor(){
+if(isApplying)return;
+document.getElementById('editorPanel').classList.remove('open');
+document.body.classList.remove('editor-open');
+}
+
+document.getElementById('cancelEditor').onclick=closeEditor;
+document.getElementById('cancelEditorBottom').onclick=closeEditor;
 
 function getEditorSettings(){
 return{
@@ -389,114 +552,178 @@ saturation:Number(document.getElementById('saturation').value)
 };
 }
 
-function updateEditorPreview(){
+function getCropRect(width,height,mode){
+if(mode==='original')return{x:0,y:0,w:width,h:height};
+
+let ratio=1;
+if(mode==='portrait')ratio=4/5;
+if(mode==='landscape')ratio=16/9;
+
+const current=width/height;
+let w=width,h=height;
+
+if(current>ratio)w=height*ratio;
+else h=width/ratio;
+
+return{
+x:(width-w)/2,
+y:(height-h)/2,
+w:w,
+h:h
+};
+}
+
+/* Draw the actual edited photo into the canvas. */
+function drawEditedImage(canvas,maxDimension){
 if(!originalImage)return;
+
+const width=originalImage.naturalWidth;
+const height=originalImage.naturalHeight;
+const crop=getCropRect(width,height,cropMode);
+const sideways=rotation%180!==0;
+
+let scale=1;
+if(maxDimension>0){
+scale=Math.min(1,maxDimension/Math.max(crop.w,crop.h));
+}
+
+const drawWidth=Math.max(1,Math.round(crop.w*scale));
+const drawHeight=Math.max(1,Math.round(crop.h*scale));
+
+canvas.width=sideways?drawHeight:drawWidth;
+canvas.height=sideways?drawWidth:drawHeight;
+
+const ctx=canvas.getContext('2d');
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
 const settings=getEditorSettings();
-const image=document.getElementById('editorImage');
-image.style.filter=`brightness(${settings.brightness}%) contrast(${settings.contrast}%) saturate(${settings.saturation}%)`;
-image.style.transform=`rotate(${rotation}deg)`;
+ctx.filter=
+`brightness(${settings.brightness}%) contrast(${settings.contrast}%) saturate(${settings.saturation}%)`;
+
+ctx.translate(canvas.width/2,canvas.height/2);
+ctx.rotate(rotation*Math.PI/180);
+
+ctx.drawImage(
+originalImage,
+crop.x,crop.y,crop.w,crop.h,
+-drawWidth/2,-drawHeight/2,drawWidth,drawHeight
+);
+
+ctx.filter='none';
+}
+
+function drawEditorPreview(){
+if(!originalImage)return;
+
+try{
+drawEditedImage(document.getElementById('editorCanvas'),1400);
+
+const settings=getEditorSettings();
 document.getElementById('brightnessValue').textContent=settings.brightness+'%';
 document.getElementById('contrastValue').textContent=settings.contrast+'%';
 document.getElementById('saturationValue').textContent=settings.saturation+'%';
+}catch(error){
+console.error('Preview error:',error);
+showToast('Could not update the photo preview.',true);
+}
 }
 
 ['brightness','contrast','saturation'].forEach(id=>{
-document.getElementById(id).addEventListener('input',updateEditorPreview);
+document.getElementById(id).addEventListener('input',drawEditorPreview);
 });
 
-document.getElementById('rotateLeft').onclick=()=>{rotation=(rotation-90+360)%360;updateEditorPreview();};
-document.getElementById('rotateRight').onclick=()=>{rotation=(rotation+90)%360;updateEditorPreview();};
+document.getElementById('rotateLeft').onclick=()=>{
+rotation=(rotation-90+360)%360;
+drawEditorPreview();
+};
+
+document.getElementById('rotateRight').onclick=()=>{
+rotation=(rotation+90)%360;
+drawEditorPreview();
+};
 
 document.querySelectorAll('.crop-choice').forEach(button=>{
 button.addEventListener('click',()=>{
 document.querySelectorAll('.crop-choice').forEach(item=>item.classList.remove('active'));
 button.classList.add('active');
 cropMode=button.dataset.crop;
+drawEditorPreview();
 });
 });
 
 function resetEditor(showMessage=true){
 rotation=0;
 cropMode='original';
-['brightness','contrast','saturation'].forEach(id=>document.getElementById(id).value=100);
+
+['brightness','contrast','saturation'].forEach(id=>{
+document.getElementById(id).value=100;
+});
+
 document.querySelectorAll('.crop-choice').forEach(button=>{
 button.classList.toggle('active',button.dataset.crop==='original');
 });
-updateEditorPreview();
+
+drawEditorPreview();
+
 if(showMessage)showToast('Photo edits reset.');
 }
+
 document.getElementById('resetEditor').onclick=()=>resetEditor();
 
-function getCropRect(width,height,mode){
-if(mode==='original')return{x:0,y:0,w:width,h:height};
-let ratio=1;
-if(mode==='portrait')ratio=4/5;
-if(mode==='landscape')ratio=16/9;
-const current=width/height;
-let w=width,h=height;
-if(current>ratio)w=height*ratio;
-else h=width/ratio;
-return{x:(width-w)/2,y:(height-h)/2,w,h};
-}
+async function applyPhotoEdits(){
+if(!originalImage||!originalImageFile||isApplying)return;
 
-document.getElementById('applyEditor').onclick=()=>{
-if(!originalImage||!originalImageFile)return;
+isApplying=true;
 
-const button=document.getElementById('applyEditor');
+const buttons=[
+document.getElementById('applyEditor'),
+document.getElementById('applyEditorTop')
+];
+
+buttons.forEach(button=>{
 button.disabled=true;
 button.textContent='Processing...';
+});
 
 try{
-const sourceWidth=originalImage.naturalWidth;
-const sourceHeight=originalImage.naturalHeight;
-const crop=getCropRect(sourceWidth,sourceHeight,cropMode);
-const sideways=rotation%180!==0;
-
 const canvas=document.createElement('canvas');
-canvas.width=Math.round(sideways?crop.h:crop.w);
-canvas.height=Math.round(sideways?crop.w:crop.h);
 
-const ctx=canvas.getContext('2d');
-const settings=getEditorSettings();
-ctx.filter=`brightness(${settings.brightness}%) contrast(${settings.contrast}%) saturate(${settings.saturation}%)`;
-
-ctx.translate(canvas.width/2,canvas.height/2);
-ctx.rotate(rotation*Math.PI/180);
-ctx.drawImage(
-originalImage,
-crop.x,crop.y,crop.w,crop.h,
--crop.w/2,-crop.h/2,crop.w,crop.h
-);
-ctx.filter='none';
+/* Export at the original photo resolution. */
+drawEditedImage(canvas,0);
 
 const mime=originalImageFile.type==='image/png'?'image/png':'image/jpeg';
 const quality=mime==='image/jpeg'?0.92:undefined;
 
-canvas.toBlob(blob=>{
-if(!blob){
-showToast('Could not export edited photo.',true);
-button.disabled=false;
-button.innerHTML='<i class="fas fa-check"></i> Apply edits';
-return;
-}
+const blob=await new Promise((resolve,reject)=>{
+canvas.toBlob(result=>{
+if(result)resolve(result);
+else reject(new Error('Could not export the edited photo.'));
+},mime,quality);
+});
 
 const extension=mime==='image/png'?'png':'jpg';
-editedFile=new File([blob],'gramite-edited-photo.'+extension,{type:mime});
-selectedFile=editedFile;
-renderPreview(editedFile);
+selectedFile=new File([blob],'gramite-edited-photo.'+extension,{type:mime});
+
+renderPreview(selectedFile);
 document.getElementById('editorPanel').classList.remove('open');
-showToast('Photo edits applied successfully!');
-button.disabled=false;
-button.innerHTML='<i class="fas fa-check"></i> Apply edits';
-},mime,quality);
+document.body.classList.remove('editor-open');
+
+showToast('Your edited photo is ready to post!');
 
 }catch(error){
 console.error('Photo editor error:',error);
-showToast('Photo editing failed.',true);
-button.disabled=false;
-button.innerHTML='<i class="fas fa-check"></i> Apply edits';
+showToast(error.message||'Photo editing failed.',true);
+}finally{
+isApplying=false;
+buttons[0].disabled=false;
+buttons[0].innerHTML='<i class="fas fa-check"></i> Apply edits';
+buttons[1].disabled=false;
+buttons[1].textContent='Apply';
 }
-};
+}
+
+document.getElementById('applyEditor').onclick=applyPhotoEdits;
+document.getElementById('applyEditorTop').onclick=applyPhotoEdits;
 
 // LOCATION
 function addLocation(){
@@ -534,8 +761,16 @@ content.focus();
 // DRAFT
 function toggleDraft(){
 const content=document.getElementById('postContent').value.trim();
-if(!content&&!selectedFile){showToast('Write something before saving a draft.',true);return;}
-localStorage.setItem('gramite_draft',JSON.stringify({content,timestamp:Date.now()}));
+if(!content&&!selectedFile){
+showToast('Write something before saving a draft.',true);
+return;
+}
+
+localStorage.setItem('gramite_draft',JSON.stringify({
+content:content,
+timestamp:Date.now()
+}));
+
 document.getElementById('draftBtn').innerHTML='<i class="fas fa-check"></i> Draft Saved';
 document.getElementById('draftIndicator').classList.add('show');
 showToast('Draft saved. Media files are not saved in drafts.');
@@ -545,19 +780,31 @@ function loadDraft(){
 try{
 const saved=localStorage.getItem('gramite_draft');
 if(!saved)return;
+
 const data=JSON.parse(saved);
 if(data.content){
 document.getElementById('postContent').value=data.content;
 document.getElementById('draftBtn').innerHTML='<i class="fas fa-check"></i> Draft Saved';
 document.getElementById('draftIndicator').classList.add('show');
 }
-}catch(error){localStorage.removeItem('gramite_draft');}
+}catch(error){
+localStorage.removeItem('gramite_draft');
+}
 }
 
 // PUBLISH
 async function submitPost(){
 const content=document.getElementById('postContent').value.trim();
-if(!content&&!selectedFile){showToast('Please write something or select a photo or video.',true);return;}
+
+if(!content&&!selectedFile){
+showToast('Please write something or select a photo or video.',true);
+return;
+}
+
+if(document.getElementById('editorPanel').classList.contains('open')){
+showToast('Apply or cancel your photo edits first.',true);
+return;
+}
 
 const button=document.getElementById('submitBtn');
 button.disabled=true;
@@ -575,12 +822,20 @@ body:formData
 });
 
 const data=await response.json();
-if(response.status===401){location.href='login.html';return;}
-if(!response.ok||data.status!=='success')throw new Error(data.message||'Unable to publish your post.');
+
+if(response.status===401){
+location.href='login.html';
+return;
+}
+
+if(!response.ok||data.status!=='success'){
+throw new Error(data.message||'Unable to publish your post.');
+}
 
 localStorage.removeItem('gramite_draft');
 showToast('Your post has been published successfully!');
 button.innerHTML='<i class="fas fa-check"></i> Published!';
+
 setTimeout(()=>location.href='Home.html',1200);
 
 }catch(error){
@@ -593,16 +848,21 @@ button.innerHTML='<i class="fas fa-paper-plane"></i> Post';
 
 // KEYBOARD SHORTCUTS
 document.addEventListener('keydown',event=>{
+if(event.key==='Escape'&&document.getElementById('editorPanel').classList.contains('open')){
+closeEditor();
+return;
+}
+
+if(document.getElementById('editorPanel').classList.contains('open'))return;
+
 if((event.ctrlKey||event.metaKey)&&event.key==='Enter'){
 event.preventDefault();
 if(!document.getElementById('submitBtn').disabled)submitPost();
 }
+
 if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='d'){
 event.preventDefault();
 toggleDraft();
-}
-if(event.key==='Escape'&&document.getElementById('editorPanel').classList.contains('open')){
-document.getElementById('editorPanel').classList.remove('open');
 }
 });
 
