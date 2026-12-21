@@ -64,7 +64,10 @@ a {text-decoration:none;color:inherit}
 .nav-link:hover,.nav-link.active {
   color:var(--primary);background:rgba(255,255,255,.08);
 }
-.nav-link svg {width:28px;height:28px;display:block;margin:0 auto}
+.nav-link svg {
+  width:28px;height:28px;display:block;margin:0 auto;
+  filter:drop-shadow(0 2px 4px rgba(0,0,0,.7));
+}
 .nav-link.message-link .badge {
   position:absolute;top:4px;right:8px;background:var(--primary);
   color:#fff;font-size:10px;font-weight:700;min-width:18px;
@@ -101,7 +104,7 @@ a {text-decoration:none;color:inherit}
   background:var(--page-bg);
 }
 
-/* Section titles — restored to original red left border + light text */
+/* Section titles — original red left border + light text */
 .section-title {
   font-family:'Bebas Neue',sans-serif;font-size:32px;
   color:var(--light);
@@ -163,7 +166,7 @@ a {text-decoration:none;color:inherit}
 }
 .card:hover {box-shadow:none}
 
-/* header: author block back on the LEFT */
+/* header: author block on the LEFT */
 .card-header {
   display:flex;align-items:flex-start;justify-content:flex-start;
   gap:12px;margin-bottom:14px;min-width:0;
@@ -192,7 +195,7 @@ a {text-decoration:none;color:inherit}
 }
 .post-date {color:var(--ink-soft);font-size:11px;margin-top:4px}
 
-/* follow/friend buttons back on the LEFT, under the author block */
+/* follow/friend buttons on the LEFT */
 .post-relationship-actions {
   display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-start;
   margin:0 0 14px 0;
@@ -549,6 +552,25 @@ a {text-decoration:none;color:inherit}
   text-align:center;padding:30px;color:#ccc;
 }
 body.reels-open {overflow:hidden}
+
+/* Double-tap heart burst on Reels */
+.reel-heart-burst {
+  position:absolute;
+  z-index:8;
+  pointer-events:none;
+  font-size:90px;
+  color:var(--primary);
+  text-shadow:0 4px 20px rgba(0,0,0,.6);
+  transform:translate(-50%,-50%) scale(0);
+  opacity:0;
+  animation:reelHeartPop .7s ease-out forwards;
+}
+@keyframes reelHeartPop {
+  0%   { transform:translate(-50%,-50%) scale(0);   opacity:0; }
+  25%  { transform:translate(-50%,-50%) scale(1.2); opacity:1; }
+  60%  { transform:translate(-50%,-50%) scale(1);   opacity:1; }
+  100% { transform:translate(-50%,-50%) scale(1.1); opacity:0; }
+}
 
 .reel-comments-panel {
   position:absolute;left:0;right:0;bottom:0;z-index:100;
@@ -1143,8 +1165,6 @@ function openGramiteReels(postId) {
     post => String(post.id) === String(postId)
   );
 
-  const startIndex = selectedIndex >= 0 ? selectedIndex : 0;
-
   reelsFeed.innerHTML = gramiteVideoPosts.map(createReelHTML).join('');
 
   reelsMuted = true;
@@ -1200,6 +1220,82 @@ document.addEventListener('keydown',function(event) {
   }
 });
 
+/* ===== DOUBLE-TAP VIDEO TO LIKE ===== */
+let lastReelTapTime = 0;
+let lastReelTapPostId = null;
+let reelTapTimer = null;
+
+function showReelHeartBurst(item, clientX, clientY) {
+  if (!item) return;
+  const rect = item.getBoundingClientRect();
+  const burst = document.createElement('div');
+  burst.className = 'reel-heart-burst';
+  burst.innerHTML = '<i class="fas fa-heart"></i>';
+  const x = clientX ? (clientX - rect.left) : rect.width / 2;
+  const y = clientY ? (clientY - rect.top) : rect.height / 2;
+  burst.style.left = x + 'px';
+  burst.style.top = y + 'px';
+  item.appendChild(burst);
+  setTimeout(() => burst.remove(), 750);
+}
+
+reelsFeed.addEventListener('click', function(event) {
+  /* ignore clicks on controls */
+  if (event.target.closest('.reel-action, .reel-seek-zone, .reel-mute, .reel-author, .reel-comments-panel')) {
+    return;
+  }
+
+  const item = event.target.closest('.reel-item');
+  if (!item) return;
+
+  const postId = item.dataset.reelPostId;
+  const now = Date.now();
+
+  if (lastReelTapPostId === postId && (now - lastReelTapTime) < 320) {
+    /* Double-tap detected */
+    lastReelTapTime = 0;
+    lastReelTapPostId = null;
+
+    if (reelTapTimer) {
+      clearTimeout(reelTapTimer);
+      reelTapTimer = null;
+    }
+
+    showReelHeartBurst(item, event.clientX, event.clientY);
+
+    const likeButton = item.querySelector('.reel-like');
+    if (likeButton && !likeButton.disabled) {
+      const alreadyLiked = likeButton.dataset.liked === 'true';
+      if (!alreadyLiked) {
+        likeButton.click();
+      }
+    }
+    return;
+  }
+
+  lastReelTapTime = now;
+  lastReelTapPostId = postId;
+
+  /* Single tap toggles play/pause after a short delay */
+  if (reelTapTimer) clearTimeout(reelTapTimer);
+  reelTapTimer = setTimeout(() => {
+    reelTapTimer = null;
+    const video = item.querySelector('.reel-video');
+    if (!video) return;
+    if (video.paused) {
+      video.play().then(() => {
+        item.classList.remove('paused');
+      }).catch(() => {
+        item.classList.add('paused');
+      });
+    } else {
+      video.pause();
+      item.classList.add('paused');
+    }
+  }, 320);
+});
+
+/* 10-second seek zones */
 reelsFeed.addEventListener('click', function(event) {
   const zone = event.target.closest('.reel-seek-zone');
   if (!zone) return;
@@ -1225,25 +1321,7 @@ reelsFeed.addEventListener('click', function(event) {
   setTimeout(() => zone.classList.remove('flash'), 350);
 });
 
-reelsFeed.addEventListener('click',function(event) {
-  const video = event.target.closest('.reel-video');
-  if (!video) return;
-
-  const item = video.closest('.reel-item');
-  if (!item) return;
-
-  if (video.paused) {
-    video.play().then(() => {
-      item.classList.remove('paused');
-    }).catch(() => {
-      item.classList.add('paused');
-    });
-  } else {
-    video.pause();
-    item.classList.add('paused');
-  }
-});
-
+/* Mute and unmute */
 reelsFeed.addEventListener('click',function(event) {
   const button = event.target.closest('.reel-mute');
   if (!button) return;
