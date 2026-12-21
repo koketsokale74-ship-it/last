@@ -367,7 +367,6 @@ align-items:center;
 gap:5px
 }
 
-/* Database-backed reaction counts */
 .reaction-summary{
 display:flex;
 flex-wrap:wrap;
@@ -376,9 +375,7 @@ gap:7px;
 margin-top:9px
 }
 
-.reaction-summary:empty{
-display:none
-}
+.reaction-summary:empty{display:none}
 
 .reaction-count{
 display:inline-flex;
@@ -465,6 +462,43 @@ color:var(--comment)
 .icon-follow{
 background:rgba(255,26,26,.15);
 color:var(--primary)
+}
+
+.icon-request{
+background:rgba(34,197,94,.15);
+color:#22c55e
+}
+
+.friend-request-actions{
+display:flex;
+gap:8px;
+flex-wrap:wrap;
+margin-top:12px
+}
+
+.friend-request-btn{
+border:0;
+border-radius:20px;
+padding:8px 14px;
+font-size:11px;
+font-weight:700;
+cursor:pointer
+}
+
+.accept-request{
+background:var(--primary);
+color:white
+}
+
+.decline-request{
+background:var(--darker);
+border:1px solid var(--border);
+color:var(--muted)
+}
+
+.friend-request-btn:disabled{
+opacity:.5;
+cursor:not-allowed
 }
 
 .empty-state{
@@ -616,6 +650,7 @@ Verified <span class="tab-count" id="verifiedCount">0</span>
 <button class="filter-chip" data-filter="likes">Likes</button>
 <button class="filter-chip" data-filter="comments">Comments</button>
 <button class="filter-chip" data-filter="follows">Follows</button>
+<button class="filter-chip" data-filter="friend_requests">Friend requests</button>
 </div>
 
 <div class="mark-all-row">
@@ -676,16 +711,15 @@ const REACT_API = API + 'react-comment.php';
 const COMMENT_API = API + 'add-comment.php';
 const MARK_ALL_READ_API = API + 'mark-all-notifications-read.php';
 
+const FRIEND_ACTION_API =
+'https://api.gramite.online/friends/friend-actions.php';
+
 let notifications = [];
 let unreadCount = 0;
 let activeTab = 'all';
 let activeFilter = 'all';
 let loading = false;
 
-/*
- * Keeps reaction counts and picker state during automatic
- * notification refreshes while this page remains open.
- */
 const commentReactionStates = {};
 
 const allList = document.getElementById('all-notifications');
@@ -740,13 +774,17 @@ return date.toLocaleDateString();
 }
 
 function getNotificationType(type){
+
 if(type==='like')return 'likes';
 if(type==='comment')return 'comments';
 if(type==='follow')return 'follows';
+if(type==='friend_request')return 'friend_requests';
+
 return 'all';
 }
 
 function getIcon(type){
+
 if(type==='like'){
 return '<div class="notification-icon icon-like"><i class="fas fa-heart"></i></div>';
 }
@@ -755,17 +793,28 @@ if(type==='comment'){
 return '<div class="notification-icon icon-comment"><i class="fas fa-comment"></i></div>';
 }
 
+if(type==='friend_request'){
+return '<div class="notification-icon icon-request"><i class="fas fa-user-plus"></i></div>';
+}
+
 return '<div class="notification-icon icon-follow"><i class="fas fa-user-plus"></i></div>';
 }
 
-function getMessage(type){
-if(type==='like')return 'liked your post.';
+function getMessage(type,notification){
+
+if(type==='like'){
+return Number(notification.comment_id)>0
+? 'liked your comment.'
+: 'liked your post.';
+}
+
 if(type==='comment')return 'commented or replied.';
 if(type==='follow')return 'started following you.';
+if(type==='friend_request')return 'sent you a friend request.';
+
 return 'interacted with you.';
 }
 
-/* Profile pictures are served from the API domain. */
 function getAvatar(value){
 
 if(!value)return '';
@@ -824,10 +873,6 @@ return n.actor_is_online===true ||
 Number(n.actor_is_online)===1;
 }
 
-/*
- * Builds the reaction-count display from the database response.
- * Only reactions with a count greater than zero are displayed.
- */
 function renderReactionSummary(commentId){
 
 const state=commentReactionStates[commentId];
@@ -903,6 +948,32 @@ reactionState ? reactionState.collapsed : false;
 const reactionSummary=
 commentId>0 ? renderReactionSummary(commentId) : '';
 
+const friendRequestActions = type === 'friend_request' ? `
+
+<div class="friend-request-actions">
+
+<button
+type="button"
+class="friend-request-btn accept-request"
+data-friend-action="accept_request"
+data-user-id="${Number(n.actor_id)}"
+>
+<i class="fas fa-check"></i> Accept
+</button>
+
+<button
+type="button"
+class="friend-request-btn decline-request"
+data-friend-action="decline_request"
+data-user-id="${Number(n.actor_id)}"
+>
+Decline
+</button>
+
+</div>
+
+` : '';
+
 const commentSection=type==='comment' && commentId>0 ? `
 
 ${commentContent?`
@@ -956,7 +1027,9 @@ required
 
 `: '';
 
-const preview=type!=='follow' && postContent
+const preview=type!=='follow' &&
+type!=='friend_request' &&
+postContent
 ? `<div class="notification-preview">${postContent}</div>`
 : '';
 
@@ -993,7 +1066,7 @@ ${username}
 ${verified?'<i class="fas fa-check-circle verified" title="Verified" aria-label="Verified"></i>':''}
 
 <span class="action">
-${escapeHTML(getMessage(type))}
+${escapeHTML(getMessage(type,n))}
 </span>
 
 </div>
@@ -1008,9 +1081,10 @@ ${isUnread?' · <span style="color:var(--primary)">● New</span>':''}
 </div>
 
 ${preview}
+${friendRequestActions}
 ${commentSection}
 
-${type!=='follow' && postLink?`
+${type!=='follow' && type!=='friend_request' && postLink?`
 <button
 type="button"
 class="mark-all-btn open-post"
@@ -1073,7 +1147,7 @@ if(activeTab==='verified'&&!isVerified(n))return false;
 if(activeFilter==='unread'&&!isUnread)return false;
 
 if(
-['likes','comments','follows'].includes(activeFilter) &&
+['likes','comments','follows','friend_requests'].includes(activeFilter) &&
 type!==activeFilter
 )return false;
 
@@ -1158,9 +1232,6 @@ refreshIcon.classList.remove('fa-spin');
 }
 }
 
-/*
- * Sends a reaction and displays the updated database counts.
- */
 async function reactToComment(button){
 
 const commentId=Number(button.dataset.commentId);
@@ -1197,12 +1268,6 @@ if(!response.ok||result.status!=='success'){
 throw new Error(result.message||'Reaction failed.');
 }
 
-/*
- * The API returns:
- * result.my_reaction
- * result.reaction_counts
- */
-
 if(!result.reaction_counts){
 throw new Error('The server did not return reaction counts.');
 }
@@ -1213,7 +1278,6 @@ reaction_counts:result.reaction_counts,
 collapsed:true
 };
 
-/* Update selected emoji. */
 actions.querySelectorAll('.comment-reaction').forEach(item=>{
 
 item.classList.toggle(
@@ -1223,21 +1287,8 @@ item.dataset.reaction===result.my_reaction
 
 });
 
-/* Close the emoji picker. */
 actions.classList.add('collapsed');
 
-/* Display updated database counts. */
-const card=button.closest('.notification-card');
-
-const summary=card.querySelector(
-`[data-reaction-summary="${commentId}"]`
-);
-
-if(summary){
-summary.innerHTML=renderReactionSummary(commentId);
-}
-
-/* Update the duplicate notification card if visible. */
 document.querySelectorAll(
 `.notification-card [data-reaction-summary="${commentId}"]`
 ).forEach(item=>{
@@ -1311,6 +1362,63 @@ showToast(error.message||'Unable to send reply.');
 }finally{
 
 button.disabled=false;
+
+}
+}
+
+async function handleFriendRequest(button){
+
+const action=button.dataset.friendAction;
+const userId=Number(button.dataset.userId);
+
+if(!userId || !['accept_request','decline_request'].includes(action)){
+showToast('Invalid friend request.');
+return;
+}
+
+const card=button.closest('.notification-card');
+
+if(!card)return;
+
+const buttons=card.querySelectorAll('.friend-request-btn');
+
+buttons.forEach(item=>item.disabled=true);
+
+try{
+
+const response=await fetch(FRIEND_ACTION_API,{
+method:'POST',
+credentials:'include',
+headers:{
+'Content-Type':'application/json',
+'Accept':'application/json'
+},
+body:JSON.stringify({
+action:action,
+user_id:userId
+})
+});
+
+const result=await response.json();
+
+if(!response.ok || result.success===false || result.status==='error'){
+throw new Error(result.message || 'Unable to process friend request.');
+}
+
+showToast(
+action==='accept_request'
+? 'Friend request accepted.'
+: 'Friend request declined.'
+);
+
+await loadNotifications();
+
+}catch(error){
+
+console.error('Friend request error:',error);
+showToast(error.message || 'Something went wrong.');
+
+buttons.forEach(item=>item.disabled=false);
 
 }
 }
@@ -1391,8 +1499,21 @@ renderNotifications();
 
 });
 
-/* Reactions, reopening picker, and post navigation */
+/* Notification actions */
 document.addEventListener('click',event=>{
+
+const friendButton=event.target.closest('[data-friend-action]');
+
+if(friendButton){
+
+event.preventDefault();
+event.stopPropagation();
+
+handleFriendRequest(friendButton);
+
+return;
+
+}
 
 const reactionButton=event.target.closest('.comment-reaction');
 
