@@ -1,1248 +1,1371 @@
-<!DOCTYPE html>  <html lang="en">  
-<head>  
-<meta charset="UTF-8">  
-<meta name="viewport" content="width=device-width, initial-scale=1.0">  
-<meta name="theme-color" content="#111111">  
-<title>Gramite · Messages</title>  <link rel="preconnect" href="https://fonts.googleapis.com">  
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>  
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">  
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">  <style>  
-:root{--red:#ff0d0d;--bg:#101010;--panel:#181818;--panel2:#202020;--border:#303030;--text:#fff;--muted:#999;--green:#35c879}  
-*{box-sizing:border-box;margin:0;padding:0}  
-body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow:hidden}  
-button,input,textarea{font:inherit}button{cursor:pointer}  
-.app{display:flex;height:100vh;width:100%}  
-.sidebar{width:68px;background:#090909;border-right:1px solid var(--border);display:flex;flex-direction:column;align-items:center;padding:18px 0;gap:24px;flex-shrink:0;z-index:5}  
-.logo{width:42px;height:42px;border-radius:13px;background:var(--red);display:grid;place-items:center;font-weight:800;font-size:21px;margin-bottom:10px;color:white;user-select:none}  
-.side-link{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;color:#888;text-decoration:none;font-size:18px;transition:.2s}  
-.side-link:hover,.side-link.active{color:white;background:var(--red)}  
-.main{flex:1;display:flex;min-width:0;height:100vh}  
-.chat-list-panel{width:350px;min-width:290px;background:var(--panel);border-right:1px solid var(--border);display:flex;flex-direction:column}  
-.top-heading{padding:23px 20px 17px;display:flex;align-items:center;justify-content:space-between}  
-.top-heading h1{font-size:23px;font-weight:800}  
-.heading-actions{display:flex;gap:10px}  
-.icon-btn{width:37px;height:37px;border:1px solid var(--border);border-radius:11px;background:var(--panel2);color:white}  
-.icon-btn:hover{background:var(--red);border-color:var(--red)}  
-.search-wrap{padding:0 16px 15px}  
-.search-box{height:43px;border:1px solid var(--border);background:#101010;border-radius:12px;display:flex;align-items:center;padding:0 13px;gap:10px;color:var(--muted)}  
-.search-box input{background:transparent;border:none;outline:none;color:white;width:100%;font-size:13px}  
-.search-box input::placeholder{color:#777}  
-.tabs{display:flex;padding:0 16px;gap:7px;border-bottom:1px solid var(--border)}  
-.tab{flex:1;padding:13px 4px;color:var(--muted);border:none;background:none;font-size:12px;font-weight:700;border-bottom:2px solid transparent}  
-.tab.active{color:white;border-bottom-color:var(--red)}  
-.tab-content{display:none;flex:1;min-height:0;overflow-y:auto}  
-.tab-content.active{display:block}  
-.section-label{padding:17px 18px 9px;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase}  
-.chat-list{padding:0 9px 15px}  
-.chat-item{width:100%;display:flex;align-items:center;gap:12px;padding:12px 10px;border:none;background:transparent;border-radius:13px;color:white;text-align:left;margin-bottom:3px}  
-.chat-item:hover,.chat-item.selected{background:#292020}  
-.avatar{width:47px;height:47px;border-radius:50%;background:#333;display:grid;place-items:center;overflow:hidden;flex-shrink:0;font-weight:800;color:white}  
-.avatar img{width:100%;height:100%;object-fit:cover}  
-.chat-info{min-width:0;flex:1}  
-.chat-info-top{display:flex;justify-content:space-between;gap:5px;align-items:center}  
-.chat-name{font-size:13px;font-weight:700;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}  
-.chat-time{font-size:10px;color:var(--muted);white-space:nowrap}  
-.chat-preview{color:var(--muted);font-size:11px;margin-top:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}  
-.unread-badge{min-width:18px;height:18px;padding:0 5px;border-radius:20px;background:var(--red);display:grid;place-items:center;font-size:10px;font-weight:800}  
-.empty-list{text-align:center;padding:45px 22px;color:var(--muted);font-size:12px;line-height:1.7}  
-.empty-list i{font-size:28px;margin-bottom:14px;color:#555;display:block}  
-.status-row{display:flex;gap:13px;padding:13px 16px;overflow-x:auto;border-bottom:1px solid var(--border)}  
-.status-item{min-width:55px;text-align:center;color:var(--muted);font-size:10px}  
-.status-circle{width:48px;height:48px;border-radius:50%;padding:3px;border:2px solid var(--red);margin:0 auto 6px;display:grid;place-items:center}  
-.status-circle span{width:100%;height:100%;border-radius:50%;background:#333;display:grid;place-items:center;color:white;font-size:17px}  
-.settings-panel{padding:20px;color:var(--muted);font-size:13px;line-height:1.7}  
-.chat-window{flex:1;min-width:0;display:flex;flex-direction:column;background:radial-gradient(circle at 50% 50%,#191313 0%,#101010 65%)}  
-.chat-header{height:75px;padding:0 22px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;background:rgba(20,20,20,.95);flex-shrink:0}  
-.chat-header-left{display:flex;align-items:center;gap:12px;min-width:0}  
-.chat-header-info h2{font-size:14px;font-weight:800}  
-.chat-header-info p{color:var(--muted);font-size:10px;margin-top:5px}  
-.online-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:4px}  
-.header-actions{display:flex;gap:9px}  
-.mobile-back{display:none;border:none;background:transparent;color:white;font-size:18px;margin-right:5px}  
-.messages-area{flex:1;overflow-y:auto;padding:25px 7%;display:flex;flex-direction:column;gap:14px;min-height:0}  
-.welcome-message{margin:auto;max-width:330px;text-align:center;color:var(--muted);line-height:1.7;font-size:12px}  
-.welcome-message .welcome-icon{width:75px;height:75px;margin:0 auto 17px;border-radius:25px;display:grid;place-items:center;background:#291619;color:var(--red);font-size:30px}  
-.welcome-message h2{color:white;font-size:19px;margin-bottom:7px}  
-.message-row{display:flex;width:100%}  
-.message-row.mine{justify-content:flex-end}  
-.message-bubble{max-width:min(72%,480px);padding:12px 15px;background:#242424;border:1px solid #333;border-radius:15px 15px 15px 4px;font-size:13px;line-height:1.6;overflow-wrap:anywhere}  
-.message-row.mine .message-bubble{background:var(--red);border-color:var(--red);border-radius:15px 15px 4px 15px}  
-.message-time{display:block;text-align:right;color:rgba(255,255,255,.65);font-size:9px;margin-top:6px}  
-.message-receipt{display:block;text-align:right;font-size:9px;margin-top:3px;font-weight:700}  
-.receipt-sent{color:rgba(255,255,255,.75)}  
-.receipt-delivered{color:#fff}  
-.receipt-seen{color:#80d8ff}  
-.voice-message-player{display:flex;align-items:center;gap:9px;min-width:190px;max-width:280px}  
-.voice-message-player audio{width:100%;max-width:240px;height:38px}  
-.voice-label{font-size:11px;opacity:.9}  
-.message-composer{padding:16px 22px 20px;border-top:1px solid var(--border);background:#151515;flex-shrink:0;position:relative}  
-.composer-inner{display:flex;align-items:flex-end;gap:10px;max-width:1000px;margin:auto}  
-.composer-tools{display:flex;gap:7px;padding-bottom:5px}  
-.composer-tools button{width:35px;height:35px;background:transparent;border:none;color:#aaa;font-size:16px}  
-.composer-tools button:hover{color:var(--red)}  
-.message-input-wrap{flex:1;display:flex;align-items:center;background:#252525;border:1px solid #383838;border-radius:14px;padding:5px 10px;min-width:0}  
-.message-input-wrap textarea{flex:1;min-width:0;max-height:120px;resize:none;border:none;outline:none;background:transparent;color:white;padding:9px 5px;font-size:13px}  
-.send-btn{width:43px;height:43px;border:none;border-radius:13px;background:var(--red);color:white;font-size:16px;flex-shrink:0}  
-.send-btn:hover{background:#ff3546}  
-.send-btn:disabled{opacity:.5;cursor:not-allowed}  
-.status-message{color:var(--muted);font-size:11px;padding:0 5px 8px;min-height:19px}  
-.emoji-picker{position:absolute;bottom:calc(100% + 8px);left:22px;width:min(320px,calc(100vw - 90px));max-height:290px;overflow-y:auto;background:#202020;border:1px solid #414141;border-radius:15px;padding:12px;box-shadow:0 10px 35px rgba(0,0,0,.55);z-index:30}  
-.emoji-picker[hidden]{display:none}  
-.emoji-picker-title{font-size:12px;color:#bbb;font-weight:700;margin-bottom:10px}  
-.emoji-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}  
-.emoji-choice{border:0;background:transparent;border-radius:8px;padding:7px 2px;font-size:23px}  
-.emoji-choice:hover{background:#383838}  
-.recording-active{color:#ff3333!important;animation:recordPulse 1s infinite}  
-@keyframes recordPulse{0%,100%{opacity:1}50%{opacity:.4}}  
-.toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#292929;border:1px solid #444;padding:12px 18px;border-radius:12px;font-size:12px;z-index:50;display:none;max-width:90%}  
-.toast.show{display:block}  
-  
-/* Voice recording preview */  
-.voice-preview{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#242424;border:1px solid #444;border-radius:12px;padding:10px;margin:0 0 12px}  
-.voice-preview[hidden]{display:none}  
-.voice-preview audio{flex:1;min-width:180px;max-width:100%;height:38px}  
-.voice-preview-label{font-size:11px;color:#ddd;font-weight:700}  
-.voice-preview button{border:0;border-radius:9px;padding:9px 12px;font-size:11px;font-weight:700}  
-.cancel-voice-btn{background:#383838;color:white}  
-.cancel-voice-btn:hover{background:#555}  
-.preview-hint{font-size:10px;color:#aaa;width:100%}  
-  
-@media(max-width:760px){  
-.sidebar{width:55px}.side-link{width:39px;height:39px}  
-.chat-list-panel{width:100%;min-width:0;border-right:none}  
-.chat-window{display:none;width:100%}  
-.main.chat-open .chat-list-panel{display:none}  
-.main.chat-open .chat-window{display:flex}  
-.mobile-back{display:block}  
-.chat-header{padding:0 12px}  
-.messages-area{padding:20px 14px}  
-.message-composer{padding:12px}  
-.header-actions .icon-btn:nth-child(2){display:none}  
-.emoji-picker{left:10px}  
-}  
-@media(max-width:420px){  
-.sidebar{width:48px}.logo{width:35px;height:35px}  
-.side-link{width:35px;height:35px;font-size:15px}  
-.top-heading h1{font-size:20px}  
-.message-bubble{max-width:85%}  
-.composer-tools{gap:2px}  
-.composer-tools button{width:30px}  
-}  
-</style>  </head>  <body>  
-<div class="app">  
-<aside class="sidebar">  
-<div class="logo" title="Gramite">G</div>  
-<a href="Home.html" class="side-link" title="Home"><i class="fas fa-house"></i></a>  
-<a href="chating.html" class="side-link active" title="Messages"><i class="fas fa-comment-dots"></i></a>  
-<a href="callcenter.html" class="side-link" title="Calls"><i class="fas fa-phone"></i></a>  
-<a href="notification.html" class="side-link" title="Notifications"><i class="fas fa-bell"></i></a>  
-<a href="profile.html" class="side-link" title="Profile"><i class="fas fa-user"></i></a>  
-<a href="posting.html" class="side-link" title="Create post"><i class="fas fa-plus"></i></a>  
-<a href="marketplace.html" class="side-link" title="Marketplace"><i class="fas fa-store"></i></a>  
-</aside>  <main class="main" id="main">  
-<section class="chat-list-panel">  
-<div class="top-heading">  
-<h1>Messages</h1>  
-<div class="heading-actions">  
-<button class="icon-btn" id="refreshBtn" title="Refresh"><i class="fas fa-rotate"></i></button>  
-<button class="icon-btn" id="newMessageBtn" title="New message"><i class="fas fa-pen-to-square"></i></button>  
-</div>  
-</div>  <div class="search-wrap">  
-<div class="search-box">  
-<i class="fas fa-search"></i>  
-<input id="searchInput" type="search" placeholder="Search Gramite users..." autocomplete="off">  
-</div>  
-</div>  <div class="status-row" id="statusRow">  
-<div class="status-item"><div class="status-circle"><span><i class="fas fa-plus"></i></span></div>Your status</div>  
-<div class="status-item"><div class="status-circle"><span><i class="fas fa-clock"></i></span></div>Updates</div>  
-</div>  <div class="tabs">  
-<button class="tab active" data-tab="friends">Friends <span id="unreadCount"></span></button>  
-<button class="tab" data-tab="groups">Groups</button>  
-<button class="tab" data-tab="settings">Settings</button>  
-</div>  <div class="tab-content active" id="friendsTab">  
-<div class="section-label">Recent conversations</div>  
-<div class="chat-list" id="friendsList">  
-<div class="empty-list"><i class="fas fa-spinner fa-spin"></i>Loading conversations...</div>  
-</div>  
-</div>  <div class="tab-content" id="groupsTab">  
-<div class="empty-list"><i class="fas fa-users"></i><strong>Gramite Groups</strong><br>Group messaging is coming soon.</div>  
-</div>  <div class="tab-content" id="settingsTab">  
-<div class="settings-panel">  
-<h3 style="color:white;margin-bottom:12px;">Messaging settings</h3>  
-<p>Your Gramite messages are loaded from your account.</p><br>  
-<p><i class="fas fa-shield-halved"></i> Your conversations require an active login session.</p><br>  
-<p><i class="fas fa-rotate"></i> Messages refresh automatically.</p><br>  
-<button class="icon-btn" id="settingsRefresh">Refresh conversations</button>  
-</div>  
-</div>  
-</section>  <section class="chat-window">  
-<header class="chat-header">  
-<div class="chat-header-left">  
-<button class="mobile-back" id="mobileBack"><i class="fas fa-arrow-left"></i></button>  
-<div class="avatar" id="chatAvatar"><i class="fas fa-comments"></i></div>  
-<div class="chat-header-info">  
-<h2 id="chatName">Gramite Messages</h2>  
-<p id="chatStatus">Select a conversation to begin</p>  
-</div>  
-</div>  
-<div class="header-actions">  
-<button class="icon-btn" id="audioCallBtn" title="Audio call"><i class="fas fa-phone"></i></button>  
-<button class="icon-btn" id="videoCallBtn" title="Video call"><i class="fas fa-video"></i></button>  
-<button class="icon-btn" id="chatMoreBtn" title="More"><i class="fas fa-ellipsis-vertical"></i></button>  
-</div>  
-</header>  <div class="messages-area" id="messagesArea">  
-<div class="welcome-message">  
-<div class="welcome-icon"><i class="fas fa-paper-plane"></i></div>  
-<h2>Welcome to Gramite Messages</h2>  
-<p>Search for any Gramite user and start a conversation.</p>  
-</div>  
-</div>  <div class="message-composer">  
-<div class="emoji-picker" id="emojiPicker" hidden>  
-<div class="emoji-picker-title">Choose an emoji</div>  
-<div class="emoji-grid" id="emojiGrid"></div>  
-</div>  <div class="status-message" id="statusMessage"></div>  <div class="voice-preview" id="voicePreview" hidden>  
-<span class="voice-preview-label"><i class="fas fa-microphone"></i> Voice message preview</span>  
-<audio id="voicePreviewAudio" controls preload="metadata"></audio>  
-<button type="button" class="cancel-voice-btn" id="cancelVoiceBtn"><i class="fas fa-trash"></i> Cancel</button>  
-<div class="preview-hint" id="voicePreviewHint">Listen before sending. Press the Send button when ready.</div>  
-</div>  <div class="composer-inner">  
-<div class="composer-tools">  
-<button id="attachmentBtn" title="Attachments"><i class="fas fa-paperclip"></i></button>  
-<button id="emojiBtn" title="Emoji"><i class="far fa-face-smile"></i></button>  
-<button id="voiceBtn" title="Record voice message"><i class="fas fa-microphone"></i></button>  
-</div>  
-<div class="message-input-wrap">  
-<textarea id="messageInput" rows="1" placeholder="Select a conversation first..." disabled></textarea>  
-</div>  
-<button class="send-btn" id="sendBtn" disabled title="Send message"><i class="fas fa-paper-plane"></i></button>  
-</div>  
-</div>  
-</section>  
-</main>  
-</div>  <div class="toast" id="toast"></div>  <script>  
-'use strict';  
-  
-const API_BASE='https://api.gramite.online';  
-const AUTH=API_BASE+'/auth/';  
-  
-const main=document.getElementById('main');  
-const friendsList=document.getElementById('friendsList');  
-const searchInput=document.getElementById('searchInput');  
-const messagesArea=document.getElementById('messagesArea');  
-const messageInput=document.getElementById('messageInput');  
-const sendBtn=document.getElementById('sendBtn');  
-const chatName=document.getElementById('chatName');  
-const chatStatus=document.getElementById('chatStatus');  
-const chatAvatar=document.getElementById('chatAvatar');  
-const statusMessage=document.getElementById('statusMessage');  
-const unreadCount=document.getElementById('unreadCount');  
-const toast=document.getElementById('toast');  
-const sectionLabel=document.querySelector('#friendsTab .section-label');  
-const emojiPicker=document.getElementById('emojiPicker');  
-const emojiGrid=document.getElementById('emojiGrid');  
-const emojiBtn=document.getElementById('emojiBtn');  
-const voiceBtn=document.getElementById('voiceBtn');  
-const voicePreview=document.getElementById('voicePreview');  
-const voicePreviewAudio=document.getElementById('voicePreviewAudio');  
-const cancelVoiceBtn=document.getElementById('cancelVoiceBtn');  
-  
-let currentUserId=null;  
-let conversations=[];  
-let activeConversation=null;  
-let messages=[];  
-let isSending=false;  
-let pollingTimer=null;  
-let searchTimer=null;  
-let searchRequestNumber=0;  
-let isSearchingUsers=false;  
-  
-let mediaRecorder=null;  
-let recordedChunks=[];  
-let recordingStartedAt=0;  
-let recordingTimer=null;  
-let recordingStream=null;  
-let isUploadingVoice=false;  
-let voiceMaxTimer=null;  
-let voiceReceiverId=null;  
-  
-let pendingVoiceBlob=null;  
-let pendingVoiceDuration=0;  
-let pendingVoiceMime='';  
-let pendingVoiceUrl=null;  
-  
-async function apiRequest(url,options={}){  
-    const response=await fetch(url,{  
-        ...options,  
-        credentials:'include',  
-        cache:'no-store',  
-        headers:{  
-            'Accept':'application/json',  
-            ...(options.body&&!(options.body instanceof FormData)?{'Content-Type':'application/json'}:{}),  
-            ...(options.headers||{})  
-        }  
-    });  
-  
-    let data;  
-    try{data=await response.json();}  
-    catch(error){throw new Error('The server returned an invalid response.');}  
-  
-    if(response.status===401||data.authenticated===false){  
-        window.location.href='login.html';  
-        throw new Error('Your session has expired.');  
-    }  
-  
-    if(!response.ok||data.status==='error'){  
-        throw new Error(data.message||'Something went wrong.');  
-    }  
-    return data;  
-}  
-  
-function showToast(message){  
-    toast.textContent=message;  
-    toast.classList.add('show');  
-    setTimeout(()=>toast.classList.remove('show'),3000);  
-}  
-  
-function avatarUrl(path){  
-    if(!path)return '';  
-    if(/^https?:\/\//i.test(path))return path;  
-    return API_BASE+'/'+path.replace(/^\/+/,'');  
-}  
-  
-function getInitials(name){  
-    const parts=String(name||'G').trim().split(/\s+/);  
-    return parts.slice(0,2).map(part=>part.charAt(0).toUpperCase()).join('');  
-}  
-  
-function formatTime(value){  
-    if(!value)return '';  
-    const date=new Date(String(value).replace(' ','T'));  
-    if(isNaN(date.getTime()))return '';  
-    return date.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});  
-}  
-  
-function setAvatar(element,name,picture){  
-    element.replaceChildren();  
-    const url=avatarUrl(picture);  
-    if(url){  
-        const img=document.createElement('img');  
-        img.src=url;  
-        img.alt=name||'Profile picture';  
-        img.onerror=()=>{  
-            element.replaceChildren();  
-            element.textContent=getInitials(name);  
-        };  
-        element.appendChild(img);  
-    }else{  
-        element.textContent=getInitials(name);  
-    }  
-}  
-  
-/* CURRENT USER */  
-async function loadCurrentUser(){  
-    const data=await apiRequest(AUTH+'get-profile.php');  
-    if(!data.profile||!data.profile.id)throw new Error('Could not identify your Gramite account.');  
-    currentUserId=Number(data.profile.id);  
-}  
-  
-/* CONVERSATIONS */  
-async function loadConversations(){  
-    const data=await apiRequest(AUTH+'get-conversations.php');  
-    conversations=Array.isArray(data.conversations)?data.conversations:[];  
-    updateUnreadCount();  
-    if(!isSearchingUsers)renderFriends();  
-}  
-  
-function updateUnreadCount(){  
-    const total=conversations.reduce((sum,item)=>sum+Number(item.unread_count||0),0);  
-    unreadCount.textContent=total>0?' ('+total+')':'';  
-}  
-  
-function showEmpty(message,icon='fa-comments'){  
-    friendsList.replaceChildren();  
-    const empty=document.createElement('div');  
-    empty.className='empty-list';  
-    const symbol=document.createElement('i');  
-    symbol.className='fas '+icon;  
-    const text=document.createElement('p');  
-    text.textContent=message;  
-    empty.append(symbol,text);  
-    friendsList.appendChild(empty);  
-}  
-  
-function renderFriends(){  
-    const search=searchInput.value.trim().toLowerCase();  
-    const filtered=conversations.filter(user=>{  
-        const name=String(user.full_name||user.username||'').toLowerCase();  
-        const username=String(user.username||'').toLowerCase();  
-        return name.includes(search)||username.includes(search);  
-    });  
-  
-    friendsList.replaceChildren();  
-    if(filtered.length===0){  
-        showEmpty(search?'No matching conversations.':'No conversations yet. Search for Gramite users to start chatting.');  
-        return;  
-    }  
-  
-    filtered.forEach(user=>{  
-        const id=Number(user.user_id||user.id);  
-        const name=user.full_name||user.username||'Gramite user';  
-        const button=document.createElement('button');  
-        button.className='chat-item';  
-  
-        if(activeConversation&&Number(activeConversation.user_id)===id)button.classList.add('selected');  
-  
-        const avatar=document.createElement('div');  
-        avatar.className='avatar';  
-        setAvatar(avatar,name,user.profile_picture);  
-  
-        const info=document.createElement('div');  
-        info.className='chat-info';  
-        const top=document.createElement('div');  
-        top.className='chat-info-top';  
-  
-        const title=document.createElement('div');  
-        title.className='chat-name';  
-        title.textContent=name;  
-  
-        const time=document.createElement('div');  
-        time.className='chat-time';  
-        time.textContent=formatTime(user.last_message_at);  
-        top.append(title,time);  
-  
-        const bottom=document.createElement('div');  
-        bottom.className='chat-info-top';  
-  
-        const preview=document.createElement('div');  
-        preview.className='chat-preview';  
-        preview.textContent=user.last_message||'@'+(user.username||'');  
-        bottom.appendChild(preview);  
-  
-        const unread=Number(user.unread_count||0);  
-        if(unread>0){  
-            const badge=document.createElement('span');  
-            badge.className='unread-badge';  
-            badge.textContent=unread>99?'99+':unread;  
-            bottom.appendChild(badge);  
-        }  
-  
-        info.append(top,bottom);  
-        button.append(avatar,info);  
-        button.addEventListener('click',()=>openChat(user));  
-        friendsList.appendChild(button);  
-    });  
-}  
-  
-/* SEARCH USERS */  
-async function searchUsers(query,requestNumber){  
-    try{  
-        sectionLabel.textContent='Search results';  
-        showEmpty('Searching Gramite users...','fa-spinner fa-spin');  
-  
-        const data=await apiRequest(AUTH+'search-users.php?q='+encodeURIComponent(query));  
-        if(requestNumber!==searchRequestNumber)return;  
-  
-        const users=Array.isArray(data.users)?data.users:[];  
-        friendsList.replaceChildren();  
-  
-        if(users.length===0){  
-            showEmpty('No Gramite accounts found.','fa-user-slash');  
-            return;  
-        }  
-  
-        users.forEach(user=>{  
-            const id=Number(user.id);  
-            if(!id||id===currentUserId)return;  
-  
-            const name=user.full_name||user.username||'Gramite user';  
-            const button=document.createElement('button');  
-            button.className='chat-item';  
-  
-            const avatar=document.createElement('div');  
-            avatar.className='avatar';  
-            setAvatar(avatar,name,user.profile_picture);  
-  
-            const info=document.createElement('div');  
-            info.className='chat-info';  
-            const top=document.createElement('div');  
-            top.className='chat-info-top';  
-  
-            const title=document.createElement('div');  
-            title.className='chat-name';  
-            title.textContent=name;  
-  
-            const action=document.createElement('div');  
-            action.className='chat-time';  
-            action.textContent='Message';  
-            top.append(title,action);  
-  
-            const username=document.createElement('div');  
-            username.className='chat-preview';  
-            username.textContent='@'+user.username;  
-  
-            info.append(top,username);  
-            button.append(avatar,info);  
-            button.addEventListener('click',()=>openChat(user));  
-            friendsList.appendChild(button);  
-        });  
-    }catch(error){  
-        if(requestNumber!==searchRequestNumber)return;  
-        showEmpty(error.message,'fa-circle-exclamation');  
-    }  
-}  
-  
-function handleSearch(){  
-    const query=searchInput.value.trim();  
-    clearTimeout(searchTimer);  
-    searchRequestNumber++;  
-    const requestNumber=searchRequestNumber;  
-  
-    if(query.length===0){  
-        isSearchingUsers=false;  
-        sectionLabel.textContent='Recent conversations';  
-        renderFriends();  
-        return;  
-    }  
-  
-    if(query.length<2){  
-        isSearchingUsers=false;  
-        sectionLabel.textContent='Search';  
-        showEmpty('Type at least 2 characters to search Gramite users.','fa-search');  
-        return;  
-    }  
-  
-    isSearchingUsers=true;  
-    sectionLabel.textContent='Searching...';  
-    searchTimer=setTimeout(()=>searchUsers(query,requestNumber),350);  
-}  
-  
-/* READ RECEIPTS */  
-async function markConversationAsRead(userId){  
-    if(!userId)return;  
-    await apiRequest(AUTH+'mark-read.php',{  
-        method:'POST',  
-        body:JSON.stringify({user_id:Number(userId)})  
-    });  
-}  
-  
-/* OPEN CHAT */  
-async function openChat(user){  
-    const id=Number(user.user_id||user.id);  
-    if(!id||id===currentUserId){  
-        showToast('Invalid conversation.');  
-        return;  
-    }  
-  
-    activeConversation={...user,user_id:id};  
-    const name=user.full_name||user.username||'Gramite user';  
-  
-    chatName.textContent=name;  
-    chatStatus.textContent='@'+(user.username||'user');  
-    setAvatar(chatAvatar,name,user.profile_picture);  
-  
-    messageInput.disabled=false;  
-    sendBtn.disabled=false;  
-    messageInput.placeholder='Write a message...';  
-    main.classList.add('chat-open');  
-    emojiPicker.hidden=true;  
-  
-    messagesArea.replaceChildren();  
-    const loading=document.createElement('div');  
-    loading.className='empty-list';  
-    loading.textContent='Loading messages...';  
-    messagesArea.appendChild(loading);  
-  
-    try{  
-        await loadMessages();  
-        await markConversationAsRead(id);  
-        await loadMessages();  
-        await loadConversations();  
-        messageInput.focus();  
-    }catch(error){  
-        messagesArea.replaceChildren();  
-        const errorElement=document.createElement('div');  
-        errorElement.className='empty-list';  
-        errorElement.textContent=error.message;  
-        messagesArea.appendChild(errorElement);  
-        showToast(error.message);  
-    }  
-}  
-  
-/* LOAD MESSAGES */  
-async function loadMessages(){  
-    if(!activeConversation)return;  
-    const userId=Number(activeConversation.user_id);  
-    const data=await apiRequest(AUTH+'get-messages.php?user_id='+encodeURIComponent(userId));  
-    if(!activeConversation||Number(activeConversation.user_id)!==userId)return;  
-    messages=Array.isArray(data.messages)?data.messages:[];  
-    renderMessages();  
-}  
-  
-/* RECEIPTS */  
-function getReceipt(message){  
-    if(message.read_at)return{text:'Seen ✓✓',className:'receipt-seen'};  
-    if(message.delivered_at)return{text:'Delivered ✓✓',className:'receipt-delivered'};  
-    return{text:'Sent ✓',className:'receipt-sent'};  
-}  
-  
-/* DISPLAY MESSAGES */  
-function renderMessages(){  
-    messagesArea.replaceChildren();  
-  
-    if(messages.length===0){  
-        const empty=document.createElement('div');  
-        empty.className='welcome-message';  
-  
-        const icon=document.createElement('div');  
-        icon.className='welcome-icon';  
-        icon.innerHTML='<i class="fas fa-paper-plane"></i>';  
-  
-        const heading=document.createElement('h2');  
-        heading.textContent='Start a conversation';  
-  
-        const paragraph=document.createElement('p');  
-        paragraph.textContent='Send your first message to '+(activeConversation.full_name||activeConversation.username||'your friend')+'.';  
-  
-        empty.append(icon,heading,paragraph);  
-        messagesArea.appendChild(empty);  
-        return;  
-    }  
-  
-    messages.forEach(message=>{  
-        const mine=Number(message.sender_id)===currentUserId;  
-        const row=document.createElement('div');  
-        row.className='message-row'+(mine?' mine':'');  
-  
-        const bubble=document.createElement('div');  
-        bubble.className='message-bubble';  
-  
-        if(message.message_type==='voice'&&message.media_url){  
-            const playerWrap=document.createElement('div');  
-            playerWrap.className='voice-message-player';  
-  
-            const audio=document.createElement('audio');  
-            audio.controls=true;  
-            audio.preload='metadata';  
-            audio.src=message.media_url;  
-  
-            audio.addEventListener('error',()=>{  
-                console.error('Voice playback error:',audio.error,message.media_url);  
-            });  
-  
-            const label=document.createElement('span');  
-            label.className='voice-label';  
-            label.textContent='Voice message';  
-  
-            playerWrap.append(audio);  
-            bubble.append(playerWrap,label);  
-        }else{  
-            const content=document.createElement('div');  
-            content.textContent=String(message.content??'');  
-            bubble.appendChild(content);  
-        }  
-  
-        const time=document.createElement('span');  
-        time.className='message-time';  
-        time.textContent=formatTime(message.created_at);  
-        bubble.appendChild(time);  
-  
-        if(mine){  
-            const receipt=getReceipt(message);  
-            const receiptElement=document.createElement('span');  
-            receiptElement.className='message-receipt '+receipt.className;  
-            receiptElement.textContent=receipt.text;  
-            bubble.appendChild(receiptElement);  
-        }  
-  
-        row.appendChild(bubble);  
-        messagesArea.appendChild(row);  
-    });  
-  
-    messagesArea.scrollTop=messagesArea.scrollHeight;  
-}  
-  
-/* SEND TEXT MESSAGE */  
-async function sendMessage(){  
-    if(isSending)return;  
-    if(!activeConversation){  
-        showToast('Select a conversation first.');  
-        return;  
-    }  
-  
-    const content=messageInput.value.trim();  
-    if(!content)return;  
-  
-    if(content.length>5000){  
-        showToast('Messages cannot exceed 5000 characters.');  
-        return;  
-    }  
-  
-    const receiverId=Number(activeConversation.user_id);  
-    isSending=true;  
-    sendBtn.disabled=true;  
-    statusMessage.textContent='Sending message...';  
-  
-    try{  
-        await apiRequest(AUTH+'send-message.php',{  
-            method:'POST',  
-            body:JSON.stringify({receiver_id:receiverId,content:content})  
-        });  
-  
-        messageInput.value='';  
-        messageInput.style.height='auto';  
-        await loadMessages();  
-        await loadConversations();  
-        statusMessage.textContent='';  
-    }catch(error){  
-        statusMessage.textContent=error.message;  
-        showToast(error.message);  
-    }finally{  
-        isSending=false;  
-        sendBtn.disabled=!activeConversation||!!pendingVoiceBlob;  
-        messageInput.focus();  
-    }  
-}  
-  
-/* VOICE RECORDING */  
-function getSupportedAudioType(){  
-    if(!window.MediaRecorder)return '';  
-    const types=[  
-        'audio/webm;codecs=opus',  
-        'audio/webm',  
-        'video/webm;codecs=opus',  
-        'video/webm',  
-        'audio/ogg;codecs=opus',  
-        'audio/ogg',  
-        'audio/mp4;codecs=mp4a.40.2',  
-        'audio/mp4',  
-        'audio/mpeg'  
-    ];  
-  
-    for(const type of types){  
-        try{  
-            if(MediaRecorder.isTypeSupported(type))return type;  
-        }catch(error){  
-            console.warn('Audio format check failed:',type);  
-        }  
-    }  
-    return '';  
-}  
-  
-function getAudioExtension(mimeType){  
-    const mime=String(mimeType||'').toLowerCase();  
-    if(mime.includes('ogg'))return 'ogg';  
-    if(mime.includes('mp4'))return 'm4a';  
-    if(mime.includes('mpeg')||mime.includes('mp3'))return 'mp3';  
-    if(mime.includes('wav')||mime.includes('wave'))return 'wav';  
-    if(mime.includes('aac'))return 'aac';  
-    if(mime.includes('3gpp'))return '3gp';  
-    if(mime.includes('amr'))return 'amr';  
-    return 'webm';  
-}  
-  
-function releaseRecordingStream(){  
-    if(recordingStream){  
-        recordingStream.getTracks().forEach(track=>track.stop());  
-        recordingStream=null;  
-    }  
-}  
-  
-function clearVoiceRecordingTimers(){  
-    if(recordingTimer){  
-        clearInterval(recordingTimer);  
-        recordingTimer=null;  
-    }  
-    if(voiceMaxTimer){  
-        clearTimeout(voiceMaxTimer);  
-        voiceMaxTimer=null;  
-    }  
-}  
-  
-function resetVoiceButton(){  
-    voiceBtn.classList.remove('recording-active');  
-    voiceBtn.innerHTML='<i class="fas fa-microphone"></i>';  
-    voiceBtn.title='Record voice message';  
-    voiceBtn.disabled=false;  
-}  
-  
-function updateRecordingStatus(){  
-    if(!recordingStartedAt)return;  
-    const seconds=Math.floor((Date.now()-recordingStartedAt)/1000);  
-    const minutes=Math.floor(seconds/60);  
-    const remainingSeconds=seconds%60;  
-    statusMessage.textContent='🔴 Recording voice message · '+String(minutes).padStart(2,'0')+':'+String(remainingSeconds).padStart(2,'0')+' · Tap stop when finished';  
-}  
-  
-function clearVoicePreview(){  
-    if(pendingVoiceUrl){  
-        URL.revokeObjectURL(pendingVoiceUrl);  
-        pendingVoiceUrl=null;  
-    }  
-  
-    pendingVoiceBlob=null;  
-    pendingVoiceDuration=0;  
-    pendingVoiceMime='';  
-    voiceReceiverId=null;  
-  
-    voicePreviewAudio.pause();  
-    voicePreviewAudio.removeAttribute('src');  
-    voicePreviewAudio.load();  
-    voicePreview.hidden=true;  
-    sendBtn.innerHTML='<i class="fas fa-paper-plane"></i>';  
-    sendBtn.title='Send message';  
-    sendBtn.disabled=!activeConversation;  
-    voiceBtn.disabled=false;  
-    messageInput.disabled=!activeConversation;  
-}  
-  
-function showVoicePreview(blob,duration,mimeType,receiverId){  
-    clearVoicePreview();  
-  
-    pendingVoiceBlob=blob;  
-    pendingVoiceDuration=duration;  
-    pendingVoiceMime=mimeType;  
-    voiceReceiverId=receiverId;  
-  
-    pendingVoiceUrl=URL.createObjectURL(blob);  
-    voicePreviewAudio.src=pendingVoiceUrl;  
-    voicePreviewAudio.load();  
-  
-    voicePreview.hidden=false;  
-    document.getElementById('voicePreviewHint').textContent=  
-        'Recording ready · '+duration+' seconds · Listen before sending.';  
-  
-    sendBtn.innerHTML='<i class="fas fa-paper-plane"></i>';  
-    sendBtn.title='Send voice message';  
-    sendBtn.disabled=false;  
-    statusMessage.textContent='Your voice message is ready. Press Send to send it.';  
-}  
-  
-async function startVoiceRecording(){  
-    if(!activeConversation){  
-        showToast('Select a conversation first.');  
-        return;  
-    }  
-  
-    if(isUploadingVoice){  
-        showToast('A voice message is still uploading.');  
-        return;  
-    }  
-  
-    if(pendingVoiceBlob){  
-        showToast('Send or cancel your current voice recording first.');  
-        return;  
-    }  
-  
-    if(mediaRecorder&&mediaRecorder.state==='recording')return;  
-  
-    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){  
-        showToast('Voice recording is not supported by this browser. Try an updated browser.');  
-        return;  
-    }  
-  
-    try{  
-        statusMessage.textContent='Requesting microphone access...';  
-  
-        const stream=await navigator.mediaDevices.getUserMedia({  
-            audio:{  
-                echoCancellation:true,  
-                noiseSuppression:true,  
-                autoGainControl:true  
-            }  
-        });  
-  
-        recordingStream=stream;  
-        voiceReceiverId=Number(activeConversation.user_id);  
-  
-        const receiverAtStart=voiceReceiverId;  
-        const preferredType=getSupportedAudioType();  
-  
-        let recorder;  
-        try{  
-            recorder=preferredType?new MediaRecorder(stream,{mimeType:preferredType}):new MediaRecorder(stream);  
-        }catch(error){  
-            recorder=new MediaRecorder(stream);  
-        }  
-  
-        mediaRecorder=recorder;  
-        recordedChunks=[];  
-  
-        recorder.ondataavailable=event=>{  
-            if(event.data&&event.data.size>0)recordedChunks.push(event.data);  
-        };  
-  
-        recorder.onerror=event=>{  
-            console.error('Voice recording error:',event.error);  
-            clearVoiceRecordingTimers();  
-            releaseRecordingStream();  
-            resetVoiceButton();  
-            mediaRecorder=null;  
-            recordingStartedAt=0;  
-            statusMessage.textContent='';  
-            showToast('A recording error occurred. Please try again.');  
-        };  
-  
-        recorder.onstop=()=>{  
-            const duration=Math.max(0,Math.round((Date.now()-recordingStartedAt)/1000));  
-            const actualMimeType=recorder.mimeType||(recordedChunks[0]&&recordedChunks[0].type)||preferredType||'';  
-  
-            const blob=new Blob(recordedChunks,{  
-                type:actualMimeType||'application/octet-stream'  
-            });  
-  
-            clearVoiceRecordingTimers();  
-            releaseRecordingStream();  
-            resetVoiceButton();  
-  
-            mediaRecorder=null;  
-            recordingStartedAt=0;  
-  
-            if(duration<1||blob.size===0){  
-                statusMessage.textContent='';  
-                showToast('Record for at least one second.');  
-                return;  
-            }  
-  
-            if(!actualMimeType){  
-                statusMessage.textContent='';  
-                showToast('Could not identify the recording format. Please try another browser.');  
-                return;  
-            }  
-  
-            console.log('Recorded audio MIME type:',actualMimeType);  
-            console.log('Recorded audio size:',blob.size);  
-  
-            showVoicePreview(blob,duration,actualMimeType,receiverAtStart);  
-        };  
-  
-        recordingStartedAt=Date.now();  
-        recorder.start(1000);  
-  
-        voiceBtn.classList.add('recording-active');  
-        voiceBtn.innerHTML='<i class="fas fa-stop"></i>';  
-        voiceBtn.title='Stop recording';  
-  
-        updateRecordingStatus();  
-        recordingTimer=setInterval(updateRecordingStatus,1000);  
-  
-        voiceMaxTimer=setTimeout(()=>{  
-            if(mediaRecorder&&mediaRecorder.state==='recording'){  
-                showToast('Maximum recording time reached.');  
-                mediaRecorder.stop();  
-            }  
-        },300000);  
-  
-        showToast('Recording started. Tap the red stop button when finished.');  
-  
-    }catch(error){  
-        console.error('Microphone error:',error);  
-        clearVoiceRecordingTimers();  
-        releaseRecordingStream();  
-        resetVoiceButton();  
-        mediaRecorder=null;  
-        recordingStartedAt=0;  
-        statusMessage.textContent='';  
-  
-        if(error.name==='NotAllowedError'||error.name==='PermissionDeniedError'){  
-            showToast('Microphone permission denied. Allow microphone access in your browser.');  
-        }else if(error.name==='NotFoundError'){  
-            showToast('No microphone was found on this device.');  
-        }else if(error.name==='NotReadableError'){  
-            showToast('Your microphone is being used by another application.');  
-        }else{  
-            showToast('Could not start recording. Check your microphone and browser permissions.');  
-        }  
-    }  
-}  
-  
-async function uploadVoiceMessage(blob,duration,mimeType,receiverId){  
-    if(!receiverId||!blob||blob.size===0){  
-        statusMessage.textContent='';  
-        showToast('Invalid voice recording.');  
-        return;  
-    }  
-  
-    const extension=getAudioExtension(mimeType);  
-    const formData=new FormData();  
-  
-    formData.append('receiver_id',String(receiverId));  
-    formData.append('duration',String(duration));  
-    formData.append('voice',blob,'voice.'+extension);  
-  
-    isUploadingVoice=true;  
-    voiceBtn.disabled=true;  
-    sendBtn.disabled=true;  
-    messageInput.disabled=true;  
-    statusMessage.textContent='Uploading voice message...';  
-  
-    try{  
-        const result=await apiRequest(AUTH+'upload-voice.php',{  
-            method:'POST',  
-            body:formData  
-        });  
-  
-        if(result.status!=='success'){  
-            throw new Error(result.message||'Voice message upload failed.');  
-        }  
-  
-        clearVoicePreview();  
-        statusMessage.textContent='Voice message sent.';  
-  
-        if(activeConversation&&Number(activeConversation.user_id)===Number(receiverId)){  
-            await loadMessages();  
-        }  
-  
-        await loadConversations();  
-        showToast('Voice message sent.');  
-  
-    }catch(error){  
-        console.error('Voice upload error:',error);  
-        statusMessage.textContent=error.message;  
-        showToast(error.message);  
-    }finally{  
-        isUploadingVoice=false;  
-        voiceBtn.disabled=false;  
-        sendBtn.disabled=!activeConversation&&!pendingVoiceBlob;  
-        messageInput.disabled=!activeConversation;  
-    }  
-}  
-  
-async function sendVoiceMessage(){  
-    if(isUploadingVoice||!pendingVoiceBlob)return;  
-  
-    const blob=pendingVoiceBlob;  
-    const duration=pendingVoiceDuration;  
-    const mimeType=pendingVoiceMime;  
-    const receiverId=voiceReceiverId;  
-  
-    if(!receiverId){  
-        showToast('The recipient could not be identified. Please record again.');  
-        return;  
-    }  
-  
-    await uploadVoiceMessage(blob,duration,mimeType,receiverId);  
-}  
-  
-function toggleVoiceRecording(){  
-    if(isUploadingVoice){  
-        showToast('Please wait for the current upload.');  
-        return;  
-    }  
-  
-    if(pendingVoiceBlob){  
-        showToast('Send or cancel your current voice recording first.');  
-        return;  
-    }  
-  
-    if(mediaRecorder&&mediaRecorder.state==='recording'){  
-        mediaRecorder.stop();  
-        return;  
-    }  
-  
-    startVoiceRecording();  
-}  
-  
-cancelVoiceBtn.addEventListener('click',()=>{  
-    clearVoicePreview();  
-    statusMessage.textContent='';  
-    showToast('Voice recording cancelled.');  
-});  
-  
-/* EMOJI PICKER */  
-const emojis=[  
-'😀','😃','😄','😁','😆','😅','😂','🤣','🥲','😊','😇',  
-'🙂','🙃','😉','😍','🥰','😘','😗','😋','😛','😜','🤪',  
-'🤔','🫡','🤗','🥳','😎','🤩','😭','😢','😡','😴','🤯',  
-'❤️','🧡','💛','💚','💙','💜','🖤','🤍','💔','💕','💖',  
-'💗','💯','💥','🔥','✨','⭐','🌟','🎉','🎊','👏','🙌',  
-'👍','👎','👌','✌️','🤝','🙏','💪','👀','🫶','🤦','🤷',  
-'👋','💃','🕺','🎵','🎶','🚀','🌍','☀️','🌈','🍀','⚡'  
-];  
-  
-function buildEmojiPicker(){  
-    emojiGrid.replaceChildren();  
-    emojis.forEach(emoji=>{  
-        const button=document.createElement('button');  
-        button.type='button';  
-        button.className='emoji-choice';  
-        button.textContent=emoji;  
-        button.title=emoji;  
-  
-        button.addEventListener('click',()=>{  
-            if(messageInput.disabled)return;  
-            const start=messageInput.selectionStart;  
-            const end=messageInput.selectionEnd;  
-            const value=messageInput.value;  
-  
-            messageInput.value=value.slice(0,start)+emoji+value.slice(end);  
-            const cursor=start+emoji.length;  
-  
-            messageInput.focus();  
-            messageInput.setSelectionRange(cursor,cursor);  
-            messageInput.dispatchEvent(new Event('input'));  
-            emojiPicker.hidden=true;  
-        });  
-  
-        emojiGrid.appendChild(button);  
-    });  
-}  
-  
-emojiBtn.addEventListener('click',()=>{  
-    if(messageInput.disabled){  
-        showToast('Select a conversation first.');  
-        return;  
-    }  
-    emojiPicker.hidden=!emojiPicker.hidden;  
-});  
-  
-document.addEventListener('click',event=>{  
-    if(!emojiPicker.contains(event.target)&&!emojiBtn.contains(event.target)){  
-        emojiPicker.hidden=true;  
-    }  
-});  
-  
-/* REFRESH */  
-async function refreshMessaging(){  
-    try{  
-        await loadConversations();  
-        if(activeConversation&&!document.hidden){  
-            const userId=Number(activeConversation.user_id);  
-            await loadMessages();  
-            await markConversationAsRead(userId);  
-        }  
-    }catch(error){  
-        console.error('Gramite refresh error:',error);  
-    }  
-}  
-  
-/* TABS */  
-document.querySelectorAll('.tab').forEach(tab=>{  
-    tab.addEventListener('click',()=>{  
-        document.querySelectorAll('.tab').forEach(item=>item.classList.remove('active'));  
-        document.querySelectorAll('.tab-content').forEach(item=>item.classList.remove('active'));  
-        tab.classList.add('active');  
-        const target=document.getElementById(tab.dataset.tab+'Tab');  
-        if(target)target.classList.add('active');  
-    });  
-});  
-  
-/* EVENTS */  
-sendBtn.addEventListener('click',()=>{  
-    if(pendingVoiceBlob){  
-        sendVoiceMessage();  
-    }else{  
-        sendMessage();  
-    }  
-});  
-  
-messageInput.addEventListener('keydown',event=>{  
-    if(event.key==='Enter'&&!event.shiftKey){  
-        event.preventDefault();  
-        sendMessage();  
-    }  
-    if(event.key==='Escape')emojiPicker.hidden=true;  
-});  
-  
-messageInput.addEventListener('input',()=>{  
-    messageInput.style.height='auto';  
-    messageInput.style.height=Math.min(messageInput.scrollHeight,120)+'px';  
-});  
-  
-searchInput.addEventListener('input',handleSearch);  
-  
-document.getElementById('mobileBack').addEventListener('click',()=>{  
-    main.classList.remove('chat-open');  
-});  
-  
-document.getElementById('refreshBtn').addEventListener('click',async()=>{  
-    try{  
-        await refreshMessaging();  
-        showToast('Conversations refreshed.');  
-    }catch(error){  
-        showToast(error.message);  
-    }  
-});  
-  
-document.getElementById('settingsRefresh').addEventListener('click',async()=>{  
-    try{  
-        await refreshMessaging();  
-        showToast('Conversations refreshed.');  
-    }catch(error){  
-        showToast(error.message);  
-    }  
-});  
-  
-document.getElementById('newMessageBtn').addEventListener('click',()=>{  
-    searchInput.focus();  
-    searchInput.placeholder='Find a Gramite user...';  
-    showToast('Search for any Gramite username or display name.');  
-});  
-  
-document.getElementById('audioCallBtn').addEventListener('click',()=>{  
-    showToast('Audio calling is coming soon to Gramite.');  
-});  
-  
-document.getElementById('videoCallBtn').addEventListener('click',()=>{  
-    showToast('Video calling is coming soon to Gramite.');  
-});  
-  
-document.getElementById('chatMoreBtn').addEventListener('click',()=>{  
-    showToast('More conversation options are coming soon.');  
-});  
-  
-document.getElementById('attachmentBtn').addEventListener('click',()=>{  
-    showToast('Message attachments are coming soon.');  
-});  
-  
-voiceBtn.addEventListener('click',toggleVoiceRecording);  
-  
-/* PAGE VISIBILITY */  
-document.addEventListener('visibilitychange',()=>{  
-    if(!document.hidden)refreshMessaging();  
-});  
-  
-/* CLEAN UP */  
-window.addEventListener('beforeunload',()=>{  
-    clearVoiceRecordingTimers();  
-    releaseRecordingStream();  
-    if(pendingVoiceUrl)URL.revokeObjectURL(pendingVoiceUrl);  
-});  
-  
-/* INITIALISE */  
-async function initialiseMessaging(){  
-    buildEmojiPicker();  
-  
-    try{  
-        statusMessage.textContent='Connecting to Gramite...';  
-        await loadCurrentUser();  
-        await loadConversations();  
-        statusMessage.textContent='';  
-  
-        if(conversations.length===0){  
-            chatStatus.textContent='Your conversations will appear here';  
-        }  
-  
-        if(pollingTimer)clearInterval(pollingTimer);  
-        pollingTimer=setInterval(()=>{  
-            if(!document.hidden)refreshMessaging();  
-        },5000);  
-  
-        console.log('Gramite messaging connected successfully.');  
-    }catch(error){  
-        console.error('Gramite messaging error:',error);  
-        statusMessage.textContent=error.message;  
-        showToast(error.message);  
-  
-        if(error.message!=='Your session has expired.'){  
-            friendsList.replaceChildren();  
-            const empty=document.createElement('div');  
-            empty.className='empty-list';  
-            empty.textContent=error.message;  
-            friendsList.appendChild(empty);  
-        }  
-    }  
-}  
-  
-initialiseMessaging();  
-</script>  </body>  
-</html>  
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#111111">
+    <title>Gramite · Messages</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+:root{--red:#ff0d0d;--bg:#101010;--panel:#181818;--panel2:#202020;--border:#303030;--text:#fff;--muted:#999;--green:#35c879}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow:hidden}
+button,input,textarea{font:inherit}button{cursor:pointer}
+.app{display:flex;height:100vh;width:100%}
+.sidebar{width:68px;background:#090909;border-right:1px solid var(--border);display:flex;flex-direction:column;align-items:center;padding:18px 0;gap:24px;flex-shrink:0;z-index:5}
+.logo{width:42px;height:42px;border-radius:13px;background:var(--red);display:grid;place-items:center;font-weight:800;font-size:21px;margin-bottom:10px;color:white;user-select:none}
+.side-link{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;color:#888;text-decoration:none;font-size:18px;transition:.2s}
+.side-link:hover,.side-link.active{color:white;background:var(--red)}
+.main{flex:1;display:flex;min-width:0;height:100vh}
+.chat-list-panel{width:350px;min-width:290px;background:var(--panel);border-right:1px solid var(--border);display:flex;flex-direction:column}
+.top-heading{padding:23px 20px 17px;display:flex;align-items:center;justify-content:space-between}
+.top-heading h1{font-size:23px;font-weight:800}
+.heading-actions{display:flex;gap:10px}
+.icon-btn{width:37px;height:37px;border:1px solid var(--border);border-radius:11px;background:var(--panel2);color:white}
+.icon-btn:hover{background:var(--red);border-color:var(--red)}
+.search-wrap{padding:0 16px 15px}
+.search-box{height:43px;border:1px solid var(--border);background:#101010;border-radius:12px;display:flex;align-items:center;padding:0 13px;gap:10px;color:var(--muted)}
+.search-box input{background:transparent;border:none;outline:none;color:white;width:100%;font-size:13px}
+.search-box input::placeholder{color:#777}
+.tabs{display:flex;padding:0 16px;gap:7px;border-bottom:1px solid var(--border)}
+.tab{flex:1;padding:13px 4px;color:var(--muted);border:none;background:none;font-size:12px;font-weight:700;border-bottom:2px solid transparent}
+.tab.active{color:white;border-bottom-color:var(--red)}
+.tab-content{display:none;flex:1;min-height:0;overflow-y:auto}
+.tab-content.active{display:block}
+.section-label{padding:17px 18px 9px;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase}
+.chat-list{padding:0 9px 15px}
+.chat-item{width:100%;display:flex;align-items:center;gap:12px;padding:12px 10px;border:none;background:transparent;border-radius:13px;color:white;text-align:left;margin-bottom:3px}
+.chat-item:hover,.chat-item.selected{background:#292020}
+.avatar{width:47px;height:47px;border-radius:50%;background:#333;display:grid;place-items:center;overflow:hidden;flex-shrink:0;font-weight:800;color:white}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.chat-info{min-width:0;flex:1}
+.chat-info-top{display:flex;justify-content:space-between;gap:5px;align-items:center}
+.chat-name{font-size:13px;font-weight:700;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.chat-time{font-size:10px;color:var(--muted);white-space:nowrap}
+.chat-preview{color:var(--muted);font-size:11px;margin-top:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.unread-badge{min-width:18px;height:18px;padding:0 5px;border-radius:20px;background:var(--red);display:grid;place-items:center;font-size:10px;font-weight:800}
+.empty-list{text-align:center;padding:45px 22px;color:var(--muted);font-size:12px;line-height:1.7}
+.empty-list i{font-size:28px;margin-bottom:14px;color:#555;display:block}
+.status-row{display:flex;gap:13px;padding:13px 16px;overflow-x:auto;border-bottom:1px solid var(--border)}
+.status-item{min-width:55px;text-align:center;color:var(--muted);font-size:10px}
+.status-circle{width:48px;height:48px;border-radius:50%;padding:3px;border:2px solid var(--red);margin:0 auto 6px;display:grid;place-items:center}
+.status-circle span{width:100%;height:100%;border-radius:50%;background:#333;display:grid;place-items:center;color:white;font-size:17px}
+.settings-panel{padding:20px;color:var(--muted);font-size:13px;line-height:1.7}
+.chat-window{flex:1;min-width:0;display:flex;flex-direction:column;background:radial-gradient(circle at 50% 50%,#191313 0%,#101010 65%)}
+
+/* ===== FRIEND PROFILE HEADER ===== */
+.chat-header{min-height:75px;padding:10px 22px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;background:rgba(20,20,20,.95);flex-shrink:0;gap:12px}
+.chat-header-left{display:flex;align-items:center;gap:12px;min-width:0;flex:1}
+.friend-profile-btn{display:flex;align-items:center;gap:12px;min-width:0;flex:1;border:none;background:transparent;color:inherit;padding:6px 10px 6px 6px;border-radius:16px;text-align:left;transition:.2s}
+.friend-profile-btn:hover{background:#241616}
+.friend-profile-btn:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.chat-header .avatar{width:52px;height:52px;border-radius:50%;box-shadow:0 0 0 2px #2a2a2a,0 0 0 4px rgba(255,13,13,.35)}
+.chat-header-info{min-width:0;flex:1}
+.chat-header-info h2{font-size:15px;font-weight:800;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;display:flex;align-items:center;gap:6px}
+.chat-header-info h2 .profile-hint{font-size:10px;font-weight:600;color:var(--muted);background:#222;border:1px solid #333;border-radius:20px;padding:2px 7px;flex-shrink:0}
+.chat-header-info p{color:var(--muted);font-size:11px;margin-top:5px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.online-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:4px}
+.header-actions{display:flex;gap:9px;flex-shrink:0}
+.mobile-back{display:none;border:none;background:transparent;color:white;font-size:18px;margin-right:2px;width:34px;height:34px;border-radius:10px}
+.mobile-back:hover{background:#242424}
+
+/* ===== FRIEND PROFILE POPOVER ===== */
+.profile-popover{position:absolute;top:82px;left:22px;z-index:40;width:300px;max-width:calc(100vw - 40px);background:#1c1c1c;border:1px solid #3a3a3a;border-radius:18px;box-shadow:0 18px 45px rgba(0,0,0,.6);padding:18px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+.profile-popover[hidden]{display:none}
+.profile-popover .avatar{width:92px;height:92px;font-size:32px;box-shadow:0 0 0 3px #1c1c1c,0 0 0 5px var(--red)}
+.profile-popover-name{font-size:17px;font-weight:800;color:#fff}
+.profile-popover-username{font-size:12px;color:var(--muted)}
+.profile-popover-meta{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:2px}
+.profile-popover-meta span{font-size:10px;font-weight:700;color:#ccc;background:#252525;border:1px solid #333;border-radius:20px;padding:5px 10px}
+.profile-popover-actions{display:flex;gap:9px;width:100%;margin-top:8px}
+.profile-popover-actions a,.profile-popover-actions button{flex:1;height:38px;border-radius:11px;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;border:1px solid #333;background:#252525;color:#fff}
+.profile-popover-actions a:hover,.profile-popover-actions button:hover{background:#333}
+.profile-popover-actions .primary{background:var(--red);border-color:var(--red)}
+.profile-popover-actions .primary:hover{background:#ff3546}
+
+.messages-area{flex:1;overflow-y:auto;padding:25px 7%;display:flex;flex-direction:column;gap:14px;min-height:0}
+.welcome-message{margin:auto;max-width:330px;text-align:center;color:var(--muted);line-height:1.7;font-size:12px}
+.welcome-message .welcome-icon{width:75px;height:75px;margin:0 auto 17px;border-radius:25px;display:grid;place-items:center;background:#291619;color:var(--red);font-size:30px}
+.welcome-message h2{color:white;font-size:19px;margin-bottom:7px}
+.message-row{display:flex;width:100%}
+.message-row.mine{justify-content:flex-end}
+.message-bubble{max-width:min(72%,480px);padding:12px 15px;background:#242424;border:1px solid #333;border-radius:15px 15px 15px 4px;font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+.message-row.mine .message-bubble{background:var(--red);border-color:var(--red);border-radius:15px 15px 4px 15px}
+.message-time{display:block;text-align:right;color:rgba(255,255,255,.65);font-size:9px;margin-top:6px}
+.message-receipt{display:block;text-align:right;font-size:9px;margin-top:3px;font-weight:700}
+.receipt-sent{color:rgba(255,255,255,.75)}
+.receipt-delivered{color:#fff}
+.receipt-seen{color:#80d8ff}
+.voice-message-player{display:flex;align-items:center;gap:9px;min-width:190px;max-width:280px}
+.voice-message-player audio{width:100%;max-width:240px;height:38px}
+.voice-label{font-size:11px;opacity:.9}
+.message-composer{padding:16px 22px 20px;border-top:1px solid var(--border);background:#151515;flex-shrink:0;position:relative}
+.composer-inner{display:flex;align-items:flex-end;gap:10px;max-width:1000px;margin:auto}
+.composer-tools{display:flex;gap:7px;padding-bottom:5px}
+.composer-tools button{width:35px;height:35px;background:transparent;border:none;color:#aaa;font-size:16px}
+.composer-tools button:hover{color:var(--red)}
+.message-input-wrap{flex:1;display:flex;align-items:center;background:#252525;border:1px solid #383838;border-radius:14px;padding:5px 10px;min-width:0}
+.message-input-wrap textarea{flex:1;min-width:0;max-height:120px;resize:none;border:none;outline:none;background:transparent;color:white;padding:9px 5px;font-size:13px}
+.send-btn{width:43px;height:43px;border:none;border-radius:13px;background:var(--red);color:white;font-size:16px;flex-shrink:0}
+.send-btn:hover{background:#ff3546}
+.send-btn:disabled{opacity:.5;cursor:not-allowed}
+.status-message{color:var(--muted);font-size:11px;padding:0 5px 8px;min-height:19px}
+.emoji-picker{position:absolute;bottom:calc(100% + 8px);left:22px;width:min(320px,calc(100vw - 90px));max-height:290px;overflow-y:auto;background:#202020;border:1px solid #414141;border-radius:15px;padding:12px;box-shadow:0 10px 35px rgba(0,0,0,.55);z-index:30}
+.emoji-picker[hidden]{display:none}
+.emoji-picker-title{font-size:12px;color:#bbb;font-weight:700;margin-bottom:10px}
+.emoji-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.emoji-choice{border:0;background:transparent;border-radius:8px;padding:7px 2px;font-size:23px}
+.emoji-choice:hover{background:#383838}
+.recording-active{color:#ff3333!important;animation:recordPulse 1s infinite}
+@keyframes recordPulse{0%,100%{opacity:1}50%{opacity:.4}}
+.toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#292929;border:1px solid #444;padding:12px 18px;border-radius:12px;font-size:12px;z-index:50;display:none;max-width:90%}
+.toast.show{display:block}
+/* Voice recording preview */
+.voice-preview{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#242424;border:1px solid #444;border-radius:12px;padding:10px;margin:0 0 12px}
+.voice-preview[hidden]{display:none}
+.voice-preview audio{flex:1;min-width:180px;max-width:100%;height:38px}
+.voice-preview-label{font-size:11px;color:#ddd;font-weight:700}
+.voice-preview button{border:0;border-radius:9px;padding:9px 12px;font-size:11px;font-weight:700}
+.cancel-voice-btn{background:#383838;color:white}
+.cancel-voice-btn:hover{background:#555}
+.preview-hint{font-size:10px;color:#aaa;width:100%}
+
+@media(max-width:760px){
+.sidebar{width:55px}.side-link{width:39px;height:39px}
+.chat-list-panel{width:100%;min-width:0;border-right:none}
+.chat-window{display:none;width:100%}
+.main.chat-open .chat-list-panel{display:none}
+.main.chat-open .chat-window{display:flex}
+.mobile-back{display:grid;place-items:center}
+.chat-header{padding:8px 10px;min-height:68px}
+.chat-header .avatar{width:44px;height:44px}
+.chat-header-info h2{font-size:14px}
+.profile-popover{left:10px;right:10px;width:auto;top:74px}
+.messages-area{padding:20px 14px}
+.message-composer{padding:12px}
+.header-actions .icon-btn:nth-child(2){display:none}
+.emoji-picker{left:10px}
+}
+@media(max-width:420px){
+.sidebar{width:48px}.logo{width:35px;height:35px}
+.side-link{width:35px;height:35px;font-size:15px}
+.top-heading h1{font-size:20px}
+.message-bubble{max-width:85%}
+.composer-tools{gap:2px}
+.composer-tools button{width:30px}
+.chat-header .avatar{width:40px;height:40px}
+.chat-header-info h2 .profile-hint{display:none}
+}
+</style>
+  </head>
+  <body>
+
+<div class="app">
+<aside class="sidebar">
+<div class="logo" title="Gramite">G</div>
+<a href="Home.html" class="side-link" title="Home"><i class="fas fa-house"></i></a>
+<a href="chating.html" class="side-link active" title="Messages"><i class="fas fa-comment-dots"></i></a>
+<a href="callcenter.html" class="side-link" title="Calls"><i class="fas fa-phone"></i></a>
+<a href="notification.html" class="side-link" title="Notifications"><i class="fas fa-bell"></i></a>
+<a href="profile.html" class="side-link" title="Profile"><i class="fas fa-user"></i></a>
+<a href="posting.html" class="side-link" title="Create post"><i class="fas fa-plus"></i></a>
+<a href="marketplace.html" class="side-link" title="Marketplace"><i class="fas fa-store"></i></a>
+</aside>
+<main class="main" id="main">
+<section class="chat-list-panel">
+<div class="top-heading">
+<h1>Messages</h1>
+<div class="heading-actions">
+<button class="icon-btn" id="refreshBtn" title="Refresh"><i class="fas fa-rotate"></i></button>
+<button class="icon-btn" id="newMessageBtn" title="New message"><i class="fas fa-pen-to-square"></i></button>
+</div>
+</div>
+<div class="search-wrap">
+<div class="search-box">
+<i class="fas fa-search"></i>
+<input id="searchInput" type="search" placeholder="Search Gramite users..." autocomplete="off">
+</div>
+</div>
+<div class="status-row" id="statusRow">
+<div class="status-item"><div class="status-circle"><span><i class="fas fa-plus"></i></span></div>Your status</div>
+<div class="status-item"><div class="status-circle"><span><i class="fas fa-clock"></i></span></div>Updates</div>
+</div>
+<div class="tabs">
+<button class="tab active" data-tab="friends">Friends <span id="unreadCount"></span></button>
+<button class="tab" data-tab="groups">Groups</button>
+<button class="tab" data-tab="settings">Settings</button>
+</div>
+<div class="tab-content active" id="friendsTab">
+<div class="section-label">Recent conversations</div>
+<div class="chat-list" id="friendsList">
+<div class="empty-list"><i class="fas fa-spinner fa-spin"></i>Loading conversations...</div>
+</div>
+</div>
+<div class="tab-content" id="groupsTab">
+<div class="empty-list"><i class="fas fa-users"></i><strong>Gramite Groups</strong><br>Group messaging is coming soon.</div>
+</div>
+<div class="tab-content" id="settingsTab">
+<div class="settings-panel">
+<h3 style="color:white;margin-bottom:12px;">Messaging settings</h3>
+<p>Your Gramite messages are loaded from your account.</p><br>
+<p><i class="fas fa-shield-halved"></i> Your conversations require an active login session.</p><br>
+<p><i class="fas fa-rotate"></i> Messages refresh automatically.</p><br>
+<button class="icon-btn" id="settingsRefresh">Refresh conversations</button>
+</div>
+</div>
+</section>
+<section class="chat-window">
+<header class="chat-header">
+<div class="chat-header-left">
+<button class="mobile-back" id="mobileBack"><i class="fas fa-arrow-left"></i></button>
+
+<!-- Friend profile button (top of chat) -->
+<button class="friend-profile-btn" id="friendProfileBtn" type="button" title="View friend profile">
+<div class="avatar" id="chatAvatar"><i class="fas fa-comments"></i></div>
+<div class="chat-header-info">
+<h2 id="chatName">Gramite Messages</h2>
+<p id="chatStatus">Select a conversation to begin</p>
+</div>
+</button>
+
+</div>
+<div class="header-actions">
+<button class="icon-btn" id="audioCallBtn" title="Audio call"><i class="fas fa-phone"></i></button>
+<button class="icon-btn" id="videoCallBtn" title="Video call"><i class="fas fa-video"></i></button>
+<button class="icon-btn" id="chatMoreBtn" title="More"><i class="fas fa-ellipsis-vertical"></i></button>
+</div>
+</header>
+
+<!-- Friend profile popover (opens from header) -->
+<div class="profile-popover" id="profilePopover" hidden>
+<div class="avatar" id="profilePopoverAvatar"><i class="fas fa-user"></i></div>
+<div class="profile-popover-name" id="profilePopoverName">Gramite user</div>
+<div class="profile-popover-username" id="profilePopoverUsername">@username</div>
+<div class="profile-popover-meta">
+<span id="profilePopoverMeta1"><i class="fas fa-comment-dots"></i> Chatting now</span>
+<span id="profilePopoverMeta2"><i class="fas fa-shield-halved"></i> Gramite member</span>
+</div>
+<div class="profile-popover-actions">
+<a class="primary" id="profilePopoverView" href="profile.html"><i class="fas fa-user"></i> View profile</a>
+<button type="button" id="profilePopoverClose"><i class="fas fa-xmark"></i> Close</button>
+</div>
+</div>
+
+<div class="messages-area" id="messagesArea">
+<div class="welcome-message">
+<div class="welcome-icon"><i class="fas fa-paper-plane"></i></div>
+<h2>Welcome to Gramite Messages</h2>
+<p>Search for any Gramite user and start a conversation.</p>
+</div>
+</div>
+<div class="message-composer">
+<div class="emoji-picker" id="emojiPicker" hidden>
+<div class="emoji-picker-title">Choose an emoji</div>
+<div class="emoji-grid" id="emojiGrid"></div>
+</div>
+<div class="status-message" id="statusMessage"></div>
+<div class="voice-preview" id="voicePreview" hidden>
+<span class="voice-preview-label"><i class="fas fa-microphone"></i> Voice message preview</span>
+<audio id="voicePreviewAudio" controls preload="metadata"></audio>
+<button type="button" class="cancel-voice-btn" id="cancelVoiceBtn"><i class="fas fa-trash"></i> Cancel</button>
+<div class="preview-hint" id="voicePreviewHint">Listen before sending. Press the Send button when ready.</div>
+</div>
+<div class="composer-inner">
+<div class="composer-tools">
+<button id="attachmentBtn" title="Attachments"><i class="fas fa-paperclip"></i></button>
+<button id="emojiBtn" title="Emoji"><i class="far fa-face-smile"></i></button>
+<button id="voiceBtn" title="Record voice message"><i class="fas fa-microphone"></i></button>
+</div>
+<div class="message-input-wrap">
+<textarea id="messageInput" rows="1" placeholder="Select a conversation first..." disabled></textarea>
+</div>
+<button class="send-btn" id="sendBtn" disabled title="Send message"><i class="fas fa-paper-plane"></i></button>
+</div>
+</div>
+</section>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+'use strict';
+const API_BASE='https://api.gramite.online';
+const AUTH=API_BASE+'/auth/';
+
+const main=document.getElementById('main');
+const friendsList=document.getElementById('friendsList');
+const searchInput=document.getElementById('searchInput');
+const messagesArea=document.getElementById('messagesArea');
+const messageInput=document.getElementById('messageInput');
+const sendBtn=document.getElementById('sendBtn');
+const chatName=document.getElementById('chatName');
+const chatStatus=document.getElementById('chatStatus');
+const chatAvatar=document.getElementById('chatAvatar');
+const statusMessage=document.getElementById('statusMessage');
+const unreadCount=document.getElementById('unreadCount');
+const toast=document.getElementById('toast');
+const sectionLabel=document.querySelector('#friendsTab .section-label');
+const emojiPicker=document.getElementById('emojiPicker');
+const emojiGrid=document.getElementById('emojiGrid');
+const emojiBtn=document.getElementById('emojiBtn');
+const voiceBtn=document.getElementById('voiceBtn');
+const voicePreview=document.getElementById('voicePreview');
+const voicePreviewAudio=document.getElementById('voicePreviewAudio');
+const cancelVoiceBtn=document.getElementById('cancelVoiceBtn');
+
+/* Friend profile elements (structure only) */
+const friendProfileBtn=document.getElementById('friendProfileBtn');
+const profilePopover=document.getElementById('profilePopover');
+const profilePopoverAvatar=document.getElementById('profilePopoverAvatar');
+const profilePopoverName=document.getElementById('profilePopoverName');
+const profilePopoverUsername=document.getElementById('profilePopoverUsername');
+const profilePopoverView=document.getElementById('profilePopoverView');
+const profilePopoverClose=document.getElementById('profilePopoverClose');
+
+let currentUserId=null;
+let conversations=[];
+let activeConversation=null;
+let messages=[];
+let isSending=false;
+let pollingTimer=null;
+let searchTimer=null;
+let searchRequestNumber=0;
+let isSearchingUsers=false;
+
+let mediaRecorder=null;
+let recordedChunks=[];
+let recordingStartedAt=0;
+let recordingTimer=null;
+let recordingStream=null;
+let isUploadingVoice=false;
+let voiceMaxTimer=null;
+let voiceReceiverId=null;
+
+let pendingVoiceBlob=null;
+let pendingVoiceDuration=0;
+let pendingVoiceMime='';
+let pendingVoiceUrl=null;
+
+async function apiRequest(url,options={}){
+const response=await fetch(url,{
+...options,
+credentials:'include',
+cache:'no-store',
+headers:{
+'Accept':'application/json',
+...(options.body&&!(options.body instanceof FormData)?{'Content-Type':'application/json'}:{}),
+...(options.headers||{})
+}
+});
+
+let data;
+try{data=await response.json();}
+catch(error){throw new Error('The server returned an invalid response.');}
+
+if(response.status===401||data.authenticated===false){
+    window.location.href='login.html';
+    throw new Error('Your session has expired.');
+}
+
+if(!response.ok||data.status==='error'){
+    throw new Error(data.message||'Something went wrong.');
+}
+return data;
+
+}
+
+function showToast(message){
+toast.textContent=message;
+toast.classList.add('show');
+setTimeout(()=>toast.classList.remove('show'),3000);
+}
+
+function avatarUrl(path){
+if(!path)return '';
+if(/^https?:\/\//i.test(path))return path;
+return API_BASE+'/'+path.replace(/^\/+/,'');
+}
+
+function getInitials(name){
+const parts=String(name||'G').trim().split(/\s+/);
+return parts.slice(0,2).map(part=>part.charAt(0).toUpperCase()).join('');
+}
+
+function formatTime(value){
+if(!value)return '';
+const date=new Date(String(value).replace(' ','T'));
+if(isNaN(date.getTime()))return '';
+return date.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+}
+
+function setAvatar(element,name,picture){
+element.replaceChildren();
+const url=avatarUrl(picture);
+if(url){
+const img=document.createElement('img');
+img.src=url;
+img.alt=name||'Profile picture';
+img.onerror=()=>{
+element.replaceChildren();
+element.textContent=getInitials(name);
+};
+element.appendChild(img);
+}else{
+element.textContent=getInitials(name);
+}
+}
+
+/* CURRENT USER */
+async function loadCurrentUser(){
+const data=await apiRequest(AUTH+'get-profile.php');
+if(!data.profile||!data.profile.id)throw new Error('Could not identify your Gramite account.');
+currentUserId=Number(data.profile.id);
+}
+
+/* CONVERSATIONS */
+async function loadConversations(){
+const data=await apiRequest(AUTH+'get-conversations.php');
+conversations=Array.isArray(data.conversations)?data.conversations:[];
+updateUnreadCount();
+if(!isSearchingUsers)renderFriends();
+}
+
+function updateUnreadCount(){
+const total=conversations.reduce((sum,item)=>sum+Number(item.unread_count||0),0);
+unreadCount.textContent=total>0?' ('+total+')':'';
+}
+
+function showEmpty(message,icon='fa-comments'){
+friendsList.replaceChildren();
+const empty=document.createElement('div');
+empty.className='empty-list';
+const symbol=document.createElement('i');
+symbol.className='fas '+icon;
+const text=document.createElement('p');
+text.textContent=message;
+empty.append(symbol,text);
+friendsList.appendChild(empty);
+}
+
+function renderFriends(){
+const search=searchInput.value.trim().toLowerCase();
+const filtered=conversations.filter(user=>{
+const name=String(user.full_name||user.username||'').toLowerCase();
+const username=String(user.username||'').toLowerCase();
+return name.includes(search)||username.includes(search);
+});
+
+friendsList.replaceChildren();
+if(filtered.length===0){
+    showEmpty(search?'No matching conversations.':'No conversations yet. Search for Gramite users to start chatting.');
+    return;
+}
+
+filtered.forEach(user=>{
+    const id=Number(user.user_id||user.id);
+    const name=user.full_name||user.username||'Gramite user';
+    const button=document.createElement('button');
+    button.className='chat-item';
+
+    if(activeConversation&&Number(activeConversation.user_id)===id)button.classList.add('selected');
+
+    const avatar=document.createElement('div');
+    avatar.className='avatar';
+    setAvatar(avatar,name,user.profile_picture);
+
+    const info=document.createElement('div');
+    info.className='chat-info';
+    const top=document.createElement('div');
+    top.className='chat-info-top';
+
+    const title=document.createElement('div');
+    title.className='chat-name';
+    title.textContent=name;
+
+    const time=document.createElement('div');
+    time.className='chat-time';
+    time.textContent=formatTime(user.last_message_at);
+    top.append(title,time);
+
+    const bottom=document.createElement('div');
+    bottom.className='chat-info-top';
+
+    const preview=document.createElement('div');
+    preview.className='chat-preview';
+    preview.textContent=user.last_message||'@'+(user.username||'');
+    bottom.appendChild(preview);
+
+    const unread=Number(user.unread_count||0);
+    if(unread>0){
+        const badge=document.createElement('span');
+        badge.className='unread-badge';
+        badge.textContent=unread>99?'99+':unread;
+        bottom.appendChild(badge);
+    }
+
+    info.append(top,bottom);
+    button.append(avatar,info);
+    button.addEventListener('click',()=>openChat(user));
+    friendsList.appendChild(button);
+});
+
+}
+
+/* SEARCH USERS */
+async function searchUsers(query,requestNumber){
+try{
+sectionLabel.textContent='Search results';
+showEmpty('Searching Gramite users...','fa-spinner fa-spin');
+
+const data=await apiRequest(AUTH+'search-users.php?q='+encodeURIComponent(query));
+    if(requestNumber!==searchRequestNumber)return;
+
+    const users=Array.isArray(data.users)?data.users:[];
+    friendsList.replaceChildren();
+
+    if(users.length===0){
+        showEmpty('No Gramite accounts found.','fa-user-slash');
+        return;
+    }
+
+    users.forEach(user=>{
+        const id=Number(user.id);
+        if(!id||id===currentUserId)return;
+
+        const name=user.full_name||user.username||'Gramite user';
+        const button=document.createElement('button');
+        button.className='chat-item';
+
+        const avatar=document.createElement('div');
+        avatar.className='avatar';
+        setAvatar(avatar,name,user.profile_picture);
+
+        const info=document.createElement('div');
+        info.className='chat-info';
+        const top=document.createElement('div');
+        top.className='chat-info-top';
+
+        const title=document.createElement('div');
+        title.className='chat-name';
+        title.textContent=name;
+
+        const action=document.createElement('div');
+        action.className='chat-time';
+        action.textContent='Message';
+        top.append(title,action);
+
+        const username=document.createElement('div');
+        username.className='chat-preview';
+        username.textContent='@'+user.username;
+
+        info.append(top,username);
+        button.append(avatar,info);
+        button.addEventListener('click',()=>openChat(user));
+        friendsList.appendChild(button);
+    });
+}catch(error){
+    if(requestNumber!==searchRequestNumber)return;
+    showEmpty(error.message,'fa-circle-exclamation');
+}
+
+}
+
+function handleSearch(){
+const query=searchInput.value.trim();
+clearTimeout(searchTimer);
+searchRequestNumber++;
+const requestNumber=searchRequestNumber;
+
+if(query.length===0){
+    isSearchingUsers=false;
+    sectionLabel.textContent='Recent conversations';
+    renderFriends();
+    return;
+}
+
+if(query.length<2){
+    isSearchingUsers=false;
+    sectionLabel.textContent='Search';
+    showEmpty('Type at least 2 characters to search Gramite users.','fa-search');
+    return;
+}
+
+isSearchingUsers=true;
+sectionLabel.textContent='Searching...';
+searchTimer=setTimeout(()=>searchUsers(query,requestNumber),350);
+
+}
+
+/* READ RECEIPTS */
+async function markConversationAsRead(userId){
+if(!userId)return;
+await apiRequest(AUTH+'mark-read.php',{
+method:'POST',
+body:JSON.stringify({user_id:Number(userId)})
+});
+}
+
+/* OPEN CHAT */
+async function openChat(user){
+const id=Number(user.user_id||user.id);
+if(!id||id===currentUserId){
+showToast('Invalid conversation.');
+return;
+}
+
+activeConversation={...user,user_id:id};
+const name=user.full_name||user.username||'Gramite user';
+
+chatName.textContent=name;
+chatStatus.textContent='@'+(user.username||'user');
+setAvatar(chatAvatar,name,user.profile_picture);
+
+/* Update friend profile popover (structure only) */
+setAvatar(profilePopoverAvatar,name,user.profile_picture);
+profilePopoverName.textContent=name;
+profilePopoverUsername.textContent='@'+(user.username||'user');
+profilePopoverView.href='profile.html?user='+encodeURIComponent(user.username||id);
+profilePopover.hidden=true;
+
+messageInput.disabled=false;
+sendBtn.disabled=false;
+messageInput.placeholder='Write a message...';
+main.classList.add('chat-open');
+emojiPicker.hidden=true;
+
+messagesArea.replaceChildren();
+const loading=document.createElement('div');
+loading.className='empty-list';
+loading.textContent='Loading messages...';
+messagesArea.appendChild(loading);
+
+try{
+    await loadMessages();
+    await markConversationAsRead(id);
+    await loadMessages();
+    await loadConversations();
+    messageInput.focus();
+}catch(error){
+    messagesArea.replaceChildren();
+    const errorElement=document.createElement('div');
+    errorElement.className='empty-list';
+    errorElement.textContent=error.message;
+    messagesArea.appendChild(errorElement);
+    showToast(error.message);
+}
+
+}
+
+/* LOAD MESSAGES */
+async function loadMessages(){
+if(!activeConversation)return;
+const userId=Number(activeConversation.user_id);
+const data=await apiRequest(AUTH+'get-messages.php?user_id='+encodeURIComponent(userId));
+if(!activeConversation||Number(activeConversation.user_id)!==userId)return;
+messages=Array.isArray(data.messages)?data.messages:[];
+renderMessages();
+}
+
+/* RECEIPTS */
+function getReceipt(message){
+if(message.read_at)return{text:'Seen ✓✓',className:'receipt-seen'};
+if(message.delivered_at)return{text:'Delivered ✓✓',className:'receipt-delivered'};
+return{text:'Sent ✓',className:'receipt-sent'};
+}
+
+/* DISPLAY MESSAGES */
+function renderMessages(){
+messagesArea.replaceChildren();
+
+if(messages.length===0){
+    const empty=document.createElement('div');
+    empty.className='welcome-message';
+
+    const icon=document.createElement('div');
+    icon.className='welcome-icon';
+    icon.innerHTML='<i class="fas fa-paper-plane"></i>';
+
+    const heading=document.createElement('h2');
+    heading.textContent='Start a conversation';
+
+    const paragraph=document.createElement('p');
+    paragraph.textContent='Send your first message to '+(activeConversation.full_name||activeConversation.username||'your friend')+'.';
+
+    empty.append(icon,heading,paragraph);
+    messagesArea.appendChild(empty);
+    return;
+}
+
+messages.forEach(message=>{
+    const mine=Number(message.sender_id)===currentUserId;
+    const row=document.createElement('div');
+    row.className='message-row'+(mine?' mine':'');
+
+    const bubble=document.createElement('div');
+    bubble.className='message-bubble';
+
+    if(message.message_type==='voice'&&message.media_url){
+        const playerWrap=document.createElement('div');
+        playerWrap.className='voice-message-player';
+
+        const audio=document.createElement('audio');
+        audio.controls=true;
+        audio.preload='metadata';
+        audio.src=message.media_url;
+
+        audio.addEventListener('error',()=>{
+            console.error('Voice playback error:',audio.error,message.media_url);
+        });
+
+        const label=document.createElement('span');
+        label.className='voice-label';
+        label.textContent='Voice message';
+
+        playerWrap.append(audio);
+        bubble.append(playerWrap,label);
+    }else{
+        const content=document.createElement('div');
+        content.textContent=String(message.content??'');
+        bubble.appendChild(content);
+    }
+
+    const time=document.createElement('span');
+    time.className='message-time';
+    time.textContent=formatTime(message.created_at);
+    bubble.appendChild(time);
+
+    if(mine){
+        const receipt=getReceipt(message);
+        const receiptElement=document.createElement('span');
+        receiptElement.className='message-receipt '+receipt.className;
+        receiptElement.textContent=receipt.text;
+        bubble.appendChild(receiptElement);
+    }
+
+    row.appendChild(bubble);
+    messagesArea.appendChild(row);
+});
+
+messagesArea.scrollTop=messagesArea.scrollHeight;
+
+}
+
+/* SEND TEXT MESSAGE */
+async function sendMessage(){
+if(isSending)return;
+if(!activeConversation){
+showToast('Select a conversation first.');
+return;
+}
+
+const content=messageInput.value.trim();
+if(!content)return;
+
+if(content.length>5000){
+    showToast('Messages cannot exceed 5000 characters.');
+    return;
+}
+
+const receiverId=Number(activeConversation.user_id);
+isSending=true;
+sendBtn.disabled=true;
+statusMessage.textContent='Sending message...';
+
+try{
+    await apiRequest(AUTH+'send-message.php',{
+        method:'POST',
+        body:JSON.stringify({receiver_id:receiverId,content:content})
+    });
+
+    messageInput.value='';
+    messageInput.style.height='auto';
+    await loadMessages();
+    await loadConversations();
+    statusMessage.textContent='';
+}catch(error){
+    statusMessage.textContent=error.message;
+    showToast(error.message);
+}finally{
+    isSending=false;
+    sendBtn.disabled=!activeConversation||!!pendingVoiceBlob;
+    messageInput.focus();
+}
+
+}
+
+/* VOICE RECORDING */
+function getSupportedAudioType(){
+if(!window.MediaRecorder)return '';
+const types=[
+'audio/webm;codecs=opus',
+'audio/webm',
+'video/webm;codecs=opus',
+'video/webm',
+'audio/ogg;codecs=opus',
+'audio/ogg',
+'audio/mp4;codecs=mp4a.40.2',
+'audio/mp4',
+'audio/mpeg'
+];
+
+for(const type of types){
+    try{
+        if(MediaRecorder.isTypeSupported(type))return type;
+    }catch(error){
+        console.warn('Audio format check failed:',type);
+    }
+}
+return '';
+
+}
+
+function getAudioExtension(mimeType){
+const mime=String(mimeType||'').toLowerCase();
+if(mime.includes('ogg'))return 'ogg';
+if(mime.includes('mp4'))return 'm4a';
+if(mime.includes('mpeg')||mime.includes('mp3'))return 'mp3';
+if(mime.includes('wav')||mime.includes('wave'))return 'wav';
+if(mime.includes('aac'))return 'aac';
+if(mime.includes('3gpp'))return '3gp';
+if(mime.includes('amr'))return 'amr';
+return 'webm';
+}
+
+function releaseRecordingStream(){
+if(recordingStream){
+recordingStream.getTracks().forEach(track=>track.stop());
+recordingStream=null;
+}
+}
+
+function clearVoiceRecordingTimers(){
+if(recordingTimer){
+clearInterval(recordingTimer);
+recordingTimer=null;
+}
+if(voiceMaxTimer){
+clearTimeout(voiceMaxTimer);
+voiceMaxTimer=null;
+}
+}
+
+function resetVoiceButton(){
+voiceBtn.classList.remove('recording-active');
+voiceBtn.innerHTML='<i class="fas fa-microphone"></i>';
+voiceBtn.title='Record voice message';
+voiceBtn.disabled=false;
+}
+
+function updateRecordingStatus(){
+if(!recordingStartedAt)return;
+const seconds=Math.floor((Date.now()-recordingStartedAt)/1000);
+const minutes=Math.floor(seconds/60);
+const remainingSeconds=seconds%60;
+statusMessage.textContent='🔴 Recording voice message · '+String(minutes).padStart(2,'0')+':'+String(remainingSeconds).padStart(2,'0')+' · Tap stop when finished';
+}
+
+function clearVoicePreview(){
+if(pendingVoiceUrl){
+URL.revokeObjectURL(pendingVoiceUrl);
+pendingVoiceUrl=null;
+}
+
+pendingVoiceBlob=null;
+pendingVoiceDuration=0;
+pendingVoiceMime='';
+voiceReceiverId=null;
+
+voicePreviewAudio.pause();
+voicePreviewAudio.removeAttribute('src');
+voicePreviewAudio.load();
+voicePreview.hidden=true;
+sendBtn.innerHTML='<i class="fas fa-paper-plane"></i>';
+sendBtn.title='Send message';
+sendBtn.disabled=!activeConversation;
+voiceBtn.disabled=false;
+messageInput.disabled=!activeConversation;
+
+}
+
+function showVoicePreview(blob,duration,mimeType,receiverId){
+clearVoicePreview();
+
+pendingVoiceBlob=blob;
+pendingVoiceDuration=duration;
+pendingVoiceMime=mimeType;
+voiceReceiverId=receiverId;
+
+pendingVoiceUrl=URL.createObjectURL(blob);
+voicePreviewAudio.src=pendingVoiceUrl;
+voicePreviewAudio.load();
+
+voicePreview.hidden=false;
+document.getElementById('voicePreviewHint').textContent=
+    'Recording ready · '+duration+' seconds · Listen before sending.';
+
+sendBtn.innerHTML='<i class="fas fa-paper-plane"></i>';
+sendBtn.title='Send voice message';
+sendBtn.disabled=false;
+statusMessage.textContent='Your voice message is ready. Press Send to send it.';
+
+}
+
+async function startVoiceRecording(){
+if(!activeConversation){
+showToast('Select a conversation first.');
+return;
+}
+
+if(isUploadingVoice){
+    showToast('A voice message is still uploading.');
+    return;
+}
+
+if(pendingVoiceBlob){
+    showToast('Send or cancel your current voice recording first.');
+    return;
+}
+
+if(mediaRecorder&&mediaRecorder.state==='recording')return;
+
+if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){
+    showToast('Voice recording is not supported by this browser. Try an updated browser.');
+    return;
+}
+
+try{
+    statusMessage.textContent='Requesting microphone access...';
+
+    const stream=await navigator.mediaDevices.getUserMedia({
+        audio:{
+            echoCancellation:true,
+            noiseSuppression:true,
+            autoGainControl:true
+        }
+    });
+
+    recordingStream=stream;
+    voiceReceiverId=Number(activeConversation.user_id);
+
+    const receiverAtStart=voiceReceiverId;
+    const preferredType=getSupportedAudioType();
+
+    let recorder;
+    try{
+        recorder=preferredType?new MediaRecorder(stream,{mimeType:preferredType}):new MediaRecorder(stream);
+    }catch(error){
+        recorder=new MediaRecorder(stream);
+    }
+
+    mediaRecorder=recorder;
+    recordedChunks=[];
+
+    recorder.ondataavailable=event=>{
+        if(event.data&&event.data.size>0)recordedChunks.push(event.data);
+    };
+
+    recorder.onerror=event=>{
+        console.error('Voice recording error:',event.error);
+        clearVoiceRecordingTimers();
+        releaseRecordingStream();
+        resetVoiceButton();
+        mediaRecorder=null;
+        recordingStartedAt=0;
+        statusMessage.textContent='';
+        showToast('A recording error occurred. Please try again.');
+    };
+
+    recorder.onstop=()=>{
+        const duration=Math.max(0,Math.round((Date.now()-recordingStartedAt)/1000));
+        const actualMimeType=recorder.mimeType||(recordedChunks[0]&&recordedChunks[0].type)||preferredType||'';
+
+        const blob=new Blob(recordedChunks,{
+            type:actualMimeType||'application/octet-stream'
+        });
+
+        clearVoiceRecordingTimers();
+        releaseRecordingStream();
+        resetVoiceButton();
+
+        mediaRecorder=null;
+        recordingStartedAt=0;
+
+        if(duration<1||blob.size===0){
+            statusMessage.textContent='';
+            showToast('Record for at least one second.');
+            return;
+        }
+
+        if(!actualMimeType){
+            statusMessage.textContent='';
+            showToast('Could not identify the recording format. Please try another browser.');
+            return;
+        }
+
+        console.log('Recorded audio MIME type:',actualMimeType);
+        console.log('Recorded audio size:',blob.size);
+
+        showVoicePreview(blob,duration,actualMimeType,receiverAtStart);
+    };
+
+    recordingStartedAt=Date.now();
+    recorder.start(1000);
+
+    voiceBtn.classList.add('recording-active');
+    voiceBtn.innerHTML='<i class="fas fa-stop"></i>';
+    voiceBtn.title='Stop recording';
+
+    updateRecordingStatus();
+    recordingTimer=setInterval(updateRecordingStatus,1000);
+
+    voiceMaxTimer=setTimeout(()=>{
+        if(mediaRecorder&&mediaRecorder.state==='recording'){
+            showToast('Maximum recording time reached.');
+            mediaRecorder.stop();
+        }
+    },300000);
+
+    showToast('Recording started. Tap the red stop button when finished.');
+
+}catch(error){
+    console.error('Microphone error:',error);
+    clearVoiceRecordingTimers();
+    releaseRecordingStream();
+    resetVoiceButton();
+    mediaRecorder=null;
+    recordingStartedAt=0;
+    statusMessage.textContent='';
+
+    if(error.name==='NotAllowedError'||error.name==='PermissionDeniedError'){
+        showToast('Microphone permission denied. Allow microphone access in your browser.');
+    }else if(error.name==='NotFoundError'){
+        showToast('No microphone was found on this device.');
+    }else if(error.name==='NotReadableError'){
+        showToast('Your microphone is being used by another application.');
+    }else{
+        showToast('Could not start recording. Check your microphone and browser permissions.');
+    }
+}
+
+}
+
+async function uploadVoiceMessage(blob,duration,mimeType,receiverId){
+if(!receiverId||!blob||blob.size===0){
+statusMessage.textContent='';
+showToast('Invalid voice recording.');
+return;
+}
+
+const extension=getAudioExtension(mimeType);
+const formData=new FormData();
+
+formData.append('receiver_id',String(receiverId));
+formData.append('duration',String(duration));
+formData.append('voice',blob,'voice.'+extension);
+
+isUploadingVoice=true;
+voiceBtn.disabled=true;
+sendBtn.disabled=true;
+messageInput.disabled=true;
+statusMessage.textContent='Uploading voice message...';
+
+try{
+    const result=await apiRequest(AUTH+'upload-voice.php',{
+        method:'POST',
+        body:formData
+    });
+
+    if(result.status!=='success'){
+        throw new Error(result.message||'Voice message upload failed.');
+    }
+
+    clearVoicePreview();
+    statusMessage.textContent='Voice message sent.';
+
+    if(activeConversation&&Number(activeConversation.user_id)===Number(receiverId)){
+        await loadMessages();
+    }
+
+    await loadConversations();
+    showToast('Voice message sent.');
+
+}catch(error){
+    console.error('Voice upload error:',error);
+    statusMessage.textContent=error.message;
+    showToast(error.message);
+}finally{
+    isUploadingVoice=false;
+    voiceBtn.disabled=false;
+    sendBtn.disabled=!activeConversation&&!pendingVoiceBlob;
+    messageInput.disabled=!activeConversation;
+}
+
+}
+
+async function sendVoiceMessage(){
+if(isUploadingVoice||!pendingVoiceBlob)return;
+
+const blob=pendingVoiceBlob;
+const duration=pendingVoiceDuration;
+const mimeType=pendingVoiceMime;
+const receiverId=voiceReceiverId;
+
+if(!receiverId){
+    showToast('The recipient could not be identified. Please record again.');
+    return;
+}
+
+await uploadVoiceMessage(blob,duration,mimeType,receiverId);
+
+}
+
+function toggleVoiceRecording(){
+if(isUploadingVoice){
+showToast('Please wait for the current upload.');
+return;
+}
+
+if(pendingVoiceBlob){
+    showToast('Send or cancel your current voice recording first.');
+    return;
+}
+
+if(mediaRecorder&&mediaRecorder.state==='recording'){
+    mediaRecorder.stop();
+    return;
+}
+
+startVoiceRecording();
+
+}
+
+cancelVoiceBtn.addEventListener('click',()=>{
+clearVoicePreview();
+statusMessage.textContent='';
+showToast('Voice recording cancelled.');
+});
+
+/* EMOJI PICKER */
+const emojis=[
+'😀','😃','😄','😁','😆','😅','😂','🤣','🥲','😊','😇',
+'🙂','🙃','😉','😍','🥰','😘','😗','😋','😛','😜','🤪',
+'🤔','🫡','🤗','🥳','😎','🤩','😭','😢','😡','😴','🤯',
+'❤️','🧡','💛','💚','💙','💜','🖤','🤍','💔','💕','💖',
+'💗','💯','💥','🔥','✨','⭐','🌟','🎉','🎊','👏','🙌',
+'👍','👎','👌','✌️','🤝','🙏','💪','👀','🫶','🤦','🤷',
+'👋','💃','🕺','🎵','🎶','🚀','🌍','☀️','🌈','🍀','⚡'
+];
+
+function buildEmojiPicker(){
+emojiGrid.replaceChildren();
+emojis.forEach(emoji=>{
+const button=document.createElement('button');
+button.type='button';
+button.className='emoji-choice';
+button.textContent=emoji;
+button.title=emoji;
+
+button.addEventListener('click',()=>{
+        if(messageInput.disabled)return;
+        const start=messageInput.selectionStart;
+        const end=messageInput.selectionEnd;
+        const value=messageInput.value;
+
+        messageInput.value=value.slice(0,start)+emoji+value.slice(end);
+        const cursor=start+emoji.length;
+
+        messageInput.focus();
+        messageInput.setSelectionRange(cursor,cursor);
+        messageInput.dispatchEvent(new Event('input'));
+        emojiPicker.hidden=true;
+    });
+
+    emojiGrid.appendChild(button);
+});
+
+}
+
+emojiBtn.addEventListener('click',()=>{
+if(messageInput.disabled){
+showToast('Select a conversation first.');
+return;
+}
+emojiPicker.hidden=!emojiPicker.hidden;
+});
+
+document.addEventListener('click',event=>{
+if(!emojiPicker.contains(event.target)&&!emojiBtn.contains(event.target)){
+emojiPicker.hidden=true;
+}
+});
+
+/* FRIEND PROFILE POPOVER EVENTS (new UI only) */
+friendProfileBtn.addEventListener('click',()=>{
+if(!activeConversation){
+showToast('Select a conversation first.');
+return;
+}
+profilePopover.hidden=!profilePopover.hidden;
+});
+
+profilePopoverClose.addEventListener('click',()=>{
+profilePopover.hidden=true;
+});
+
+document.addEventListener('click',event=>{
+if(profilePopover.hidden)return;
+if(profilePopover.contains(event.target)||friendProfileBtn.contains(event.target))return;
+profilePopover.hidden=true;
+});
+
+/* REFRESH */
+async function refreshMessaging(){
+try{
+await loadConversations();
+if(activeConversation&&!document.hidden){
+const userId=Number(activeConversation.user_id);
+await loadMessages();
+await markConversationAsRead(userId);
+}
+}catch(error){
+console.error('Gramite refresh error:',error);
+}
+}
+
+/* TABS */
+document.querySelectorAll('.tab').forEach(tab=>{
+tab.addEventListener('click',()=>{
+document.querySelectorAll('.tab').forEach(item=>item.classList.remove('active'));
+document.querySelectorAll('.tab-content').forEach(item=>item.classList.remove('active'));
+tab.classList.add('active');
+const target=document.getElementById(tab.dataset.tab+'Tab');
+if(target)target.classList.add('active');
+});
+});
+
+/* EVENTS */
+sendBtn.addEventListener('click',()=>{
+if(pendingVoiceBlob){
+sendVoiceMessage();
+}else{
+sendMessage();
+}
+});
+
+messageInput.addEventListener('keydown',event=>{
+if(event.key==='Enter'&&!event.shiftKey){
+event.preventDefault();
+sendMessage();
+}
+if(event.key==='Escape')emojiPicker.hidden=true;
+});
+
+messageInput.addEventListener('input',()=>{
+messageInput.style.height='auto';
+messageInput.style.height=Math.min(messageInput.scrollHeight,120)+'px';
+});
+
+searchInput.addEventListener('input',handleSearch);
+
+document.getElementById('mobileBack').addEventListener('click',()=>{
+main.classList.remove('chat-open');
+profilePopover.hidden=true;
+});
+
+document.getElementById('refreshBtn').addEventListener('click',async()=>{
+try{
+await refreshMessaging();
+showToast('Conversations refreshed.');
+}catch(error){
+showToast(error.message);
+}
+});
+
+document.getElementById('settingsRefresh').addEventListener('click',async()=>{
+try{
+await refreshMessaging();
+showToast('Conversations refreshed.');
+}catch(error){
+showToast(error.message);
+}
+});
+
+document.getElementById('newMessageBtn').addEventListener('click',()=>{
+searchInput.focus();
+searchInput.placeholder='Find a Gramite user...';
+showToast('Search for any Gramite username or display name.');
+});
+
+document.getElementById('audioCallBtn').addEventListener('click',()=>{
+showToast('Audio calling is coming soon to Gramite.');
+});
+
+document.getElementById('videoCallBtn').addEventListener('click',()=>{
+showToast('Video calling is coming soon to Gramite.');
+});
+
+document.getElementById('chatMoreBtn').addEventListener('click',()=>{
+showToast('More conversation options are coming soon.');
+});
+
+document.getElementById('attachmentBtn').addEventListener('click',()=>{
+showToast('Message attachments are coming soon.');
+});
+
+voiceBtn.addEventListener('click',toggleVoiceRecording);
+
+/* PAGE VISIBILITY */
+document.addEventListener('visibilitychange',()=>{
+if(!document.hidden)refreshMessaging();
+});
+
+/* CLEAN UP */
+window.addEventListener('beforeunload',()=>{
+clearVoiceRecordingTimers();
+releaseRecordingStream();
+if(pendingVoiceUrl)URL.revokeObjectURL(pendingVoiceUrl);
+});
+
+/* INITIALISE */
+async function initialiseMessaging(){
+buildEmojiPicker();
+
+try{
+    statusMessage.textContent='Connecting to Gramite...';
+    await loadCurrentUser();
+    await loadConversations();
+    statusMessage.textContent='';
+
+    if(conversations.length===0){
+        chatStatus.textContent='Your conversations will appear here';
+    }
+
+    if(pollingTimer)clearInterval(pollingTimer);
+    pollingTimer=setInterval(()=>{
+        if(!document.hidden)refreshMessaging();
+    },5000);
+
+    console.log('Gramite messaging connected successfully.');
+}catch(error){
+    console.error('Gramite messaging error:',error);
+    statusMessage.textContent=error.message;
+    showToast(error.message);
+
+    if(error.message!=='Your session has expired.'){
+        friendsList.replaceChildren();
+        const empty=document.createElement('div');
+        empty.className='empty-list';
+        empty.textContent=error.message;
+        friendsList.appendChild(empty);
+    }
+}
+
+}
+
+initialiseMessaging();
+</script>
+  </body>
+
+</html>
