@@ -1026,138 +1026,156 @@ button{cursor:pointer}
   margin-top:3px;
 }
 
-/* =========================================
-   GRAMITE — STATUS, ONLINE & TYPING UPDATES
-========================================= */
+/* STATUS EDITOR */
 
-.avatar-wrap {
-    position: relative;
-    display: inline-flex;
-    flex-shrink: 0;
+.status-editor-modal[hidden]{display:none!important}
+
+.status-editor-modal{
+  position:fixed;
+  inset:0;
+  z-index:1050;
+  background:rgba(0,0,0,.94);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:15px;
 }
 
-.avatar-wrap img,
-.avatar-wrap .avatar {
-    border-radius: 50%;
+.status-editor-content{
+  width:100%;
+  max-width:480px;
+  max-height:90dvh;
+  overflow-y:auto;
+  background:#181818;
+  border:1px solid #333;
+  border-radius:18px;
+  padding:15px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
 }
 
-.avatar-wrap.has-active-status {
-    padding: 3px;
-    border: 2px solid #ff9d00;
-    border-radius: 50%;
+.status-editor-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
 }
 
-.online-indicator {
-    position: absolute;
-    width: 11px;
-    height: 11px;
-    right: 0;
-    bottom: 0;
-    background: #35c879;
-    border: 2px solid #181818;
-    border-radius: 50%;
-    pointer-events: none;
+.status-editor-header strong{
+  font-size:15px;
 }
 
-.composing-indicator {
-    color: #ff4545;
-    font-size: 11px;
-    font-weight: 600;
-    margin-top: 2px;
-    animation: composingPulse 1.2s infinite;
+.status-editor-header button{
+  width:34px;
+  height:34px;
+  border:0;
+  border-radius:9px;
+  background:#292929;
+  color:white;
 }
 
-@keyframes composingPulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: .45; }
+.status-editor-preview{
+  width:100%;
+  min-height:200px;
+  max-height:50dvh;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  background:#080808;
+  border-radius:13px;
+  border:1px dashed #3a3a3a;
+  color:#666;
+  font-size:12px;
+  text-align:center;
+  padding:16px;
 }
 
-/* Status editor */
-
-.status-editor {
-    position: fixed;
-    inset: 0;
-    z-index: 10000;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 18px;
-    background: rgba(0,0,0,.85);
+.status-editor-preview img,
+.status-editor-preview video{
+  display:block;
+  max-width:100%;
+  max-height:50dvh;
+  object-fit:contain;
 }
 
-.status-editor.active { display: flex; }
-
-.status-editor-box {
-    width: 100%;
-    max-width: 440px;
-    background: #181818;
-    border: 1px solid #303030;
-    border-radius: 18px;
-    padding: 20px;
+.status-editor-preview .editor-preview-placeholder{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
 }
 
-.status-editor-box h2 {
-    margin: 0 0 16px;
-    color: white;
-    font-size: 20px;
+.status-editor-preview .editor-preview-placeholder i{
+  font-size:28px;
+  color:#555;
 }
 
-.status-preview {
-    width: 100%;
-    height: 280px;
-    background: #242424;
-    border-radius: 12px;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 14px;
+.status-editor-caption{
+  width:100%;
+  min-height:70px;
+  max-height:140px;
+  resize:vertical;
+  background:#101010;
+  border:1px solid #333;
+  border-radius:12px;
+  color:white;
+  padding:11px 13px;
+  font-size:13px;
+  line-height:1.45;
+  outline:none;
 }
 
-.status-preview img,
-.status-preview video {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
+.status-editor-caption::placeholder{color:#666}
+
+.status-editor-actions{
+  display:flex;
+  gap:9px;
 }
 
-.status-preview-placeholder {
-    color: #999;
-    font-size: 14px;
+.status-editor-actions button{
+  flex:1;
+  height:42px;
+  border-radius:12px;
+  font-size:13px;
+  font-weight:700;
+  border:1px solid #333;
+  background:#252525;
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
 }
 
-.status-editor textarea {
-    width: 100%;
-    min-height: 85px;
-    resize: vertical;
-    background: #242424;
-    color: white;
-    border: 1px solid #383838;
-    border-radius: 10px;
-    padding: 12px;
-    outline: none;
-    font: inherit;
-    box-sizing: border-box;
+.status-editor-actions button:hover{background:#333}
+
+.status-editor-actions .primary{
+  background:var(--red);
+  border-color:var(--red);
 }
 
-.status-editor-actions {
-    display: flex;
-    gap: 10px;
-    margin-top: 14px;
+.status-editor-actions .primary:hover{background:#ff3546}
+
+.status-editor-actions .primary:disabled{
+  opacity:.6;
+  cursor:not-allowed;
 }
 
-.status-editor-actions button {
-    flex: 1;
-    border: none;
-    border-radius: 10px;
-    padding: 12px;
-    font-weight: 600;
-    cursor: pointer;
+.status-editor-choose-btn{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  height:40px;
+  border-radius:12px;
+  border:1px solid #333;
+  background:#202020;
+  color:white;
+  font-size:12px;
+  font-weight:700;
 }
 
-.status-cancel { background: #303030; color: white; }
-.status-publish { background: #ff1717; color: white; }
-.status-publish:disabled { opacity: .5; cursor: not-allowed; }
+.status-editor-choose-btn:hover{background:#2a2a2a}
 
 /* RESPONSIVE */
 
@@ -1173,8 +1191,6 @@ button{cursor:pointer}
   .main.chat-open .sidebar{display:none}
   .main.chat-open .chat-list-panel{display:none}
   .main.chat-open .chat-window{display:flex}
-
-  .app.chat-open > .sidebar{display:none !important}
 
   .mobile-back{display:grid}
 
@@ -1264,7 +1280,28 @@ button{cursor:pointer}
     </div>
   </div>
 
-  <div class="status-row" id="statusRow"></div>
+  <div class="status-row" id="statusRow">
+    <button type="button" class="status-item" id="addStatusBtn">
+      <div class="status-circle">
+        <span><i class="fas fa-plus"></i></span>
+      </div>
+      Your status
+    </button>
+
+    <button type="button" class="status-item" id="updatesBtn">
+      <div class="status-circle">
+        <span><i class="fas fa-clock"></i></span>
+      </div>
+      Updates
+    </button>
+  </div>
+
+  <input
+    type="file"
+    id="statusFileInput"
+    accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime"
+    hidden
+  >
 
   <div class="tabs">
     <button class="tab active" data-tab="friends">Friends <span id="unreadCount"></span></button>
@@ -1376,34 +1413,6 @@ button{cursor:pointer}
 
 <div class="toast" id="toast"></div>
 
-<!-- GRAMITE STATUS EDITOR -->
-<div class="status-editor" id="statusEditor">
-    <div class="status-editor-box">
-        <h2>Create your status</h2>
-
-        <div class="status-preview" id="statusPreview">
-            <div class="status-preview-placeholder">
-                Select a photo or video
-            </div>
-        </div>
-
-        <input type="file" id="statusEditorFile" accept="image/*,video/*" hidden>
-
-        <button type="button" id="chooseStatusMedia" class="status-cancel"
-                style="width:100%;padding:12px;border:0;border-radius:10px;margin-bottom:12px;cursor:pointer;">
-            Choose photo or video
-        </button>
-
-        <textarea id="statusEditorCaption" maxlength="500"
-                  placeholder="Write something about your status..."></textarea>
-
-        <div class="status-editor-actions">
-            <button type="button" class="status-cancel" id="cancelStatusEditor">Cancel</button>
-            <button type="button" class="status-publish" id="publishStatus">Publish</button>
-        </div>
-    </div>
-</div>
-
 <!-- STATUS VIEWER -->
 
 <div id="statusModal" class="status-modal" hidden>
@@ -1439,6 +1448,48 @@ button{cursor:pointer}
   </div>
 </div>
 
+<!-- STATUS EDITOR -->
+
+<div id="statusEditorModal" class="status-editor-modal" hidden>
+  <div class="status-editor-content">
+
+    <div class="status-editor-header">
+      <strong><i class="fas fa-plus-circle" style="color:var(--red);"></i> Create status</strong>
+      <button type="button" id="closeEditorBtn" aria-label="Close editor">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <button type="button" class="status-editor-choose-btn" id="chooseStatusMediaBtn">
+      <i class="fas fa-photo-film"></i> Choose photo or video
+    </button>
+
+    <div class="status-editor-preview" id="statusEditorPreview">
+      <div class="editor-preview-placeholder">
+        <i class="fas fa-image"></i>
+        <span>No media selected yet. You can publish text-only too.</span>
+      </div>
+    </div>
+
+    <textarea
+      id="statusEditorCaption"
+      class="status-editor-caption"
+      maxlength="1000"
+      placeholder="Write a caption (optional)..."
+    ></textarea>
+
+    <div class="status-editor-actions">
+      <button type="button" id="cancelEditorBtn">
+        <i class="fas fa-xmark"></i> Cancel
+      </button>
+      <button type="button" class="primary" id="publishStatusBtn">
+        <i class="fas fa-paper-plane"></i> Publish
+      </button>
+    </div>
+
+  </div>
+</div>
+
 <script>
 'use strict';
 
@@ -1468,6 +1519,7 @@ const voicePreviewAudio=document.getElementById('voicePreviewAudio');
 const cancelVoiceBtn=document.getElementById('cancelVoiceBtn');
 
 const statusRow=document.getElementById('statusRow');
+const statusFileInput=document.getElementById('statusFileInput');
 const statusModal=document.getElementById('statusModal');
 const statusOwnerName=document.getElementById('statusOwnerName');
 const statusCreatedAt=document.getElementById('statusCreatedAt');
@@ -1475,6 +1527,16 @@ const statusMediaContainer=document.getElementById('statusMediaContainer');
 const statusCaption=document.getElementById('statusCaption');
 const statusPosition=document.getElementById('statusPosition');
 const statusViewersList=document.getElementById('statusViewersList');
+
+/* STATUS EDITOR ELEMENTS */
+
+const statusEditorModal=document.getElementById('statusEditorModal');
+const statusEditorPreview=document.getElementById('statusEditorPreview');
+const statusEditorCaption=document.getElementById('statusEditorCaption');
+const publishButton=document.getElementById('publishStatusBtn');
+const chooseStatusMediaBtn=document.getElementById('chooseStatusMediaBtn');
+const closeEditorBtn=document.getElementById('closeEditorBtn');
+const cancelEditorBtn=document.getElementById('cancelEditorBtn');
 
 /* FRIEND PROFILE ELEMENTS */
 
@@ -1515,6 +1577,11 @@ let pendingVoiceUrl=null;
 let gramiteStatuses=[];
 let viewingStatuses=[];
 let currentStatusIndex=0;
+
+/* STATUS EDITOR STATE */
+
+let selectedStatusFile=null;
+let statusEditorPreviewUrl=null;
 
 /* API REQUEST */
 
@@ -1678,11 +1745,6 @@ function renderFriends(){
     avatar.className='avatar';
     setAvatar(avatar,name,user.profile_picture);
 
-    const hasStatus=gramiteStatuses.some(
-      s=>Number(s.user_id)===id
-    );
-    gramiteDecorateAvatar(avatar,user.profile_picture,hasStatus,Boolean(user.is_online));
-
     const info=document.createElement('div');
     info.className='chat-info';
 
@@ -1761,11 +1823,6 @@ async function searchUsers(query,requestNumber){
       const avatar=document.createElement('div');
       avatar.className='avatar';
       setAvatar(avatar,name,user.profile_picture);
-
-      const hasStatus=gramiteStatuses.some(
-        s=>Number(s.user_id)===id
-      );
-      gramiteDecorateAvatar(avatar,user.profile_picture,hasStatus,Boolean(user.is_online));
 
       const info=document.createElement('div');
       info.className='chat-info';
@@ -1861,11 +1918,6 @@ async function openChat(user){
   chatStatus.textContent='@'+(user.username||'user');
 
   setAvatar(chatAvatar,name,user.profile_picture);
-
-  const hasStatus=gramiteStatuses.some(
-    s=>Number(s.user_id)===id
-  );
-  gramiteDecorateAvatar(chatAvatar,user.profile_picture,hasStatus,Boolean(user.is_online));
 
   setAvatar(profilePopoverAvatar,name,user.profile_picture);
 
@@ -2047,10 +2099,6 @@ async function sendMessage(){
   isSending=true;
   sendBtn.disabled=true;
   statusMessage.textContent='Sending message...';
-
-  if(typeof window.gramiteStopTyping==='function'){
-    window.gramiteStopTyping();
-  }
 
   try{
     await apiRequest(AUTH+'send-message.php',{
@@ -2688,16 +2736,11 @@ function statusMediaUrl(path){
 /* LOAD STATUSES */
 
 async function loadStatuses(){
-  try{
-    const data=await apiRequest(STATUS_API+'get-statuses.php');
+  const data=await apiRequest(STATUS_API+'get-statuses.php');
 
-    gramiteStatuses=Array.isArray(data.statuses)
-      ?data.statuses
-      :[];
-  }catch(error){
-    console.error('Status load error:',error);
-    gramiteStatuses=[];
-  }
+  gramiteStatuses=Array.isArray(data.statuses)
+    ?data.statuses
+    :[];
 
   renderStatusRow();
 }
@@ -2715,12 +2758,9 @@ function renderStatusRow(){
     item=>Number(item.user_id)!==currentUserId
   );
 
-  /* YOUR STATUS — always rendered */
-
   const ownButton=document.createElement('button');
   ownButton.type='button';
   ownButton.className='status-item';
-  ownButton.id='addStatusBtn';
 
   const ownCircle=document.createElement('div');
   ownCircle.className='status-circle';
@@ -2756,70 +2796,70 @@ function renderStatusRow(){
   ownButton.addEventListener('click',()=>{
     if(ownStatuses.length){
       openStatusGroup(ownStatuses);
+    }else{
+      openStatusEditor();
     }
   });
 
   statusRow.appendChild(ownButton);
 
-  /* FRIEND STATUSES */
-
   const groups=new Map();
 
   friendStatuses.forEach(item=>{
     const id=Number(item.user_id);
-    if(!id)return;
+
     if(!groups.has(id))groups.set(id,[]);
+
     groups.get(id).push(item);
   });
 
   groups.forEach(items=>{
-    try{
-      const user=items[0];
+    const user=items[0];
 
-      const button=document.createElement('button');
-      button.type='button';
-      button.className='status-item';
+    const button=document.createElement('button');
+    button.type='button';
+    button.className='status-item';
 
-      const circle=document.createElement('div');
-      circle.className='status-circle';
+    const circle=document.createElement('div');
+    circle.className='status-circle';
 
-      const inner=document.createElement('span');
-      const picture=avatarUrl(user.profile_picture);
+    const inner=document.createElement('span');
+    const picture=avatarUrl(user.profile_picture);
 
-      if(picture){
-        const img=document.createElement('img');
-        img.src=picture;
-        img.alt=user.full_name||user.username||'Friend';
-        inner.appendChild(img);
-      }else{
-        inner.textContent=getInitials(user.full_name||user.username);
-      }
+    if(picture){
+      const img=document.createElement('img');
 
-      circle.appendChild(inner);
+      img.src=picture;
+      img.alt=user.full_name||user.username||'Friend';
 
-      if(items.some(item=>!Number(item.has_viewed))){
-        circle.classList.add('unviewed');
-      }else{
-        circle.classList.add('viewed');
-      }
-
-      const label=document.createElement('div');
-      label.textContent=user.full_name||user.username||'Friend';
-
-      button.append(circle,label);
-
-      button.addEventListener('click',()=>{
-        openStatusGroup(items);
-      });
-
-      statusRow.appendChild(button);
-
-    }catch(error){
-      console.error('Friend status render error:',error);
+      inner.appendChild(img);
+    }else{
+      inner.textContent=getInitials(
+        user.full_name||user.username
+      );
     }
-  });
 
-  /* UPDATES — always rendered */
+    circle.appendChild(inner);
+
+    if(items.some(item=>!Number(item.has_viewed))){
+      circle.classList.add('unviewed');
+    }else{
+      circle.classList.add('viewed');
+    }
+
+    const label=document.createElement('div');
+
+    label.textContent=
+      user.full_name||user.username||'Friend';
+
+    button.append(circle,label);
+
+    button.addEventListener('click',()=>{
+      openStatusGroup(items);
+    });
+
+    statusRow.appendChild(button);
+  });
 
   const updatesButton=document.createElement('button');
   updatesButton.type='button';
@@ -2997,7 +3037,225 @@ document.getElementById('nextStatusBtn')
     }
   });
 
-/* VIEW STATUS VIEWERS */
+/* ==========================================
+   GRAMITE STATUS EDITOR
+========================================== */
+
+function releaseStatusEditorPreviewUrl(){
+  if(statusEditorPreviewUrl){
+    URL.revokeObjectURL(statusEditorPreviewUrl);
+    statusEditorPreviewUrl=null;
+  }
+}
+
+function renderStatusEditorPreview(){
+  statusEditorPreview.replaceChildren();
+
+  if(!selectedStatusFile){
+    const placeholder=document.createElement('div');
+    placeholder.className='editor-preview-placeholder';
+
+    const icon=document.createElement('i');
+    icon.className='fas fa-image';
+
+    const text=document.createElement('span');
+    text.textContent='No media selected yet. You can publish text-only too.';
+
+    placeholder.append(icon,text);
+    statusEditorPreview.appendChild(placeholder);
+    return;
+  }
+
+  releaseStatusEditorPreviewUrl();
+  statusEditorPreviewUrl=URL.createObjectURL(selectedStatusFile);
+
+  if(selectedStatusFile.type.startsWith('video/')){
+    const video=document.createElement('video');
+    video.src=statusEditorPreviewUrl;
+    video.controls=true;
+    video.playsInline=true;
+    video.muted=true;
+    statusEditorPreview.appendChild(video);
+  }else{
+    const img=document.createElement('img');
+    img.src=statusEditorPreviewUrl;
+    img.alt='Status preview';
+    statusEditorPreview.appendChild(img);
+  }
+}
+
+function openStatusEditor(){
+  selectedStatusFile=null;
+  statusEditorCaption.value='';
+  releaseStatusEditorPreviewUrl();
+  renderStatusEditorPreview();
+
+  statusEditorModal.hidden=false;
+  statusFileInput.value='';
+
+  setTimeout(()=>{
+    if(window.innerWidth>760)statusEditorCaption.focus();
+  },50);
+}
+
+function closeEditor(){
+  statusEditorModal.hidden=true;
+
+  selectedStatusFile=null;
+  statusEditorCaption.value='';
+  statusFileInput.value='';
+
+  releaseStatusEditorPreviewUrl();
+  renderStatusEditorPreview();
+}
+
+/* STATUS EDITOR EVENTS */
+
+chooseStatusMediaBtn.addEventListener('click',()=>{
+  statusFileInput.click();
+});
+
+statusFileInput.addEventListener('change',()=>{
+  const file=statusFileInput.files[0];
+
+  if(!file)return;
+
+  const allowed=[
+    'image/jpeg',
+    'image/png',
+    'image/webp',
+    'image/gif',
+    'video/mp4',
+    'video/webm',
+    'video/quicktime'
+  ];
+
+  if(!allowed.includes(file.type)){
+    showToast('Choose a supported photo or video.');
+    statusFileInput.value='';
+    return;
+  }
+
+  const isVideo=file.type.startsWith('video/');
+
+  const maxSize=isVideo
+    ?100*1024*1024
+    :15*1024*1024;
+
+  if(file.size>maxSize){
+    showToast(
+      isVideo
+        ?'Videos cannot exceed 100 MB.'
+        :'Photos cannot exceed 15 MB.'
+    );
+
+    statusFileInput.value='';
+    return;
+  }
+
+  selectedStatusFile=file;
+  renderStatusEditorPreview();
+});
+
+closeEditorBtn.addEventListener('click',closeEditor);
+cancelEditorBtn.addEventListener('click',closeEditor);
+
+statusEditorModal.addEventListener('click',event=>{
+  if(event.target===statusEditorModal){
+    closeEditor();
+  }
+});
+
+/* PUBLISH STATUS (replacement handler) */
+
+publishButton.addEventListener('click', async function () {
+
+    const file = selectedStatusFile;
+    const text = statusEditorCaption.value.trim();
+
+    if (!file && !text) {
+        showToast('Add a photo, video, or caption.');
+        return;
+    }
+
+    const formData = new FormData();
+
+    if (file) {
+        formData.append('media', file, file.name);
+    }
+
+    formData.append('content', text);
+
+    publishButton.disabled = true;
+    publishButton.textContent = 'Publishing...';
+
+    try {
+        const response = await fetch(
+            API_BASE + '/status/upload-status.php',
+            {
+                method: 'POST',
+                credentials: 'include',
+                cache: 'no-store',
+                headers: {
+                    'Accept': 'application/json'
+                },
+                body: formData
+            }
+        );
+
+        const responseText = await response.text();
+
+        let data;
+
+        try {
+            data = JSON.parse(responseText);
+        } catch {
+            throw new Error(
+                'The server did not return JSON. HTTP ' +
+                response.status + '. Response: ' +
+                responseText.substring(0, 250)
+            );
+        }
+
+        console.log('Gramite publish response:', response.status, data);
+
+        if (!response.ok || data.status !== 'success') {
+            throw new Error(
+                data.message ||
+                data.error ||
+                'Upload failed. HTTP ' + response.status
+            );
+        }
+
+        showToast('Status published successfully.');
+
+        closeEditor();
+
+        await loadStatuses();
+
+        const ownStatuses = gramiteStatuses.filter(
+            status => Number(status.user_id) === Number(currentUserId)
+        );
+
+        if (ownStatuses.length > 0) {
+            openStatusGroup(ownStatuses);
+        } else {
+            showToast('Upload succeeded, but your status was not returned by the status list.');
+        }
+
+    } catch (error) {
+        console.error('Gramite publishing error:', error);
+        showToast('Publishing failed: ' + error.message);
+
+    } finally {
+        publishButton.disabled = false;
+        publishButton.textContent = 'Publish';
+    }
+});
+
+/* ==========================================
+   STATUS VIEWERS / DELETE (unchanged)
+========================================== */
 
 document.getElementById('statusViewersBtn')
   .addEventListener('click',async()=>{
@@ -3058,8 +3316,6 @@ document.getElementById('statusViewersBtn')
     }
   });
 
-/* DELETE STATUS */
-
 document.getElementById('deleteStatusBtn')
   .addEventListener('click',async()=>{
     const item=viewingStatuses[currentStatusIndex];
@@ -3086,407 +3342,6 @@ document.getElementById('deleteStatusBtn')
       showToast(error.message);
     }
   });
-
-/* =========================================
-   GRAMITE STATUS EDITOR
-========================================= */
-
-(function () {
-
-    const editor = document.getElementById('statusEditor');
-    const fileInput = document.getElementById('statusEditorFile');
-    const preview = document.getElementById('statusPreview');
-    const caption = document.getElementById('statusEditorCaption');
-    const publishButton = document.getElementById('publishStatus');
-
-    if (!editor || !fileInput || !preview || !caption || !publishButton) {
-        return;
-    }
-
-    let selectedStatusFile = null;
-    let previewUrl = null;
-
-    function openEditor() {
-        selectedStatusFile = null;
-        fileInput.value = '';
-        caption.value = '';
-
-        if (previewUrl) {
-            URL.revokeObjectURL(previewUrl);
-            previewUrl = null;
-        }
-
-        preview.innerHTML =
-            '<div class="status-preview-placeholder">Select a photo or video</div>';
-
-        editor.classList.add('active');
-    }
-
-    function closeEditor() {
-        editor.classList.remove('active');
-
-        if (previewUrl) {
-            URL.revokeObjectURL(previewUrl);
-            previewUrl = null;
-        }
-
-        selectedStatusFile = null;
-        fileInput.value = '';
-    }
-
-    document.getElementById('chooseStatusMedia')
-        .addEventListener('click', function () {
-            fileInput.click();
-        });
-
-    document.getElementById('cancelStatusEditor')
-        .addEventListener('click', closeEditor);
-
-    fileInput.addEventListener('change', function () {
-
-        const file = fileInput.files[0];
-
-        if (!file) return;
-
-        if (!file.type.startsWith('image/') &&
-            !file.type.startsWith('video/')) {
-            showToast('Please select an image or video.');
-            fileInput.value = '';
-            return;
-        }
-
-        selectedStatusFile = file;
-
-        if (previewUrl) {
-            URL.revokeObjectURL(previewUrl);
-        }
-
-        previewUrl = URL.createObjectURL(file);
-
-        if (file.type.startsWith('video/')) {
-            preview.innerHTML = '';
-
-            const video = document.createElement('video');
-            video.src = previewUrl;
-            video.controls = true;
-            video.playsInline = true;
-
-            preview.appendChild(video);
-
-        } else {
-            preview.innerHTML = '';
-
-            const image = document.createElement('img');
-            image.src = previewUrl;
-            image.alt = 'Status preview';
-
-            preview.appendChild(image);
-        }
-    });
-
-    publishButton.addEventListener('click', async function () {
-
-        if (typeof API_BASE === 'undefined') {
-            showToast('Gramite API configuration is missing.');
-            return;
-        }
-
-        const text = caption.value.trim();
-
-        if (!selectedStatusFile && !text) {
-            showToast('Add a photo, video, or caption.');
-            return;
-        }
-
-        const formData = new FormData();
-
-        if (selectedStatusFile) {
-            formData.append('media', selectedStatusFile);
-        }
-        formData.append('content', text);
-
-        publishButton.disabled = true;
-        publishButton.textContent = 'Publishing...';
-
-        try {
-
-            const response = await fetch(
-                API_BASE + '/status/upload-status.php',
-                {
-                    method: 'POST',
-                    credentials: 'include',
-                    body: formData,
-                    headers: {
-                        'Accept': 'application/json'
-                    }
-                }
-            );
-
-            const data = await response.json();
-
-            if (!response.ok || data.status === 'error') {
-                throw new Error(data.message || 'Could not publish status.');
-            }
-
-            closeEditor();
-
-            if (typeof loadStatuses === 'function') {
-                await loadStatuses();
-            }
-
-            showToast('Your status has been published.');
-
-            if (typeof gramiteStatuses !== 'undefined' &&
-                typeof currentUserId !== 'undefined' &&
-                typeof openStatusGroup === 'function') {
-
-                const ownStatuses = gramiteStatuses.filter(
-                    status => String(status.user_id) === String(currentUserId)
-                );
-
-                if (ownStatuses.length) {
-                    openStatusGroup(ownStatuses);
-                }
-            }
-
-        } catch (error) {
-
-            console.error('Status publishing error:', error);
-
-            showToast(error.message || 'Something went wrong while publishing.');
-
-        } finally {
-
-            publishButton.disabled = false;
-            publishButton.textContent = 'Publish';
-
-        }
-    });
-
-    /*
-     * Capture clicks on Your Status and open the editor
-     * instead of the old file picker flow.
-     */
-    document.addEventListener('click', function (event) {
-
-        const button = event.target.closest('#addStatusBtn');
-
-        if (!button) return;
-
-        /* If own status exists, allow normal viewer to open */
-        if (typeof gramiteStatuses !== 'undefined' &&
-            typeof currentUserId !== 'undefined') {
-
-            const ownCount = gramiteStatuses.filter(
-                s => String(s.user_id) === String(currentUserId)
-            ).length;
-
-            if (ownCount > 0) return;
-        }
-
-        event.preventDefault();
-        event.stopImmediatePropagation();
-
-        openEditor();
-
-    }, true);
-
-})();
-
-/* =========================================
-   GRAMITE LIVE COMPOSING INDICATOR
-========================================= */
-
-(function () {
-
-    if (typeof API_BASE === 'undefined') return;
-
-    const typingSendUrl = API_BASE + '/auth/update-typing.php';
-    const typingGetUrl = API_BASE + '/auth/get-typing.php';
-
-    let typingTimeout = null;
-    let lastTypingState = false;
-
-    function currentPeerId() {
-        return activeConversation ? Number(activeConversation.user_id) : null;
-    }
-
-    async function sendTypingState(isTyping) {
-
-        const peer = currentPeerId();
-        if (!peer) return;
-
-        if (lastTypingState === isTyping) return;
-        lastTypingState = isTyping;
-
-        try {
-            await fetch(typingSendUrl, {
-                method: 'POST',
-                credentials: 'include',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Accept': 'application/json'
-                },
-                body: JSON.stringify({
-                    receiver_id: peer,
-                    is_typing: isTyping ? 1 : 0
-                })
-            });
-        } catch (error) {
-            console.error('Typing update error:', error);
-        }
-    }
-
-    if (typeof messageInput !== 'undefined' && messageInput) {
-
-        messageInput.addEventListener('input', function () {
-
-            const hasText = messageInput.value.trim().length > 0;
-
-            sendTypingState(hasText);
-
-            clearTimeout(typingTimeout);
-
-            if (hasText) {
-                typingTimeout = setTimeout(function () {
-                    sendTypingState(false);
-                }, 3000);
-            }
-        });
-
-        messageInput.addEventListener('blur', function () {
-            sendTypingState(false);
-        });
-    }
-
-    async function checkFriendTyping() {
-
-        const peer = currentPeerId();
-        if (!peer) return;
-
-        try {
-
-            const response = await fetch(
-                typingGetUrl + '?user_id=' + encodeURIComponent(peer),
-                {
-                    credentials: 'include',
-                    cache: 'no-store',
-                    headers: { 'Accept': 'application/json' }
-                }
-            );
-
-            const data = await response.json();
-
-            const isTyping = data.is_typing === true ||
-                             data.is_typing === 1 ||
-                             data.is_typing === '1';
-
-            /* Place under the name inside .chat-header-info */
-            const host = document.querySelector('.chat-header-info');
-            if (!host) return;
-
-            let indicator = document.getElementById('composingIndicator');
-
-            if (isTyping) {
-
-                if (!indicator) {
-                    indicator = document.createElement('div');
-                    indicator.id = 'composingIndicator';
-                    indicator.className = 'composing-indicator';
-                    indicator.textContent = 'Composing…';
-                    host.appendChild(indicator);
-                }
-
-            } else if (indicator) {
-
-                indicator.remove();
-
-            }
-
-        } catch (error) {
-            console.error('Typing check error:', error);
-        }
-    }
-
-    setInterval(checkFriendTyping, 2000);
-
-    document.addEventListener('visibilitychange', function () {
-        if (document.hidden) {
-            sendTypingState(false);
-        }
-    });
-
-    window.addEventListener('beforeunload', function () {
-        sendTypingState(false);
-    });
-
-    window.gramiteStopTyping = function () {
-        clearTimeout(typingTimeout);
-        sendTypingState(false);
-    };
-
-})();
-
-/* =========================================
-   GRAMITE AVATAR STATUS & ONLINE DECORATION
-========================================= */
-
-window.gramiteDecorateAvatar = function (
-    container,
-    profilePicture,
-    hasActiveStatus,
-    isOnline
-) {
-
-    if (!container) return;
-
-    container.classList.add('avatar-wrap');
-
-    container.classList.toggle(
-        'has-active-status',
-        Boolean(hasActiveStatus)
-    );
-
-    const oldIndicator = container.querySelector('.online-indicator');
-
-    if (oldIndicator) {
-        oldIndicator.remove();
-    }
-
-    if (isOnline) {
-        const indicator = document.createElement('span');
-        indicator.className = 'online-indicator';
-
-        container.appendChild(indicator);
-    }
-};
-
-/* =========================================
-   GRAMITE MOBILE SIDEBAR FIX
-========================================= */
-
-(function () {
-
-    const app = document.querySelector('.app');
-    const mainEl = document.querySelector('.main');
-
-    if (!app || !mainEl) return;
-
-    const observer = new MutationObserver(function () {
-
-        app.classList.toggle(
-            'chat-open',
-            mainEl.classList.contains('chat-open')
-        );
-
-    });
-
-    observer.observe(mainEl, {
-        attributes: true,
-        attributeFilter: ['class']
-    });
-
-})();
 
 /* PAGE VISIBILITY */
 
@@ -3523,17 +3378,14 @@ window.addEventListener('beforeunload',()=>{
   if(pendingVoiceUrl){
     URL.revokeObjectURL(pendingVoiceUrl);
   }
+
+  releaseStatusEditorPreviewUrl();
 });
 
 /* INITIALISE */
 
 async function initialiseMessaging(){
   buildEmojiPicker();
-
-  /* Render the status row skeleton immediately so
-     "Your status" and "Updates" are visible before
-     the API responds. */
-  renderStatusRow();
 
   try{
     statusMessage.textContent='Connecting to Gramite...';
