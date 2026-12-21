@@ -83,7 +83,8 @@ cursor:zoom-in;
 transition:border-color .3s ease,box-shadow .3s ease,outline .3s ease
 }
 
-/* Active status orange ring */
+/* ACTIVE STATUS ORANGE RING */
+
 .profile-pic.has-active-status{
 border-color:#ff9f1a;
 outline:3px solid #ff9f1a;
@@ -374,7 +375,8 @@ width:100%;
 display:block;
 max-height:520px;
 object-fit:contain;
-background:#050505
+background:#050505;
+cursor:zoom-in
 }
 
 .post-video{
@@ -501,6 +503,8 @@ text-align:center;
 max-width:90%
 }
 
+/* PROFILE PHOTO VIEWER */
+
 .photo-viewer{
 position:fixed;
 inset:0;
@@ -543,6 +547,53 @@ cursor:pointer
 color:#aaa;
 font-size:12px;
 margin-top:15px
+}
+
+/* FULL-SCREEN POST PHOTO VIEWER */
+
+.post-photo-viewer{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.97);
+display:none;
+align-items:center;
+justify-content:center;
+padding:55px 10px 20px;
+z-index:2000
+}
+
+.post-photo-viewer.active{
+display:flex
+}
+
+.post-photo-viewer img{
+display:block;
+max-width:100%;
+max-height:100%;
+width:auto;
+height:auto;
+object-fit:contain;
+border-radius:5px;
+box-shadow:0 0 35px rgba(255,255,255,.10)
+}
+
+.post-photo-close{
+position:absolute;
+top:15px;
+right:15px;
+width:45px;
+height:45px;
+border-radius:50%;
+border:1px solid #444;
+background:#222;
+color:white;
+font-size:21px;
+cursor:pointer;
+z-index:2
+}
+
+body.post-photo-open{
+overflow:hidden
 }
 
 @media(max-width:480px){
@@ -736,6 +787,8 @@ Try again
 <i class="fas fa-plus"></i>
 </button>
 
+<!-- PROFILE PHOTO VIEWER -->
+
 <div id="photoViewer" class="photo-viewer" aria-hidden="true">
 
 <button type="button" id="closePhotoViewer" class="photo-close"
@@ -745,6 +798,27 @@ aria-label="Close photo">
 
 <img id="expandedProfilePicture" src="" alt="Full-size profile picture">
 <div class="photo-caption">Gramite Profile Photo</div>
+
+</div>
+
+<!-- FULL-SCREEN POST PHOTO VIEWER -->
+
+<div id="postPhotoViewer" class="post-photo-viewer" aria-hidden="true">
+
+<button
+type="button"
+id="closePostPhotoViewer"
+class="post-photo-close"
+aria-label="Close image">
+
+<i class="fas fa-times"></i>
+
+</button>
+
+<img
+id="expandedPostPicture"
+src=""
+alt="Full-size post image">
 
 </div>
 
@@ -1286,6 +1360,10 @@ async function deletePost(postId,button){
     }
 }
 
+// ------------------------------------------
+// CREATE POST ELEMENT
+// ------------------------------------------
+
 function createPostElement(post){
 
     const card=document.createElement('article');
@@ -1388,6 +1466,14 @@ function createPostElement(post){
                 image.src=mediaURL;
                 image.alt='Post image';
                 image.loading='lazy';
+                image.decoding='async';
+
+                // OPEN FULL-SCREEN IMAGE WHEN CLICKED
+                image.addEventListener('click',function(){
+
+                    openPostPhoto(mediaURL);
+
+                });
 
                 image.onerror=function(){
                     this.style.display='none';
@@ -1571,7 +1657,6 @@ function showProfile(profile){
 
     updateOnlineStatus(profile.is_online);
 
-    // Apply the active status orange ring.
     updateStatusRing(profile);
 
     const picture=document.getElementById('profilePicture');
@@ -1678,9 +1763,6 @@ const photoViewer=document.getElementById('photoViewer');
 const expandedProfilePicture=
     document.getElementById('expandedProfilePicture');
 
-const profilePicture=
-    document.getElementById('profilePicture');
-
 const closePhotoViewer=
     document.getElementById('closePhotoViewer');
 
@@ -1727,10 +1809,90 @@ photoViewer.addEventListener('click',function(event){
 
 });
 
+// ------------------------------------------
+// FULL-SCREEN POST PHOTO VIEWER
+// ------------------------------------------
+
+const postPhotoViewer=
+    document.getElementById('postPhotoViewer');
+
+const expandedPostPicture=
+    document.getElementById('expandedPostPicture');
+
+const closePostPhotoViewer=
+    document.getElementById('closePostPhotoViewer');
+
+function openPostPhoto(imageURL){
+
+    if(!imageURL){
+        showToast('Post picture is unavailable.');
+        return;
+    }
+
+    expandedPostPicture.onload=function(){
+        expandedPostPicture.style.display='block';
+    };
+
+    expandedPostPicture.onerror=function(){
+        expandedPostPicture.style.display='none';
+        showToast('Unable to load the full-size picture.');
+    };
+
+    expandedPostPicture.style.display='block';
+
+    expandedPostPicture.src=imageURL;
+
+    postPhotoViewer.classList.add('active');
+
+    postPhotoViewer.setAttribute('aria-hidden','false');
+
+    document.body.classList.add('post-photo-open');
+
+}
+
+function closePostPhoto(){
+
+    postPhotoViewer.classList.remove('active');
+
+    postPhotoViewer.setAttribute('aria-hidden','true');
+
+    expandedPostPicture.src='';
+
+    expandedPostPicture.style.display='block';
+
+    document.body.classList.remove('post-photo-open');
+
+}
+
+closePostPhotoViewer.addEventListener(
+    'click',
+    closePostPhoto
+);
+
+postPhotoViewer.addEventListener('click',function(event){
+
+    if(event.target===postPhotoViewer){
+        closePostPhoto();
+    }
+
+});
+
+// ------------------------------------------
+// KEYBOARD CLOSE
+// ------------------------------------------
+
 document.addEventListener('keydown',function(event){
 
     if(event.key==='Escape'){
-        closeProfilePhoto();
+
+        if(postPhotoViewer.classList.contains('active')){
+            closePostPhoto();
+        }
+
+        if(photoViewer.classList.contains('active')){
+            closeProfilePhoto();
+        }
+
     }
 
 });
