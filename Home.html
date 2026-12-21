@@ -34,41 +34,42 @@ body {
 a {text-decoration:none;color:inherit}
 .flex-container {display:flex;min-height:100vh}
 
-/* ============ SIDEBAR — VISIBLE LIGHT PANEL ============ */
+/* ============ SIDEBAR — TRANSPARENT ============ */
 .sidebar {
   width:64px;
-  background:var(--surface);
+  background:transparent;
   padding-top:20px;
   text-align:center;
   position:fixed;top:0;left:0;bottom:0;
   z-index:100;
-  box-shadow:2px 0 12px rgba(0,0,0,.5);
-  border-right:1px solid #d0d4d9;
   display:flex;flex-direction:column;align-items:center;
+  pointer-events:none;
 }
 .sidebar h3 {
   font-family:'Bebas Neue',sans-serif;font-size:1.45rem;
   margin-bottom:30px;color:var(--primary);letter-spacing:1px;
   white-space:nowrap;overflow:hidden;width:100%;
+  pointer-events:auto;
 }
 .nav {
   flex:1;width:100%;display:flex;flex-direction:column;
   align-items:center;gap:4px;
+  pointer-events:auto;
 }
 .nav-link {
   display:block;padding:14px 0;width:100%;
-  color:#4a4f56;position:relative;transition:.3s;
+  color:rgba(255,255,255,.75);position:relative;transition:.3s;
+  background:transparent;
 }
 .nav-link:hover,.nav-link.active {
-  color:var(--primary);background:#e4e7eb;
+  color:var(--primary);background:rgba(255,255,255,.08);
 }
 .nav-link svg {width:28px;height:28px;display:block;margin:0 auto}
 .nav-link.message-link .badge {
   position:absolute;top:4px;right:8px;background:var(--primary);
   color:#fff;font-size:10px;font-weight:700;min-width:18px;
   height:18px;line-height:18px;border-radius:50%;padding:0 4px;
-  box-shadow:0 0 0 2px var(--surface);text-align:center;
-  align-items:center;justify-content:center;
+  text-align:center;align-items:center;justify-content:center;
 }
 .nav-link.pencil-link::after {
   content:"New";position:absolute;bottom:-2px;left:50%;
@@ -93,9 +94,9 @@ a {text-decoration:none;color:inherit}
 .top-right-icons svg {width:25px;height:25px;stroke:#fff}
 .top-right-icons .icon-box:hover svg {stroke:#fff}
 
-/* Main content starts at the very left edge; sidebar floats over it */
+/* Main content */
 .main-content {
-  flex:1;padding:20px 20px 20px 0;
+  flex:1;padding:20px 0 20px 0;
   margin-left:0;
   background:var(--page-bg);
 }
@@ -106,11 +107,11 @@ a {text-decoration:none;color:inherit}
   text-shadow:0 2px 12px rgba(0,0,0,.6);
   margin-bottom:25px;letter-spacing:1px;
   border-left:4px solid var(--primary);padding-left:15px;margin-top:60px;
-  margin-left:80px;
+  margin-left:64px;
 }
 .button-group {
   margin-bottom:30px;display:flex;flex-wrap:wrap;gap:10px;
-  margin-left:80px;
+  margin-left:64px;
 }
 .button-group button {
   background:transparent;color:rgba(255,255,255,.85);
@@ -126,32 +127,38 @@ a {text-decoration:none;color:inherit}
 }
 .red-button {background:transparent!important;color:#fff!important;border-color:var(--primary)!important}
 
-/* Grid spans full width from left edge — cards sit behind the sidebar */
+/* Grid — posts touch left/right edges */
 .grid {
   display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
-  gap:20px;margin-bottom:40px;min-height:200px;
-  margin-left:80px;
-  margin-right:20px;
+  grid-template-columns:1fr;
+  gap:0;
+  margin-bottom:40px;min-height:200px;
+  margin-left:0;
+  margin-right:0;
+  padding:0;
 }
 .empty-state {
   grid-column:1/-1;display:flex;flex-direction:column;
   align-items:center;justify-content:center;padding:60px 20px;
   color:var(--ink-soft);text-align:center;
-  border:2px dashed #444;border-radius:12px;
-  background:rgba(255,255,255,.03);
+  border:2px dashed #444;border-radius:0;
+  background:transparent;
+  margin:0 16px;
 }
 .empty-state p {font-size:15px;margin:0}
 
-/* ============ POST CARD — SAME COLOUR AS PAGE BG ============ */
+/* ============ POST CARD — NO BACKGROUND, FULL WIDTH ============ */
 .card {
-  background:var(--page-bg);
+  background:transparent;
   color:var(--ink);
-  border-radius:14px;
-  box-shadow:0 0 0 1px #2e2e2e, 0 8px 22px rgba(0,0,0,.55);
-  padding:18px;transition:.3s;min-width:0;
+  border-radius:0;
+  box-shadow:none;
+  padding:16px 14px;
+  transition:.3s;min-width:0;
+  width:100%;
+  border-bottom:1px solid #2a2a2a;
 }
-.card:hover {box-shadow:0 0 0 1px #3a3a3a, 0 12px 32px rgba(0,0,0,.65)}
+.card:hover {box-shadow:none}
 
 /* header: author block on the RIGHT */
 .card-header {
@@ -202,7 +209,7 @@ a {text-decoration:none;color:inherit}
 .relationship-status {color:var(--ink-soft);font-size:11px;align-self:center}
 
 .post-media {
-  display:block;width:100%;max-height:350px;object-fit:contain;
+  display:block;width:100%;max-height:450px;object-fit:contain;
   background:#111;border-radius:8px;margin:12px 0;
   border:1px solid #2e2e2e;cursor:zoom-in;
 }
@@ -213,7 +220,7 @@ a {text-decoration:none;color:inherit}
   cursor:pointer;border:1px solid #333;
 }
 .video-preview video {
-  display:block;width:100%;max-height:350px;
+  display:block;width:100%;max-height:450px;
   object-fit:contain;background:#050505;pointer-events:none;
 }
 .video-preview-overlay {
@@ -240,7 +247,7 @@ a {text-decoration:none;color:inherit}
 }
 .card-actions {
   display:flex;justify-content:space-around;align-items:center;
-  border-top:1px solid #2e2e2e;padding-top:15px;margin-top:15px;gap:8px;
+  border-top:1px solid #2a2a2a;padding-top:15px;margin-top:15px;gap:8px;
 }
 .action-btn {
   background:none;border:none;color:var(--ink-soft);font-size:13px;
@@ -256,7 +263,7 @@ a {text-decoration:none;color:inherit}
 }
 
 .comments-section {
-  display:none;border-top:1px solid #2e2e2e;margin-top:15px;padding-top:15px;
+  display:none;border-top:1px solid #2a2a2a;margin-top:15px;padding-top:15px;
 }
 .comments-section.open {display:block}
 .comments-list {
@@ -594,23 +601,35 @@ body.reels-open {overflow:hidden}
   .sidebar h3 {font-size:1.15rem;margin-bottom:20px}
   .nav-link {padding:12px 0}
   .nav-link svg {width:24px;height:24px}
-  .main-content {padding:15px 15px 15px 0}
-  .section-title {font-size:26px;margin-top:80px;margin-left:66px;padding-left:10px}
-  .button-group {margin-left:66px}
-  .grid {margin-left:66px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:15px}
-  .card {padding:15px}
+  .main-content {padding:10px 0 10px 0}
+  .section-title {font-size:26px;margin-top:80px;margin-left:54px;padding-left:10px}
+  .button-group {margin-left:54px}
+  .grid {margin-left:0;grid-template-columns:1fr;gap:0}
+  .card {padding:14px 10px}
   .top-right-icons {top:15px;right:15px;gap:10px}
   .top-right-icons .icon-box {width:40px;height:40px}
   .icon-container2 {right:10px}
   .main-icon {width:40px;height:40px}
   .icons {gap:8px;padding:8px}
   .icon {width:35px;height:35px}
-  .empty-state {padding:40px 15px}
+  .empty-state {padding:40px 15px;margin:0 10px}
   .reel-actions {right:4px;bottom:70px;gap:18px}
   .reel-action {font-size:24px}
 }
 
 @media(min-width:700px) {
+  .grid {
+    grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+    gap:20px;
+    margin-left:64px;
+    margin-right:20px;
+    padding:0;
+  }
+  .card {
+    border:1px solid #2e2e2e;
+    border-radius:14px;
+    padding:18px;
+  }
   .reel-item {background:#080808}
   .reel-video {max-width:480px;left:50%;transform:translateX(-50%)}
   .reel-shade {max-width:480px;left:50%;transform:translateX(-50%)}
