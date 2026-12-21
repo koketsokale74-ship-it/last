@@ -958,6 +958,8 @@ const FRIEND_STATUS_URL = API_BASE + '/friends/friend-status.php';
 const FRIEND_ACTIONS_URL = API_BASE + '/friends/friend-actions.php';
 const CONVERSATIONS_URL = API_BASE + '/auth/get-conversations.php';
 const REALTIME_URL = API_BASE + '/realtime/events.php';
+
+/* CHANGE THIS if your active-status endpoint has a different path */
 const ACTIVE_STATUS_URL = API_BASE + '/status/get-active-statuses.php';
 
 let currentUserId = null;
@@ -1056,7 +1058,7 @@ function getPostCard(postId) {
   );
 }
 
-/* ============ STATUS RING ============ */
+/* ============ STATUS RING LOGIC ============ */
 function applyStatusRingsToHomePosts() {
   document.querySelectorAll(
     '.post-avatar[data-user-id], .reel-avatar[data-user-id]'
@@ -1110,6 +1112,7 @@ function startStatusUpdates() {
   }, 10000);
 }
 
+/* ============ LIGHTBOX ============ */
 const lightbox = document.getElementById('lightbox');
 const lightboxImg = document.getElementById('lightboxImg');
 
@@ -1138,6 +1141,7 @@ document.addEventListener('keydown', function(event) {
   }
 });
 
+/* Capture-phase image lightbox — ignores taps on interactive elements */
 document.addEventListener('click', function(event) {
   if (event.target.closest('button, form, a, input, textarea, select, label, .comment-submit, .comment-form, .reel-comment-form, .reel-action, .relationship-btn, .action-btn')) {
     return;
@@ -1158,6 +1162,7 @@ document.addEventListener('click', function(event) {
   openLightbox(src);
 }, true);
 
+/* ============ REELS ============ */
 let gramiteVideoPosts = [];
 let reelsObserver = null;
 let reelsMuted = true;
@@ -1855,6 +1860,8 @@ async function loadPosts() {
       posts.map(createPostCard).join('');
 
     await loadPostRelationships();
+
+    /* Apply orange status rings after posts render */
     applyStatusRingsToHomePosts();
   } catch (error) {
     console.error('Gramite feed error:',error);
@@ -1911,6 +1918,7 @@ async function refreshNewPosts() {
 
     await Promise.all(newAuthorIds.map(userId => loadRelationshipForUser(userId)));
 
+    /* Apply orange status rings after new posts are injected */
     applyStatusRingsToHomePosts();
 
     if (!wasNearTop) {
@@ -3120,8 +3128,7 @@ document.addEventListener('DOMContentLoaded',async function() {
 
     startMessageBadgeUpdates();
 
-    /* Status rings first so they apply as soon as posts render */
-    await loadActiveStatuses();
+    /* Start status ring updates immediately */
     startStatusUpdates();
 
     await loadPosts();
