@@ -258,6 +258,7 @@ button{cursor:pointer}
   height:100%;
   object-fit:cover;
   border-radius:50%;
+  display:block;
 }
 
 .chat-info{min-width:0;flex:1}
@@ -1320,12 +1321,13 @@ button{cursor:pointer}
   .chat-header .avatar{width:40px;height:40px}
 }
 
-/* GRAMITE AVATAR INDICATORS - FIXED CIRCULAR CLIPPING */
+/* GRAMITE AVATAR INDICATORS - FIXED */
 
 .avatar{
   position:relative;
   overflow:hidden;
   border-radius:50%;
+  background:#333;
   isolation:isolate;
 }
 
@@ -1338,8 +1340,11 @@ button{cursor:pointer}
 }
 
 .avatar.has-active-status{
-  outline:3px solid #ff8c00;
-  outline-offset:2px;
+  box-shadow:0 0 0 3px #ff8c00;
+}
+
+.chat-header .avatar.has-active-status{
+  box-shadow:0 0 0 2px #181818, 0 0 0 5px #ff8c00;
 }
 
 .avatar.is-online::after{
@@ -1347,8 +1352,8 @@ button{cursor:pointer}
   position:absolute;
   width:11px;
   height:11px;
-  right:-1px;
-  bottom:-1px;
+  right:2px;
+  bottom:2px;
   background:#35c879;
   border:2px solid #181818;
   border-radius:50%;
