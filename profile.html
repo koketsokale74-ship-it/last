@@ -1,1834 +1,1992 @@
-<!DOCTYPE html>  <html lang="en">  
-<head>  
-<meta charset="UTF-8">  
-<meta name="viewport" content="width=device-width, initial-scale=1.0">  
-<meta name="theme-color" content="#0c0c10">  
-<title>Gramite · Profile</title>  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">  
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">  <style>  
-* {  
-    margin: 0;  
-    padding: 0;  
-    box-sizing: border-box;  
-}  
-  
-:root {  
-    --primary: #ff1a1a;  
-    --primary-soft: #ff3333;  
-    --primary-glow: rgba(255,26,26,.35);  
-    --dark: #0c0c10;  
-    --darker: #07070a;  
-    --card: #16161e;  
-    --hover: #1f1f2a;  
-    --border: #2a2a36;  
-    --text: #f0f0f8;  
-    --muted: #9494a3;  
-}  
-  
-body {  
-    font-family: Inter, sans-serif;  
-    background: var(--dark);  
-    color: var(--text);  
-    min-height: 100vh;  
-    padding-bottom: 100px;  
-    background-image: radial-gradient(circle at 30% 5%, #241010, #0c0c10 75%);  
-}  
-  
-.app-wrapper {  
-    max-width: 640px;  
-    width: 100%;  
-    margin: auto;  
-    min-height: 100vh;  
-}  
-  
-.profile-header {  
-    position: relative;  
-    padding: 30px 20px 20px;  
-    text-align: center;  
-    overflow: hidden;  
-}  
-  
-.profile-bg-glow {  
-    position: absolute;  
-    top: -100px;  
-    left: 50%;  
-    transform: translateX(-50%);  
-    width: 300px;  
-    height: 300px;  
-    background: var(--primary);  
-    opacity: .25;  
-    filter: blur(80px);  
-    border-radius: 50%;  
-    pointer-events: none;  
-}  
-  
-.profile-pic-wrapper {  
-    position: relative;  
-    width: 128px;  
-    height: 128px;  
-    margin: 0 auto 18px;  
-    z-index: 2;  
-}  
-  
-.profile-pic {  
-    width: 100%;  
-    height: 100%;  
-    border-radius: 50%;  
-    border: 4px solid var(--primary);  
-    object-fit: cover;  
-    background: var(--card);  
-    box-shadow: 0 0 45px var(--primary-glow);  
-}  
-  
-/* ONLINE INDICATOR */  
-  
-.profile-status-ring {  
-    position: absolute;  
-    bottom: 6px;  
-    right: 6px;  
-    background: #00d26a;  
-    width: 19px;  
-    height: 19px;  
-    border-radius: 50%;  
-    border: 3px solid var(--dark);  
-    display: none;  
-}  
-  
-.profile-status-ring.online {  
-    display: block;  
-}  
-  
-.edit-profile-btn {  
-    position: absolute;  
-    bottom: -4px;  
-    right: -4px;  
-    background: var(--primary);  
-    width: 40px;  
-    height: 40px;  
-    border-radius: 50%;  
-    border: 3px solid var(--dark);  
-    display: flex;  
-    align-items: center;  
-    justify-content: center;  
-    color: white;  
-    text-decoration: none;  
-    box-shadow: 0 0 20px var(--primary-glow);  
-}  
-  
-.user-info {  
-    position: relative;  
-    z-index: 2;  
-}  
-  
-.username {  
-    font-size: 26px;  
-    font-weight: 800;  
-    overflow-wrap: anywhere;  
-    display: flex;  
-    align-items: center;  
-    justify-content: center;  
-    gap: 8px;  
-    flex-wrap: wrap;  
-}  
-  
-.verified-badge {  
-    color: #2997ff;  
-    font-size: 19px;  
-    display: inline-flex;  
-    align-items: center;  
-}  
-  
-.user-handle {  
-    color: var(--muted);  
-    font-size: 14px;  
-    margin-top: 5px;  
-}  
-  
-.user-bio {  
-    font-size: 14px;  
-    margin: 14px 0;  
-    line-height: 1.6;  
-    overflow-wrap: anywhere;  
-}  
-  
-.profile-details {  
-    color: var(--muted);  
-    font-size: 13px;  
-    line-height: 1.9;  
-    margin: 10px 0;  
-    overflow-wrap: anywhere;  
-}  
-  
-.profile-details a {  
-    color: var(--primary-soft);  
-    text-decoration: none;  
-}  
-  
-.follow-stats {  
-    display: flex;  
-    justify-content: center;  
-    gap: 22px;  
-    margin: 22px 0;  
-    flex-wrap: wrap;  
-}  
-  
-.stat-item {  
-    text-align: center;  
-    padding: 5px 8px;  
-}  
-  
-.stat-value {  
-    font-size: 20px;  
-    font-weight: 700;  
-}  
-  
-.stat-label {  
-    font-size: 11px;  
-    color: var(--muted);  
-    text-transform: uppercase;  
-    margin-top: 4px;  
-}  
-  
-.action-row {  
-    display: flex;  
-    justify-content: center;  
-    gap: 12px;  
-    flex-wrap: wrap;  
-}  
-  
-.btn {  
-    padding: 11px 22px;  
-    border-radius: 40px;  
-    font-weight: 600;  
-    font-size: 13px;  
-    border: none;  
-    cursor: pointer;  
-    display: inline-flex;  
-    align-items: center;  
-    gap: 8px;  
-    text-decoration: none;  
-    font-family: inherit;  
-    justify-content: center;  
-}  
-  
-.btn:disabled {  
-    opacity: .55;  
-    cursor: wait;  
-}  
-  
-.btn-primary {  
-    background: var(--primary);  
-    color: white;  
-}  
-  
-.btn-outline {  
-    background: transparent;  
-    color: var(--text);  
-    border: 1px solid var(--border);  
-}  
-  
-.relationship-actions {  
-    display: flex;  
-    width: 100%;  
-    justify-content: center;  
-    gap: 10px;  
-    flex-wrap: wrap;  
-    margin-bottom: 5px;  
-}  
-  
-.tabs {  
-    display: flex;  
-    border-bottom: 1px solid var(--border);  
-    margin: 15px 16px 20px;  
-}  
-  
-.tab {  
-    flex: 1;  
-    text-align: center;  
-    padding: 15px 5px;  
-    color: var(--muted);  
-    font-size: 13px;  
-    font-weight: 600;  
-    cursor: pointer;  
-    position: relative;  
-}  
-  
-.tab i {  
-    margin-right: 6px;  
-}  
-  
-.tab.active {  
-    color: var(--primary);  
-}  
-  
-.tab.active::after {  
-    content: "";  
-    position: absolute;  
-    bottom: -1px;  
-    left: 20%;  
-    width: 60%;  
-    height: 3px;  
-    background: var(--primary);  
-    border-radius: 5px;  
-}  
-  
-.tab-count {  
-    color: var(--muted);  
-    font-size: 11px;  
-    margin-left: 3px;  
-}  
-  
-.content-section {  
-    display: none;  
-    padding: 0 18px 30px;  
-}  
-  
-.content-section.active {  
-    display: block;  
-}  
-  
-.empty-state {  
-    text-align: center;  
-    padding: 55px 20px;  
-    background: var(--card);  
-    border: 1px solid var(--border);  
-    border-radius: 18px;  
-}  
-  
-.empty-state i {  
-    font-size: 38px;  
-    color: var(--primary);  
-    margin-bottom: 18px;  
-}  
-  
-.empty-state h3 {  
-    font-size: 17px;  
-    margin-bottom: 9px;  
-}  
-  
-.empty-state p {  
-    color: var(--muted);  
-    font-size: 13px;  
-    line-height: 1.6;  
-}  
-  
-.posts-list {  
-    display: flex;  
-    flex-direction: column;  
-    gap: 18px;  
-}  
-  
-.post-card {  
-    background: var(--card);  
-    border: 1px solid var(--border);  
-    border-radius: 17px;  
-    overflow: hidden;  
-}  
-  
-.post-author {  
-    display: flex;  
-    align-items: center;  
-    gap: 11px;  
-    padding: 14px;  
-}  
-  
-.post-author img {  
-    width: 43px;  
-    height: 43px;  
-    object-fit: cover;  
-    border-radius: 50%;  
-    border: 2px solid var(--primary);  
-    background: var(--darker);  
-}  
-  
-.post-author-info {  
-    min-width: 0;  
-    flex: 1;  
-}  
-  
-.post-author-name {  
-    font-size: 14px;  
-    font-weight: 700;  
-}  
-  
-.post-author-handle {  
-    font-size: 12px;  
-    color: var(--muted);  
-    margin-top: 3px;  
-}  
-  
-.post-date {  
-    font-size: 11px;  
-    color: var(--muted);  
-    margin-top: 4px;  
-}  
-  
-.delete-post-btn {  
-    width: 36px;  
-    height: 36px;  
-    border-radius: 50%;  
-    background: transparent;  
-    border: 1px solid var(--border);  
-    color: #ff7777;  
-    cursor: pointer;  
-    flex-shrink: 0;  
-}  
-  
-.delete-post-btn:hover {  
-    background: #351313;  
-}  
-  
-.post-content {  
-    padding: 0 15px 15px;  
-    font-size: 14px;  
-    line-height: 1.65;  
-    white-space: pre-wrap;  
-    overflow-wrap: anywhere;  
-}  
-  
-.post-media {  
-    width: 100%;  
-    display: block;  
-    max-height: 520px;  
-    object-fit: contain;  
-    background: #050505;  
-}  
-  
-.post-video {  
-    width: 100%;  
-    max-height: 520px;  
-    display: block;  
-    background: #000;  
-}  
-  
-.post-footer {  
-    display: flex;  
-    gap: 22px;  
-    padding: 14px 15px;  
-    border-top: 1px solid var(--border);  
-    color: var(--muted);  
-    font-size: 13px;  
-}  
-  
-.post-footer span {  
-    display: inline-flex;  
-    align-items: center;  
-    gap: 7px;  
-}  
-  
-.post-footer .fa-heart {  
-    color: var(--primary);  
-}  
-  
-.post-footer .fa-comment {  
-    color: #8c8cfa;  
-}  
-  
-.post-load-error {  
-    padding: 22px;  
-    text-align: center;  
-    color: var(--muted);  
-    font-size: 13px;  
-    background: var(--card);  
-    border-radius: 15px;  
-    border: 1px solid var(--border);  
-}  
-  
-.bottom-nav {  
-    position: fixed;  
-    bottom: 0;  
-    left: 0;  
-    right: 0;  
-    max-width: 640px;  
-    margin: auto;  
-    background: var(--darker);  
-    border-top: 1px solid var(--border);  
-    display: flex;  
-    justify-content: space-around;  
-    padding: 12px 0 15px;  
-    z-index: 100;  
-}  
-  
-.nav-item {  
-    display: flex;  
-    flex-direction: column;  
-    align-items: center;  
-    gap: 5px;  
-    color: var(--muted);  
-    text-decoration: none;  
-    font-size: 10px;  
-}  
-  
-.nav-item i {  
-    font-size: 21px;  
-}  
-  
-.nav-item.active {  
-    color: var(--primary);  
-}  
-  
-.fab {  
-    position: fixed;  
-    bottom: 85px;  
-    right: max(20px, calc((100vw - 600px)/2));  
-    width: 52px;  
-    height: 52px;  
-    border: none;  
-    border-radius: 50%;  
-    background: var(--primary);  
-    color: white;  
-    font-size: 22px;  
-    cursor: pointer;  
-    box-shadow: 0 5px 25px var(--primary-glow);  
-    z-index: 90;  
-}  
-  
-.loading-screen {  
-    position: fixed;  
-    inset: 0;  
-    background: var(--dark);  
-    display: flex;  
-    flex-direction: column;  
-    justify-content: center;  
-    align-items: center;  
-    gap: 15px;  
-    z-index: 500;  
-}  
-  
-.loading-screen i {  
-    font-size: 35px;  
-    color: var(--primary);  
-}  
-  
-.loading-screen p {  
-    color: var(--muted);  
-    font-size: 14px;  
-}  
-  
-.error-message {  
-    display: none;  
-    margin: 20px;  
-    padding: 15px;  
-    background: #351313;  
-    border: 1px solid #7c2929;  
-    border-radius: 12px;  
-    color: #ffbaba;  
-    text-align: center;  
-    font-size: 13px;  
-    line-height: 1.6;  
-}  
-  
-.toast {  
-    position: fixed;  
-    bottom: 95px;  
-    left: 50%;  
-    transform: translateX(-50%);  
-    background: var(--card);  
-    border: 1px solid var(--border);  
-    padding: 12px 20px;  
-    border-radius: 30px;  
-    font-size: 13px;  
-    display: none;  
-    z-index: 300;  
-    text-align: center;  
-    max-width: 90%;  
-}  
-  
-@media(max-width:480px) {  
-    .profile-pic-wrapper {  
-        width: 105px;  
-        height: 105px;  
-    }  
-  
-    .username {  
-        font-size: 22px;  
-    }  
-  
-    .follow-stats {  
-        gap: 12px;  
-    }  
-  
-    .stat-item {  
-        padding: 5px;  
-    }  
-  
-    .btn {  
-        padding: 10px 16px;  
-    }  
-  
-    .tab {  
-        font-size: 11px;  
-    }  
-}  
-</style>  </head>  <body>  <div class="loading-screen" id="loadingScreen">  
-    <i class="fas fa-circle-notch fa-spin"></i>  
-    <p>Loading Gramite profile...</p>  
-</div>  <div class="app-wrapper">  <div class="profile-header">  
 
-    <div class="profile-bg-glow"></div>  
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0c0c10">
+<title>Gramite · Profile</title>
 
-    <div class="profile-pic-wrapper">  
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-        <img  
-            id="profilePicture"  
-            src="https://placehold.co/300x300/16161e/ff3333?text=G"  
-            alt="Profile picture"  
-            class="profile-pic"  
-        >  
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        <div  
-            class="profile-status-ring"  
-            id="profileOnlineDot"  
-            title="Online"  
-            aria-label="Online"  
-        ></div>  
+:root {
+    --primary: #ff1a1a;
+    --primary-soft: #ff3333;
+    --primary-glow: rgba(255,26,26,.35);
+    --dark: #0c0c10;
+    --darker: #07070a;
+    --card: #16161e;
+    --hover: #1f1f2a;
+    --border: #2a2a36;
+    --text: #f0f0f8;
+    --muted: #9494a3;
+}
 
-        <a  
-            href="edit-profile.html"  
-            class="edit-profile-btn own-profile-control"  
-            title="Edit Profile"  
-        >  
-            <i class="fas fa-pen"></i>  
-        </a>  
+body {
+    font-family: Inter, sans-serif;
+    background: var(--dark);
+    color: var(--text);
+    min-height: 100vh;
+    padding-bottom: 100px;
+    background-image: radial-gradient(circle at 30% 5%, #241010, #0c0c10 75%);
+}
 
-    </div>  
+.app-wrapper {
+    max-width: 640px;
+    width: 100%;
+    margin: auto;
+    min-height: 100vh;
+}
 
-    <div class="user-info">  
+.profile-header {
+    position: relative;
+    padding: 30px 20px 20px;
+    text-align: center;
+    overflow: hidden;
+}
 
-        <div class="username" id="profileName">  
-            Loading...  
-        </div>  
+.profile-bg-glow {
+    position: absolute;
+    top: -100px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 300px;
+    height: 300px;
+    background: var(--primary);
+    opacity: .25;
+    filter: blur(80px);
+    border-radius: 50%;
+    pointer-events: none;
+}
 
-        <div class="user-handle" id="profileUsername">  
-            @loading  
-        </div>  
+.profile-pic-wrapper {
+    position: relative;
+    width: 128px;
+    height: 128px;
+    margin: 0 auto 18px;
+    z-index: 2;
+}
 
-        <div class="user-bio" id="profileBio"></div>  
+.profile-pic {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 4px solid var(--primary);
+    object-fit: cover;
+    background: var(--card);
+    box-shadow: 0 0 45px var(--primary-glow);
+    cursor: zoom-in;
+}
 
-        <div class="profile-details">  
-            <div id="profileLocation"></div>  
-            <div id="profileWebsite"></div>  
-            <div id="profileInterests"></div>  
-            <div id="profileGoals"></div>  
-        </div>  
+.profile-status-ring {
+    position: absolute;
+    bottom: 6px;
+    right: 6px;
+    background: #00d26a;
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    border: 3px solid var(--dark);
+    display: none;
+    pointer-events: none;
+}
 
-    </div>  
+.profile-status-ring.online {
+    display: block;
+}
 
-    <div class="follow-stats">  
+.edit-profile-btn {
+    position: absolute;
+    bottom: -4px;
+    right: -4px;
+    background: var(--primary);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 3px solid var(--dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-decoration: none;
+    box-shadow: 0 0 20px var(--primary-glow);
+}
 
-        <div class="stat-item">  
-            <div class="stat-value" id="postsCount">0</div>  
-            <div class="stat-label">Posts</div>  
-        </div>  
+.user-info {
+    position: relative;
+    z-index: 2;
+}
 
-        <div class="stat-item">  
-            <div class="stat-value" id="followersCount">0</div>  
-            <div class="stat-label">Followers</div>  
-        </div>  
+.username {
+    font-size: 26px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
 
-        <div class="stat-item">  
-            <div class="stat-value" id="followingCount">0</div>  
-            <div class="stat-label">Following</div>  
-        </div>  
+.verified-badge {
+    color: #2997ff;
+    font-size: 19px;
+    display: inline-flex;
+    align-items: center;
+}
 
-        <div class="stat-item">  
-            <div class="stat-value" id="friendsCount">0</div>  
-            <div class="stat-label">Friends</div>  
-        </div>  
+.user-handle {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 5px;
+}
 
-    </div>  
+.user-bio {
+    font-size: 14px;
+    margin: 14px 0;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
 
-    <div class="action-row">  
+.profile-details {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.9;
+    margin: 10px 0;
+    overflow-wrap: anywhere;
+}
 
-        <div class="relationship-actions" id="relationshipActions" style="display:none;">  
+.profile-details a {
+    color: var(--primary-soft);
+    text-decoration: none;
+}
 
-            <button id="followBtn" class="btn btn-primary" type="button">  
-                <i class="fas fa-user-plus"></i>  
-                <span>Follow</span>  
-            </button>  
+.follow-stats {
+    display: flex;
+    justify-content: center;
+    gap: 22px;
+    margin: 22px 0;
+    flex-wrap: wrap;
+}
 
-            <button id="friendBtn" class="btn btn-outline" type="button">  
-                <i class="fas fa-user-group"></i>  
-                <span>Be My Friend</span>  
-            </button>  
+.stat-item {
+    text-align: center;
+    padding: 5px 8px;
+}
 
-            <button id="acceptFriendBtn" class="btn btn-primary" type="button" style="display:none;">  
-                <i class="fas fa-check"></i>  
-                Accept  
-            </button>  
+.stat-value {
+    font-size: 20px;
+    font-weight: 700;
+}
 
-            <button id="declineFriendBtn" class="btn btn-outline" type="button" style="display:none;">  
-                Decline  
-            </button>  
+.stat-label {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-top: 4px;
+}
 
-        </div>  
+.action-row {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
 
-        <a href="edit-profile.html" class="btn btn-primary own-profile-control">  
-            <i class="fas fa-pen"></i> Edit Profile  
-        </a>  
+.btn {
+    padding: 11px 22px;
+    border-radius: 40px;
+    font-weight: 600;
+    font-size: 13px;
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    font-family: inherit;
+    justify-content: center;
+}
 
-        <a href="chating.html" class="btn btn-outline">  
-            <i class="fas fa-comment"></i> Messages  
-        </a>  
+.btn:disabled {
+    opacity: .55;
+    cursor: wait;
+}
 
-    </div>  
+.btn-primary {
+    background: var(--primary);
+    color: white;
+}
 
-</div>  
+.btn-outline {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+}
 
-<div class="tabs">  
+.relationship-actions {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 5px;
+}
 
-    <div class="tab active" data-tab="posts">  
-        <i class="fas fa-grip"></i>  
-        Posts <span class="tab-count" id="postsTabCount">(0)</span>  
-    </div>  
+.tabs {
+    display: flex;
+    border-bottom: 1px solid var(--border);
+    margin: 15px 16px 20px;
+}
 
-    <div class="tab" data-tab="reels">  
-        <i class="fas fa-film"></i>  
-        Reels <span class="tab-count" id="reelsTabCount">(0)</span>  
-    </div>  
+.tab {
+    flex: 1;
+    text-align: center;
+    padding: 15px 5px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    position: relative;
+}
 
-    <div class="tab" data-tab="about">  
-        <i class="fas fa-user"></i> About  
-    </div>  
+.tab i {
+    margin-right: 6px;
+}
 
-</div>  
+.tab.active {
+    color: var(--primary);
+}
 
-<div class="content-section active" id="posts-section">  
-    <div id="userPostsContainer">  
-        <div class="empty-state">  
-            <i class="fas fa-spinner fa-spin"></i>  
-            <h3>Loading posts...</h3>  
-            <p>Please wait while Gramite loads this user's posts.</p>  
-        </div>  
-    </div>  
-</div>  
+.tab.active::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    left: 20%;
+    width: 60%;
+    height: 3px;
+    background: var(--primary);
+    border-radius: 5px;
+}
 
-<div class="content-section" id="reels-section">  
-    <div id="userReelsContainer">  
-        <div class="empty-state">  
-            <i class="fas fa-spinner fa-spin"></i>  
-            <h3>Loading reels...</h3>  
-            <p>Please wait while Gramite loads this user's reels.</p>  
-        </div>  
-    </div>  
-</div>  
+.tab-count {
+    color: var(--muted);
+    font-size: 11px;
+    margin-left: 3px;
+}
 
-<div class="content-section" id="about-section">  
+.content-section {
+    display: none;
+    padding: 0 18px 30px;
+}
 
-    <div class="empty-state" style="text-align:left;">  
+.content-section.active {
+    display: block;
+}
 
-        <h3 style="margin-bottom:15px;">About me</h3>  
+.empty-state {
+    text-align: center;
+    padding: 55px 20px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+}
 
-        <p id="aboutName"></p>  
-        <p id="aboutUsername" style="margin-top:8px;"></p>  
-        <p id="aboutLocation" style="margin-top:8px;"></p>  
-        <p id="aboutWebsite" style="margin-top:8px;"></p>  
-        <p id="aboutInterests" style="margin-top:8px;"></p>  
-        <p id="aboutGoals" style="margin-top:8px;"></p>  
+.empty-state i {
+    font-size: 38px;
+    color: var(--primary);
+    margin-bottom: 18px;
+}
 
-    </div>  
+.empty-state h3 {
+    font-size: 17px;
+    margin-bottom: 9px;
+}
 
-</div>  
+.empty-state p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
 
-<div class="error-message" id="profileError">  
-    We couldn't load this profile. Please check your connection and try again.  
-    <br><br>  
-    <button onclick="loadUserProfile()" class="btn btn-primary">  
-        Try again  
-    </button>  
-</div>  
+.posts-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
 
-<div class="bottom-nav">  
+.post-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    overflow: hidden;
+}
 
-    <a href="Home.html" class="nav-item">  
-        <i class="fas fa-home"></i>  
-        <span>Home</span>  
-    </a>  
+.post-author {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 14px;
+}
 
-    <a href="chating.html" class="nav-item">  
-        <i class="fas fa-message"></i>  
-        <span>Messages</span>  
-    </a>  
+.post-author img {
+    width: 43px;
+    height: 43px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid var(--primary);
+    background: var(--darker);
+}
 
-    <a href="profile.html" class="nav-item active">  
-        <i class="fas fa-user"></i>  
-        <span>Profile</span>  
-    </a>  
+.post-author-info {
+    min-width: 0;
+    flex: 1;
+}
 
-</div>  
+.post-author-name {
+    font-size: 14px;
+    font-weight: 700;
+}
 
-<button class="fab" id="fabBtn" title="Create">  
-    <i class="fas fa-plus"></i>  
-</button>  
+.post-author-handle {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 3px;
+}
+
+.post-date {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+.delete-post-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: #ff7777;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.delete-post-btn:hover {
+    background: #351313;
+}
+
+.post-content {
+    padding: 0 15px 15px;
+    font-size: 14px;
+    line-height: 1.65;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.post-media {
+    width: 100%;
+    display: block;
+    max-height: 520px;
+    object-fit: contain;
+    background: #050505;
+}
+
+.post-video {
+    width: 100%;
+    max-height: 520px;
+    display: block;
+    background: #000;
+}
+
+.post-footer {
+    display: flex;
+    gap: 22px;
+    padding: 14px 15px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.post-footer span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.post-footer .fa-heart {
+    color: var(--primary);
+}
+
+.post-footer .fa-comment {
+    color: #8c8cfa;
+}
+
+.post-load-error {
+    padding: 22px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    background: var(--card);
+    border-radius: 15px;
+    border: 1px solid var(--border);
+}
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    max-width: 640px;
+    margin: auto;
+    background: var(--darker);
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-around;
+    padding: 12px 0 15px;
+    z-index: 100;
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 10px;
+}
+
+.nav-item i {
+    font-size: 21px;
+}
+
+.nav-item.active {
+    color: var(--primary);
+}
+
+.fab {
+    position: fixed;
+    bottom: 85px;
+    right: max(20px, calc((100vw - 600px)/2));
+    width: 52px;
+    height: 52px;
+    border: none;
+    border-radius: 50%;
+    background: var(--primary);
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+    box-shadow: 0 5px 25px var(--primary-glow);
+    z-index: 90;
+}
+
+.loading-screen {
+    position: fixed;
+    inset: 0;
+    background: var(--dark);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    z-index: 500;
+}
+
+.loading-screen i {
+    font-size: 35px;
+    color: var(--primary);
+}
+
+.loading-screen p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.error-message {
+    display: none;
+    margin: 20px;
+    padding: 15px;
+    background: #351313;
+    border: 1px solid #7c2929;
+    border-radius: 12px;
+    color: #ffbaba;
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.toast {
+    position: fixed;
+    bottom: 95px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 12px 20px;
+    border-radius: 30px;
+    font-size: 13px;
+    display: none;
+    z-index: 1200;
+    text-align: center;
+    max-width: 90%;
+}
+
+/* FULLSCREEN PROFILE PHOTO VIEWER */
+
+.photo-viewer {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.96);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 55px 15px;
+    z-index: 1100;
+}
+
+.photo-viewer.active {
+    display: flex;
+}
+
+.photo-viewer img {
+    max-width: 95%;
+    max-height: 82vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 8px;
+    box-shadow: 0 0 35px rgba(255,255,255,.12);
+}
+
+.photo-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: 1px solid #444;
+    background: #222;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.photo-caption {
+    color: #aaa;
+    font-size: 12px;
+    margin-top: 15px;
+}
+
+@media(max-width:480px) {
+    .profile-pic-wrapper {
+        width: 105px;
+        height: 105px;
+    }
+
+    .username {
+        font-size: 22px;
+    }
+
+    .follow-stats {
+        gap: 12px;
+    }
+
+    .stat-item {
+        padding: 5px;
+    }
+
+    .btn {
+        padding: 10px 16px;
+    }
+
+    .tab {
+        font-size: 11px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="loading-screen" id="loadingScreen">
+    <i class="fas fa-circle-notch fa-spin"></i>
+    <p>Loading Gramite profile...</p>
+</div>
+
+<div class="app-wrapper">
+
+<div class="profile-header">
+
+    <div class="profile-bg-glow"></div>
+
+    <div class="profile-pic-wrapper">
+
+        <img
+            id="profilePicture"
+            src="https://placehold.co/300x300/16161e/ff3333?text=G"
+            alt="Profile picture"
+            class="profile-pic"
+        >
+
+        <div
+            class="profile-status-ring"
+            id="profileOnlineDot"
+            title="Online"
+            aria-label="Online"
+        ></div>
+
+        <a
+            href="edit-profile.html"
+            class="edit-profile-btn own-profile-control"
+            title="Edit Profile"
+        >
+            <i class="fas fa-pen"></i>
+        </a>
+
+    </div>
+
+    <div class="user-info">
+
+        <div class="username" id="profileName">
+            Loading...
+        </div>
+
+        <div class="user-handle" id="profileUsername">
+            @loading
+        </div>
+
+        <div class="user-bio" id="profileBio"></div>
+
+        <div class="profile-details">
+            <div id="profileLocation"></div>
+            <div id="profileWebsite"></div>
+            <div id="profileInterests"></div>
+            <div id="profileGoals"></div>
+        </div>
+
+    </div>
+
+    <div class="follow-stats">
+
+        <div class="stat-item">
+            <div class="stat-value" id="postsCount">0</div>
+            <div class="stat-label">Posts</div>
+        </div>
+
+        <div class="stat-item">
+            <div class="stat-value" id="followersCount">0</div>
+            <div class="stat-label">Followers</div>
+        </div>
+
+        <div class="stat-item">
+            <div class="stat-value" id="followingCount">0</div>
+            <div class="stat-label">Following</div>
+        </div>
+
+        <div class="stat-item">
+            <div class="stat-value" id="friendsCount">0</div>
+            <div class="stat-label">Friends</div>
+        </div>
+
+    </div>
+
+    <div class="action-row">
+
+        <div class="relationship-actions" id="relationshipActions" style="display:none;">
+
+            <button id="followBtn" class="btn btn-primary" type="button">
+                <i class="fas fa-user-plus"></i>
+                <span>Follow</span>
+            </button>
+
+            <button id="friendBtn" class="btn btn-outline" type="button">
+                <i class="fas fa-user-group"></i>
+                <span>Be My Friend</span>
+            </button>
+
+            <button id="acceptFriendBtn" class="btn btn-primary" type="button" style="display:none;">
+                <i class="fas fa-check"></i>
+                Accept
+            </button>
+
+            <button id="declineFriendBtn" class="btn btn-outline" type="button" style="display:none;">
+                Decline
+            </button>
+
+        </div>
+
+        <a href="edit-profile.html" class="btn btn-primary own-profile-control">
+            <i class="fas fa-pen"></i> Edit Profile
+        </a>
+
+        <a href="chating.html" id="messageProfileBtn"
+           class="btn btn-outline" style="display:none;">
+            <i class="fas fa-comment"></i> Message
+        </a>
+
+    </div>
+
+</div>
+
+<div class="tabs">
+
+    <div class="tab active" data-tab="posts">
+        <i class="fas fa-grip"></i>
+        Posts <span class="tab-count" id="postsTabCount">(0)</span>
+    </div>
+
+    <div class="tab" data-tab="reels">
+        <i class="fas fa-film"></i>
+        Reels <span class="tab-count" id="reelsTabCount">(0)</span>
+    </div>
+
+    <div class="tab" data-tab="about">
+        <i class="fas fa-user"></i> About
+    </div>
+
+</div>
+
+<div class="content-section active" id="posts-section">
+    <div id="userPostsContainer">
+        <div class="empty-state">
+            <i class="fas fa-spinner fa-spin"></i>
+            <h3>Loading posts...</h3>
+            <p>Please wait while Gramite loads this user's posts.</p>
+        </div>
+    </div>
+</div>
+
+<div class="content-section" id="reels-section">
+    <div id="userReelsContainer">
+        <div class="empty-state">
+            <i class="fas fa-spinner fa-spin"></i>
+            <h3>Loading reels...</h3>
+            <p>Please wait while Gramite loads this user's reels.</p>
+        </div>
+    </div>
+</div>
+
+<div class="content-section" id="about-section">
+
+    <div class="empty-state" style="text-align:left;">
+
+        <h3 style="margin-bottom:15px;">About me</h3>
+
+        <p id="aboutName"></p>
+        <p id="aboutUsername" style="margin-top:8px;"></p>
+        <p id="aboutLocation" style="margin-top:8px;"></p>
+        <p id="aboutWebsite" style="margin-top:8px;"></p>
+        <p id="aboutInterests" style="margin-top:8px;"></p>
+        <p id="aboutGoals" style="margin-top:8px;"></p>
+
+    </div>
+
+</div>
+
+<div class="error-message" id="profileError">
+    We couldn't load this profile. Please check your connection and try again.
+    <br><br>
+    <button onclick="loadUserProfile()" class="btn btn-primary">
+        Try again
+    </button>
+</div>
+
+<div class="bottom-nav">
+
+    <a href="Home.html" class="nav-item">
+        <i class="fas fa-home"></i>
+        <span>Home</span>
+    </a>
+
+    <a href="chating.html" class="nav-item">
+        <i class="fas fa-message"></i>
+        <span>Messages</span>
+    </a>
+
+    <a href="profile.html" class="nav-item active">
+        <i class="fas fa-user"></i>
+        <span>Profile</span>
+    </a>
+
+</div>
+
+<button class="fab" id="fabBtn" title="Create">
+    <i class="fas fa-plus"></i>
+</button>
+
+<!-- FULLSCREEN PROFILE PHOTO VIEWER -->
+
+<div id="photoViewer" class="photo-viewer" aria-hidden="true">
+
+    <button type="button" id="closePhotoViewer" class="photo-close"
+            aria-label="Close photo">
+        <i class="fas fa-times"></i>
+    </button>
+
+    <img id="expandedProfilePicture" src="" alt="Full-size profile picture">
+
+    <div class="photo-caption">Gramite Profile Photo</div>
+
+</div>
 
 <div class="toast" id="toast"></div>
 
-</div>  <script>  
-(function() {  
-'use strict';  
-  
-const API_BASE = 'https://api.gramite.online';  
-  
-const PROFILE_API = API_BASE + '/auth/get-profile.php';  
-const POSTS_API = API_BASE + '/get-user-posts.php';  
-const STATUS_API = API_BASE + '/friends/friend-status.php';  
-const ACTION_API = API_BASE + '/friends/friend-actions.php';  
-  
-const DELETE_API = API_BASE + '/delete-post.php';  
-const HEARTBEAT_API = API_BASE + '/heartbeat.php';  
-  
-const urlParams = new URLSearchParams(window.location.search);  
-const requestedUserId = urlParams.get('user_id');  
-  
-let profileRequestURL = PROFILE_API;  
-let currentProfileId = null;  
-let isOwnProfile = false;  
-let relationshipData = null;  
-let actionInProgress = false;  
-let postsData = [];  
-  
-if (requestedUserId !== null) {  
-    if (!/^[1-9]\d*$/.test(requestedUserId)) {  
-        profileRequestURL = null;  
-    } else {  
-        profileRequestURL =  
-            PROFILE_API + '?user_id=' +  
-            encodeURIComponent(requestedUserId);  
-    }  
-}  
-  
-const loadingScreen = document.getElementById('loadingScreen');  
-const errorBox = document.getElementById('profileError');  
-const toast = document.getElementById('toast');  
-  
-const followBtn = document.getElementById('followBtn');  
-const friendBtn = document.getElementById('friendBtn');  
-const acceptFriendBtn = document.getElementById('acceptFriendBtn');  
-const declineFriendBtn = document.getElementById('declineFriendBtn');  
-const relationshipActions = document.getElementById('relationshipActions');  
-  
-const userPostsContainer =  
-    document.getElementById('userPostsContainer');  
-  
-const userReelsContainer =  
-    document.getElementById('userReelsContainer');  
-  
-function showToast(message) {  
-    toast.textContent = message;  
-    toast.style.display = 'block';  
-  
-    clearTimeout(showToast.timer);  
-  
-    showToast.timer = setTimeout(function() {  
-        toast.style.display = 'none';  
-    }, 3000);  
-}  
-  
-function setText(id, value) {  
-    const element = document.getElementById(id);  
-  
-    if (element) {  
-        element.textContent = value ?? '';  
-    }  
-}  
-  
-function setOwnProfileControls(own) {  
-    document.querySelectorAll('.own-profile-control')  
-        .forEach(function(element) {  
-            element.style.display = own ? '' : 'none';  
-        });  
-  
-    document.title = own  
-        ? 'Gramite · My Profile'  
-        : 'Gramite · Profile';  
-}  
-  
-function updateCounts(counts) {  
-    if (!counts) return;  
-  
-    setText('followersCount', counts.followers ?? 0);  
-    setText('followingCount', counts.following ?? 0);  
-    setText('friendsCount', counts.friends ?? 0);  
-}  
-  
-function renderRelationship() {  
-    if (isOwnProfile || !relationshipData) {  
-        relationshipActions.style.display = 'none';  
-        return;  
-    }  
-  
-    relationshipActions.style.display = 'flex';  
-  
-    const relationship = relationshipData.relationship;  
-    const friendStatus = relationship.friend_status;  
-  
-    if (relationship.is_following) {  
-        followBtn.innerHTML =  
-            '<i class="fas fa-user-check"></i><span>Following</span>';  
-        followBtn.className = 'btn btn-outline';  
-    } else {  
-        followBtn.innerHTML =  
-            '<i class="fas fa-user-plus"></i><span>Follow</span>';  
-        followBtn.className = 'btn btn-primary';  
-    }  
-  
-    acceptFriendBtn.style.display = 'none';  
-    declineFriendBtn.style.display = 'none';  
-    friendBtn.style.display = 'inline-flex';  
-  
-    if (friendStatus === 'friends') {  
-        friendBtn.innerHTML =  
-            '<i class="fas fa-user-check"></i><span>Friends</span>';  
-        friendBtn.className = 'btn btn-outline';  
-  
-    } else if (friendStatus === 'request_sent') {  
-        friendBtn.innerHTML =  
-            '<i class="fas fa-clock"></i><span>Request Sent</span>';  
-        friendBtn.className = 'btn btn-outline';  
-  
-    } else if (friendStatus === 'request_received') {  
-        friendBtn.style.display = 'none';  
-        acceptFriendBtn.style.display = 'inline-flex';  
-        declineFriendBtn.style.display = 'inline-flex';  
-  
-    } else {  
-        friendBtn.innerHTML =  
-            '<i class="fas fa-user-group"></i><span>Be My Friend</span>';  
-        friendBtn.className = 'btn btn-outline';  
-    }  
-}  
-  
-async function loadRelationship() {  
-    if (!currentProfileId) return;  
-  
-    const response = await fetch(  
-        STATUS_API + '?user_id=' +  
-        encodeURIComponent(currentProfileId),  
-        {  
-            method: 'GET',  
-            credentials: 'include',  
-            headers: {  
-                'Accept': 'application/json'  
-            }  
-        }  
-    );  
-  
-    const result = await response.json();  
-  
-    if (!response.ok || result.status !== 'success') {  
-        throw new Error(  
-            result.message || 'Unable to load relationship.'  
-        );  
-    }  
-  
-    relationshipData = result;  
-  
-    updateCounts(result.counts);  
-    renderRelationship();  
-}  
-  
-async function performFriendAction(action) {  
-    if (!currentProfileId || actionInProgress) return;  
-  
-    actionInProgress = true;  
-  
-    const buttons = [  
-        followBtn,  
-        friendBtn,  
-        acceptFriendBtn,  
-        declineFriendBtn  
-    ];  
-  
-    buttons.forEach(function(button) {  
-        button.disabled = true;  
-    });  
-  
-    try {  
-        const response = await fetch(ACTION_API, {  
-            method: 'POST',  
-            credentials: 'include',  
-            headers: {  
-                'Content-Type': 'application/json',  
-                'Accept': 'application/json'  
-            },  
-            body: JSON.stringify({  
-                action: action,  
-                user_id: currentProfileId  
-            })  
-        });  
-  
-        const result = await response.json();  
-  
-        if (!response.ok || result.status !== 'success') {  
-            throw new Error(  
-                result.message || 'Action could not be completed.'  
-            );  
-        }  
-  
-        showToast(result.message || 'Updated successfully.');  
-  
-        await loadRelationship();  
-  
-    } catch (error) {  
-        console.error('Gramite relationship action:', error);  
-        showToast(error.message || 'Something went wrong.');  
-  
-    } finally {  
-        actionInProgress = false;  
-  
-        buttons.forEach(function(button) {  
-            button.disabled = false;  
-        });  
-    }  
-}  
-  
-followBtn.addEventListener('click', function() {  
-    if (!relationshipData) return;  
-  
-    const action =  
-        relationshipData.relationship.is_following  
-            ? 'unfollow'  
-            : 'follow';  
-  
-    performFriendAction(action);  
-});  
-  
-friendBtn.addEventListener('click', function() {  
-    if (!relationshipData) return;  
-  
-    const status = relationshipData.relationship.friend_status;  
-  
-    if (status === 'request_sent') {  
-        performFriendAction('cancel_request');  
-  
-    } else if (status === 'friends') {  
-        if (confirm('Are you sure you want to remove this friend?')) {  
-            performFriendAction('remove_friend');  
-        }  
-  
-    } else if (status === 'none') {  
-        performFriendAction('send_request');  
-    }  
-});  
-  
-acceptFriendBtn.addEventListener('click', function() {  
-    performFriendAction('accept_request');  
-});  
-  
-declineFriendBtn.addEventListener('click', function() {  
-    performFriendAction('decline_request');  
-});  
-  
-// SAFE MEDIA URL HANDLING  
-  
-function getMediaURL(path) {  
-    if (!path) return null;  
-  
-    try {  
-        const url = new URL(path, API_BASE);  
-  
-        if (url.protocol !== 'https:' && url.protocol !== 'http:') {  
-            return null;  
-        }  
-  
-        return url.href;  
-  
-    } catch (error) {  
-        return null;  
-    }  
-}  
-  
-function formatPostDate(value) {  
-    if (!value) return '';  
-  
-    const date = new Date(value.replace(' ', 'T'));  
-  
-    if (Number.isNaN(date.getTime())) {  
-        return value;  
-    }  
-  
-    return date.toLocaleString(undefined, {  
-        day: 'numeric',  
-        month: 'short',  
-        year: 'numeric',  
-        hour: '2-digit',  
-        minute: '2-digit'  
-    });  
-}  
-  
-// VERIFICATION BADGE  
-  
-function renderVerifiedBadge(container, verified) {  
-    container.querySelectorAll('.verified-badge')  
-        .forEach(function(badge) {  
-            badge.remove();  
-        });  
-  
-    if (!verified) return;  
-  
-    const badge = document.createElement('span');  
-    badge.className = 'verified-badge';  
-    badge.title = 'Verified by Gramite';  
-    badge.setAttribute('aria-label', 'Verified account');  
-  
-    const icon = document.createElement('i');  
-    icon.className = 'fas fa-circle-check';  
-  
-    badge.appendChild(icon);  
-    container.appendChild(badge);  
-}  
-  
-// ONLINE STATUS  
-  
-function updateOnlineStatus(isOnline) {  
-    const dot = document.getElementById('profileOnlineDot');  
-  
-    if (!dot) return;  
-  
-    dot.classList.toggle('online', isOnline === true);  
-}  
-  
-// HEARTBEAT  
-  
-async function sendHeartbeat() {  
-    if (document.visibilityState !== 'visible') return false;  
-  
-    try {  
-        const response = await fetch(HEARTBEAT_API, {  
-            method: 'POST',  
-            credentials: 'include',  
-            headers: {  
-                'Accept': 'application/json'  
-            }  
-        });  
-  
-        if (!response.ok) {  
-            console.warn('Gramite heartbeat was not accepted.');  
-            return false;  
-        }  
-  
-        return true;  
-  
-    } catch (error) {  
-        console.warn('Gramite heartbeat error:', error);  
-        return false;  
-    }  
-}  
-  
-// REFRESH VIEWED PROFILE ONLINE STATUS  
-  
-async function refreshViewedProfileStatus() {  
-    if (!profileRequestURL || !currentProfileId) return;  
-  
-    try {  
-        const response = await fetch(profileRequestURL, {  
-            method: 'GET',  
-            credentials: 'include',  
-            headers: {  
-                'Accept': 'application/json'  
-            }  
-        });  
-  
-        if (!response.ok) return;  
-  
-        const result = await response.json();  
-  
-        if (  
-            result.status === 'success' &&  
-            result.profile &&  
-            Number(result.profile.id) === currentProfileId  
-        ) {  
-            updateOnlineStatus(result.profile.is_online === true);  
-        }  
-  
-    } catch (error) {  
-        console.warn('Could not refresh online status:', error);  
-    }  
-}  
-  
-// DELETE POST  
-  
-async function deletePost(postId, button) {  
-    if (!isOwnProfile) {  
-        showToast('You can only delete your own posts.');  
-        return;  
-    }  
-  
-    const confirmed = confirm(  
-        'Are you sure you want to delete this post?\n\n' +  
-        'This will also remove its likes, comments and reactions. ' +  
-        'This action cannot be undone.'  
-    );  
-  
-    if (!confirmed) return;  
-  
-    button.disabled = true;  
-    button.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';  
-  
-    try {  
-        const response = await fetch(DELETE_API, {  
-            method: 'POST',  
-            credentials: 'include',  
-            headers: {  
-                'Content-Type': 'application/json',  
-                'Accept': 'application/json'  
-            },  
-            body: JSON.stringify({  
-                post_id: postId  
-            })  
-        });  
-  
-        const result = await response.json();  
-  
-        if (!response.ok || result.status !== 'success') {  
-            throw new Error(  
-                result.message || 'Unable to delete this post.'  
-            );  
-        }  
-  
-        showToast('Post deleted successfully.');  
-  
-        await loadUserPosts();  
-  
-    } catch (error) {  
-        console.error('Gramite delete post:', error);  
-  
-        showToast(error.message || 'Post deletion failed.');  
-  
-        button.disabled = false;  
-        button.innerHTML = '<i class="fas fa-trash"></i>';  
-    }  
-}  
-  
-// BUILD ONE POST OR REEL  
-  
-function createPostElement(post) {  
-    const card = document.createElement('article');  
-    card.className = 'post-card';  
-  
-    const author = document.createElement('div');  
-    author.className = 'post-author';  
-  
-    const authorPicture = document.createElement('img');  
-  
-    authorPicture.alt = 'Profile picture';  
-    authorPicture.src = getMediaURL(post.profile_picture) ||  
-        'https://placehold.co/100x100/16161e/ff3333?text=G';  
-  
-    authorPicture.onerror = function() {  
-        this.onerror = null;  
-        this.src =  
-            'https://placehold.co/100x100/16161e/ff3333?text=G';  
-    };  
-  
-    const authorInfo = document.createElement('div');  
-    authorInfo.className = 'post-author-info';  
-  
-    const authorName = document.createElement('div');  
-    authorName.className = 'post-author-name';  
-    authorName.textContent =  
-        post.full_name || post.username || 'Gramite User';  
-  
-    const authorHandle = document.createElement('div');  
-    authorHandle.className = 'post-author-handle';  
-    authorHandle.textContent = '@' + (post.username || '');  
-  
-    const postDate = document.createElement('div');  
-    postDate.className = 'post-date';  
-    postDate.textContent = formatPostDate(post.created_at);  
-  
-    authorInfo.appendChild(authorName);  
-    authorInfo.appendChild(authorHandle);  
-    authorInfo.appendChild(postDate);  
-  
-    author.appendChild(authorPicture);  
-    author.appendChild(authorInfo);  
-  
-    // Only the owner sees the delete button.  
-    // The API must also enforce ownership.  
-    if (  
-        isOwnProfile &&  
-        Number(post.user_id) === currentProfileId  
-    ) {  
-        const deleteButton = document.createElement('button');  
-  
-        deleteButton.type = 'button';  
-        deleteButton.className = 'delete-post-btn';  
-        deleteButton.title = 'Delete post';  
-        deleteButton.setAttribute('aria-label', 'Delete post');  
-        deleteButton.innerHTML = '<i class="fas fa-trash"></i>';  
-  
-        deleteButton.addEventListener('click', function() {  
-            deletePost(Number(post.id), deleteButton);  
-        });  
-  
-        author.appendChild(deleteButton);  
-    }  
-  
-    card.appendChild(author);  
-  
-    if (post.content) {  
-        const content = document.createElement('div');  
-        content.className = 'post-content';  
-        content.textContent = post.content;  
-        card.appendChild(content);  
-    }  
-  
-    // IMAGE OR VIDEO  
-  
-    if (post.media_url) {  
-        const mediaURL = getMediaURL(post.media_url);  
-  
-        if (mediaURL) {  
-            if (post.media_type === 'video') {  
-                const video = document.createElement('video');  
-  
-                video.className = 'post-video';  
-                video.src = mediaURL;  
-                video.controls = true;  
-                video.preload = 'metadata';  
-                video.playsInline = true;  
-  
-                card.appendChild(video);  
-  
-            } else if (post.media_type === 'image') {  
-                const image = document.createElement('img');  
-  
-                image.className = 'post-media';  
-                image.src = mediaURL;  
-                image.alt = 'Post image';  
-                image.loading = 'lazy';  
-  
-                image.onerror = function() {  
-                    this.style.display = 'none';  
-                };  
-  
-                card.appendChild(image);  
-            }  
-        }  
-    }  
-  
-    // POST COUNTS  
-  
-    const footer = document.createElement('div');  
-    footer.className = 'post-footer';  
-  
-    const likes = document.createElement('span');  
-    likes.innerHTML = '<i class="fas fa-heart"></i>';  
-    likes.appendChild(  
-        document.createTextNode(  
-            ' ' + Number(post.likes_count || 0) + ' Likes'  
-        )  
-    );  
-  
-    const comments = document.createElement('span');  
-    comments.innerHTML = '<i class="fas fa-comment"></i>';  
-    comments.appendChild(  
-        document.createTextNode(  
-            ' ' + Number(post.comments_count || 0) + ' Comments'  
-        )  
-    );  
-  
-    footer.appendChild(likes);  
-    footer.appendChild(comments);  
-  
-    card.appendChild(footer);  
-  
-    return card;  
-}  
-  
-// EMPTY STATE  
-  
-function showEmptyState(container, type) {  
-    const isReel = type === 'reels';  
-  
-    container.innerHTML = '';  
-  
-    const empty = document.createElement('div');  
-    empty.className = 'empty-state';  
-  
-    const icon = document.createElement('i');  
-    icon.className = isReel  
-        ? 'fas fa-film'  
-        : 'fas fa-images';  
-  
-    const heading = document.createElement('h3');  
-    heading.textContent = isReel ? 'No reels yet' : 'No posts yet';  
-  
-    const description = document.createElement('p');  
-    description.textContent = isReel  
-        ? 'This user has not published any reels yet.'  
-        : 'This user has not published any posts yet.';  
-  
-    empty.appendChild(icon);  
-    empty.appendChild(heading);  
-    empty.appendChild(description);  
-  
-    container.appendChild(empty);  
-}  
-  
-// RENDER POST LIST  
-  
-function renderPostList(container, posts, type) {  
-    container.innerHTML = '';  
-  
-    if (posts.length === 0) {  
-        showEmptyState(container, type);  
-        return;  
-    }  
-  
-    const list = document.createElement('div');  
-    list.className = 'posts-list';  
-  
-    posts.forEach(function(post) {  
-        list.appendChild(createPostElement(post));  
-    });  
-  
-    container.appendChild(list);  
-}  
-  
-// LOAD USER POSTS AND REELS  
-  
-async function loadUserPosts() {  
-    if (!currentProfileId) return;  
-  
-    userPostsContainer.innerHTML = `  
-        <div class="empty-state">  
-            <i class="fas fa-spinner fa-spin"></i>  
-            <h3>Loading posts...</h3>  
-            <p>Please wait while Gramite loads this user's posts.</p>  
-        </div>  
-    `;  
-  
-    userReelsContainer.innerHTML = `  
-        <div class="empty-state">  
-            <i class="fas fa-spinner fa-spin"></i>  
-            <h3>Loading reels...</h3>  
-            <p>Please wait while Gramite loads this user's reels.</p>  
-        </div>  
-    `;  
-  
-    try {  
-        const response = await fetch(  
-            POSTS_API + '?user_id=' +  
-            encodeURIComponent(currentProfileId),  
-            {  
-                method: 'GET',  
-                credentials: 'include',  
-                headers: {  
-                    'Accept': 'application/json'  
-                }  
-            }  
-        );  
-  
-        const result = await response.json();  
-  
-        if (!response.ok || result.status !== 'success') {  
-            throw new Error(  
-                result.message || 'Unable to load posts.'  
-            );  
-        }  
-  
-        postsData = Array.isArray(result.posts)  
-            ? result.posts  
-            : [];  
-  
-        // Videos go into Reels.  
-        const reels = postsData.filter(function(post) {  
-            return post.media_type === 'video';  
-        });  
-  
-        // Images and text-only posts go into Posts.  
-        const regularPosts = postsData.filter(function(post) {  
-            return post.media_type !== 'video';  
-        });  
-  
-        const regularCount = Number(  
-            result.regular_posts_count ?? regularPosts.length  
-        );  
-  
-        const reelsCount = Number(  
-            result.reels_count ?? reels.length  
-        );  
-  
-        setText('postsCount', regularCount);  
-  
-        setText('postsTabCount', '(' + regularCount + ')');  
-        setText('reelsTabCount', '(' + reelsCount + ')');  
-  
-        renderPostList(  
-            userPostsContainer,  
-            regularPosts,  
-            'posts'  
-        );  
-  
-        renderPostList(  
-            userReelsContainer,  
-            reels,  
-            'reels'  
-        );  
-  
-    } catch (error) {  
-        console.error('Gramite posts error:', error);  
-  
-        userPostsContainer.innerHTML = `  
-            <div class="post-load-error">  
-                <i class="fas fa-exclamation-circle"></i>  
-                <p style="margin:10px 0;">Unable to load posts.</p>  
-                <button id="retryPostsBtn" class="btn btn-primary">  
-                    Try again  
-                </button>  
-            </div>  
-        `;  
-  
-        userReelsContainer.innerHTML = `  
-            <div class="post-load-error">  
-                Unable to load reels.  
-            </div>  
-        `;  
-  
-        document.getElementById('retryPostsBtn')  
-            .addEventListener('click', loadUserPosts);  
-    }  
-}  
-  
-// DISPLAY PROFILE INFORMATION  
-  
-function showProfile(profile) {  
-  
-    currentProfileId = Number(profile.id);  
-    isOwnProfile = profile.is_own_profile === true;  
-  
-    const profileName = document.getElementById('profileName');  
-  
-    profileName.textContent =  
-        profile.full_name || profile.username || 'Gramite User';  
-  
-    // Show the blue badge only when Gramite marks the account verified.  
-    renderVerifiedBadge(  
-        profileName,  
-        profile.is_verified === true  
-    );  
-  
-    setText(  
-        'profileUsername',  
-        '@' + (profile.username || '')  
-    );  
-  
-    setText(  
-        'profileBio',  
-        profile.bio || 'No bio added yet.'  
-    );  
-  
-    setText(  
-        'profileLocation',  
-        profile.location ? '📍 ' + profile.location : ''  
-    );  
-  
-    // Online indicator.  
-    updateOnlineStatus(profile.is_online === true);  
-  
-    const picture = document.getElementById('profilePicture');  
-  
-    picture.onerror = function() {  
-        this.onerror = null;  
-        this.src =  
-            'https://placehold.co/300x300/16161e/ff3333?text=G';  
-    };  
-  
-    picture.src = getMediaURL(profile.profile_picture) ||  
-        'https://placehold.co/300x300/16161e/ff3333?text=G';  
-  
-    // WEBSITE  
-  
-    const websiteContainer =  
-        document.getElementById('profileWebsite');  
-  
-    websiteContainer.textContent = '';  
-  
-    if (profile.website) {  
-        try {  
-            let websiteValue = profile.website;  
-  
-            if (!/^https?:\/\//i.test(websiteValue)) {  
-                websiteValue = 'https://' + websiteValue;  
-            }  
-  
-            const websiteURL = new URL(websiteValue);  
-  
-            if (  
-                websiteURL.protocol === 'https:' ||  
-                websiteURL.protocol === 'http:'  
-            ) {  
-                const link = document.createElement('a');  
-  
-                link.href = websiteURL.href;  
-                link.target = '_blank';  
-                link.rel = 'noopener noreferrer';  
-                link.textContent = '🌐 ' + websiteURL.hostname;  
-  
-                websiteContainer.appendChild(link);  
-            }  
-  
-        } catch (error) {  
-            console.warn('Invalid website URL.');  
-        }  
-    }  
-  
-    const interests = Array.isArray(profile.interests)  
-        ? profile.interests  
-        : [];  
-  
-    const goals = Array.isArray(profile.goals)  
-        ? profile.goals  
-        : [];  
-  
-    setText(  
-        'profileInterests',  
-        interests.length  
-            ? 'Interests: ' + interests.join(', ')  
-            : 'Interests: Not added yet'  
-    );  
-  
-    setText(  
-        'profileGoals',  
-        goals.length  
-            ? 'Goals: ' + goals.join(', ')  
-            : 'Goals: Not added yet'  
-    );  
-  
-    setText(  
-        'aboutName',  
-        'Name: ' + (profile.full_name || 'Not added')  
-    );  
-  
-    setText(  
-        'aboutUsername',  
-        'Username: @' + (profile.username || '')  
-    );  
-  
-    setText(  
-        'aboutLocation',  
-        'Location: ' + (profile.location || 'Not added')  
-    );  
-  
-    setText(  
-        'aboutWebsite',  
-        'Website: ' + (profile.website || 'Not added')  
-    );  
-  
-    setText(  
-        'aboutInterests',  
-        'Interests: ' +  
-        (interests.length ? interests.join(', ') : 'Not added')  
-    );  
-  
-    setText(  
-        'aboutGoals',  
-        'Goals: ' +  
-        (goals.length ? goals.join(', ') : 'Not added')  
-    );  
-  
-    setOwnProfileControls(isOwnProfile);  
-}  
-  
-// LOAD PROFILE  
-  
-window.loadUserProfile = async function() {  
-  
-    loadingScreen.style.display = 'flex';  
-    errorBox.style.display = 'none';  
-  
-    try {  
-  
-        if (!profileRequestURL) {  
-            throw new Error('Invalid profile user ID in the URL.');  
-        }  
-  
-        const response = await fetch(profileRequestURL, {  
-            method: 'GET',  
-            credentials: 'include',  
-            headers: {  
-                'Accept': 'application/json'  
-            }  
-        });  
-  
-        if (response.status === 401 || response.status === 403) {  
-            window.location.href = 'login.html';  
-            return;  
-        }  
-  
-        const result = await response.json();  
-  
-        if (  
-            !response.ok ||  
-            result.status !== 'success' ||  
-            !result.profile  
-        ) {  
-            throw new Error(  
-                result.message || 'Could not retrieve profile.'  
-            );  
-        }  
-  
-        showProfile(result.profile);  
-  
-        const results = await Promise.allSettled([  
-            loadRelationship(),  
-            loadUserPosts()  
-        ]);  
-  
-        results.forEach(function(item) {  
-            if (item.status === 'rejected') {  
-                console.error(item.reason);  
-            }  
-        });  
-  
-    } catch (error) {  
-  
-        console.error('Gramite profile error:', error);  
-        errorBox.style.display = 'block';  
-  
-    } finally {  
-  
-        loadingScreen.style.display = 'none';  
-    }  
-};  
-  
-// PROFILE TABS  
-  
-const tabs = document.querySelectorAll('.tab');  
-  
-const sections = {  
-    posts: document.getElementById('posts-section'),  
-    reels: document.getElementById('reels-section'),  
-    about: document.getElementById('about-section')  
-};  
-  
-tabs.forEach(function(tab) {  
-  
-    tab.addEventListener('click', function() {  
-  
-        const selected = this.dataset.tab;  
-  
-        tabs.forEach(function(item) {  
-            item.classList.remove('active');  
-        });  
-  
-        this.classList.add('active');  
-  
-        Object.keys(sections).forEach(function(key) {  
-            sections[key].classList.toggle(  
-                'active',  
-                key === selected  
-            );  
-        });  
-    });  
-});  
-  
-// CREATE BUTTON  
-  
-document.getElementById('fabBtn')  
-    .addEventListener('click', function() {  
-  
-        if (!isOwnProfile) {  
-            showToast(  
-                'You can only create posts from your own profile.'  
-            );  
-            return;  
-        }  
-  
-        showToast('Post and reel creation is coming soon!');  
-    });  
-  
-// ONLINE STATUS: 10-SECOND START DELAY  
-  
-let heartbeatTimer = null;  
-let initialHeartbeatTimer = null;  
-let heartbeatInProgress = false;  
-  
-async function sendHeartbeatSafely() {  
-  
-    if (heartbeatInProgress) return false;  
-  
-    heartbeatInProgress = true;  
-  
-    try {  
-        return await sendHeartbeat();  
-    } finally {  
-        heartbeatInProgress = false;  
-    }  
-}  
-  
-function stopGramitePresence() {  
-    clearTimeout(initialHeartbeatTimer);  
-    clearInterval(heartbeatTimer);  
-  
-    initialHeartbeatTimer = null;  
-    heartbeatTimer = null;  
-}  
-  
-function startGramitePresence() {  
-  
-    stopGramitePresence();  
-  
-    if (document.visibilityState !== 'visible') {  
-        return;  
-    }  
-  
-    // Wait 10 seconds before the first heartbeat.  
-    initialHeartbeatTimer = setTimeout(async function() {  
-  
-        if (document.visibilityState !== 'visible') {  
-            return;  
-        }  
-  
-        await sendHeartbeatSafely();  
-        await refreshViewedProfileStatus();  
-  
-        // Continue sending heartbeats every 15 seconds.  
-        heartbeatTimer = setInterval(async function() {  
-  
-            if (document.visibilityState !== 'visible') {  
-                return;  
-            }  
-  
-            await sendHeartbeatSafely();  
-            await refreshViewedProfileStatus();  
-  
-        }, 15000);  
-  
-    }, 10000);  
-}  
-  
-// Start presence tracking after the profile page loads.  
-startGramitePresence();  
-  
-// Handle returning to the page.  
-document.addEventListener('visibilitychange', function() {  
-  
-    if (document.visibilityState === 'visible') {  
-  
-        // If the initial 10-second delay has already completed,  
-        // resume heartbeat immediately.  
-        if (heartbeatTimer) {  
-            sendHeartbeatSafely();  
-            refreshViewedProfileStatus();  
-        } else {  
-            startGramitePresence();  
-        }  
-  
-    } else {  
-        stopGramitePresence();  
-    }  
-});  
-  
-// Clean up timers.  
-window.addEventListener('beforeunload', function() {  
-    stopGramitePresence();  
-});  
-  
-loadUserProfile();  
-  
-})();  
-</script>  </body>  
-</html>  
+</div>
 
+<script>
+(function() {
+'use strict';
+
+const API_BASE = 'https://api.gramite.online';
+
+const PROFILE_API = API_BASE + '/auth/get-profile.php';
+const POSTS_API = API_BASE + '/get-user-posts.php';
+const STATUS_API = API_BASE + '/friends/friend-status.php';
+const ACTION_API = API_BASE + '/friends/friend-actions.php';
+
+const DELETE_API = API_BASE + '/delete-post.php';
+const HEARTBEAT_API = API_BASE + '/heartbeat.php';
+
+const urlParams = new URLSearchParams(window.location.search);
+const requestedUserId = urlParams.get('user_id');
+
+let profileRequestURL = PROFILE_API;
+let currentProfileId = null;
+let isOwnProfile = false;
+let relationshipData = null;
+let actionInProgress = false;
+let postsData = [];
+
+if (requestedUserId !== null) {
+    if (!/^[1-9]\d*$/.test(requestedUserId)) {
+        profileRequestURL = null;
+    } else {
+        profileRequestURL =
+            PROFILE_API + '?user_id=' +
+            encodeURIComponent(requestedUserId);
+    }
+}
+
+const loadingScreen = document.getElementById('loadingScreen');
+const errorBox = document.getElementById('profileError');
+const toast = document.getElementById('toast');
+
+const followBtn = document.getElementById('followBtn');
+const friendBtn = document.getElementById('friendBtn');
+const acceptFriendBtn = document.getElementById('acceptFriendBtn');
+const declineFriendBtn = document.getElementById('declineFriendBtn');
+const relationshipActions = document.getElementById('relationshipActions');
+
+const userPostsContainer =
+    document.getElementById('userPostsContainer');
+
+const userReelsContainer =
+    document.getElementById('userReelsContainer');
+
+function showToast(message) {
+    toast.textContent = message;
+    toast.style.display = 'block';
+
+    clearTimeout(showToast.timer);
+
+    showToast.timer = setTimeout(function() {
+        toast.style.display = 'none';
+    }, 3000);
+}
+
+function setText(id, value) {
+    const element = document.getElementById(id);
+
+    if (element) {
+        element.textContent = value ?? '';
+    }
+}
+
+function setOwnProfileControls(own) {
+
+    document.querySelectorAll('.own-profile-control')
+        .forEach(function(element) {
+            element.style.display = own ? 'none' : '';
+        });
+
+    const messageButton =
+        document.getElementById('messageProfileBtn');
+
+    if (messageButton) {
+        messageButton.style.display = own
+            ? 'none'
+            : 'inline-flex';
+    }
+
+    document.title = own
+        ? 'Gramite · My Profile'
+        : 'Gramite · Profile';
+}
+
+function updateCounts(counts) {
+    if (!counts) return;
+
+    setText('followersCount', counts.followers ?? 0);
+    setText('followingCount', counts.following ?? 0);
+    setText('friendsCount', counts.friends ?? 0);
+}
+
+function renderRelationship() {
+    if (isOwnProfile || !relationshipData) {
+        relationshipActions.style.display = 'none';
+        return;
+    }
+
+    relationshipActions.style.display = 'flex';
+
+    const relationship = relationshipData.relationship;
+    const friendStatus = relationship.friend_status;
+
+    if (relationship.is_following) {
+        followBtn.innerHTML =
+            '<i class="fas fa-user-check"></i><span>Following</span>';
+        followBtn.className = 'btn btn-outline';
+    } else {
+        followBtn.innerHTML =
+            '<i class="fas fa-user-plus"></i><span>Follow</span>';
+        followBtn.className = 'btn btn-primary';
+    }
+
+    acceptFriendBtn.style.display = 'none';
+    declineFriendBtn.style.display = 'none';
+    friendBtn.style.display = 'inline-flex';
+
+    if (friendStatus === 'friends') {
+        friendBtn.innerHTML =
+            '<i class="fas fa-user-check"></i><span>Friends</span>';
+        friendBtn.className = 'btn btn-outline';
+
+    } else if (friendStatus === 'request_sent') {
+        friendBtn.innerHTML =
+            '<i class="fas fa-clock"></i><span>Request Sent</span>';
+        friendBtn.className = 'btn btn-outline';
+
+    } else if (friendStatus === 'request_received') {
+        friendBtn.style.display = 'none';
+        acceptFriendBtn.style.display = 'inline-flex';
+        declineFriendBtn.style.display = 'inline-flex';
+
+    } else {
+        friendBtn.innerHTML =
+            '<i class="fas fa-user-group"></i><span>Be My Friend</span>';
+        friendBtn.className = 'btn btn-outline';
+    }
+}
+
+async function loadRelationship() {
+    if (!currentProfileId || isOwnProfile) return;
+
+    const response = await fetch(
+        STATUS_API + '?user_id=' +
+        encodeURIComponent(currentProfileId),
+        {
+            method: 'GET',
+            credentials: 'include',
+            headers: {
+                'Accept': 'application/json'
+            }
+        }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok || result.status !== 'success') {
+        throw new Error(
+            result.message || 'Unable to load relationship.'
+        );
+    }
+
+    relationshipData = result;
+
+    updateCounts(result.counts);
+    renderRelationship();
+}
+
+async function performFriendAction(action) {
+    if (!currentProfileId || actionInProgress) return;
+
+    actionInProgress = true;
+
+    const buttons = [
+        followBtn,
+        friendBtn,
+        acceptFriendBtn,
+        declineFriendBtn
+    ];
+
+    buttons.forEach(function(button) {
+        button.disabled = true;
+    });
+
+    try {
+        const response = await fetch(ACTION_API, {
+            method: 'POST',
+            credentials: 'include',
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+            },
+            body: JSON.stringify({
+                action: action,
+                user_id: currentProfileId
+            })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || result.status !== 'success') {
+            throw new Error(
+                result.message || 'Action could not be completed.'
+            );
+        }
+
+        showToast(result.message || 'Updated successfully.');
+
+        await loadRelationship();
+
+    } catch (error) {
+        console.error('Gramite relationship action:', error);
+        showToast(error.message || 'Something went wrong.');
+
+    } finally {
+        actionInProgress = false;
+
+        buttons.forEach(function(button) {
+            button.disabled = false;
+        });
+    }
+}
+
+followBtn.addEventListener('click', function() {
+    if (!relationshipData) return;
+
+    const action =
+        relationshipData.relationship.is_following
+            ? 'unfollow'
+            : 'follow';
+
+    performFriendAction(action);
+});
+
+friendBtn.addEventListener('click', function() {
+    if (!relationshipData) return;
+
+    const status = relationshipData.relationship.friend_status;
+
+    if (status === 'request_sent') {
+        performFriendAction('cancel_request');
+
+    } else if (status === 'friends') {
+        if (confirm('Are you sure you want to remove this friend?')) {
+            performFriendAction('remove_friend');
+        }
+
+    } else if (status === 'none') {
+        performFriendAction('send_request');
+    }
+});
+
+acceptFriendBtn.addEventListener('click', function() {
+    performFriendAction('accept_request');
+});
+
+declineFriendBtn.addEventListener('click', function() {
+    performFriendAction('decline_request');
+});
+
+// SAFE MEDIA URL HANDLING
+
+function getMediaURL(path) {
+    if (!path) return null;
+
+    try {
+        const url = new URL(path, API_BASE);
+
+        if (url.protocol !== 'https:' && url.protocol !== 'http:') {
+            return null;
+        }
+
+        return url.href;
+
+    } catch (error) {
+        return null;
+    }
+}
+
+function formatPostDate(value) {
+    if (!value) return '';
+
+    const date = new Date(value.replace(' ', 'T'));
+
+    if (Number.isNaN(date.getTime())) {
+        return value;
+    }
+
+    return date.toLocaleString(undefined, {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+    });
+}
+
+// VERIFICATION BADGE
+
+function renderVerifiedBadge(container, verified) {
+    container.querySelectorAll('.verified-badge')
+        .forEach(function(badge) {
+            badge.remove();
+        });
+
+    if (!verified) return;
+
+    const badge = document.createElement('span');
+    badge.className = 'verified-badge';
+    badge.title = 'Verified by Gramite';
+    badge.setAttribute('aria-label', 'Verified account');
+
+    const icon = document.createElement('i');
+    icon.className = 'fas fa-circle-check';
+
+    badge.appendChild(icon);
+    container.appendChild(badge);
+}
+
+// ONLINE STATUS
+
+function updateOnlineStatus(isOnline) {
+    const dot = document.getElementById('profileOnlineDot');
+
+    if (!dot) return;
+
+    dot.classList.toggle('online', isOnline === true);
+}
+
+// HEARTBEAT
+
+async function sendHeartbeat() {
+    if (document.visibilityState !== 'visible') return false;
+
+    try {
+        const response = await fetch(HEARTBEAT_API, {
+            method: 'POST',
+            credentials: 'include',
+            headers: {
+                'Accept': 'application/json'
+            }
+        });
+
+        if (!response.ok) {
+            console.warn('Gramite heartbeat was not accepted.');
+            return false;
+        }
+
+        return true;
+
+    } catch (error) {
+        console.warn('Gramite heartbeat error:', error);
+        return false;
+    }
+}
+
+// REFRESH VIEWED PROFILE ONLINE STATUS
+
+async function refreshViewedProfileStatus() {
+    if (!profileRequestURL || !currentProfileId) return;
+
+    try {
+        const response = await fetch(profileRequestURL, {
+            method: 'GET',
+            credentials: 'include',
+            headers: {
+                'Accept': 'application/json'
+            }
+        });
+
+        if (!response.ok) return;
+
+        const result = await response.json();
+
+        if (
+            result.status === 'success' &&
+            result.profile &&
+            Number(result.profile.id) === currentProfileId
+        ) {
+            updateOnlineStatus(result.profile.is_online === true);
+        }
+
+    } catch (error) {
+        console.warn('Could not refresh online status:', error);
+    }
+}
+
+// DELETE POST
+
+async function deletePost(postId, button) {
+    if (!isOwnProfile) {
+        showToast('You can only delete your own posts.');
+        return;
+    }
+
+    const confirmed = confirm(
+        'Are you sure you want to delete this post?\n\n' +
+        'This will also remove its likes, comments and reactions. ' +
+        'This action cannot be undone.'
+    );
+
+    if (!confirmed) return;
+
+    button.disabled = true;
+    button.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+
+    try {
+        const response = await fetch(DELETE_API, {
+            method: 'POST',
+            credentials: 'include',
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+            },
+            body: JSON.stringify({
+                post_id: postId
+            })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || result.status !== 'success') {
+            throw new Error(
+                result.message || 'Unable to delete this post.'
+            );
+        }
+
+        showToast('Post deleted successfully.');
+
+        await loadUserPosts();
+
+    } catch (error) {
+        console.error('Gramite delete post:', error);
+
+        showToast(error.message || 'Post deletion failed.');
+
+        button.disabled = false;
+        button.innerHTML = '<i class="fas fa-trash"></i>';
+    }
+}
+
+// BUILD ONE POST OR REEL
+
+function createPostElement(post) {
+    const card = document.createElement('article');
+    card.className = 'post-card';
+
+    const author = document.createElement('div');
+    author.className = 'post-author';
+
+    const authorPicture = document.createElement('img');
+
+    authorPicture.alt = 'Profile picture';
+    authorPicture.src = getMediaURL(post.profile_picture) ||
+        'https://placehold.co/100x100/16161e/ff3333?text=G';
+
+    authorPicture.onerror = function() {
+        this.onerror = null;
+        this.src =
+            'https://placehold.co/100x100/16161e/ff3333?text=G';
+    };
+
+    const authorInfo = document.createElement('div');
+    authorInfo.className = 'post-author-info';
+
+    const authorName = document.createElement('div');
+    authorName.className = 'post-author-name';
+    authorName.textContent =
+        post.full_name || post.username || 'Gramite User';
+
+    const authorHandle = document.createElement('div');
+    authorHandle.className = 'post-author-handle';
+    authorHandle.textContent = '@' + (post.username || '');
+
+    const postDate = document.createElement('div');
+    postDate.className = 'post-date';
+    postDate.textContent = formatPostDate(post.created_at);
+
+    authorInfo.appendChild(authorName);
+    authorInfo.appendChild(authorHandle);
+    authorInfo.appendChild(postDate);
+
+    author.appendChild(authorPicture);
+    author.appendChild(authorInfo);
+
+    if (
+        isOwnProfile &&
+        Number(post.user_id) === currentProfileId
+    ) {
+        const deleteButton = document.createElement('button');
+
+        deleteButton.type = 'button';
+        deleteButton.className = 'delete-post-btn';
+        deleteButton.title = 'Delete post';
+        deleteButton.setAttribute('aria-label', 'Delete post');
+        deleteButton.innerHTML = '<i class="fas fa-trash"></i>';
+
+        deleteButton.addEventListener('click', function() {
+            deletePost(Number(post.id), deleteButton);
+        });
+
+        author.appendChild(deleteButton);
+    }
+
+    card.appendChild(author);
+
+    if (post.content) {
+        const content = document.createElement('div');
+        content.className = 'post-content';
+        content.textContent = post.content;
+        card.appendChild(content);
+    }
+
+    if (post.media_url) {
+        const mediaURL = getMediaURL(post.media_url);
+
+        if (mediaURL) {
+            if (post.media_type === 'video') {
+                const video = document.createElement('video');
+
+                video.className = 'post-video';
+                video.src = mediaURL;
+                video.controls = true;
+                video.preload = 'metadata';
+                video.playsInline = true;
+
+                card.appendChild(video);
+
+            } else if (post.media_type === 'image') {
+                const image = document.createElement('img');
+
+                image.className = 'post-media';
+                image.src = mediaURL;
+                image.alt = 'Post image';
+                image.loading = 'lazy';
+
+                image.onerror = function() {
+                    this.style.display = 'none';
+                };
+
+                card.appendChild(image);
+            }
+        }
+    }
+
+    const footer = document.createElement('div');
+    footer.className = 'post-footer';
+
+    const likes = document.createElement('span');
+    likes.innerHTML = '<i class="fas fa-heart"></i>';
+    likes.appendChild(
+        document.createTextNode(
+            ' ' + Number(post.likes_count || 0) + ' Likes'
+        )
+    );
+
+    const comments = document.createElement('span');
+    comments.innerHTML = '<i class="fas fa-comment"></i>';
+    comments.appendChild(
+        document.createTextNode(
+            ' ' + Number(post.comments_count || 0) + ' Comments'
+        )
+    );
+
+    footer.appendChild(likes);
+    footer.appendChild(comments);
+
+    card.appendChild(footer);
+
+    return card;
+}
+
+// EMPTY STATE
+
+function showEmptyState(container, type) {
+    const isReel = type === 'reels';
+
+    container.innerHTML = '';
+
+    const empty = document.createElement('div');
+    empty.className = 'empty-state';
+
+    const icon = document.createElement('i');
+    icon.className = isReel
+        ? 'fas fa-film'
+        : 'fas fa-images';
+
+    const heading = document.createElement('h3');
+    heading.textContent = isReel ? 'No reels yet' : 'No posts yet';
+
+    const description = document.createElement('p');
+    description.textContent = isReel
+        ? 'This user has not published any reels yet.'
+        : 'This user has not published any posts yet.';
+
+    empty.appendChild(icon);
+    empty.appendChild(heading);
+    empty.appendChild(description);
+
+    container.appendChild(empty);
+}
+
+// RENDER POST LIST
+
+function renderPostList(container, posts, type) {
+    container.innerHTML = '';
+
+    if (posts.length === 0) {
+        showEmptyState(container, type);
+        return;
+    }
+
+    const list = document.createElement('div');
+    list.className = 'posts-list';
+
+    posts.forEach(function(post) {
+        list.appendChild(createPostElement(post));
+    });
+
+    container.appendChild(list);
+}
+
+// LOAD USER POSTS AND REELS
+
+async function loadUserPosts() {
+    if (!currentProfileId) return;
+
+    userPostsContainer.innerHTML = `
+        <div class="empty-state">
+            <i class="fas fa-spinner fa-spin"></i>
+            <h3>Loading posts...</h3>
+            <p>Please wait while Gramite loads this user's posts.</p>
+        </div>
+    `;
+
+    userReelsContainer.innerHTML = `
+        <div class="empty-state">
+            <i class="fas fa-spinner fa-spin"></i>
+            <h3>Loading reels...</h3>
+            <p>Please wait while Gramite loads this user's reels.</p>
+        </div>
+    `;
+
+    try {
+        const response = await fetch(
+            POSTS_API + '?user_id=' +
+            encodeURIComponent(currentProfileId),
+            {
+                method: 'GET',
+                credentials: 'include',
+                headers: {
+                    'Accept': 'application/json'
+                }
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || result.status !== 'success') {
+            throw new Error(
+                result.message || 'Unable to load posts.'
+            );
+        }
+
+        postsData = Array.isArray(result.posts)
+            ? result.posts
+            : [];
+
+        const reels = postsData.filter(function(post) {
+            return post.media_type === 'video';
+        });
+
+        const regularPosts = postsData.filter(function(post) {
+            return post.media_type !== 'video';
+        });
+
+        const regularCount = Number(
+            result.regular_posts_count ?? regularPosts.length
+        );
+
+        const reelsCount = Number(
+            result.reels_count ?? reels.length
+        );
+
+        setText('postsCount', regularCount);
+
+        setText('postsTabCount', '(' + regularCount + ')');
+        setText('reelsTabCount', '(' + reelsCount + ')');
+
+        renderPostList(
+            userPostsContainer,
+            regularPosts,
+            'posts'
+        );
+
+        renderPostList(
+            userReelsContainer,
+            reels,
+            'reels'
+        );
+
+    } catch (error) {
+        console.error('Gramite posts error:', error);
+
+        userPostsContainer.innerHTML = `
+            <div class="post-load-error">
+                <i class="fas fa-exclamation-circle"></i>
+                <p style="margin:10px 0;">Unable to load posts.</p>
+                <button id="retryPostsBtn" class="btn btn-primary">
+                    Try again
+                </button>
+            </div>
+        `;
+
+        userReelsContainer.innerHTML = `
+            <div class="post-load-error">
+                Unable to load reels.
+            </div>
+        `;
+
+        document.getElementById('retryPostsBtn')
+            .addEventListener('click', loadUserPosts);
+    }
+}
+
+// DISPLAY PROFILE INFORMATION
+
+function showProfile(profile) {
+
+    currentProfileId = Number(profile.id);
+    isOwnProfile = profile.is_own_profile === true;
+
+    const profileName = document.getElementById('profileName');
+
+    profileName.textContent =
+        profile.full_name || profile.username || 'Gramite User';
+
+    renderVerifiedBadge(
+        profileName,
+        profile.is_verified === true
+    );
+
+    setText(
+        'profileUsername',
+        '@' + (profile.username || '')
+    );
+
+    setText(
+        'profileBio',
+        profile.bio || 'No bio added yet.'
+    );
+
+    setText(
+        'profileLocation',
+        profile.location ? '📍 ' + profile.location : ''
+    );
+
+    updateOnlineStatus(profile.is_online === true);
+
+    const picture = document.getElementById('profilePicture');
+
+    picture.onerror = function() {
+        this.onerror = null;
+        this.src =
+            'https://placehold.co/300x300/16161e/ff3333?text=G';
+    };
+
+    picture.src = getMediaURL(profile.profile_picture) ||
+        'https://placehold.co/300x300/16161e/ff3333?text=G';
+
+    const websiteContainer =
+        document.getElementById('profileWebsite');
+
+    websiteContainer.textContent = '';
+
+    if (profile.website) {
+        try {
+            let websiteValue = profile.website;
+
+            if (!/^https?:\/\//i.test(websiteValue)) {
+                websiteValue = 'https://' + websiteValue;
+            }
+
+            const websiteURL = new URL(websiteValue);
+
+            if (
+                websiteURL.protocol === 'https:' ||
+                websiteURL.protocol === 'http:'
+            ) {
+                const link = document.createElement('a');
+
+                link.href = websiteURL.href;
+                link.target = '_blank';
+                link.rel = 'noopener noreferrer';
+                link.textContent = '🌐 ' + websiteURL.hostname;
+
+                websiteContainer.appendChild(link);
+            }
+
+        } catch (error) {
+            console.warn('Invalid website URL.');
+        }
+    }
+
+    const interests = Array.isArray(profile.interests)
+        ? profile.interests
+        : [];
+
+    const goals = Array.isArray(profile.goals)
+        ? profile.goals
+        : [];
+
+    setText(
+        'profileInterests',
+        interests.length
+            ? 'Interests: ' + interests.join(', ')
+            : 'Interests: Not added yet'
+    );
+
+    setText(
+        'profileGoals',
+        goals.length
+            ? 'Goals: ' + goals.join(', ')
+            : 'Goals: Not added yet'
+    );
+
+    setText(
+        'aboutName',
+        'Name: ' + (profile.full_name || 'Not added')
+    );
+
+    setText(
+        'aboutUsername',
+        'Username: @' + (profile.username || '')
+    );
+
+    setText(
+        'aboutLocation',
+        'Location: ' + (profile.location || 'Not added')
+    );
+
+    setText(
+        'aboutWebsite',
+        'Website: ' + (profile.website || 'Not added')
+    );
+
+    setText(
+        'aboutInterests',
+        'Interests: ' +
+        (interests.length ? interests.join(', ') : 'Not added')
+    );
+
+    setText(
+        'aboutGoals',
+        'Goals: ' +
+        (goals.length ? goals.join(', ') : 'Not added')
+    );
+
+    setOwnProfileControls(isOwnProfile);
+}
+
+// =====================================
+// FULLSCREEN PROFILE PHOTO VIEWER
+// =====================================
+
+const photoViewer = document.getElementById('photoViewer');
+
+const expandedProfilePicture =
+    document.getElementById('expandedProfilePicture');
+
+const profilePicture =
+    document.getElementById('profilePicture');
+
+const closePhotoViewer =
+    document.getElementById('closePhotoViewer');
+
+function openProfilePhoto() {
+
+    const imageURL = getMediaURL(
+        profilePicture.getAttribute('src')
+    );
+
+    if (!imageURL) {
+        showToast('Profile picture is unavailable.');
+        return;
+    }
+
+    expandedProfilePicture.src = imageURL;
+
+    photoViewer.classList.add('active');
+
+    photoViewer.setAttribute('aria-hidden', 'false');
+
+    document.body.style.overflow = 'hidden';
+}
+
+function closeProfilePhoto() {
+
+    photoViewer.classList.remove('active');
+
+    photoViewer.setAttribute('aria-hidden', 'true');
+
+    expandedProfilePicture.src = '';
+
+    document.body.style.overflow = '';
+}
+
+profilePicture.addEventListener('click', openProfilePhoto);
+
+closePhotoViewer.addEventListener('click', closeProfilePhoto);
+
+photoViewer.addEventListener('click', function(event) {
+    if (event.target === photoViewer) {
+        closeProfilePhoto();
+    }
+});
+
+document.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape') {
+        closeProfilePhoto();
+    }
+});
+
+// =====================================
+// DIRECT PROFILE MESSAGING
+// =====================================
+
+const messageProfileBtn =
+    document.getElementById('messageProfileBtn');
+
+messageProfileBtn.addEventListener('click', function(event) {
+
+    event.preventDefault();
+
+    if (!currentProfileId || isOwnProfile) {
+        showToast('You cannot message your own account.');
+        return;
+    }
+
+    const chatURL =
+        'chating.html?user_id=' +
+        encodeURIComponent(currentProfileId);
+
+    window.location.href = chatURL;
+});
+
+// LOAD PROFILE
+
+window.loadUserProfile = async function() {
+
+    loadingScreen.style.display = 'flex';
+    errorBox.style.display = 'none';
+
+    try {
+
+        if (!profileRequestURL) {
+            throw new Error('Invalid profile user ID in the URL.');
+        }
+
+        const response = await fetch(profileRequestURL, {
+            method: 'GET',
+            credentials: 'include',
+            headers: {
+                'Accept': 'application/json'
+            }
+        });
+
+        if (response.status === 401 || response.status === 403) {
+            window.location.href = 'login.html';
+            return;
+        }
+
+        const result = await response.json();
+
+        if (
+            !response.ok ||
+            result.status !== 'success' ||
+            !result.profile
+        ) {
+            throw new Error(
+                result.message || 'Could not retrieve profile.'
+            );
+        }
+
+        showProfile(result.profile);
+
+        const results = await Promise.allSettled([
+            loadRelationship(),
+            loadUserPosts()
+        ]);
+
+        results.forEach(function(item) {
+            if (item.status === 'rejected') {
+                console.error(item.reason);
+            }
+        });
+
+    } catch (error) {
+
+        console.error('Gramite profile error:', error);
+        errorBox.style.display = 'block';
+
+    } finally {
+
+        loadingScreen.style.display = 'none';
+    }
+};
+
+// PROFILE TABS
+
+const tabs = document.querySelectorAll('.tab');
+
+const sections = {
+    posts: document.getElementById('posts-section'),
+    reels: document.getElementById('reels-section'),
+    about: document.getElementById('about-section')
+};
+
+tabs.forEach(function(tab) {
+
+    tab.addEventListener('click', function() {
+
+        const selected = this.dataset.tab;
+
+        tabs.forEach(function(item) {
+            item.classList.remove('active');
+        });
+
+        this.classList.add('active');
+
+        Object.keys(sections).forEach(function(key) {
+            sections[key].classList.toggle(
+                'active',
+                key === selected
+            );
+        });
+    });
+});
+
+// CREATE BUTTON
+
+document.getElementById('fabBtn')
+    .addEventListener('click', function() {
+
+        if (!isOwnProfile) {
+            showToast(
+                'You can only create posts from your own profile.'
+            );
+            return;
+        }
+
+        showToast('Post and reel creation is coming soon!');
+    });
+
+// ONLINE STATUS
+
+let heartbeatTimer = null;
+let initialHeartbeatTimer = null;
+let heartbeatInProgress = false;
+
+async function sendHeartbeatSafely() {
+
+    if (heartbeatInProgress) return false;
+
+    heartbeatInProgress = true;
+
+    try {
+        return await sendHeartbeat();
+    } finally {
+        heartbeatInProgress = false;
+    }
+}
+
+function stopGramitePresence() {
+    clearTimeout(initialHeartbeatTimer);
+    clearInterval(heartbeatTimer);
+
+    initialHeartbeatTimer = null;
+    heartbeatTimer = null;
+}
+
+function startGramitePresence() {
+
+    stopGramitePresence();
+
+    if (document.visibilityState !== 'visible') {
+        return;
+    }
+
+    initialHeartbeatTimer = setTimeout(async function() {
+
+        if (document.visibilityState !== 'visible') {
+            return;
+        }
+
+        await sendHeartbeatSafely();
+        await refreshViewedProfileStatus();
+
+        heartbeatTimer = setInterval(async function() {
+
+            if (document.visibilityState !== 'visible') {
+                return;
+            }
+
+            await sendHeartbeatSafely();
+            await refreshViewedProfileStatus();
+
+        }, 15000);
+
+    }, 10000);
+}
+
+startGramitePresence();
+
+document.addEventListener('visibilitychange', function() {
+
+    if (document.visibilityState === 'visible') {
+
+        if (heartbeatTimer) {
+            sendHeartbeatSafely();
+            refreshViewedProfileStatus();
+        } else {
+            startGramitePresence();
+        }
+
+    } else {
+        stopGramitePresence();
+    }
+});
+
+window.addEventListener('beforeunload', function() {
+    stopGramitePresence();
+});
+
+loadUserProfile();
+
+})();
+</script>
+
+</body>
+</html>
