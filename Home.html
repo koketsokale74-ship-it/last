@@ -93,11 +93,24 @@ a {text-decoration:none;color:inherit}
   border-radius:50%;display:flex;align-items:center;
   justify-content:center;transition:.3s;
   border:1px solid rgba(255,255,255,.35);
+  /* FIX: make the whole circle a reliable tap target */
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
 }
 .top-right-icons .icon-box:hover {
   background:var(--primary);transform:scale(1.1);
 }
-.top-right-icons svg {width:25px;height:25px;stroke:#fff}
+/* FIX: anchor fills the circle so finger taps anywhere on the circle work */
+.top-right-icons .icon-box a {
+  display:flex;align-items:center;justify-content:center;
+  width:100%;height:100%;border-radius:50%;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+}
+.top-right-icons svg {
+  width:25px;height:25px;stroke:#fff;
+  display:block;pointer-events:none; /* let the <a> receive the tap */
+}
 .top-right-icons .icon-box:hover svg {stroke:#fff}
 
 /* Main content */
@@ -208,6 +221,8 @@ a {text-decoration:none;color:inherit}
   border:1px solid var(--primary);border-radius:20px;padding:7px 15px;
   font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;
   cursor:pointer;transition:.2s;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
 }
 .follow-user-btn {background:var(--primary);color:#fff}
 .follow-user-btn:hover {background:var(--primary-dark)}
@@ -264,10 +279,20 @@ a {text-decoration:none;color:inherit}
   background:none;border:none;color:var(--ink-soft);font-size:13px;
   cursor:pointer;transition:.3s;display:flex;align-items:center;
   gap:6px;font-weight:600;font-family:'Montserrat',sans-serif;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
 }
 .action-btn:hover {color:var(--primary);transform:translateY(-2px)}
 .action-btn:disabled {opacity:.7;cursor:not-allowed;transform:none}
 .action-btn .fa-heart.liked,.like-btn.liked {color:var(--primary)}
+
+/* FIX: icons inside buttons must not steal taps */
+.action-btn i,
+.relationship-btn i,
+.comment-submit i,
+.reel-comment-form button i {
+  pointer-events:none;
+}
 
 .feed-message {
   grid-column:1/-1;color:var(--gray);text-align:center;padding:30px 15px;
@@ -305,6 +330,8 @@ a {text-decoration:none;color:inherit}
   border:1px solid #444;border-radius:18px;color:#bbb;
   padding:5px 10px;font-family:'Montserrat',sans-serif;
   font-size:11px;font-weight:600;cursor:pointer;transition:.2s;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
 }
 .comment-react-toggle:hover,.comment-react-toggle.active {
   border-color:var(--primary);color:#fff;background:rgba(255,0,0,.12);
@@ -320,6 +347,8 @@ a {text-decoration:none;color:inherit}
   display:inline-flex;align-items:center;justify-content:center;
   width:34px;height:34px;border:1px solid transparent;border-radius:50%;
   background:transparent;font-size:19px;cursor:pointer;transition:.2s;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
 }
 .comment-reaction-btn:hover {background:#333;transform:scale(1.15)}
 .comment-reaction-btn.active {
@@ -331,6 +360,8 @@ a {text-decoration:none;color:inherit}
   border:none;color:#ff5555;font-size:11px;
   font-family:'Montserrat',sans-serif;font-weight:600;cursor:pointer;
   margin-top:8px;padding:3px 0;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
 }
 .delete-comment-btn:hover {color:#ff9999;text-decoration:underline}
 .delete-comment-btn:disabled {opacity:.5;cursor:not-allowed}
@@ -339,11 +370,14 @@ a {text-decoration:none;color:inherit}
   flex:1;min-width:0;background:#171717;border:1px solid #444;
   border-radius:20px;padding:11px 14px;color:white;
   font-family:'Montserrat',sans-serif;font-size:12px;outline:none;
+  touch-action:manipulation;
 }
 .comment-input:focus {border-color:var(--primary)}
 .comment-submit {
   width:38px;height:38px;min-width:38px;border:none;border-radius:50%;
   background:var(--primary);color:white;cursor:pointer;transition:.2s;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
 }
 .comment-submit:hover {background:var(--primary-dark)}
 .comment-submit:disabled {opacity:.5;cursor:not-allowed}
@@ -365,6 +399,8 @@ a {text-decoration:none;color:inherit}
   position:absolute;top:18px;right:20px;
   width:46px;height:46px;border:none;border-radius:50%;
   background:rgba(40,40,40,.85);color:#fff;font-size:20px;cursor:pointer;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
 }
 .lightbox-close:hover {background:var(--primary)}
 
@@ -378,6 +414,8 @@ a {text-decoration:none;color:inherit}
   background:transparent;border-radius:50%;padding:8px;
   border:1px solid rgba(255,255,255,.35);
   transition:.3s;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
 }
 .main-icon:hover {background:var(--primary)}
 .main-icon path {stroke:#fff}
@@ -387,13 +425,24 @@ a {text-decoration:none;color:inherit}
   padding:10px;background:transparent;border-radius:10px;
   border:1px solid rgba(255,255,255,.35);
   box-shadow:0 4px 15px rgba(0,0,0,.5);
+  pointer-events:auto;
 }
+/* FIX: group/search icons — make each one a real 44px tap target */
 .icon {
-  width:40px;height:40px;opacity:0;animation:move .5s forwards;
-  background:transparent;border-radius:50%;padding:5px;
+  display:flex;align-items:center;justify-content:center;
+  width:44px;height:44px;
+  opacity:0;animation:move .5s forwards;
+  background:transparent;border-radius:50%;padding:8px;
   transition:.2s;stroke:#fff;
+  pointer-events:auto;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
 }
 .icon:hover {background:var(--primary);stroke:#fff}
+.icon svg {
+  width:100%;height:100%;display:block;
+  pointer-events:none; /* let the <a> receive the tap */
+}
 @keyframes move {
   from {transform:translateY(20px);opacity:0}
   to {transform:translateY(0);opacity:1}
@@ -418,6 +467,8 @@ a {text-decoration:none;color:inherit}
   border:none;border-radius:50%;font-size:20px;cursor:pointer;
   box-shadow:0 4px 15px rgba(255,0,0,.4);
   transition:background .2s, transform .2s;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
 }
 #backToTop.show {display:flex}
 #backToTop:hover {background:var(--primary-dark);transform:scale(1.08)}
@@ -447,6 +498,8 @@ a {text-decoration:none;color:inherit}
   border-radius:50%;background:transparent;
   border:1px solid rgba(255,255,255,.35);
   color:#fff;font-size:20px;cursor:pointer;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
 }
 .reels-close:hover {background:var(--primary)}
 .reels-feed {
@@ -497,11 +550,14 @@ a {text-decoration:none;color:inherit}
   display:flex;flex-direction:column;align-items:center;
   gap:5px;font-size:26px;cursor:pointer;
   text-shadow:0 2px 5px #000;padding:6px;border-radius:50%;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
 }
 .reel-action span {font-size:10px;font-weight:700}
 .reel-action:hover {color:var(--primary)}
 .reel-action.liked {color:var(--primary)}
 .reel-action:disabled {opacity:.5;cursor:wait}
+.reel-action i {pointer-events:none;}
 
 .reel-play-indicator {
   position:absolute;z-index:4;left:50%;top:50%;
@@ -523,6 +579,8 @@ a {text-decoration:none;color:inherit}
   width:40px;height:40px;border:0;border-radius:50%;
   background:transparent;border:1px solid rgba(255,255,255,.35);
   color:#fff;font-size:16px;cursor:pointer;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
 }
 .reel-mute:hover {background:var(--primary)}
 
@@ -594,6 +652,8 @@ body.reels-open {overflow:hidden}
 .reel-comments-header button {
   background:transparent;border:none;color:white;
   font-size:20px;padding:8px;cursor:pointer;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
 }
 .reel-comments-list {
   flex:1;overflow-y:auto;padding:15px;color:white;
@@ -617,12 +677,15 @@ body.reels-open {overflow:hidden}
   flex:1;min-width:0;background:#252525;border:1px solid #383838;
   border-radius:25px;padding:13px 16px;color:white;outline:none;
   font-size:14px;font-family:'Montserrat',sans-serif;
+  touch-action:manipulation;
 }
 .reel-comment-form input:focus {border-color:var(--primary)}
 .reel-comment-form button {
   width:43px;height:43px;border:none;border-radius:50%;
   background:var(--primary);color:white;font-size:16px;
   cursor:pointer;flex-shrink:0;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
 }
 .reel-comment-form button:disabled {opacity:.5;cursor:not-allowed}
 
@@ -641,7 +704,7 @@ body.reels-open {overflow:hidden}
   .icon-container2 {left:10px}
   .main-icon {width:40px;height:40px}
   .icons {gap:8px;padding:8px}
-  .icon {width:35px;height:35px}
+  .icon {width:40px;height:40px}
   .empty-state {padding:40px 15px;margin:0 10px}
   .reel-actions {right:4px;bottom:70px;gap:18px}
   .reel-action {font-size:24px}
@@ -965,7 +1028,19 @@ document.addEventListener('keydown', function(event) {
   }
 });
 
+/* ============================================================
+   FIX: image lightbox capture listener must NOT hijack taps
+   on buttons / forms / links / inputs. Previously a finger tap
+   near a comment send button matched a nearby avatar image,
+   called stopPropagation() in the capture phase, and killed
+   the form submit. Mouse worked because it hit the 38px icon
+   precisely. Now we bail out for any interactive ancestor.
+   ============================================================ */
 document.addEventListener('click', function(event) {
+  if (event.target.closest('button, form, a, input, textarea, select, label, .comment-submit, .comment-form, .reel-comment-form, .reel-action, .relationship-btn, .action-btn')) {
+    return;
+  }
+
   const img = event.target.closest('img.zoomable, .post-media, .profile-pic-small, .comment-avatar, .reel-avatar');
   if (!img) return;
 
@@ -2842,6 +2917,67 @@ reelCommentsPanel.addEventListener('click', function(event) {
   if (event.target === reelCommentsPanel) closeReelComments();
 });
 
+/* ============================================================
+   FIX: extra safety for finger taps on the send buttons.
+   Some mobile browsers still drop the click if a touch starts
+   on the icon glyph. We handle touchend directly and submit
+   the form, guarding against double submission.
+   ============================================================ */
+function bindFingerSubmit(formSelector, buttonSelector) {
+  document.querySelectorAll(formSelector).forEach(form => {
+    const button = form.querySelector(buttonSelector);
+    if (!button) return;
+
+    let lastSubmit = 0;
+
+    button.addEventListener('touchend', function(event) {
+      // Only act if the touch ended on the button (not scrolled away)
+      const touch = event.changedTouches && event.changedTouches[0];
+      if (!touch) return;
+      const target = document.elementFromPoint(touch.clientX, touch.clientY);
+      if (!target || !button.contains(target)) return;
+
+      const now = Date.now();
+      if (now - lastSubmit < 600) return;
+      lastSubmit = now;
+
+      event.preventDefault();
+      if (typeof form.requestSubmit === 'function') {
+        form.requestSubmit();
+      } else {
+        form.dispatchEvent(new Event('submit', {bubbles:true, cancelable:true}));
+      }
+    }, {passive:false});
+  });
+}
+
+/* ============================================================
+   FIX: group and camera icons — add a direct touchend handler
+   so a finger tap navigates even if the click is swallowed.
+   ============================================================ */
+function bindIconNavigation(selector) {
+  document.querySelectorAll(selector).forEach(link => {
+    const href = link.getAttribute('href');
+    if (!href) return;
+
+    let lastNav = 0;
+
+    link.addEventListener('touchend', function(event) {
+      const touch = event.changedTouches && event.changedTouches[0];
+      if (!touch) return;
+      const target = document.elementFromPoint(touch.clientX, touch.clientY);
+      if (!target || !link.contains(target)) return;
+
+      const now = Date.now();
+      if (now - lastNav < 600) return;
+      lastNav = now;
+
+      event.preventDefault();
+      window.location.href = href;
+    }, {passive:false});
+  });
+}
+
 document.addEventListener('DOMContentLoaded',async function() {
   try {
     const {result} = await fetchJSON(SESSION_URL);
@@ -2867,6 +3003,12 @@ document.addEventListener('DOMContentLoaded',async function() {
     startAutomaticFeedUpdates();
 
     startGramiteRealtime();
+
+    bindFingerSubmit('.comment-form', '.comment-submit');
+    bindFingerSubmit('#reelCommentForm', '#reelCommentSubmit');
+
+    bindIconNavigation('.top-right-icons .icon-box a');
+    bindIconNavigation('.icons .icon');
 
     console.log('Gramite Home automatic, live and Reels updates are running.');
 
