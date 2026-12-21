@@ -60,6 +60,8 @@ a {text-decoration:none;color:inherit}
   display:block;padding:14px 0;width:100%;
   color:rgba(255,255,255,.75);position:relative;transition:.3s;
   background:transparent;
+  pointer-events:auto;
+  cursor:pointer;
 }
 .nav-link:hover,.nav-link.active {
   color:var(--primary);background:rgba(255,255,255,.08);
@@ -1161,10 +1163,6 @@ function openGramiteReels(postId) {
     return;
   }
 
-  const selectedIndex = gramiteVideoPosts.findIndex(
-    post => String(post.id) === String(postId)
-  );
-
   reelsFeed.innerHTML = gramiteVideoPosts.map(createReelHTML).join('');
 
   reelsMuted = true;
@@ -1240,7 +1238,6 @@ function showReelHeartBurst(item, clientX, clientY) {
 }
 
 reelsFeed.addEventListener('click', function(event) {
-  /* ignore clicks on controls */
   if (event.target.closest('.reel-action, .reel-seek-zone, .reel-mute, .reel-author, .reel-comments-panel')) {
     return;
   }
@@ -1252,7 +1249,6 @@ reelsFeed.addEventListener('click', function(event) {
   const now = Date.now();
 
   if (lastReelTapPostId === postId && (now - lastReelTapTime) < 320) {
-    /* Double-tap detected */
     lastReelTapTime = 0;
     lastReelTapPostId = null;
 
@@ -1276,7 +1272,6 @@ reelsFeed.addEventListener('click', function(event) {
   lastReelTapTime = now;
   lastReelTapPostId = postId;
 
-  /* Single tap toggles play/pause after a short delay */
   if (reelTapTimer) clearTimeout(reelTapTimer);
   reelTapTimer = setTimeout(() => {
     reelTapTimer = null;
@@ -2878,6 +2873,15 @@ document.addEventListener('DOMContentLoaded',async function() {
       showFeedMessage('Unable to verify your login. Please refresh.');
     }
   }
+});
+
+/* Ensure the pencil (create post) icon always navigates to posting.html */
+document.querySelectorAll('.nav-link.pencil-link').forEach(link => {
+  link.addEventListener('click', function(event) {
+    event.preventDefault();
+    event.stopPropagation();
+    window.location.href = 'posting.html';
+  });
 });
 </script>
 
