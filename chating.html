@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1027,6 +1026,139 @@ button{cursor:pointer}
   margin-top:3px;
 }
 
+/* =========================================
+   GRAMITE — STATUS, ONLINE & TYPING UPDATES
+========================================= */
+
+.avatar-wrap {
+    position: relative;
+    display: inline-flex;
+    flex-shrink: 0;
+}
+
+.avatar-wrap img,
+.avatar-wrap .avatar {
+    border-radius: 50%;
+}
+
+.avatar-wrap.has-active-status {
+    padding: 3px;
+    border: 2px solid #ff9d00;
+    border-radius: 50%;
+}
+
+.online-indicator {
+    position: absolute;
+    width: 11px;
+    height: 11px;
+    right: 0;
+    bottom: 0;
+    background: #35c879;
+    border: 2px solid #181818;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.composing-indicator {
+    color: #ff4545;
+    font-size: 11px;
+    font-weight: 600;
+    margin-top: 2px;
+    animation: composingPulse 1.2s infinite;
+}
+
+@keyframes composingPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .45; }
+}
+
+/* Status editor */
+
+.status-editor {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    background: rgba(0,0,0,.85);
+}
+
+.status-editor.active { display: flex; }
+
+.status-editor-box {
+    width: 100%;
+    max-width: 440px;
+    background: #181818;
+    border: 1px solid #303030;
+    border-radius: 18px;
+    padding: 20px;
+}
+
+.status-editor-box h2 {
+    margin: 0 0 16px;
+    color: white;
+    font-size: 20px;
+}
+
+.status-preview {
+    width: 100%;
+    height: 280px;
+    background: #242424;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+}
+
+.status-preview img,
+.status-preview video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.status-preview-placeholder {
+    color: #999;
+    font-size: 14px;
+}
+
+.status-editor textarea {
+    width: 100%;
+    min-height: 85px;
+    resize: vertical;
+    background: #242424;
+    color: white;
+    border: 1px solid #383838;
+    border-radius: 10px;
+    padding: 12px;
+    outline: none;
+    font: inherit;
+    box-sizing: border-box;
+}
+
+.status-editor-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.status-editor-actions button {
+    flex: 1;
+    border: none;
+    border-radius: 10px;
+    padding: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.status-cancel { background: #303030; color: white; }
+.status-publish { background: #ff1717; color: white; }
+.status-publish:disabled { opacity: .5; cursor: not-allowed; }
+
 /* RESPONSIVE */
 
 @media(max-width:760px){
@@ -1041,6 +1173,8 @@ button{cursor:pointer}
   .main.chat-open .sidebar{display:none}
   .main.chat-open .chat-list-panel{display:none}
   .main.chat-open .chat-window{display:flex}
+
+  .app.chat-open > .sidebar{display:none !important}
 
   .mobile-back{display:grid}
 
@@ -1130,28 +1264,7 @@ button{cursor:pointer}
     </div>
   </div>
 
-  <div class="status-row" id="statusRow">
-    <button type="button" class="status-item" id="addStatusBtn">
-      <div class="status-circle">
-        <span><i class="fas fa-plus"></i></span>
-      </div>
-      Your status
-    </button>
-
-    <button type="button" class="status-item" id="updatesBtn">
-      <div class="status-circle">
-        <span><i class="fas fa-clock"></i></span>
-      </div>
-      Updates
-    </button>
-  </div>
-
-  <input
-    type="file"
-    id="statusFileInput"
-    accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime"
-    hidden
-  >
+  <div class="status-row" id="statusRow"></div>
 
   <div class="tabs">
     <button class="tab active" data-tab="friends">Friends <span id="unreadCount"></span></button>
@@ -1263,6 +1376,34 @@ button{cursor:pointer}
 
 <div class="toast" id="toast"></div>
 
+<!-- GRAMITE STATUS EDITOR -->
+<div class="status-editor" id="statusEditor">
+    <div class="status-editor-box">
+        <h2>Create your status</h2>
+
+        <div class="status-preview" id="statusPreview">
+            <div class="status-preview-placeholder">
+                Select a photo or video
+            </div>
+        </div>
+
+        <input type="file" id="statusEditorFile" accept="image/*,video/*" hidden>
+
+        <button type="button" id="chooseStatusMedia" class="status-cancel"
+                style="width:100%;padding:12px;border:0;border-radius:10px;margin-bottom:12px;cursor:pointer;">
+            Choose photo or video
+        </button>
+
+        <textarea id="statusEditorCaption" maxlength="500"
+                  placeholder="Write something about your status..."></textarea>
+
+        <div class="status-editor-actions">
+            <button type="button" class="status-cancel" id="cancelStatusEditor">Cancel</button>
+            <button type="button" class="status-publish" id="publishStatus">Publish</button>
+        </div>
+    </div>
+</div>
+
 <!-- STATUS VIEWER -->
 
 <div id="statusModal" class="status-modal" hidden>
@@ -1327,7 +1468,6 @@ const voicePreviewAudio=document.getElementById('voicePreviewAudio');
 const cancelVoiceBtn=document.getElementById('cancelVoiceBtn');
 
 const statusRow=document.getElementById('statusRow');
-const statusFileInput=document.getElementById('statusFileInput');
 const statusModal=document.getElementById('statusModal');
 const statusOwnerName=document.getElementById('statusOwnerName');
 const statusCreatedAt=document.getElementById('statusCreatedAt');
@@ -1375,7 +1515,6 @@ let pendingVoiceUrl=null;
 let gramiteStatuses=[];
 let viewingStatuses=[];
 let currentStatusIndex=0;
-let statusUploadBusy=false;
 
 /* API REQUEST */
 
@@ -1539,6 +1678,11 @@ function renderFriends(){
     avatar.className='avatar';
     setAvatar(avatar,name,user.profile_picture);
 
+    const hasStatus=gramiteStatuses.some(
+      s=>Number(s.user_id)===id
+    );
+    gramiteDecorateAvatar(avatar,user.profile_picture,hasStatus,Boolean(user.is_online));
+
     const info=document.createElement('div');
     info.className='chat-info';
 
@@ -1617,6 +1761,11 @@ async function searchUsers(query,requestNumber){
       const avatar=document.createElement('div');
       avatar.className='avatar';
       setAvatar(avatar,name,user.profile_picture);
+
+      const hasStatus=gramiteStatuses.some(
+        s=>Number(s.user_id)===id
+      );
+      gramiteDecorateAvatar(avatar,user.profile_picture,hasStatus,Boolean(user.is_online));
 
       const info=document.createElement('div');
       info.className='chat-info';
@@ -1712,6 +1861,11 @@ async function openChat(user){
   chatStatus.textContent='@'+(user.username||'user');
 
   setAvatar(chatAvatar,name,user.profile_picture);
+
+  const hasStatus=gramiteStatuses.some(
+    s=>Number(s.user_id)===id
+  );
+  gramiteDecorateAvatar(chatAvatar,user.profile_picture,hasStatus,Boolean(user.is_online));
 
   setAvatar(profilePopoverAvatar,name,user.profile_picture);
 
@@ -1893,6 +2047,10 @@ async function sendMessage(){
   isSending=true;
   sendBtn.disabled=true;
   statusMessage.textContent='Sending message...';
+
+  if(typeof window.gramiteStopTyping==='function'){
+    window.gramiteStopTyping();
+  }
 
   try{
     await apiRequest(AUTH+'send-message.php',{
@@ -2530,11 +2688,16 @@ function statusMediaUrl(path){
 /* LOAD STATUSES */
 
 async function loadStatuses(){
-  const data=await apiRequest(STATUS_API+'get-statuses.php');
+  try{
+    const data=await apiRequest(STATUS_API+'get-statuses.php');
 
-  gramiteStatuses=Array.isArray(data.statuses)
-    ?data.statuses
-    :[];
+    gramiteStatuses=Array.isArray(data.statuses)
+      ?data.statuses
+      :[];
+  }catch(error){
+    console.error('Status load error:',error);
+    gramiteStatuses=[];
+  }
 
   renderStatusRow();
 }
@@ -2552,9 +2715,12 @@ function renderStatusRow(){
     item=>Number(item.user_id)!==currentUserId
   );
 
+  /* YOUR STATUS — always rendered */
+
   const ownButton=document.createElement('button');
   ownButton.type='button';
   ownButton.className='status-item';
+  ownButton.id='addStatusBtn';
 
   const ownCircle=document.createElement('div');
   ownCircle.className='status-circle';
@@ -2590,70 +2756,70 @@ function renderStatusRow(){
   ownButton.addEventListener('click',()=>{
     if(ownStatuses.length){
       openStatusGroup(ownStatuses);
-    }else{
-      statusFileInput.click();
     }
   });
 
   statusRow.appendChild(ownButton);
 
+  /* FRIEND STATUSES */
+
   const groups=new Map();
 
   friendStatuses.forEach(item=>{
     const id=Number(item.user_id);
-
+    if(!id)return;
     if(!groups.has(id))groups.set(id,[]);
-
     groups.get(id).push(item);
   });
 
   groups.forEach(items=>{
-    const user=items[0];
+    try{
+      const user=items[0];
 
-    const button=document.createElement('button');
-    button.type='button';
-    button.className='status-item';
+      const button=document.createElement('button');
+      button.type='button';
+      button.className='status-item';
 
-    const circle=document.createElement('div');
-    circle.className='status-circle';
+      const circle=document.createElement('div');
+      circle.className='status-circle';
 
-    const inner=document.createElement('span');
-    const picture=avatarUrl(user.profile_picture);
+      const inner=document.createElement('span');
+      const picture=avatarUrl(user.profile_picture);
 
-    if(picture){
-      const img=document.createElement('img');
+      if(picture){
+        const img=document.createElement('img');
+        img.src=picture;
+        img.alt=user.full_name||user.username||'Friend';
+        inner.appendChild(img);
+      }else{
+        inner.textContent=getInitials(user.full_name||user.username);
+      }
 
-      img.src=picture;
-      img.alt=user.full_name||user.username||'Friend';
+      circle.appendChild(inner);
 
-      inner.appendChild(img);
-    }else{
-      inner.textContent=getInitials(
-        user.full_name||user.username
-      );
+      if(items.some(item=>!Number(item.has_viewed))){
+        circle.classList.add('unviewed');
+      }else{
+        circle.classList.add('viewed');
+      }
+
+      const label=document.createElement('div');
+      label.textContent=user.full_name||user.username||'Friend';
+
+      button.append(circle,label);
+
+      button.addEventListener('click',()=>{
+        openStatusGroup(items);
+      });
+
+      statusRow.appendChild(button);
+
+    }catch(error){
+      console.error('Friend status render error:',error);
     }
-
-    circle.appendChild(inner);
-
-    if(items.some(item=>!Number(item.has_viewed))){
-      circle.classList.add('unviewed');
-    }else{
-      circle.classList.add('viewed');
-    }
-
-    const label=document.createElement('div');
-
-    label.textContent=
-      user.full_name||user.username||'Friend';
-
-    button.append(circle,label);
-
-    button.addEventListener('click',()=>{
-      openStatusGroup(items);
-    });
-
-    statusRow.appendChild(button);
   });
+
+  /* UPDATES — always rendered */
 
   const updatesButton=document.createElement('button');
   updatesButton.type='button';
@@ -2831,106 +2997,6 @@ document.getElementById('nextStatusBtn')
     }
   });
 
-/* UPLOAD STATUS */
-
-document.getElementById('addStatusBtn')
-  .addEventListener('click',()=>{
-    statusFileInput.click();
-  });
-
-statusFileInput.addEventListener('change',async()=>{
-  const file=statusFileInput.files[0];
-
-  if(!file)return;
-
-  if(statusUploadBusy)return;
-
-  const allowed=[
-    'image/jpeg',
-    'image/png',
-    'image/webp',
-    'image/gif',
-    'video/mp4',
-    'video/webm',
-    'video/quicktime'
-  ];
-
-  if(!allowed.includes(file.type)){
-    showToast('Choose a supported photo or video.');
-    statusFileInput.value='';
-    return;
-  }
-
-  const isVideo=file.type.startsWith('video/');
-
-  const maxSize=isVideo
-    ?100*1024*1024
-    :15*1024*1024;
-
-  if(file.size>maxSize){
-    showToast(
-      isVideo
-        ?'Videos cannot exceed 100 MB.'
-        :'Photos cannot exceed 15 MB.'
-    );
-
-    statusFileInput.value='';
-    return;
-  }
-
-  const caption=prompt(
-    'Add a caption to your status (optional):'
-  );
-
-  if(caption===null){
-    statusFileInput.value='';
-    return;
-  }
-
-  if(caption.length>1000){
-    showToast('Your caption cannot exceed 1000 characters.');
-    statusFileInput.value='';
-    return;
-  }
-
-  const formData=new FormData();
-
-  formData.append('media',file);
-  formData.append('content',caption.trim());
-
-  statusUploadBusy=true;
-
-  showToast('Uploading your status...');
-
-  try{
-    const result=await apiRequest(
-      STATUS_API+'upload-status.php',
-      {
-        method:'POST',
-        body:formData
-      }
-    );
-
-    if(result.status!=='success'){
-      throw new Error(
-        result.message||'Status upload failed.'
-      );
-    }
-
-    await loadStatuses();
-
-    showToast('Your status has been published!');
-
-  }catch(error){
-    console.error('Status upload error:',error);
-    showToast(error.message);
-
-  }finally{
-    statusUploadBusy=false;
-    statusFileInput.value='';
-  }
-});
-
 /* VIEW STATUS VIEWERS */
 
 document.getElementById('statusViewersBtn')
@@ -3021,6 +3087,407 @@ document.getElementById('deleteStatusBtn')
     }
   });
 
+/* =========================================
+   GRAMITE STATUS EDITOR
+========================================= */
+
+(function () {
+
+    const editor = document.getElementById('statusEditor');
+    const fileInput = document.getElementById('statusEditorFile');
+    const preview = document.getElementById('statusPreview');
+    const caption = document.getElementById('statusEditorCaption');
+    const publishButton = document.getElementById('publishStatus');
+
+    if (!editor || !fileInput || !preview || !caption || !publishButton) {
+        return;
+    }
+
+    let selectedStatusFile = null;
+    let previewUrl = null;
+
+    function openEditor() {
+        selectedStatusFile = null;
+        fileInput.value = '';
+        caption.value = '';
+
+        if (previewUrl) {
+            URL.revokeObjectURL(previewUrl);
+            previewUrl = null;
+        }
+
+        preview.innerHTML =
+            '<div class="status-preview-placeholder">Select a photo or video</div>';
+
+        editor.classList.add('active');
+    }
+
+    function closeEditor() {
+        editor.classList.remove('active');
+
+        if (previewUrl) {
+            URL.revokeObjectURL(previewUrl);
+            previewUrl = null;
+        }
+
+        selectedStatusFile = null;
+        fileInput.value = '';
+    }
+
+    document.getElementById('chooseStatusMedia')
+        .addEventListener('click', function () {
+            fileInput.click();
+        });
+
+    document.getElementById('cancelStatusEditor')
+        .addEventListener('click', closeEditor);
+
+    fileInput.addEventListener('change', function () {
+
+        const file = fileInput.files[0];
+
+        if (!file) return;
+
+        if (!file.type.startsWith('image/') &&
+            !file.type.startsWith('video/')) {
+            showToast('Please select an image or video.');
+            fileInput.value = '';
+            return;
+        }
+
+        selectedStatusFile = file;
+
+        if (previewUrl) {
+            URL.revokeObjectURL(previewUrl);
+        }
+
+        previewUrl = URL.createObjectURL(file);
+
+        if (file.type.startsWith('video/')) {
+            preview.innerHTML = '';
+
+            const video = document.createElement('video');
+            video.src = previewUrl;
+            video.controls = true;
+            video.playsInline = true;
+
+            preview.appendChild(video);
+
+        } else {
+            preview.innerHTML = '';
+
+            const image = document.createElement('img');
+            image.src = previewUrl;
+            image.alt = 'Status preview';
+
+            preview.appendChild(image);
+        }
+    });
+
+    publishButton.addEventListener('click', async function () {
+
+        if (typeof API_BASE === 'undefined') {
+            showToast('Gramite API configuration is missing.');
+            return;
+        }
+
+        const text = caption.value.trim();
+
+        if (!selectedStatusFile && !text) {
+            showToast('Add a photo, video, or caption.');
+            return;
+        }
+
+        const formData = new FormData();
+
+        if (selectedStatusFile) {
+            formData.append('media', selectedStatusFile);
+        }
+        formData.append('content', text);
+
+        publishButton.disabled = true;
+        publishButton.textContent = 'Publishing...';
+
+        try {
+
+            const response = await fetch(
+                API_BASE + '/status/upload-status.php',
+                {
+                    method: 'POST',
+                    credentials: 'include',
+                    body: formData,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok || data.status === 'error') {
+                throw new Error(data.message || 'Could not publish status.');
+            }
+
+            closeEditor();
+
+            if (typeof loadStatuses === 'function') {
+                await loadStatuses();
+            }
+
+            showToast('Your status has been published.');
+
+            if (typeof gramiteStatuses !== 'undefined' &&
+                typeof currentUserId !== 'undefined' &&
+                typeof openStatusGroup === 'function') {
+
+                const ownStatuses = gramiteStatuses.filter(
+                    status => String(status.user_id) === String(currentUserId)
+                );
+
+                if (ownStatuses.length) {
+                    openStatusGroup(ownStatuses);
+                }
+            }
+
+        } catch (error) {
+
+            console.error('Status publishing error:', error);
+
+            showToast(error.message || 'Something went wrong while publishing.');
+
+        } finally {
+
+            publishButton.disabled = false;
+            publishButton.textContent = 'Publish';
+
+        }
+    });
+
+    /*
+     * Capture clicks on Your Status and open the editor
+     * instead of the old file picker flow.
+     */
+    document.addEventListener('click', function (event) {
+
+        const button = event.target.closest('#addStatusBtn');
+
+        if (!button) return;
+
+        /* If own status exists, allow normal viewer to open */
+        if (typeof gramiteStatuses !== 'undefined' &&
+            typeof currentUserId !== 'undefined') {
+
+            const ownCount = gramiteStatuses.filter(
+                s => String(s.user_id) === String(currentUserId)
+            ).length;
+
+            if (ownCount > 0) return;
+        }
+
+        event.preventDefault();
+        event.stopImmediatePropagation();
+
+        openEditor();
+
+    }, true);
+
+})();
+
+/* =========================================
+   GRAMITE LIVE COMPOSING INDICATOR
+========================================= */
+
+(function () {
+
+    if (typeof API_BASE === 'undefined') return;
+
+    const typingSendUrl = API_BASE + '/auth/update-typing.php';
+    const typingGetUrl = API_BASE + '/auth/get-typing.php';
+
+    let typingTimeout = null;
+    let lastTypingState = false;
+
+    function currentPeerId() {
+        return activeConversation ? Number(activeConversation.user_id) : null;
+    }
+
+    async function sendTypingState(isTyping) {
+
+        const peer = currentPeerId();
+        if (!peer) return;
+
+        if (lastTypingState === isTyping) return;
+        lastTypingState = isTyping;
+
+        try {
+            await fetch(typingSendUrl, {
+                method: 'POST',
+                credentials: 'include',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({
+                    receiver_id: peer,
+                    is_typing: isTyping ? 1 : 0
+                })
+            });
+        } catch (error) {
+            console.error('Typing update error:', error);
+        }
+    }
+
+    if (typeof messageInput !== 'undefined' && messageInput) {
+
+        messageInput.addEventListener('input', function () {
+
+            const hasText = messageInput.value.trim().length > 0;
+
+            sendTypingState(hasText);
+
+            clearTimeout(typingTimeout);
+
+            if (hasText) {
+                typingTimeout = setTimeout(function () {
+                    sendTypingState(false);
+                }, 3000);
+            }
+        });
+
+        messageInput.addEventListener('blur', function () {
+            sendTypingState(false);
+        });
+    }
+
+    async function checkFriendTyping() {
+
+        const peer = currentPeerId();
+        if (!peer) return;
+
+        try {
+
+            const response = await fetch(
+                typingGetUrl + '?user_id=' + encodeURIComponent(peer),
+                {
+                    credentials: 'include',
+                    cache: 'no-store',
+                    headers: { 'Accept': 'application/json' }
+                }
+            );
+
+            const data = await response.json();
+
+            const isTyping = data.is_typing === true ||
+                             data.is_typing === 1 ||
+                             data.is_typing === '1';
+
+            /* Place under the name inside .chat-header-info */
+            const host = document.querySelector('.chat-header-info');
+            if (!host) return;
+
+            let indicator = document.getElementById('composingIndicator');
+
+            if (isTyping) {
+
+                if (!indicator) {
+                    indicator = document.createElement('div');
+                    indicator.id = 'composingIndicator';
+                    indicator.className = 'composing-indicator';
+                    indicator.textContent = 'Composing…';
+                    host.appendChild(indicator);
+                }
+
+            } else if (indicator) {
+
+                indicator.remove();
+
+            }
+
+        } catch (error) {
+            console.error('Typing check error:', error);
+        }
+    }
+
+    setInterval(checkFriendTyping, 2000);
+
+    document.addEventListener('visibilitychange', function () {
+        if (document.hidden) {
+            sendTypingState(false);
+        }
+    });
+
+    window.addEventListener('beforeunload', function () {
+        sendTypingState(false);
+    });
+
+    window.gramiteStopTyping = function () {
+        clearTimeout(typingTimeout);
+        sendTypingState(false);
+    };
+
+})();
+
+/* =========================================
+   GRAMITE AVATAR STATUS & ONLINE DECORATION
+========================================= */
+
+window.gramiteDecorateAvatar = function (
+    container,
+    profilePicture,
+    hasActiveStatus,
+    isOnline
+) {
+
+    if (!container) return;
+
+    container.classList.add('avatar-wrap');
+
+    container.classList.toggle(
+        'has-active-status',
+        Boolean(hasActiveStatus)
+    );
+
+    const oldIndicator = container.querySelector('.online-indicator');
+
+    if (oldIndicator) {
+        oldIndicator.remove();
+    }
+
+    if (isOnline) {
+        const indicator = document.createElement('span');
+        indicator.className = 'online-indicator';
+
+        container.appendChild(indicator);
+    }
+};
+
+/* =========================================
+   GRAMITE MOBILE SIDEBAR FIX
+========================================= */
+
+(function () {
+
+    const app = document.querySelector('.app');
+    const mainEl = document.querySelector('.main');
+
+    if (!app || !mainEl) return;
+
+    const observer = new MutationObserver(function () {
+
+        app.classList.toggle(
+            'chat-open',
+            mainEl.classList.contains('chat-open')
+        );
+
+    });
+
+    observer.observe(mainEl, {
+        attributes: true,
+        attributeFilter: ['class']
+    });
+
+})();
+
 /* PAGE VISIBILITY */
 
 document.addEventListener('visibilitychange',()=>{
@@ -3062,6 +3529,11 @@ window.addEventListener('beforeunload',()=>{
 
 async function initialiseMessaging(){
   buildEmojiPicker();
+
+  /* Render the status row skeleton immediately so
+     "Your status" and "Updates" are visible before
+     the API responds. */
+  renderStatusRow();
 
   try{
     statusMessage.textContent='Connecting to Gramite...';
