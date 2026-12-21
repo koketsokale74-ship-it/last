@@ -100,13 +100,16 @@ a {text-decoration:none;color:inherit}
   margin-left:0;
   background:var(--page-bg);
 }
+
+/* Section titles — restored to original red left border + light text */
 .section-title {
   font-family:'Bebas Neue',sans-serif;font-size:32px;
-  color:transparent;
-  -webkit-text-stroke:1px rgba(255,255,255,.9);
-  text-shadow:0 2px 12px rgba(0,0,0,.6);
-  margin-bottom:25px;letter-spacing:1px;
-  border-left:4px solid var(--primary);padding-left:15px;margin-top:60px;
+  color:var(--light);
+  letter-spacing:1px;
+  margin-bottom:25px;
+  border-left:4px solid var(--primary);
+  padding-left:15px;
+  margin-top:60px;
   margin-left:64px;
 }
 .button-group {
@@ -125,9 +128,9 @@ a {text-decoration:none;color:inherit}
   background:var(--primary-dark);color:#fff;border-color:var(--primary);
   transform:translateY(-2px);
 }
-.red-button {background:transparent!important;color:#fff!important;border-color:var(--primary)!important}
+.red-button {background:var(--primary)!important;color:#fff!important;border-color:var(--primary)!important}
 
-/* Grid — posts touch left/right edges */
+/* Grid — posts touch left/right edges on mobile */
 .grid {
   display:grid;
   grid-template-columns:1fr;
@@ -160,11 +163,11 @@ a {text-decoration:none;color:inherit}
 }
 .card:hover {box-shadow:none}
 
-/* header: author block on the RIGHT */
+/* header: author block back on the LEFT */
 .card-header {
-  display:flex;align-items:flex-start;justify-content:flex-end;
+  display:flex;align-items:flex-start;justify-content:flex-start;
   gap:12px;margin-bottom:14px;min-width:0;
-  flex-direction:row-reverse;text-align:right;
+  flex-direction:row;text-align:left;
 }
 .card-header > div {min-width:0;flex:0 1 auto}
 .profile-pic-small {
@@ -189,8 +192,9 @@ a {text-decoration:none;color:inherit}
 }
 .post-date {color:var(--ink-soft);font-size:11px;margin-top:4px}
 
+/* follow/friend buttons back on the LEFT, under the author block */
 .post-relationship-actions {
-  display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;
+  display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-start;
   margin:0 0 14px 0;
 }
 .relationship-btn {
