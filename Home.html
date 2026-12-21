@@ -34,7 +34,7 @@ body {
 a {text-decoration:none;color:inherit}
 .flex-container {display:flex;min-height:100vh}
 
-/* ============ SIDEBAR — TRANSPARENT, MOVED TO RIGHT ============ */
+/* ============ SIDEBAR ============ */
 .sidebar {
   width:64px;
   background:transparent;
@@ -62,6 +62,8 @@ a {text-decoration:none;color:inherit}
   background:transparent;
   pointer-events:auto;
   cursor:pointer;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
 }
 .nav-link:hover,.nav-link.active {
   color:var(--primary);background:rgba(255,255,255,.08);
@@ -69,6 +71,7 @@ a {text-decoration:none;color:inherit}
 .nav-link svg {
   width:28px;height:28px;display:block;margin:0 auto;
   filter:drop-shadow(0 2px 4px rgba(0,0,0,.7));
+  pointer-events:none;
 }
 .nav-link.message-link .badge {
   position:absolute;top:4px;left:8px;background:var(--primary);
@@ -83,7 +86,7 @@ a {text-decoration:none;color:inherit}
 }
 .nav-link.pencil-link:hover::after {opacity:1}
 
-/* Top-left icons (was top-right) — keep them away from the new right sidebar */
+/* Top-left icons */
 .top-right-icons {
   position:fixed;top:20px;left:20px;display:flex;
   gap:15px;z-index:110;
@@ -93,14 +96,12 @@ a {text-decoration:none;color:inherit}
   border-radius:50%;display:flex;align-items:center;
   justify-content:center;transition:.3s;
   border:1px solid rgba(255,255,255,.35);
-  /* FIX: make the whole circle a reliable tap target */
   touch-action:manipulation;
   -webkit-tap-highlight-color:transparent;
 }
 .top-right-icons .icon-box:hover {
   background:var(--primary);transform:scale(1.1);
 }
-/* FIX: anchor fills the circle so finger taps anywhere on the circle work */
 .top-right-icons .icon-box a {
   display:flex;align-items:center;justify-content:center;
   width:100%;height:100%;border-radius:50%;
@@ -109,7 +110,7 @@ a {text-decoration:none;color:inherit}
 }
 .top-right-icons svg {
   width:25px;height:25px;stroke:#fff;
-  display:block;pointer-events:none; /* let the <a> receive the tap */
+  display:block;pointer-events:none;
 }
 .top-right-icons .icon-box:hover svg {stroke:#fff}
 
@@ -120,8 +121,6 @@ a {text-decoration:none;color:inherit}
   margin-right:0;
   background:var(--page-bg);
 }
-
-/* Section titles — original red left border + light text */
 .section-title {
   font-family:'Bebas Neue',sans-serif;font-size:32px;
   color:var(--light);
@@ -143,6 +142,8 @@ a {text-decoration:none;color:inherit}
   cursor:pointer;transition:.3s;
   font-weight:600;font-size:15px;
   backdrop-filter:blur(2px);
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
 }
 .button-group button:hover {
   background:var(--primary-dark);color:#fff;border-color:var(--primary);
@@ -150,7 +151,6 @@ a {text-decoration:none;color:inherit}
 }
 .red-button {background:var(--primary)!important;color:#fff!important;border-color:var(--primary)!important}
 
-/* Grid — posts touch left/right edges on mobile */
 .grid {
   display:grid;
   grid-template-columns:1fr;
@@ -170,7 +170,7 @@ a {text-decoration:none;color:inherit}
 }
 .empty-state p {font-size:15px;margin:0}
 
-/* ============ POST CARD — NO BACKGROUND, FULL WIDTH ============ */
+/* ============ POST CARD ============ */
 .card {
   background:transparent;
   color:var(--ink);
@@ -183,7 +183,6 @@ a {text-decoration:none;color:inherit}
 }
 .card:hover {box-shadow:none}
 
-/* header: author block on the LEFT */
 .card-header {
   display:flex;align-items:flex-start;justify-content:flex-start;
   gap:12px;margin-bottom:14px;min-width:0;
@@ -212,7 +211,6 @@ a {text-decoration:none;color:inherit}
 }
 .post-date {color:var(--ink-soft);font-size:11px;margin-top:4px}
 
-/* follow/friend buttons on the LEFT */
 .post-relationship-actions {
   display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-start;
   margin:0 0 14px 0;
@@ -286,11 +284,11 @@ a {text-decoration:none;color:inherit}
 .action-btn:disabled {opacity:.7;cursor:not-allowed;transform:none}
 .action-btn .fa-heart.liked,.like-btn.liked {color:var(--primary)}
 
-/* FIX: icons inside buttons must not steal taps */
 .action-btn i,
 .relationship-btn i,
 .comment-submit i,
-.reel-comment-form button i {
+.reel-comment-form button i,
+.reel-action i {
   pointer-events:none;
 }
 
@@ -365,7 +363,11 @@ a {text-decoration:none;color:inherit}
 }
 .delete-comment-btn:hover {color:#ff9999;text-decoration:underline}
 .delete-comment-btn:disabled {opacity:.5;cursor:not-allowed}
-.comment-form {display:flex;align-items:center;gap:8px}
+
+/* ============ COMMENT FORM + SEND BUTTON (FIXED) ============ */
+.comment-form {
+  display:flex;align-items:center;gap:8px;
+}
 .comment-input {
   flex:1;min-width:0;background:#171717;border:1px solid #444;
   border-radius:20px;padding:11px 14px;color:white;
@@ -373,14 +375,38 @@ a {text-decoration:none;color:inherit}
   touch-action:manipulation;
 }
 .comment-input:focus {border-color:var(--primary)}
+
 .comment-submit {
-  width:38px;height:38px;min-width:38px;border:none;border-radius:50%;
-  background:var(--primary);color:white;cursor:pointer;transition:.2s;
+  width:42px;
+  height:42px;
+  min-width:42px;
+  min-height:42px;
+  border:none;
+  border-radius:50%;
+  background:var(--primary);
+  color:#fff;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
   touch-action:manipulation;
   -webkit-tap-highlight-color:transparent;
+  user-select:none;
+  -webkit-user-select:none;
+  position:relative;
+  z-index:5;
+  transition:background .2s, transform .15s;
+  flex-shrink:0;
+}
+.comment-submit i {
+  pointer-events:none;
+  font-size:14px;
+  line-height:1;
 }
 .comment-submit:hover {background:var(--primary-dark)}
-.comment-submit:disabled {opacity:.5;cursor:not-allowed}
+.comment-submit:active {transform:scale(0.94)}
+.comment-submit:disabled {opacity:.5;cursor:not-allowed;transform:none}
+
 .comments-status {color:#999;font-size:12px;text-align:center;padding:10px}
 
 /* ============ IMAGE LIGHTBOX ============ */
@@ -404,7 +430,7 @@ a {text-decoration:none;color:inherit}
 }
 .lightbox-close:hover {background:var(--primary)}
 
-/* ============ FLOATING MENU — moved to LEFT so it doesn't collide with right sidebar ============ */
+/* ============ FLOATING MENU ============ */
 .icon-container2 {
   position:fixed;top:50%;left:20px;transform:translateY(-50%);
   z-index:90;display:flex;flex-direction:column;align-items:center;
@@ -427,7 +453,6 @@ a {text-decoration:none;color:inherit}
   box-shadow:0 4px 15px rgba(0,0,0,.5);
   pointer-events:auto;
 }
-/* FIX: group/search icons — make each one a real 44px tap target */
 .icon {
   display:flex;align-items:center;justify-content:center;
   width:44px;height:44px;
@@ -441,7 +466,7 @@ a {text-decoration:none;color:inherit}
 .icon:hover {background:var(--primary);stroke:#fff}
 .icon svg {
   width:100%;height:100%;display:block;
-  pointer-events:none; /* let the <a> receive the tap */
+  pointer-events:none;
 }
 @keyframes move {
   from {transform:translateY(20px);opacity:0}
@@ -557,7 +582,6 @@ a {text-decoration:none;color:inherit}
 .reel-action:hover {color:var(--primary)}
 .reel-action.liked {color:var(--primary)}
 .reel-action:disabled {opacity:.5;cursor:wait}
-.reel-action i {pointer-events:none;}
 
 .reel-play-indicator {
   position:absolute;z-index:4;left:50%;top:50%;
@@ -615,7 +639,6 @@ a {text-decoration:none;color:inherit}
 }
 body.reels-open {overflow:hidden}
 
-/* Double-tap heart burst on Reels */
 .reel-heart-burst {
   position:absolute;
   z-index:8;
@@ -684,9 +707,16 @@ body.reels-open {overflow:hidden}
   width:43px;height:43px;border:none;border-radius:50%;
   background:var(--primary);color:white;font-size:16px;
   cursor:pointer;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
   touch-action:manipulation;
   -webkit-tap-highlight-color:transparent;
+  user-select:none;
+  -webkit-user-select:none;
+  position:relative;
+  z-index:5;
 }
+.reel-comment-form button i {pointer-events:none}
+.reel-comment-form button:active {transform:scale(0.94)}
 .reel-comment-form button:disabled {opacity:.5;cursor:not-allowed}
 
 @media(max-width:768px) {
@@ -884,8 +914,8 @@ body.reels-open {overflow:hidden}
     </div>
     <form class="reel-comment-form" id="reelCommentForm">
       <input type="text" id="reelCommentInput" placeholder="Write a comment..." maxlength="2000" autocomplete="off" required>
-      <button type="submit" id="reelCommentSubmit">
-        <i class="fas fa-paper-plane"></i>
+      <button type="submit" id="reelCommentSubmit" aria-label="Send comment">
+        <i class="fas fa-paper-plane" aria-hidden="true"></i>
       </button>
     </form>
   </div>
@@ -1029,12 +1059,11 @@ document.addEventListener('keydown', function(event) {
 });
 
 /* ============================================================
-   FIX: image lightbox capture listener must NOT hijack taps
-   on buttons / forms / links / inputs. Previously a finger tap
-   near a comment send button matched a nearby avatar image,
-   called stopPropagation() in the capture phase, and killed
-   the form submit. Mouse worked because it hit the 38px icon
-   precisely. Now we bail out for any interactive ancestor.
+   FIX: capture-phase image lightbox listener must NOT hijack
+   taps on buttons / forms / links / inputs. On a finger tap
+   near the comment send button, the touch target was often an
+   avatar image -> closest('img...') matched -> stopPropagation()
+   ran in capture phase -> the form submit never fired.
    ============================================================ */
 document.addEventListener('click', function(event) {
   if (event.target.closest('button, form, a, input, textarea, select, label, .comment-submit, .comment-form, .reel-comment-form, .reel-action, .relationship-btn, .action-btn')) {
@@ -1369,7 +1398,6 @@ reelsFeed.addEventListener('click', function(event) {
   }, 320);
 });
 
-/* 10-second seek zones */
 reelsFeed.addEventListener('click', function(event) {
   const zone = event.target.closest('.reel-seek-zone');
   if (!zone) return;
@@ -1395,7 +1423,6 @@ reelsFeed.addEventListener('click', function(event) {
   setTimeout(() => zone.classList.remove('flash'), 350);
 });
 
-/* Mute and unmute */
 reelsFeed.addEventListener('click',function(event) {
   const button = event.target.closest('.reel-mute');
   if (!button) return;
@@ -1705,7 +1732,7 @@ function createPostCard(post) {
                  maxlength="2000" placeholder="Write a comment..."
                  autocomplete="off" required>
           <button class="comment-submit" type="submit" aria-label="Send comment">
-            <i class="fas fa-paper-plane"></i>
+            <i class="fas fa-paper-plane" aria-hidden="true"></i>
           </button>
         </form>
       </div>
@@ -2919,9 +2946,9 @@ reelCommentsPanel.addEventListener('click', function(event) {
 
 /* ============================================================
    FIX: extra safety for finger taps on the send buttons.
-   Some mobile browsers still drop the click if a touch starts
-   on the icon glyph. We handle touchend directly and submit
-   the form, guarding against double submission.
+   Some mobile browsers still drop the synthetic click if the
+   touch started on the icon glyph. We handle touchend directly
+   and submit the form, guarding against double submission.
    ============================================================ */
 function bindFingerSubmit(formSelector, buttonSelector) {
   document.querySelectorAll(formSelector).forEach(form => {
@@ -2931,9 +2958,9 @@ function bindFingerSubmit(formSelector, buttonSelector) {
     let lastSubmit = 0;
 
     button.addEventListener('touchend', function(event) {
-      // Only act if the touch ended on the button (not scrolled away)
       const touch = event.changedTouches && event.changedTouches[0];
       if (!touch) return;
+
       const target = document.elementFromPoint(touch.clientX, touch.clientY);
       if (!target || !button.contains(target)) return;
 
@@ -2951,10 +2978,6 @@ function bindFingerSubmit(formSelector, buttonSelector) {
   });
 }
 
-/* ============================================================
-   FIX: group and camera icons — add a direct touchend handler
-   so a finger tap navigates even if the click is swallowed.
-   ============================================================ */
 function bindIconNavigation(selector) {
   document.querySelectorAll(selector).forEach(link => {
     const href = link.getAttribute('href');
@@ -2965,6 +2988,7 @@ function bindIconNavigation(selector) {
     link.addEventListener('touchend', function(event) {
       const touch = event.changedTouches && event.changedTouches[0];
       if (!touch) return;
+
       const target = document.elementFromPoint(touch.clientX, touch.clientY);
       if (!target || !link.contains(target)) return;
 
@@ -3004,6 +3028,7 @@ document.addEventListener('DOMContentLoaded',async function() {
 
     startGramiteRealtime();
 
+    /* Finger-tap fallbacks (also work after dynamically injected cards) */
     bindFingerSubmit('.comment-form', '.comment-submit');
     bindFingerSubmit('#reelCommentForm', '#reelCommentSubmit');
 
