@@ -364,7 +364,7 @@ a {text-decoration:none;color:inherit}
 .delete-comment-btn:hover {color:#ff9999;text-decoration:underline}
 .delete-comment-btn:disabled {opacity:.5;cursor:not-allowed}
 
-/* ============ COMMENT FORM + SEND BUTTON (FIXED) ============ */
+/* ============ COMMENT FORM + SEND BUTTON (FIXED FOR ANDROID TOUCH) ============ */
 .comment-form {
   display:flex;align-items:center;gap:8px;
 }
@@ -377,10 +377,10 @@ a {text-decoration:none;color:inherit}
 .comment-input:focus {border-color:var(--primary)}
 
 .comment-submit {
-  width:42px;
-  height:42px;
-  min-width:42px;
-  min-height:42px;
+  width:46px;
+  height:46px;
+  min-width:46px;
+  min-height:46px;
   border:none;
   border-radius:50%;
   background:var(--primary);
@@ -394,13 +394,13 @@ a {text-decoration:none;color:inherit}
   user-select:none;
   -webkit-user-select:none;
   position:relative;
-  z-index:5;
+  z-index:50;
   transition:background .2s, transform .15s;
   flex-shrink:0;
 }
 .comment-submit i {
   pointer-events:none;
-  font-size:14px;
+  font-size:15px;
   line-height:1;
 }
 .comment-submit:hover {background:var(--primary-dark)}
@@ -704,16 +704,26 @@ body.reels-open {overflow:hidden}
 }
 .reel-comment-form input:focus {border-color:var(--primary)}
 .reel-comment-form button {
-  width:43px;height:43px;border:none;border-radius:50%;
-  background:var(--primary);color:white;font-size:16px;
-  cursor:pointer;flex-shrink:0;
-  display:flex;align-items:center;justify-content:center;
+  width:46px;
+  height:46px;
+  min-width:46px;
+  min-height:46px;
+  border:none;
+  border-radius:50%;
+  background:var(--primary);
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+  flex-shrink:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
   touch-action:manipulation;
   -webkit-tap-highlight-color:transparent;
   user-select:none;
   -webkit-user-select:none;
   position:relative;
-  z-index:5;
+  z-index:50;
 }
 .reel-comment-form button i {pointer-events:none}
 .reel-comment-form button:active {transform:scale(0.94)}
@@ -1058,13 +1068,6 @@ document.addEventListener('keydown', function(event) {
   }
 });
 
-/* ============================================================
-   FIX: capture-phase image lightbox listener must NOT hijack
-   taps on buttons / forms / links / inputs. On a finger tap
-   near the comment send button, the touch target was often an
-   avatar image -> closest('img...') matched -> stopPropagation()
-   ran in capture phase -> the form submit never fired.
-   ============================================================ */
 document.addEventListener('click', function(event) {
   if (event.target.closest('button, form, a, input, textarea, select, label, .comment-submit, .comment-form, .reel-comment-form, .reel-action, .relationship-btn, .action-btn')) {
     return;
@@ -2945,10 +2948,12 @@ reelCommentsPanel.addEventListener('click', function(event) {
 });
 
 /* ============================================================
-   FIX: extra safety for finger taps on the send buttons.
-   Some mobile browsers still drop the synthetic click if the
-   touch started on the icon glyph. We handle touchend directly
-   and submit the form, guarding against double submission.
+   FIX: Finger-tap send for Android touchscreens.
+   - Normal click still submits the form naturally.
+   - touchend is passive and NEVER calls preventDefault(),
+     so Chrome Android does not cancel the synthetic click.
+   - Accepts taps anywhere inside the button OR its form row.
+   - 600ms guard prevents double submission.
    ============================================================ */
 function bindFingerSubmit(formSelector, buttonSelector) {
   document.querySelectorAll(formSelector).forEach(form => {
@@ -2957,24 +2962,38 @@ function bindFingerSubmit(formSelector, buttonSelector) {
 
     let lastSubmit = 0;
 
-    button.addEventListener('touchend', function(event) {
-      const touch = event.changedTouches && event.changedTouches[0];
-      if (!touch) return;
-
-      const target = document.elementFromPoint(touch.clientX, touch.clientY);
-      if (!target || !button.contains(target)) return;
-
+    const triggerSubmit = function () {
       const now = Date.now();
       if (now - lastSubmit < 600) return;
       lastSubmit = now;
 
-      event.preventDefault();
       if (typeof form.requestSubmit === 'function') {
         form.requestSubmit();
       } else {
         form.dispatchEvent(new Event('submit', {bubbles:true, cancelable:true}));
       }
-    }, {passive:false});
+    };
+
+    button.addEventListener('click', function (event) {
+      const now = Date.now();
+      if (now - lastSubmit < 600) {
+        event.preventDefault();
+        return;
+      }
+      lastSubmit = now;
+    });
+
+    button.addEventListener('touchend', function (event) {
+      const touch = event.changedTouches && event.changedTouches[0];
+      if (!touch) return;
+
+      const target = document.elementFromPoint(touch.clientX, touch.clientY);
+      if (!target) return;
+
+      if (!button.contains(target) && !form.contains(target)) return;
+
+      triggerSubmit();
+    }, {passive:true});
   });
 }
 
@@ -2990,7 +3009,7 @@ function bindIconNavigation(selector) {
       if (!touch) return;
 
       const target = document.elementFromPoint(touch.clientX, touch.clientY);
-      if (!target || !link.contains(target)) return;
+      if (!target || (!link.contains(target) && !link.parentElement.contains(target))) return;
 
       const now = Date.now();
       if (now - lastNav < 600) return;
@@ -3028,7 +3047,6 @@ document.addEventListener('DOMContentLoaded',async function() {
 
     startGramiteRealtime();
 
-    /* Finger-tap fallbacks (also work after dynamically injected cards) */
     bindFingerSubmit('.comment-form', '.comment-submit');
     bindFingerSubmit('#reelCommentForm', '#reelCommentSubmit');
 
@@ -3046,7 +3064,6 @@ document.addEventListener('DOMContentLoaded',async function() {
   }
 });
 
-/* Ensure the pencil (create post) icon always navigates to posting.html */
 document.querySelectorAll('.nav-link.pencil-link').forEach(link => {
   link.addEventListener('click', function(event) {
     event.preventDefault();
