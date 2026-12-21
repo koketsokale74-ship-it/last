@@ -12,225 +12,550 @@
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
+
 :root{
---primary:#ff1a1a;--bg:#0b0b0e;--card:#17171c;
---surface:#202027;--border:#2b2b35;--text:#f0f0f5;
---muted:#9999a8;--online:#22d66b;--status:#ff922b
+--primary:#ff1a1a;
+--bg:#0b0b0e;
+--card:#17171c;
+--surface:#202027;
+--border:#2b2b35;
+--text:#f0f0f5;
+--muted:#9999a8;
+--online:#22d66b;
+--status:#ff922b;
 }
+
 body{
-font-family:Inter,sans-serif;background:var(--bg);color:var(--text);
-min-height:100vh;padding:24px 16px 60px;
-background-image:radial-gradient(circle at 20% 10%,#241010 0%,transparent 45%)
+font-family:Inter,sans-serif;
+background:var(--bg);
+color:var(--text);
+min-height:100vh;
+padding:24px 16px 60px;
+background-image:radial-gradient(circle at 20% 10%,#241010 0%,transparent 45%);
 }
-.app-wrapper{width:100%;max-width:680px;margin:auto}
+
+.app-wrapper{
+width:100%;
+max-width:680px;
+margin:auto;
+}
+
 .page-heading{
-font-family:'Space Grotesk',sans-serif;font-size:1.8rem;
-font-weight:700;margin-bottom:18px
+font-family:'Space Grotesk',sans-serif;
+font-size:1.8rem;
+font-weight:700;
+margin-bottom:18px;
 }
+
 .page-heading span{color:var(--primary)}
+
 .search-header{
-background:var(--card);border:1px solid var(--border);
-border-radius:18px;padding:5px 18px;display:flex;
-align-items:center;gap:13px;transition:.2s
+background:var(--card);
+border:1px solid var(--border);
+border-radius:18px;
+padding:5px 18px;
+display:flex;
+align-items:center;
+gap:13px;
+transition:.2s;
 }
+
 .search-header:focus-within{
 border-color:var(--primary);
-box-shadow:0 0 0 3px rgba(255,26,26,.12)
+box-shadow:0 0 0 3px rgba(255,26,26,.12);
 }
-.search-header i{color:var(--muted);font-size:1.1rem}
+
+.search-header i{
+color:var(--muted);
+font-size:1.1rem;
+}
+
 .search-input{
-width:100%;padding:15px 0;border:none;outline:none;
-background:transparent;color:white;font-size:1rem
+width:100%;
+padding:15px 0;
+border:none;
+outline:none;
+background:transparent;
+color:white;
+font-size:1rem;
 }
+
 .search-input::placeholder{color:var(--muted)}
+
 .clear-search{
-border:none;background:transparent;color:var(--muted);
-font-size:1.1rem;cursor:pointer;display:none;padding:8px
+border:none;
+background:transparent;
+color:var(--muted);
+font-size:1.1rem;
+cursor:pointer;
+display:none;
+padding:8px;
 }
+
 .filter-row{
-display:flex;gap:9px;overflow-x:auto;padding:17px 0 8px;
-scrollbar-width:none
+display:flex;
+gap:9px;
+overflow-x:auto;
+padding:17px 0 8px;
+scrollbar-width:none;
 }
+
 .filter-row::-webkit-scrollbar{display:none}
+
 .filter-btn{
-flex-shrink:0;background:var(--card);border:1px solid var(--border);
-color:var(--muted);padding:9px 16px;border-radius:30px;
-font-size:.8rem;font-weight:600;cursor:pointer;transition:.2s
+flex-shrink:0;
+background:var(--card);
+border:1px solid var(--border);
+color:var(--muted);
+padding:9px 16px;
+border-radius:30px;
+font-size:.8rem;
+font-weight:600;
+cursor:pointer;
+transition:.2s;
 }
-.filter-btn.active,.filter-btn:hover{
-background:var(--primary);border-color:var(--primary);color:white
+
+.filter-btn.active,
+.filter-btn:hover{
+background:var(--primary);
+border-color:var(--primary);
+color:white;
 }
+
 .section{margin-top:28px}
+
 .section-heading{
-display:flex;align-items:center;gap:10px;
-font-family:'Space Grotesk',sans-serif;font-size:1.15rem;
-font-weight:700;margin-bottom:15px
+display:flex;
+align-items:center;
+gap:10px;
+font-family:'Space Grotesk',sans-serif;
+font-size:1.15rem;
+font-weight:700;
+margin-bottom:15px;
 }
+
 .section-heading::before{
-content:'';width:5px;height:23px;border-radius:5px;background:var(--primary)
+content:'';
+width:5px;
+height:23px;
+border-radius:5px;
+background:var(--primary);
 }
+
 .result-count{
-color:var(--muted);font-size:.75rem;font-weight:500;margin-left:auto
+color:var(--muted);
+font-size:.75rem;
+font-weight:500;
+margin-left:auto;
 }
+
 .history-panel{
-margin-top:12px;background:var(--card);
-border:1px solid var(--border);border-radius:16px;overflow:hidden
+margin-top:12px;
+background:var(--card);
+border:1px solid var(--border);
+border-radius:16px;
+overflow:hidden;
 }
+
 .history-header{
-display:flex;align-items:center;justify-content:space-between;
-padding:14px;border-bottom:1px solid var(--border)
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:14px;
+border-bottom:1px solid var(--border);
 }
-.history-title{font-weight:700;font-size:.88rem}
-.history-title i{color:var(--muted);margin-right:7px}
+
+.history-title{
+font-weight:700;
+font-size:.88rem;
+}
+
+.history-title i{
+color:var(--muted);
+margin-right:7px;
+}
+
 .history-clear{
-border:none;background:transparent;color:#ff7777;
-font-size:.75rem;font-weight:700;cursor:pointer;padding:6px
+border:none;
+background:transparent;
+color:#ff7777;
+font-size:.75rem;
+font-weight:700;
+cursor:pointer;
+padding:6px;
 }
+
 .history-item{
-display:flex;align-items:center;gap:12px;padding:13px 14px;
-border-bottom:1px solid var(--border)
+display:flex;
+align-items:center;
+gap:12px;
+padding:13px 14px;
+border-bottom:1px solid var(--border);
 }
+
 .history-item:last-child{border-bottom:none}
+
 .history-search{
-display:flex;align-items:center;gap:12px;flex:1;min-width:0;
-background:transparent;border:none;color:var(--text);
-text-align:left;cursor:pointer;overflow-wrap:anywhere
+display:flex;
+align-items:center;
+gap:12px;
+flex:1;
+min-width:0;
+background:transparent;
+border:none;
+color:var(--text);
+text-align:left;
+cursor:pointer;
+overflow-wrap:anywhere;
 }
+
 .history-search i{color:var(--muted)}
+
 .history-delete{
-background:transparent;border:none;color:var(--muted);
-padding:9px;cursor:pointer
+background:transparent;
+border:none;
+color:var(--muted);
+padding:9px;
+cursor:pointer;
 }
+
 .history-delete:hover{color:var(--primary)}
+
 .history-empty{
-padding:18px;text-align:center;color:var(--muted);font-size:.8rem
+padding:18px;
+text-align:center;
+color:var(--muted);
+font-size:.8rem;
 }
-.results-list{display:flex;flex-direction:column;gap:12px}
+
+.results-list{
+display:flex;
+flex-direction:column;
+gap:12px;
+}
+
 .account-card{
-background:var(--card);border:1px solid var(--border);
-border-radius:16px;padding:13px;display:flex;align-items:center;
-gap:13px;cursor:pointer;transition:.2s
+background:var(--card);
+border:1px solid var(--border);
+border-radius:16px;
+padding:13px;
+display:flex;
+align-items:center;
+gap:13px;
+cursor:pointer;
+transition:.2s;
 }
-.account-card:hover{background:#202027;border-color:#49404a}
-.account-info{flex:1;min-width:0}
+
+.account-card:hover{
+background:#202027;
+border-color:#49404a;
+}
+
+.account-info{
+flex:1;
+min-width:0;
+}
+
 .account-name{
-font-weight:700;font-size:.95rem;overflow-wrap:anywhere
+font-weight:700;
+font-size:.95rem;
+overflow-wrap:anywhere;
 }
-.account-username{color:var(--muted);font-size:.8rem;margin-top:3px}
+
+.account-username{
+color:var(--muted);
+font-size:.8rem;
+margin-top:3px;
+}
+
 .account-bio{
-color:#b4b4c0;font-size:.76rem;margin-top:5px;overflow:hidden;
-display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical
+color:#b4b4c0;
+font-size:.76rem;
+margin-top:5px;
+overflow:hidden;
+display:-webkit-box;
+-webkit-line-clamp:2;
+-webkit-box-orient:vertical;
 }
-.verified{color:#3998ff;font-size:.78rem;margin-left:4px}
-.following-label{color:#ff8585;font-size:.7rem;margin-top:4px}
+
+.verified{
+color:#3998ff;
+font-size:.78rem;
+margin-left:4px;
+}
+
+.following-label{
+color:#ff8585;
+font-size:.7rem;
+margin-top:4px;
+}
+
 .open-profile{
-background:transparent;border:1px solid var(--primary);color:white;
-border-radius:30px;padding:8px 13px;font-size:.72rem;
-font-weight:700;cursor:pointer;flex-shrink:0
+background:transparent;
+border:1px solid var(--primary);
+color:white;
+border-radius:30px;
+padding:8px 13px;
+font-size:.72rem;
+font-weight:700;
+cursor:pointer;
+flex-shrink:0;
 }
+
 .avatar-wrap{
-width:53px;height:53px;position:relative;flex-shrink:0;
-border-radius:50%;padding:2px;background:transparent
+width:53px;
+height:53px;
+position:relative;
+flex-shrink:0;
+border-radius:50%;
+padding:2px;
+background:transparent;
 }
+
 .avatar-wrap.has-active-status{
-padding:3px;background:var(--status);
-box-shadow:0 0 0 2px rgba(255,146,43,.2),0 0 14px rgba(255,146,43,.25)
+padding:3px;
+background:var(--status);
+box-shadow:0 0 0 2px rgba(255,146,43,.2),0 0 14px rgba(255,146,43,.25);
 }
-.account-avatar,.mini-avatar{
-width:100%;height:100%;display:block;border-radius:50%;
-object-fit:cover;background:#292932
+
+.account-avatar,
+.mini-avatar{
+width:100%;
+height:100%;
+display:block;
+border-radius:50%;
+object-fit:cover;
+background:#292932;
 }
+
 .avatar-fallback{
-display:flex;justify-content:center;align-items:center;
-color:white;font-weight:700;font-size:1rem;background:#292932
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+font-weight:700;
+font-size:1rem;
+background:#292932;
 }
+
 .online-indicator{
-position:absolute;width:13px;height:13px;right:-1px;bottom:-1px;
-background:var(--online);border:2px solid var(--card);
-border-radius:50%;box-shadow:0 0 8px rgba(34,214,107,.5);z-index:2
+position:absolute;
+width:13px;
+height:13px;
+right:-1px;
+bottom:-1px;
+background:var(--online);
+border:2px solid var(--card);
+border-radius:50%;
+box-shadow:0 0 8px rgba(34,214,107,.5);
+z-index:2;
 }
-.account-card .avatar-wrap{width:53px;height:53px}
-.post-author .avatar-wrap{width:38px;height:38px}
-.post-author .online-indicator{width:11px;height:11px}
+
+.account-card .avatar-wrap{
+width:53px;
+height:53px;
+}
+
+.post-author .avatar-wrap{
+width:38px;
+height:38px;
+}
+
+.post-author .online-indicator{
+width:11px;
+height:11px;
+}
+
 .post-author{
-display:flex;align-items:center;gap:10px;margin-bottom:13px
+display:flex;
+align-items:center;
+gap:10px;
+margin-bottom:13px;
+cursor:pointer;
 }
+
 .post-author-info{min-width:0}
-.post-author-name{font-weight:700;font-size:.85rem}
-.post-author-username{color:var(--muted);font-size:.72rem;margin-top:3px}
+
+.post-author-name{
+font-weight:700;
+font-size:.85rem;
+}
+
+.post-author-username{
+color:var(--muted);
+font-size:.72rem;
+margin-top:3px;
+}
+
 .post-card{
-background:var(--card);border:1px solid var(--border);
-border-radius:16px;padding:16px;cursor:pointer;transition:.2s
+background:var(--card);
+border:1px solid var(--border);
+border-radius:16px;
+padding:16px;
+cursor:pointer;
+transition:.2s;
 }
+
 .post-card:hover{border-color:#49404a}
+
 .post-content{
-font-size:.9rem;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere
+font-size:.9rem;
+line-height:1.6;
+white-space:pre-wrap;
+overflow-wrap:anywhere;
 }
+
 .post-media{
-width:100%;max-height:350px;object-fit:contain;background:#080808;
-border-radius:12px;margin-top:12px
+width:100%;
+max-height:350px;
+object-fit:contain;
+background:#080808;
+border-radius:12px;
+margin-top:12px;
 }
-.post-meta{color:var(--muted);font-size:.72rem;margin-top:12px}
-.hashtag-link{color:#ff7777;font-weight:700;cursor:pointer}
+
+.post-meta{
+color:var(--muted);
+font-size:.72rem;
+margin-top:12px;
+}
+
+.hashtag-link{
+color:#ff7777;
+font-weight:700;
+cursor:pointer;
+}
+
 .hashtag-link:hover{text-decoration:underline}
+
 .hashtag-card{
-background:var(--card);border:1px solid var(--border);
-border-radius:14px;padding:15px;display:flex;align-items:center;
-gap:13px;cursor:pointer;transition:.2s
+background:var(--card);
+border:1px solid var(--border);
+border-radius:14px;
+padding:15px;
+display:flex;
+align-items:center;
+gap:13px;
+cursor:pointer;
+transition:.2s;
 }
-.hashtag-card:hover{border-color:var(--primary);background:#202027}
+
+.hashtag-card:hover{
+border-color:var(--primary);
+background:#202027;
+}
+
 .hashtag-icon{
-width:43px;height:43px;border-radius:13px;display:flex;
-align-items:center;justify-content:center;
-background:rgba(255,26,26,.12);color:var(--primary);font-size:1.2rem
+width:43px;
+height:43px;
+border-radius:13px;
+display:flex;
+align-items:center;
+justify-content:center;
+background:rgba(255,26,26,.12);
+color:var(--primary);
+font-size:1.2rem;
 }
+
 .hashtag-info{flex:1}
-.hashtag-name{font-weight:700;font-size:.95rem}
-.hashtag-count{color:var(--muted);font-size:.74rem;margin-top:4px}
+
+.hashtag-name{
+font-weight:700;
+font-size:.95rem;
+}
+
+.hashtag-count{
+color:var(--muted);
+font-size:.74rem;
+margin-top:4px;
+}
+
 .state-box{
-background:var(--card);border:1px solid var(--border);
-border-radius:16px;padding:30px 18px;text-align:center;
-color:var(--muted);font-size:.85rem;line-height:1.6
+background:var(--card);
+border:1px solid var(--border);
+border-radius:16px;
+padding:30px 18px;
+text-align:center;
+color:var(--muted);
+font-size:.85rem;
+line-height:1.6;
 }
+
 .state-box i{
-display:block;font-size:1.8rem;color:var(--primary);margin-bottom:12px
+display:block;
+font-size:1.8rem;
+color:var(--primary);
+margin-bottom:12px;
 }
+
 .loading-spinner{
-width:27px;height:27px;border:3px solid #333;
-border-top-color:var(--primary);border-radius:50%;
-animation:spin .7s linear infinite;margin:0 auto 12px
+width:27px;
+height:27px;
+border:3px solid #333;
+border-top-color:var(--primary);
+border-radius:50%;
+animation:spin .7s linear infinite;
+margin:0 auto 12px;
 }
-@keyframes spin{to{transform:rotate(360deg)}}
+
+@keyframes spin{
+to{transform:rotate(360deg)}
+}
+
 .hidden{display:none!important}
+
 @media(max-width:480px){
 body{padding:18px 12px 50px}
 .page-heading{font-size:1.55rem}
 .account-card{gap:10px}
-.account-card .avatar-wrap{width:47px;height:47px}
+.account-card .avatar-wrap{
+width:47px;
+height:47px;
+}
 .open-profile{padding:7px 10px}
 }
 </style>
 </head>
 
 <body>
+
 <div class="app-wrapper">
 
 <h1 class="page-heading">Discover <span>Gramite</span></h1>
 
 <div class="search-header">
 <i class="fas fa-search" id="searchIcon"></i>
-<input type="search" id="searchInput" class="search-input"
-placeholder="Search people, posts, videos, hashtags..." autocomplete="off">
-<button class="clear-search" id="clearSearch" aria-label="Clear search" type="button">
+
+<input
+type="search"
+id="searchInput"
+class="search-input"
+placeholder="Search people, posts, videos, hashtags..."
+autocomplete="off"
+>
+
+<button
+class="clear-search"
+id="clearSearch"
+aria-label="Clear search"
+type="button"
+>
 <i class="fas fa-times"></i>
 </button>
 </div>
 
 <div id="historyPanel" class="history-panel hidden">
+
 <div class="history-header">
-<span class="history-title"><i class="fas fa-clock"></i>Recent searches</span>
-<button id="clearHistory" class="history-clear" type="button">Clear all</button>
+<span class="history-title">
+<i class="fas fa-clock"></i>Recent searches
+</span>
+
+<button id="clearHistory" class="history-clear" type="button">
+Clear all
+</button>
 </div>
+
 <div id="historyResults"></div>
 </div>
 
@@ -251,22 +576,30 @@ placeholder="Search people, posts, videos, hashtags..." autocomplete="off">
 <div id="resultsArea" class="hidden">
 
 <section class="section" id="peopleSection">
-<div class="section-heading">People <span class="result-count" id="peopleCount"></span></div>
+<div class="section-heading">
+People <span class="result-count" id="peopleCount"></span>
+</div>
 <div class="results-list" id="peopleResults"></div>
 </section>
 
 <section class="section" id="postsSection">
-<div class="section-heading">Posts <span class="result-count" id="postsCount"></span></div>
+<div class="section-heading">
+Posts <span class="result-count" id="postsCount"></span>
+</div>
 <div class="results-list" id="postsResults"></div>
 </section>
 
 <section class="section" id="videosSection">
-<div class="section-heading">Videos <span class="result-count" id="videosCount"></span></div>
+<div class="section-heading">
+Videos <span class="result-count" id="videosCount"></span>
+</div>
 <div class="results-list" id="videosResults"></div>
 </section>
 
 <section class="section" id="hashtagsSection">
-<div class="section-heading">Hashtags <span class="result-count" id="hashtagsCount"></span></div>
+<div class="section-heading">
+Hashtags <span class="result-count" id="hashtagsCount"></span>
+</div>
 <div class="results-list" id="hashtagsResults"></div>
 </section>
 
@@ -277,729 +610,991 @@ placeholder="Search people, posts, videos, hashtags..." autocomplete="off">
 (function(){
 'use strict';
 
-const API_URL='https://api.gramite.online/auth/search.php';
-const HISTORY_API='https://api.gramite.online/auth/search-history.php';
+/* API CONFIGURATION */
 
-/* IMPORTANT: Images and relative media paths are served by API hosting. */
-const MEDIA_BASE_URL='https://api.gramite.online';
+const API_URL = 'https://api.gramite.online/auth/search.php';
+const HISTORY_API = 'https://api.gramite.online/auth/search-history.php';
 
-const searchInput=document.getElementById('searchInput');
-const clearSearch=document.getElementById('clearSearch');
-const searchStatus=document.getElementById('searchStatus');
-const resultsArea=document.getElementById('resultsArea');
-const historyPanel=document.getElementById('historyPanel');
-const historyResults=document.getElementById('historyResults');
-const clearHistoryButton=document.getElementById('clearHistory');
+const MEDIA_BASE_URL = 'https://api.gramite.online';
 
-let activeType='all';
-let debounceTimer=null;
-let currentController=null;
-let requestNumber=0;
+/* ELEMENTS */
 
-const sections={
-people:{
-section:document.getElementById('peopleSection'),
-results:document.getElementById('peopleResults'),
-count:document.getElementById('peopleCount')
-},
-posts:{
-section:document.getElementById('postsSection'),
-results:document.getElementById('postsResults'),
-count:document.getElementById('postsCount')
-},
-videos:{
-section:document.getElementById('videosSection'),
-results:document.getElementById('videosResults'),
-count:document.getElementById('videosCount')
-},
-hashtags:{
-section:document.getElementById('hashtagsSection'),
-results:document.getElementById('hashtagsResults'),
-count:document.getElementById('hashtagsCount')
-}
+const searchInput = document.getElementById('searchInput');
+const clearSearch = document.getElementById('clearSearch');
+const searchStatus = document.getElementById('searchStatus');
+const resultsArea = document.getElementById('resultsArea');
+const historyPanel = document.getElementById('historyPanel');
+const historyResults = document.getElementById('historyResults');
+const clearHistoryButton = document.getElementById('clearHistory');
+
+let activeType = 'all';
+let debounceTimer = null;
+let currentController = null;
+let requestNumber = 0;
+
+const sections = {
+    people: {
+        section: document.getElementById('peopleSection'),
+        results: document.getElementById('peopleResults'),
+        count: document.getElementById('peopleCount')
+    },
+    posts: {
+        section: document.getElementById('postsSection'),
+        results: document.getElementById('postsResults'),
+        count: document.getElementById('postsCount')
+    },
+    videos: {
+        section: document.getElementById('videosSection'),
+        results: document.getElementById('videosResults'),
+        count: document.getElementById('videosCount')
+    },
+    hashtags: {
+        section: document.getElementById('hashtagsSection'),
+        results: document.getElementById('hashtagsResults'),
+        count: document.getElementById('hashtagsCount')
+    }
 };
 
 /* GENERAL HELPERS */
 
-function makeElement(tag,className,text){
-const element=document.createElement(tag);
-if(className)element.className=className;
-if(text!==undefined)element.textContent=text;
-return element;
+function makeElement(tag, className, text){
+    const element = document.createElement(tag);
+
+    if(className){
+        element.className = className;
+    }
+
+    if(text !== undefined){
+        element.textContent = text;
+    }
+
+    return element;
 }
 
-function setStatus(icon,title,message){
-searchStatus.replaceChildren();
-searchStatus.append(
-makeElement('i',icon),
-makeElement('strong','',title),
-makeElement('p','',message)
-);
-searchStatus.classList.remove('hidden');
-resultsArea.classList.add('hidden');
+function setStatus(icon, title, message){
+    searchStatus.replaceChildren();
+
+    searchStatus.append(
+        makeElement('i', icon),
+        makeElement('strong', '', title),
+        makeElement('p', '', message)
+    );
+
+    searchStatus.classList.remove('hidden');
+    resultsArea.classList.add('hidden');
 }
 
 function showLoading(){
-searchStatus.replaceChildren();
-searchStatus.append(
-makeElement('div','loading-spinner'),
-makeElement('p','','Searching Gramite...')
-);
-searchStatus.classList.remove('hidden');
-resultsArea.classList.add('hidden');
+    searchStatus.replaceChildren();
+
+    searchStatus.append(
+        makeElement('div', 'loading-spinner'),
+        makeElement('p', '', 'Searching Gramite...')
+    );
+
+    searchStatus.classList.remove('hidden');
+    resultsArea.classList.add('hidden');
 }
 
 function getInitials(name){
-return String(name||'?').trim().split(/\s+/).slice(0,2)
-.map(part=>part.charAt(0)).join('').toUpperCase();
+    return String(name || '?')
+        .trim()
+        .split(/\s+/)
+        .slice(0, 2)
+        .map(part => part.charAt(0))
+        .join('')
+        .toUpperCase();
 }
 
-/* MEDIA URL FIX */
+/* MEDIA URLS */
 
 function getMediaURL(path){
-if(!path)return '';
+    if(!path) return '';
 
-try{
-const value=String(path).trim();
+    try{
+        const value = String(path).trim();
+        const url = new URL(value, MEDIA_BASE_URL);
 
-/* Preserve a valid absolute URL. */
-const url=new URL(value,MEDIA_BASE_URL);
+        if(url.protocol !== 'https:' && url.protocol !== 'http:'){
+            return '';
+        }
 
-if(url.protocol!=='https:'&&url.protocol!=='http:')return '';
+        return url.href;
 
-return url.href;
-
-}catch(error){
-console.error('Invalid media URL:',error);
-return '';
+    }catch(error){
+        console.error('Invalid media URL:', error);
+        return '';
+    }
 }
-}
+
+/* PROFILE NAVIGATION */
 
 function openProfile(userId){
-if(!userId)return;
-window.location.href='profile.html?user_id='+encodeURIComponent(userId);
+    if(!userId) return;
+
+    window.location.href =
+        'profile.html?user_id=' + encodeURIComponent(userId);
 }
 
+/* FILTERS */
+
 function updateFilters(){
-document.querySelectorAll('.filter-btn').forEach(button=>{
-button.classList.toggle('active',button.dataset.type===activeType);
-});
+    document.querySelectorAll('.filter-btn').forEach(button => {
+        button.classList.toggle(
+            'active',
+            button.dataset.type === activeType
+        );
+    });
 }
 
 /* AVATARS AND PRESENCE */
 
-function makeAvatar(url,name,className,user){
-user=user||{};
+function makeAvatar(url, name, className, user){
+    user = user || {};
 
-const wrapper=makeElement('div','avatar-wrap');
+    const wrapper = makeElement('div', 'avatar-wrap');
 
-const hasActiveStatus=Number(user.has_active_status)===1;
-const isOnline=Number(user.is_online)===1;
+    const hasActiveStatus =
+        Number(user.has_active_status) === 1;
 
-if(hasActiveStatus)wrapper.classList.add('has-active-status');
+    const isOnline =
+        Number(user.is_online) === 1;
 
-const imageURL=getMediaURL(url);
-let avatar;
+    if(hasActiveStatus){
+        wrapper.classList.add('has-active-status');
+    }
 
-if(imageURL){
-avatar=makeElement('img',className);
-avatar.src=imageURL;
-avatar.alt=name||'Profile picture';
-avatar.loading='lazy';
+    const imageURL = getMediaURL(url);
 
-avatar.addEventListener('error',function(){
-const fallback=makeElement(
-'div',
-className+' avatar-fallback',
-getInitials(name)
-);
-avatar.replaceWith(fallback);
-});
-}else{
-avatar=makeElement(
-'div',
-className+' avatar-fallback',
-getInitials(name)
-);
-}
+    let avatar;
 
-wrapper.appendChild(avatar);
+    if(imageURL){
+        avatar = makeElement('img', className);
 
-if(isOnline){
-const onlineDot=makeElement('span','online-indicator');
-onlineDot.title='Online';
-wrapper.appendChild(onlineDot);
-}
+        avatar.src = imageURL;
+        avatar.alt = name || 'Profile picture';
+        avatar.loading = 'lazy';
 
-return wrapper;
+        avatar.addEventListener('error', function(){
+            const fallback = makeElement(
+                'div',
+                className + ' avatar-fallback',
+                getInitials(name)
+            );
+
+            avatar.replaceWith(fallback);
+        });
+
+    }else{
+        avatar = makeElement(
+            'div',
+            className + ' avatar-fallback',
+            getInitials(name)
+        );
+    }
+
+    wrapper.appendChild(avatar);
+
+    if(isOnline){
+        const onlineDot = makeElement('span', 'online-indicator');
+        onlineDot.title = 'Online';
+        wrapper.appendChild(onlineDot);
+    }
+
+    return wrapper;
 }
 
 /* SEARCH HISTORY */
 
 async function loadSearchHistory(){
-try{
-const response=await fetch(HISTORY_API,{
-method:'GET',
-credentials:'include',
-headers:{'Accept':'application/json'}
-});
+    try{
+        const response = await fetch(HISTORY_API, {
+            method: 'GET',
+            credentials: 'include',
+            headers: {
+                'Accept': 'application/json'
+            }
+        });
 
-const data=await response.json();
+        const data = await response.json();
 
-if(!response.ok||data.status!=='success'){
-throw new Error(data.message||'History unavailable');
-}
+        if(!response.ok || data.status !== 'success'){
+            throw new Error(data.message || 'History unavailable');
+        }
 
-renderSearchHistory(data.history||[]);
+        renderSearchHistory(data.history || []);
 
-}catch(error){
-console.error('Search history error:',error);
-}
+    }catch(error){
+        console.error('Search history error:', error);
+    }
 }
 
 function renderSearchHistory(history){
-historyResults.replaceChildren();
+    historyResults.replaceChildren();
 
-if(!history.length){
-historyResults.appendChild(
-makeElement('div','history-empty','No recent searches yet.')
-);
-historyPanel.classList.remove('hidden');
-return;
+    if(!history.length){
+        historyResults.appendChild(
+            makeElement(
+                'div',
+                'history-empty',
+                'No recent searches yet.'
+            )
+        );
+
+        historyPanel.classList.remove('hidden');
+        return;
+    }
+
+    history.forEach(item => {
+        const row = makeElement('div', 'history-item');
+
+        const searchButton = makeElement('button', 'history-search');
+        searchButton.type = 'button';
+
+        const icon = makeElement('i', 'fas fa-history');
+        const label = makeElement('span', '', item.search_query);
+
+        searchButton.append(icon, label);
+
+        searchButton.addEventListener('click', () => {
+            searchInput.value = item.search_query;
+
+            activeType = item.search_type || 'all';
+
+            updateFilters();
+            historyPanel.classList.add('hidden');
+
+            performSearch(false);
+        });
+
+        const deleteButton = makeElement('button', 'history-delete');
+
+        deleteButton.type = 'button';
+        deleteButton.setAttribute('aria-label', 'Delete search');
+        deleteButton.innerHTML = '<i class="fas fa-times"></i>';
+
+        deleteButton.addEventListener('click', async () => {
+            await deleteSearchHistory(item.id);
+        });
+
+        row.append(searchButton, deleteButton);
+        historyResults.appendChild(row);
+    });
+
+    historyPanel.classList.remove('hidden');
 }
 
-history.forEach(item=>{
-const row=makeElement('div','history-item');
+async function saveSearchHistory(query, type){
+    try{
+        const response = await fetch(HISTORY_API, {
+            method: 'POST',
+            credentials: 'include',
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+            },
+            body: JSON.stringify({
+                action: 'save',
+                query: query,
+                type: type
+            })
+        });
 
-const searchButton=makeElement('button','history-search');
-searchButton.type='button';
+        const data = await response.json();
 
-const icon=makeElement('i','fas fa-history');
-const label=makeElement('span','',item.search_query);
+        if(!response.ok || data.status !== 'success'){
+            throw new Error(data.message || 'Could not save search');
+        }
 
-searchButton.append(icon,label);
-
-searchButton.addEventListener('click',()=>{
-searchInput.value=item.search_query;
-activeType=item.search_type||'all';
-updateFilters();
-historyPanel.classList.add('hidden');
-performSearch(false);
-});
-
-const deleteButton=makeElement('button','history-delete');
-deleteButton.type='button';
-deleteButton.setAttribute('aria-label','Delete search');
-deleteButton.innerHTML='<i class="fas fa-times"></i>';
-
-deleteButton.addEventListener('click',async()=>{
-await deleteSearchHistory(item.id);
-});
-
-row.append(searchButton,deleteButton);
-historyResults.appendChild(row);
-});
-
-historyPanel.classList.remove('hidden');
-}
-
-async function saveSearchHistory(query,type){
-try{
-const response=await fetch(HISTORY_API,{
-method:'POST',
-credentials:'include',
-headers:{
-'Content-Type':'application/json',
-'Accept':'application/json'
-},
-body:JSON.stringify({
-action:'save',
-query:query,
-type:type
-})
-});
-
-const data=await response.json();
-
-if(!response.ok||data.status!=='success'){
-throw new Error(data.message||'Could not save search');
-}
-}catch(error){
-console.error('Could not save search:',error);
-}
+    }catch(error){
+        console.error('Could not save search:', error);
+    }
 }
 
 async function deleteSearchHistory(id){
-try{
-const response=await fetch(HISTORY_API,{
-method:'POST',
-credentials:'include',
-headers:{'Content-Type':'application/json'},
-body:JSON.stringify({
-action:'delete',
-id:id
-})
-});
+    try{
+        const response = await fetch(HISTORY_API, {
+            method: 'POST',
+            credentials: 'include',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                action: 'delete',
+                id: id
+            })
+        });
 
-const data=await response.json();
+        const data = await response.json();
 
-if(!response.ok||data.status!=='success'){
-throw new Error(data.message||'Could not delete search');
-}
+        if(!response.ok || data.status !== 'success'){
+            throw new Error(data.message || 'Could not delete search');
+        }
 
-await loadSearchHistory();
+        await loadSearchHistory();
 
-}catch(error){
-console.error('History deletion error:',error);
-alert('Unable to delete this search. Please try again.');
-}
+    }catch(error){
+        console.error('History deletion error:', error);
+        alert('Unable to delete this search. Please try again.');
+    }
 }
 
 async function clearAllSearchHistory(){
-if(!confirm('Delete all your recent searches?'))return;
+    if(!confirm('Delete all your recent searches?')){
+        return;
+    }
 
-try{
-const response=await fetch(HISTORY_API,{
-method:'POST',
-credentials:'include',
-headers:{'Content-Type':'application/json'},
-body:JSON.stringify({action:'clear'})
-});
+    try{
+        const response = await fetch(HISTORY_API, {
+            method: 'POST',
+            credentials: 'include',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                action: 'clear'
+            })
+        });
 
-const data=await response.json();
+        const data = await response.json();
 
-if(!response.ok||data.status!=='success'){
-throw new Error(data.message||'Could not clear history');
+        if(!response.ok || data.status !== 'success'){
+            throw new Error(data.message || 'Could not clear history');
+        }
+
+        await loadSearchHistory();
+
+    }catch(error){
+        console.error('Clear history error:', error);
+        alert('Unable to clear search history.');
+    }
 }
 
-await loadSearchHistory();
+/* HASHTAG CAPTIONS */
 
-}catch(error){
-console.error('Clear history error:',error);
-alert('Unable to clear search history.');
-}
-}
-
-/* CLICKABLE HASHTAGS */
+/*
+ IMPORTANT FIX:
+ Capture each hashtag in its own constant.
+ This prevents click handlers from referring to
+ the changing regex match variable.
+*/
 
 function renderCaption(content){
-const container=makeElement('div','post-content');
-const text=String(content||'');
-const hashtagRegex=/#([\p{L}\p{N}_]+)/gu;
+    const container = makeElement('div', 'post-content');
 
-let lastIndex=0;
-let match;
+    const text = String(content || '');
+    const hashtagRegex = /#([\p{L}\p{N}_]+)/gu;
 
-while((match=hashtagRegex.exec(text))!==null){
-if(match.index>lastIndex){
-container.appendChild(
-document.createTextNode(text.slice(lastIndex,match.index))
-);
-}
+    let lastIndex = 0;
+    let match;
 
-const hashtag=makeElement('span','hashtag-link',match[0]);
+    while((match = hashtagRegex.exec(text)) !== null){
 
-hashtag.addEventListener('click',event=>{
-event.stopPropagation();
-searchInput.value=match[0];
-activeType='all';
-updateFilters();
-historyPanel.classList.add('hidden');
-performSearch(true);
-});
+        if(match.index > lastIndex){
+            container.appendChild(
+                document.createTextNode(
+                    text.slice(lastIndex, match.index)
+                )
+            );
+        }
 
-container.appendChild(hashtag);
-lastIndex=match.index+match[0].length;
-}
+        const selectedTag = match[0];
 
-if(lastIndex<text.length){
-container.appendChild(
-document.createTextNode(text.slice(lastIndex))
-);
-}
+        const hashtag = makeElement(
+            'span',
+            'hashtag-link',
+            selectedTag
+        );
 
-return container;
+        hashtag.setAttribute('role', 'button');
+        hashtag.setAttribute('tabindex', '0');
+        hashtag.setAttribute('aria-label', 'Search ' + selectedTag);
+
+        function searchThisHashtag(event){
+            event.stopPropagation();
+
+            searchInput.value = selectedTag;
+
+            /*
+             All mode displays matching posts,
+             videos and the hashtag result.
+            */
+
+            activeType = 'all';
+
+            updateFilters();
+            historyPanel.classList.add('hidden');
+
+            performSearch(true);
+        }
+
+        hashtag.addEventListener('click', searchThisHashtag);
+
+        hashtag.addEventListener('keydown', event => {
+            if(event.key === 'Enter' || event.key === ' '){
+                event.preventDefault();
+                searchThisHashtag(event);
+            }
+        });
+
+        container.appendChild(hashtag);
+
+        lastIndex = match.index + selectedTag.length;
+    }
+
+    if(lastIndex < text.length){
+        container.appendChild(
+            document.createTextNode(text.slice(lastIndex))
+        );
+    }
+
+    return container;
 }
 
 /* PEOPLE RESULTS */
 
 function renderPeople(people){
-const container=sections.people.results;
-container.replaceChildren();
+    const container = sections.people.results;
 
-sections.people.count.textContent=people.length+' found';
+    container.replaceChildren();
 
-people.forEach(user=>{
-const card=makeElement('div','account-card');
+    sections.people.count.textContent =
+        people.length + ' found';
 
-const displayName=user.full_name||user.username||'Gramite user';
+    people.forEach(user => {
+        const card = makeElement('div', 'account-card');
 
-const avatar=makeAvatar(
-user.profile_picture,
-displayName,
-'account-avatar',
-user
-);
+        const displayName =
+            user.full_name || user.username || 'Gramite user';
 
-const info=makeElement('div','account-info');
-const name=makeElement('div','account-name');
-name.textContent=displayName;
+        const avatar = makeAvatar(
+            user.profile_picture,
+            displayName,
+            'account-avatar',
+            user
+        );
 
-if(Number(user.is_verified)===1){
-name.appendChild(makeElement('i','fas fa-circle-check verified'));
-}
+        const info = makeElement('div', 'account-info');
 
-const username=makeElement(
-'div','account-username','@'+(user.username||'')
-);
+        const name = makeElement('div', 'account-name');
+        name.textContent = displayName;
 
-info.append(name,username);
+        if(Number(user.is_verified) === 1){
+            name.appendChild(
+                makeElement('i', 'fas fa-circle-check verified')
+            );
+        }
 
-if(user.bio){
-info.appendChild(makeElement('div','account-bio',user.bio));
-}
+        const username = makeElement(
+            'div',
+            'account-username',
+            '@' + (user.username || '')
+        );
 
-if(Number(user.is_following)===1){
-info.appendChild(makeElement('div','following-label','Following'));
-}
+        info.append(name, username);
 
-const button=makeElement('button','open-profile','View');
-button.type='button';
+        if(user.bio){
+            info.appendChild(
+                makeElement('div', 'account-bio', user.bio)
+            );
+        }
 
-button.addEventListener('click',event=>{
-event.stopPropagation();
-openProfile(user.id);
-});
+        if(Number(user.is_following) === 1){
+            info.appendChild(
+                makeElement('div', 'following-label', 'Following')
+            );
+        }
 
-card.addEventListener('click',()=>openProfile(user.id));
+        const button = makeElement('button', 'open-profile', 'View');
 
-card.append(avatar,info,button);
-container.appendChild(card);
-});
+        button.type = 'button';
+
+        button.addEventListener('click', event => {
+            event.stopPropagation();
+            openProfile(user.id);
+        });
+
+        card.addEventListener('click', () => {
+            openProfile(user.id);
+        });
+
+        card.append(avatar, info, button);
+
+        container.appendChild(card);
+    });
 }
 
 /* POSTS AND VIDEOS */
 
-function renderPosts(posts,container,isVideo){
-container.replaceChildren();
+function renderPosts(posts, container, isVideo){
+    container.replaceChildren();
 
-posts.forEach(post=>{
-const card=makeElement('article','post-card');
-const author=makeElement('div','post-author');
+    posts.forEach(post => {
+        const card = makeElement('article', 'post-card');
 
-const authorNameText=post.full_name||post.username||'Gramite user';
+        const author = makeElement('div', 'post-author');
 
-const avatar=makeAvatar(
-post.profile_picture,
-authorNameText,
-'mini-avatar',
-post
-);
+        const authorNameText =
+            post.full_name || post.username || 'Gramite user';
 
-const authorInfo=makeElement('div','post-author-info');
-const authorName=makeElement('div','post-author-name',authorNameText);
+        const avatar = makeAvatar(
+            post.profile_picture,
+            authorNameText,
+            'mini-avatar',
+            post
+        );
 
-if(Number(post.is_verified)===1){
-authorName.appendChild(makeElement('i','fas fa-circle-check verified'));
-}
+        const authorInfo = makeElement('div', 'post-author-info');
 
-const authorUsername=makeElement(
-'div','post-author-username','@'+(post.username||'')
-);
+        const authorName = makeElement(
+            'div',
+            'post-author-name',
+            authorNameText
+        );
 
-authorInfo.append(authorName,authorUsername);
-author.append(avatar,authorInfo);
+        if(Number(post.is_verified) === 1){
+            authorName.appendChild(
+                makeElement('i', 'fas fa-circle-check verified')
+            );
+        }
 
-author.addEventListener('click',event=>{
-event.stopPropagation();
-openProfile(post.user_id);
-});
+        const authorUsername = makeElement(
+            'div',
+            'post-author-username',
+            '@' + (post.username || '')
+        );
 
-card.appendChild(author);
+        authorInfo.append(authorName, authorUsername);
+        author.append(avatar, authorInfo);
 
-if(post.content){
-card.appendChild(renderCaption(post.content));
-}
+        author.addEventListener('click', event => {
+            event.stopPropagation();
+            openProfile(post.user_id);
+        });
 
-if(post.media_url){
-const mediaURL=getMediaURL(post.media_url);
+        card.appendChild(author);
 
-const isVideoMedia=
-isVideo||String(post.media_type).toLowerCase()==='video';
+        if(post.content){
+            card.appendChild(renderCaption(post.content));
+        }
 
-if(mediaURL&&isVideoMedia){
-const video=makeElement('video','post-media');
-video.src=mediaURL;
-video.controls=true;
-video.preload='metadata';
-video.playsInline=true;
+        if(post.media_url){
+            const mediaURL = getMediaURL(post.media_url);
 
-video.addEventListener('click',event=>event.stopPropagation());
-card.appendChild(video);
+            const isVideoMedia =
+                isVideo ||
+                String(post.media_type).toLowerCase() === 'video';
 
-}else if(mediaURL){
-const image=makeElement('img','post-media');
-image.src=mediaURL;
-image.alt='Post media';
-image.loading='lazy';
+            if(mediaURL && isVideoMedia){
+                const video = makeElement('video', 'post-media');
 
-image.addEventListener('error',()=>{
-image.classList.add('hidden');
-});
+                video.src = mediaURL;
+                video.controls = true;
+                video.preload = 'metadata';
+                video.playsInline = true;
 
-card.appendChild(image);
-}
-}
+                video.addEventListener('click', event => {
+                    event.stopPropagation();
+                });
 
-if(post.created_at){
-card.appendChild(
-makeElement('div','post-meta',post.created_at)
-);
-}
+                card.appendChild(video);
 
-card.addEventListener('click',()=>openProfile(post.user_id));
-container.appendChild(card);
-});
+            }else if(mediaURL){
+                const image = makeElement('img', 'post-media');
+
+                image.src = mediaURL;
+                image.alt = 'Post media';
+                image.loading = 'lazy';
+
+                image.addEventListener('error', () => {
+                    image.classList.add('hidden');
+                });
+
+                image.addEventListener('click', event => {
+                    event.stopPropagation();
+                });
+
+                card.appendChild(image);
+            }
+        }
+
+        if(post.created_at){
+            card.appendChild(
+                makeElement('div', 'post-meta', post.created_at)
+            );
+        }
+
+        card.addEventListener('click', () => {
+            openProfile(post.user_id);
+        });
+
+        container.appendChild(card);
+    });
 }
 
 /* HASHTAG RESULTS */
 
 function renderHashtags(hashtags){
-const container=sections.hashtags.results;
-container.replaceChildren();
+    const container = sections.hashtags.results;
 
-hashtags.forEach(item=>{
-const card=makeElement('div','hashtag-card');
-const icon=makeElement('div','hashtag-icon');
+    container.replaceChildren();
 
-icon.appendChild(makeElement('i','fas fa-hashtag'));
+    sections.hashtags.count.textContent =
+        hashtags.length + ' found';
 
-const info=makeElement('div','hashtag-info');
-const name=makeElement('div','hashtag-name',item.tag);
-const count=makeElement(
-'div',
-'hashtag-count',
-Number(item.posts_count)+' matching posts'
-);
+    if(!hashtags.length){
+        container.appendChild(
+            makeElement(
+                'div',
+                'state-box',
+                'No matching hashtags found.'
+            )
+        );
 
-info.append(name,count);
-card.append(icon,info);
+        return;
+    }
 
-card.addEventListener('click',()=>{
-searchInput.value=item.tag;
-activeType='all';
-updateFilters();
-historyPanel.classList.add('hidden');
-performSearch(true);
-});
+    hashtags.forEach(item => {
+        const card = makeElement('div', 'hashtag-card');
 
-container.appendChild(card);
-});
+        const icon = makeElement('div', 'hashtag-icon');
 
-sections.hashtags.count.textContent=hashtags.length+' found';
+        icon.appendChild(
+            makeElement('i', 'fas fa-hashtag')
+        );
+
+        const info = makeElement('div', 'hashtag-info');
+
+        const tag = String(item.tag || '');
+
+        const name = makeElement(
+            'div',
+            'hashtag-name',
+            tag
+        );
+
+        const count = makeElement(
+            'div',
+            'hashtag-count',
+            Number(item.posts_count) + ' matching posts'
+        );
+
+        info.append(name, count);
+        card.append(icon, info);
+
+        card.setAttribute('role', 'button');
+        card.setAttribute('tabindex', '0');
+        card.setAttribute('aria-label', 'Open ' + tag);
+
+        function openHashtag(event){
+            event.stopPropagation();
+
+            if(!tag) return;
+
+            searchInput.value = tag;
+
+            /*
+             Switch to All so the API can return
+             matching posts, videos and hashtags.
+            */
+
+            activeType = 'all';
+
+            updateFilters();
+            historyPanel.classList.add('hidden');
+
+            performSearch(true);
+        }
+
+        card.addEventListener('click', openHashtag);
+
+        card.addEventListener('keydown', event => {
+            if(event.key === 'Enter' || event.key === ' '){
+                event.preventDefault();
+                openHashtag(event);
+            }
+        });
+
+        container.appendChild(card);
+    });
 }
 
 /* DISPLAY RESULTS */
 
 function renderResults(data){
-const results=data.results||{};
+    const results = data.results || {};
 
-const people=results.people||[];
-const posts=results.posts||[];
-const videos=results.videos||[];
-const hashtags=results.hashtags||[];
+    const people = results.people || [];
+    const posts = results.posts || [];
+    const videos = results.videos || [];
+    const hashtags = results.hashtags || [];
 
-renderPeople(people);
-renderPosts(posts,sections.posts.results,false);
-renderPosts(videos,sections.videos.results,true);
-renderHashtags(hashtags);
+    renderPeople(people);
 
-sections.posts.count.textContent=posts.length+' found';
-sections.videos.count.textContent=videos.length+' found';
+    renderPosts(
+        posts,
+        sections.posts.results,
+        false
+    );
 
-sections.people.section.classList.toggle(
-'hidden',activeType!=='all'&&activeType!=='people'
-);
+    renderPosts(
+        videos,
+        sections.videos.results,
+        true
+    );
 
-sections.posts.section.classList.toggle(
-'hidden',activeType!=='all'&&activeType!=='posts'
-);
+    renderHashtags(hashtags);
 
-sections.videos.section.classList.toggle(
-'hidden',activeType!=='all'&&activeType!=='videos'
-);
+    sections.posts.count.textContent =
+        posts.length + ' found';
 
-sections.hashtags.section.classList.toggle(
-'hidden',activeType!=='all'&&activeType!=='hashtags'
-);
+    sections.videos.count.textContent =
+        videos.length + ' found';
 
-const visibleResults=
-(activeType==='all'&&(people.length+posts.length+videos.length+hashtags.length>0))||
-(activeType==='people'&&people.length>0)||
-(activeType==='posts'&&posts.length>0)||
-(activeType==='videos'&&videos.length>0)||
-(activeType==='hashtags'&&hashtags.length>0);
+    sections.people.section.classList.toggle(
+        'hidden',
+        activeType !== 'all' && activeType !== 'people'
+    );
 
-if(!visibleResults){
-setStatus(
-'fas fa-search',
-'No results found',
-'Try another search term. New creators and posts appear here when they match your search.'
-);
-return;
-}
+    sections.posts.section.classList.toggle(
+        'hidden',
+        activeType !== 'all' && activeType !== 'posts'
+    );
 
-searchStatus.classList.add('hidden');
-resultsArea.classList.remove('hidden');
+    sections.videos.section.classList.toggle(
+        'hidden',
+        activeType !== 'all' && activeType !== 'videos'
+    );
+
+    sections.hashtags.section.classList.toggle(
+        'hidden',
+        activeType !== 'all' && activeType !== 'hashtags'
+    );
+
+    const visibleResults =
+        (activeType === 'all' &&
+            (people.length + posts.length + videos.length + hashtags.length > 0)
+        ) ||
+        (activeType === 'people' && people.length > 0) ||
+        (activeType === 'posts' && posts.length > 0) ||
+        (activeType === 'videos' && videos.length > 0) ||
+        (activeType === 'hashtags' && hashtags.length > 0);
+
+    if(!visibleResults){
+        setStatus(
+            'fas fa-search',
+            'No results found',
+            'Try another search term. New creators and posts appear here when they match your search.'
+        );
+
+        return;
+    }
+
+    searchStatus.classList.add('hidden');
+    resultsArea.classList.remove('hidden');
 }
 
 /* MAIN SEARCH */
 
 async function performSearch(saveToHistory){
-const query=searchInput.value.trim();
+    const query = searchInput.value.trim();
 
-clearSearch.style.display=query?'block':'none';
+    clearSearch.style.display = query ? 'block' : 'none';
 
-if(query.length<2){
-if(currentController)currentController.abort();
+    if(query.length < 2){
+        if(currentController){
+            currentController.abort();
+        }
 
-if(query.length===0){
-setStatus(
-'fas fa-compass',
-'Discover something new',
-'Search for Gramite creators, posts, videos and hashtags.'
-);
-}else{
-setStatus(
-'fas fa-keyboard',
-'Keep typing',
-'Enter at least 2 characters to search Gramite.'
-);
-}
-return;
-}
+        requestNumber++;
 
-if(currentController)currentController.abort();
+        if(query.length === 0){
+            setStatus(
+                'fas fa-compass',
+                'Discover something new',
+                'Search for Gramite creators, posts, videos and hashtags.'
+            );
+        }else{
+            setStatus(
+                'fas fa-keyboard',
+                'Keep typing',
+                'Enter at least 2 characters to search Gramite.'
+            );
+        }
 
-currentController=new AbortController();
-const thisRequest=++requestNumber;
+        return;
+    }
 
-showLoading();
-historyPanel.classList.add('hidden');
+    if(currentController){
+        currentController.abort();
+    }
 
-try{
-const url=new URL(API_URL);
-url.searchParams.set('q',query);
-url.searchParams.set('type',activeType);
+    currentController = new AbortController();
 
-const response=await fetch(url.toString(),{
-method:'GET',
-credentials:'include',
-headers:{'Accept':'application/json'},
-signal:currentController.signal
-});
+    const thisRequest = ++requestNumber;
 
-const data=await response.json();
+    showLoading();
+    historyPanel.classList.add('hidden');
 
-if(thisRequest!==requestNumber)return;
+    try{
+        const url = new URL(API_URL);
 
-if(response.status===401){
-setStatus(
-'fas fa-lock',
-'Login required',
-'Please log in to your Gramite account before searching.'
-);
-return;
-}
+        url.searchParams.set('q', query);
+        url.searchParams.set('type', activeType);
 
-if(!response.ok||data.status!=='success'){
-throw new Error(data.message||'Search failed.');
-}
+        const response = await fetch(url.toString(), {
+            method: 'GET',
+            credentials: 'include',
+            headers: {
+                'Accept': 'application/json'
+            },
+            signal: currentController.signal
+        });
 
-renderResults(data);
+        const data = await response.json();
 
-if(saveToHistory&&searchInput.value.trim().length>=2){
-await saveSearchHistory(searchInput.value.trim(),activeType);
-await loadSearchHistory();
-}
+        if(thisRequest !== requestNumber){
+            return;
+        }
 
-}catch(error){
-if(error.name==='AbortError')return;
+        if(response.status === 401){
+            setStatus(
+                'fas fa-lock',
+                'Login required',
+                'Please log in to your Gramite account before searching.'
+            );
 
-console.error('Gramite search error:',error);
+            return;
+        }
 
-setStatus(
-'fas fa-triangle-exclamation',
-'Search unavailable',
-'We could not connect to Gramite Search. Check your connection and try again.'
-);
-}
+        if(!response.ok || data.status !== 'success'){
+            throw new Error(data.message || 'Search failed.');
+        }
+
+        renderResults(data);
+
+        if(saveToHistory && searchInput.value.trim().length >= 2){
+            await saveSearchHistory(
+                searchInput.value.trim(),
+                activeType
+            );
+
+            if(thisRequest === requestNumber){
+                await loadSearchHistory();
+            }
+        }
+
+    }catch(error){
+        if(error.name === 'AbortError'){
+            return;
+        }
+
+        console.error('Gramite search error:', error);
+
+        if(thisRequest !== requestNumber){
+            return;
+        }
+
+        setStatus(
+            'fas fa-triangle-exclamation',
+            'Search unavailable',
+            'We could not connect to Gramite Search. Check your connection and try again.'
+        );
+    }
 }
 
 /* EVENT LISTENERS */
 
-searchInput.addEventListener('input',function(){
-clearTimeout(debounceTimer);
-historyPanel.classList.add('hidden');
+/* Live search */
 
-debounceTimer=setTimeout(()=>{
-performSearch(false);
-},350);
+searchInput.addEventListener('input', function(){
+    clearTimeout(debounceTimer);
+
+    historyPanel.classList.add('hidden');
+
+    debounceTimer = setTimeout(() => {
+        performSearch(false);
+    }, 350);
 });
 
-searchInput.addEventListener('focus',function(){
-if(!searchInput.value.trim()){
-loadSearchHistory();
-}
+/* Show history when search is empty */
+
+searchInput.addEventListener('focus', function(){
+    if(!searchInput.value.trim()){
+        loadSearchHistory();
+    }
 });
 
-searchInput.addEventListener('keydown',function(event){
-if(event.key==='Enter'){
-event.preventDefault();
-clearTimeout(debounceTimer);
-performSearch(true);
-}
+/* Keyboard controls */
 
-if(event.key==='Escape'){
-searchInput.value='';
-historyPanel.classList.add('hidden');
-performSearch(false);
-}
+searchInput.addEventListener('keydown', function(event){
+    if(event.key === 'Enter'){
+        event.preventDefault();
+
+        clearTimeout(debounceTimer);
+
+        performSearch(true);
+    }
+
+    if(event.key === 'Escape'){
+        searchInput.value = '';
+
+        historyPanel.classList.add('hidden');
+
+        performSearch(false);
+    }
 });
 
-clearSearch.addEventListener('click',function(){
-searchInput.value='';
-clearSearch.style.display='none';
+/* Clear search */
 
-if(currentController)currentController.abort();
+clearSearch.addEventListener('click', function(){
+    searchInput.value = '';
 
-searchInput.focus();
+    clearSearch.style.display = 'none';
 
-setStatus(
-'fas fa-compass',
-'Discover something new',
-'Search for Gramite creators, posts, videos and hashtags.'
+    if(currentController){
+        currentController.abort();
+    }
+
+    requestNumber++;
+
+    searchInput.focus();
+
+    setStatus(
+        'fas fa-compass',
+        'Discover something new',
+        'Search for Gramite creators, posts, videos and hashtags.'
+    );
+
+    loadSearchHistory();
+});
+
+/* Clear history */
+
+clearHistoryButton.addEventListener(
+    'click',
+    clearAllSearchHistory
 );
 
-loadSearchHistory();
+/* Filter buttons */
+
+document.querySelectorAll('.filter-btn').forEach(button => {
+    button.addEventListener('click', function(){
+        activeType = this.dataset.type;
+
+        updateFilters();
+
+        if(searchInput.value.trim().length >= 2){
+            performSearch(true);
+        }
+    });
 });
 
-clearHistoryButton.addEventListener('click',clearAllSearchHistory);
-
-document.querySelectorAll('.filter-btn').forEach(button=>{
-button.addEventListener('click',function(){
-activeType=this.dataset.type;
-updateFilters();
-
-if(searchInput.value.trim().length>=2){
-performSearch(true);
-}
-});
-});
+/* Search icon */
 
 document.getElementById('searchIcon').addEventListener(
-'click',
-()=>searchInput.focus()
+    'click',
+    () => searchInput.focus()
 );
 
 })();
