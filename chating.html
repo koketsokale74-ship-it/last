@@ -1245,6 +1245,36 @@ button{cursor:pointer}
   .message-bubble{max-width:86%}
   .chat-header .avatar{width:40px;height:40px}
 }
+
+/* GRAMITE AVATAR INDICATORS */
+
+.avatar{
+  position:relative;
+  overflow:visible;
+  isolation:isolate;
+}
+
+.avatar img{
+  border-radius:inherit;
+}
+
+.avatar.has-active-status{
+  outline:3px solid #ff8c00;
+  outline-offset:2px;
+}
+
+.avatar.is-online::after{
+  content:"";
+  position:absolute;
+  width:11px;
+  height:11px;
+  right:-1px;
+  bottom:-1px;
+  background:#35c879;
+  border:2px solid #181818;
+  border-radius:50%;
+  z-index:5;
+}
 </style>
 </head>
 
@@ -1662,6 +1692,18 @@ function setAvatar(element,name,picture){
   }
 }
 
+function gramiteDecorateAvatar(element,userId,isOnline){
+  const id=Number(userId);
+
+  element.classList.toggle('is-online',Boolean(Number(isOnline)));
+
+  const hasActiveStatus=gramiteStatuses.some(status=>
+    Number(status.user_id)===id
+  );
+
+  element.classList.toggle('has-active-status',hasActiveStatus);
+}
+
 /* CURRENT USER */
 
 async function loadCurrentUser(){
@@ -1745,6 +1787,12 @@ function renderFriends(){
     avatar.className='avatar';
     setAvatar(avatar,name,user.profile_picture);
 
+    gramiteDecorateAvatar(
+      avatar,
+      id,
+      user.is_online
+    );
+
     const info=document.createElement('div');
     info.className='chat-info';
 
@@ -1823,6 +1871,16 @@ async function searchUsers(query,requestNumber){
       const avatar=document.createElement('div');
       avatar.className='avatar';
       setAvatar(avatar,name,user.profile_picture);
+
+      const conversationMatch=conversations.find(
+        item=>Number(item.user_id||item.id)===id
+      );
+
+      gramiteDecorateAvatar(
+        avatar,
+        id,
+        user.is_online??conversationMatch?.is_online
+      );
 
       const info=document.createElement('div');
       info.className='chat-info';
@@ -1910,6 +1968,8 @@ async function openChat(user){
     return;
   }
 
+  stopTyping();
+
   activeConversation={...user,user_id:id};
 
   const name=user.full_name||user.username||'Gramite user';
@@ -1917,7 +1977,15 @@ async function openChat(user){
   chatName.textContent=name;
   chatStatus.textContent='@'+(user.username||'user');
 
+  startTypingPolling(id);
+
   setAvatar(chatAvatar,name,user.profile_picture);
+
+  gramiteDecorateAvatar(
+    chatAvatar,
+    id,
+    user.is_online
+  );
 
   setAvatar(profilePopoverAvatar,name,user.profile_picture);
 
@@ -2088,6 +2156,8 @@ async function sendMessage(){
   const content=messageInput.value.trim();
 
   if(!content)return;
+
+  stopTyping();
 
   if(content.length>5000){
     showToast('Messages cannot exceed 5000 characters.');
@@ -2599,6 +2669,137 @@ document.addEventListener('click',event=>{
   profilePopover.hidden=true;
 });
 
+/* ==========================================
+   GRAMITE LIVE COMPOSING INDICATOR
+========================================== */
+
+let typingPollTimer=null;
+let typingHeartbeatTimer=null;
+let typingTargetId=null;
+let typingActive=false;
+
+function stopTypingTimers(){
+  if(typingPollTimer){
+    clearInterval(typingPollTimer);
+    typingPollTimer=null;
+  }
+
+  if(typingHeartbeatTimer){
+    clearInterval(typingHeartbeatTimer);
+    typingHeartbeatTimer=null;
+  }
+}
+
+async function sendTypingState(isTyping,receiverId){
+  if(!receiverId)return;
+
+  try{
+    await apiRequest(AUTH+'update-typing.php',{
+      method:'POST',
+      body:JSON.stringify({
+        receiver_id:Number(receiverId),
+        is_typing:Boolean(isTyping)
+      })
+    });
+  }catch(error){
+    console.error('Gramite typing update error:',error);
+  }
+}
+
+function stopTyping(){
+  const previousTarget=typingTargetId;
+
+  stopTypingTimers();
+
+  typingTargetId=null;
+  typingActive=false;
+
+  if(previousTarget){
+    sendTypingState(false,previousTarget);
+  }
+}
+
+function handleTypingInput(){
+  if(!activeConversation||messageInput.disabled)return;
+
+  const receiverId=Number(activeConversation.user_id);
+
+  if(!receiverId)return;
+
+  if(messageInput.value.trim().length===0){
+    stopTyping();
+    return;
+  }
+
+  if(typingTargetId!==receiverId){
+    stopTyping();
+    typingTargetId=receiverId;
+  }
+
+  if(!typingActive){
+    typingActive=true;
+    sendTypingState(true,receiverId);
+  }
+}
+
+function startTypingHeartbeat(){
+  if(typingHeartbeatTimer){
+    clearInterval(typingHeartbeatTimer);
+  }
+
+  typingHeartbeatTimer=setInterval(()=>{
+    if(
+      typingActive&&
+      typingTargetId&&
+      messageInput.value.trim().length>0&&
+      activeConversation&&
+      Number(activeConversation.user_id)===typingTargetId
+    ){
+      sendTypingState(true,typingTargetId);
+    }
+  },4000);
+}
+
+function startTypingPolling(receiverId){
+  if(typingPollTimer){
+    clearInterval(typingPollTimer);
+  }
+
+  const targetId=Number(receiverId);
+
+  async function checkTyping(){
+    if(
+      !activeConversation||
+      Number(activeConversation.user_id)!==targetId||
+      document.hidden
+    )return;
+
+    try{
+      const data=await apiRequest(
+        AUTH+'get-typing.php?user_id='+encodeURIComponent(targetId)
+      );
+
+      if(
+        !activeConversation||
+        Number(activeConversation.user_id)!==targetId
+      )return;
+
+      const friendIsTyping=Boolean(data.is_typing);
+
+      chatStatus.textContent=friendIsTyping
+        ?'Composing…'
+        :'@'+(activeConversation.username||'user');
+
+    }catch(error){
+      console.error('Gramite typing check error:',error);
+    }
+  }
+
+  checkTyping();
+
+  typingPollTimer=setInterval(checkTyping,2000);
+}
+
 /* REFRESH MESSAGING */
 
 async function refreshMessaging(){
@@ -2660,6 +2861,12 @@ messageInput.addEventListener('keydown',event=>{
 messageInput.addEventListener('input',()=>{
   messageInput.style.height='auto';
   messageInput.style.height=Math.min(messageInput.scrollHeight,80)+'px';
+
+  handleTypingInput();
+
+  if(typingActive){
+    startTypingHeartbeat();
+  }
 });
 
 searchInput.addEventListener('input',handleSearch);
@@ -2743,6 +2950,10 @@ async function loadStatuses(){
     :[];
 
   renderStatusRow();
+
+  if(!isSearchingUsers){
+    renderFriends();
+  }
 }
 
 /* STATUS ROW */
