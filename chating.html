@@ -1177,6 +1177,79 @@ button{cursor:pointer}
 
 .status-editor-choose-btn:hover{background:#2a2a2a}
 
+/* GRAMITE MESSAGE OPTIONS */
+
+.message-options-menu {
+    position: fixed;
+    z-index: 99999;
+    min-width: 155px;
+    background: #202020;
+    border: 1px solid #383838;
+    border-radius: 12px;
+    padding: 6px;
+    box-shadow: 0 8px 30px rgba(0,0,0,.45);
+    display: none;
+}
+
+.message-options-menu.show {
+    display: block;
+}
+
+.message-options-menu button {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: #fff;
+    padding: 12px;
+    text-align: left;
+    font-size: 14px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.message-options-menu button:hover {
+    background: #333;
+}
+
+.message-options-menu .delete-option {
+    color: #ff4545;
+}
+
+/* CONVERSATION OPTIONS */
+
+.conversation-options-menu {
+    position: fixed;
+    z-index: 99999;
+    top: 65px;
+    right: 15px;
+    width: 210px;
+    background: #202020;
+    border: 1px solid #383838;
+    border-radius: 12px;
+    padding: 6px;
+    box-shadow: 0 8px 30px rgba(0,0,0,.45);
+    display: none;
+}
+
+.conversation-options-menu.show {
+    display: block;
+}
+
+.conversation-options-menu button {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: #fff;
+    padding: 13px;
+    text-align: left;
+    font-size: 14px;
+    border-radius: 8px;
+}
+
+.conversation-options-menu .delete-option {
+    color: #ff4545;
+}
+
 /* RESPONSIVE */
 
 @media(max-width:760px){
@@ -1442,6 +1515,20 @@ button{cursor:pointer}
 </div>
 
 <div class="toast" id="toast"></div>
+
+<!-- MESSAGE OPTIONS -->
+<div id="messageOptionsMenu" class="message-options-menu">
+    <button class="delete-option" id="deleteSelectedMessage">
+        🗑 Delete message
+    </button>
+</div>
+
+<!-- CONVERSATION OPTIONS -->
+<div id="conversationOptionsMenu" class="conversation-options-menu">
+    <button class="delete-option" id="deleteEntireConversation">
+        🗑 Delete conversation
+    </button>
+</div>
 
 <!-- STATUS VIEWER -->
 
@@ -2093,6 +2180,49 @@ function renderMessages(){
 
     const bubble=document.createElement('div');
     bubble.className='message-bubble';
+
+    /* LONG-PRESS TO OPEN DELETE OPTIONS */
+
+    if (mine) {
+
+      bubble.addEventListener('contextmenu', function(event) {
+        event.preventDefault();
+
+        showMessageOptions(
+          message,
+          event.clientX,
+          event.clientY
+        );
+      });
+
+      bubble.addEventListener('touchstart', function(event) {
+
+        const touch = event.touches[0];
+
+        const x = touch.clientX;
+        const y = touch.clientY;
+
+        longPressTimer = setTimeout(() => {
+
+          showMessageOptions(message, x, y);
+
+        }, 550);
+
+      }, { passive: true });
+
+      bubble.addEventListener('touchend', function() {
+        clearTimeout(longPressTimer);
+      });
+
+      bubble.addEventListener('touchmove', function() {
+        clearTimeout(longPressTimer);
+      });
+
+      bubble.addEventListener('touchcancel', function() {
+        clearTimeout(longPressTimer);
+      });
+
+    }
 
     if(message.message_type==='voice'&&message.media_url){
       const playerWrap=document.createElement('div');
@@ -2908,10 +3038,6 @@ document.getElementById('videoCallBtn').addEventListener('click',()=>{
   showToast('Video calling is coming soon to Gramite.');
 });
 
-document.getElementById('chatMoreBtn').addEventListener('click',()=>{
-  showToast('More conversation options are coming soon.');
-});
-
 document.getElementById('attachmentBtn').addEventListener('click',()=>{
   showToast('Message attachments are coming soon.');
 });
@@ -3553,6 +3679,178 @@ document.getElementById('deleteStatusBtn')
       showToast(error.message);
     }
   });
+
+/* =====================================
+   GRAMITE MESSAGE DELETION SYSTEM
+===================================== */
+
+const messageOptionsMenu =
+    document.getElementById('messageOptionsMenu');
+
+const conversationOptionsMenu =
+    document.getElementById('conversationOptionsMenu');
+
+const deleteSelectedMessage =
+    document.getElementById('deleteSelectedMessage');
+
+const deleteEntireConversation =
+    document.getElementById('deleteEntireConversation');
+
+let selectedMessageId = null;
+let longPressTimer = null;
+
+
+/* CLOSE MENUS */
+
+function closeDeletionMenus() {
+    messageOptionsMenu.classList.remove('show');
+    conversationOptionsMenu.classList.remove('show');
+    selectedMessageId = null;
+}
+
+
+/* SHOW MESSAGE MENU */
+
+function showMessageOptions(message, x, y) {
+
+    if (Number(message.sender_id) !== Number(currentUserId)) {
+        return;
+    }
+
+    if (!message.id) {
+        showToast('Message ID is missing.');
+        return;
+    }
+
+    closeDeletionMenus();
+
+    selectedMessageId = Number(message.id);
+
+    messageOptionsMenu.style.left =
+        Math.min(x, window.innerWidth - 175) + 'px';
+
+    messageOptionsMenu.style.top =
+        Math.min(y, window.innerHeight - 65) + 'px';
+
+    messageOptionsMenu.classList.add('show');
+}
+
+
+/* DELETE ONE MESSAGE */
+
+deleteSelectedMessage.addEventListener('click', async () => {
+
+    if (!selectedMessageId) return;
+
+    const confirmed = confirm(
+        'Delete this message for both participants? This cannot be undone.'
+    );
+
+    if (!confirmed) {
+        closeDeletionMenus();
+        return;
+    }
+
+    const messageId = selectedMessageId;
+
+    closeDeletionMenus();
+
+    try {
+
+        await apiRequest(AUTH + 'delete-message.php', {
+            method: 'POST',
+            body: JSON.stringify({
+                message_id: messageId
+            })
+        });
+
+        await loadMessages();
+        await loadConversations();
+
+        showToast('Message deleted for both participants.');
+
+    } catch (error) {
+        showToast(error.message || 'Could not delete message.');
+    }
+
+});
+
+
+/* DELETE ENTIRE CONVERSATION */
+
+deleteEntireConversation.addEventListener('click', async () => {
+
+    closeDeletionMenus();
+
+    if (!activeConversation) {
+        showToast('Open a conversation first.');
+        return;
+    }
+
+    const otherUserId = Number(activeConversation.user_id);
+
+    const confirmed = confirm(
+        'Delete this entire conversation for both participants? This cannot be undone.'
+    );
+
+    if (!confirmed) return;
+
+    try {
+
+        await apiRequest(AUTH + 'delete-conversation.php', {
+            method: 'POST',
+            body: JSON.stringify({
+                user_id: otherUserId
+            })
+        });
+
+        messages = [];
+
+        renderMessages();
+
+        await loadConversations();
+
+        showToast('Conversation deleted for both participants.');
+
+    } catch (error) {
+        showToast(error.message || 'Could not delete conversation.');
+    }
+
+});
+
+
+/* CLOSE MENUS WHEN CLICKING OUTSIDE */
+
+document.addEventListener('click', function(event) {
+
+    if (
+        !messageOptionsMenu.contains(event.target) &&
+        !conversationOptionsMenu.contains(event.target)
+    ) {
+        messageOptionsMenu.classList.remove('show');
+        conversationOptionsMenu.classList.remove('show');
+        selectedMessageId = null;
+    }
+
+});
+
+
+/* CONVERSATION THREE-DOT BUTTON */
+
+document.getElementById('chatMoreBtn').onclick = function(event) {
+
+    event.stopPropagation();
+
+    if (!activeConversation) {
+        showToast('Open a conversation first.');
+        return;
+    }
+
+    messageOptionsMenu.classList.remove('show');
+
+    conversationOptionsMenu.classList.toggle('show');
+
+};
 
 /* PAGE VISIBILITY */
 
