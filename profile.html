@@ -79,7 +79,16 @@ border:4px solid var(--primary);
 object-fit:cover;
 background:var(--card);
 box-shadow:0 0 45px var(--primary-glow);
-cursor:zoom-in
+cursor:zoom-in;
+transition:border-color .3s ease,box-shadow .3s ease,outline .3s ease
+}
+
+/* Active status orange ring */
+.profile-pic.has-active-status{
+border-color:#ff9f1a;
+outline:3px solid #ff9f1a;
+outline-offset:4px;
+box-shadow:0 0 25px rgba(255,159,26,.45)
 }
 
 .profile-status-ring{
@@ -768,12 +777,16 @@ let heartbeatTimer=null;
 let initialHeartbeatTimer=null;
 let heartbeatInProgress=false;
 
+let statusExpiryTimer=null;
+let activeGramiteVideo=null;
+let videoVisibilityObserver=null;
+
 if(requestedUserId!==null){
-if(!/^[1-9]\d*$/.test(requestedUserId)){
-profileRequestURL=null;
-}else{
-profileRequestURL=PROFILE_API+'?user_id='+encodeURIComponent(requestedUserId);
-}
+    if(!/^[1-9]\d*$/.test(requestedUserId)){
+        profileRequestURL=null;
+    }else{
+        profileRequestURL=PROFILE_API+'?user_id='+encodeURIComponent(requestedUserId);
+    }
 }
 
 const loadingScreen=document.getElementById('loadingScreen');
@@ -790,836 +803,1168 @@ const userPostsContainer=document.getElementById('userPostsContainer');
 const userReelsContainer=document.getElementById('userReelsContainer');
 
 function showToast(message){
-toast.textContent=message;
-toast.style.display='block';
-clearTimeout(showToast.timer);
-showToast.timer=setTimeout(function(){
-toast.style.display='none';
-},3000);
+    toast.textContent=message;
+    toast.style.display='block';
+
+    clearTimeout(showToast.timer);
+
+    showToast.timer=setTimeout(function(){
+        toast.style.display='none';
+    },3000);
 }
 
 function setText(id,value){
-const element=document.getElementById(id);
-if(element)element.textContent=value??'';
+    const element=document.getElementById(id);
+    if(element)element.textContent=value??'';
 }
 
 function setOwnProfileControls(own){
-document.querySelectorAll('.own-profile-control').forEach(function(element){
-element.style.display=own?'':'none';
-});
+    document.querySelectorAll('.own-profile-control').forEach(function(element){
+        element.style.display=own?'':'none';
+    });
 
-const messageButton=document.getElementById('messageProfileBtn');
-if(messageButton){
-messageButton.style.display=own?'none':'inline-flex';
-}
+    const messageButton=document.getElementById('messageProfileBtn');
 
-if(relationshipActions){
-relationshipActions.style.display=own?'none':'flex';
-}
+    if(messageButton){
+        messageButton.style.display=own?'none':'inline-flex';
+    }
 
-document.title=own?'Gramite · My Profile':'Gramite · Profile';
+    if(relationshipActions){
+        relationshipActions.style.display=own?'none':'flex';
+    }
+
+    document.title=own?'Gramite · My Profile':'Gramite · Profile';
 }
 
 function updateCounts(counts){
-if(!counts||typeof counts!=='object')return;
+    if(!counts||typeof counts!=='object')return;
 
-setText('followersCount',Number(counts.followers)||0);
-setText('followingCount',Number(counts.following)||0);
-setText('friendsCount',Number(counts.friends)||0);
+    setText('followersCount',Number(counts.followers)||0);
+    setText('followingCount',Number(counts.following)||0);
+    setText('friendsCount',Number(counts.friends)||0);
 }
 
 function renderRelationship(){
-if(isOwnProfile||!relationshipData){
-relationshipActions.style.display='none';
-return;
+    if(isOwnProfile||!relationshipData){
+        relationshipActions.style.display='none';
+        return;
+    }
+
+    relationshipActions.style.display='flex';
+
+    const relationship=relationshipData.relationship||{};
+    const friendStatus=relationship.friend_status||'none';
+
+    if(relationship.is_following){
+        followBtn.innerHTML='<i class="fas fa-user-check"></i><span>Following</span>';
+        followBtn.className='btn btn-outline';
+    }else{
+        followBtn.innerHTML='<i class="fas fa-user-plus"></i><span>Follow</span>';
+        followBtn.className='btn btn-primary';
+    }
+
+    acceptFriendBtn.style.display='none';
+    declineFriendBtn.style.display='none';
+    friendBtn.style.display='inline-flex';
+
+    if(friendStatus==='friends'){
+        friendBtn.innerHTML='<i class="fas fa-user-check"></i><span>Friends</span>';
+        friendBtn.className='btn btn-outline';
+    }else if(friendStatus==='request_sent'){
+        friendBtn.innerHTML='<i class="fas fa-clock"></i><span>Request Sent</span>';
+        friendBtn.className='btn btn-outline';
+    }else if(friendStatus==='request_received'){
+        friendBtn.style.display='none';
+        acceptFriendBtn.style.display='inline-flex';
+        declineFriendBtn.style.display='inline-flex';
+    }else{
+        friendBtn.innerHTML='<i class="fas fa-user-group"></i><span>Be My Friend</span>';
+        friendBtn.className='btn btn-outline';
+    }
 }
 
-relationshipActions.style.display='flex';
-
-const relationship=relationshipData.relationship||{};
-const friendStatus=relationship.friend_status||'none';
-
-if(relationship.is_following){
-followBtn.innerHTML='<i class="fas fa-user-check"></i><span>Following</span>';
-followBtn.className='btn btn-outline';
-}else{
-followBtn.innerHTML='<i class="fas fa-user-plus"></i><span>Follow</span>';
-followBtn.className='btn btn-primary';
-}
-
-acceptFriendBtn.style.display='none';
-declineFriendBtn.style.display='none';
-friendBtn.style.display='inline-flex';
-
-if(friendStatus==='friends'){
-friendBtn.innerHTML='<i class="fas fa-user-check"></i><span>Friends</span>';
-friendBtn.className='btn btn-outline';
-}else if(friendStatus==='request_sent'){
-friendBtn.innerHTML='<i class="fas fa-clock"></i><span>Request Sent</span>';
-friendBtn.className='btn btn-outline';
-}else if(friendStatus==='request_received'){
-friendBtn.style.display='none';
-acceptFriendBtn.style.display='inline-flex';
-declineFriendBtn.style.display='inline-flex';
-}else{
-friendBtn.innerHTML='<i class="fas fa-user-group"></i><span>Be My Friend</span>';
-friendBtn.className='btn btn-outline';
-}
-}
-
-/*
-FIXED:
-Statistics are fetched for both own profiles and other profiles.
-Only relationship buttons are hidden on the own profile.
-*/
 async function loadRelationship(){
-if(!currentProfileId){
-relationshipActions.style.display='none';
-return;
-}
+    if(!currentProfileId){
+        relationshipActions.style.display='none';
+        return;
+    }
 
-try{
-const response=await fetch(
-STATUS_API+'?user_id='+encodeURIComponent(currentProfileId),
-{
-method:'GET',
-credentials:'include',
-headers:{'Accept':'application/json'}
-}
-);
+    try{
+        const response=await fetch(
+            STATUS_API+'?user_id='+encodeURIComponent(currentProfileId),
+            {
+                method:'GET',
+                credentials:'include',
+                headers:{'Accept':'application/json'}
+            }
+        );
 
-const result=await response.json();
+        const result=await response.json();
 
-if(!response.ok||result.status!=='success'){
-throw new Error(result.message||'Unable to load relationship statistics.');
-}
+        if(!response.ok||result.status!=='success'){
+            throw new Error(result.message||'Unable to load relationship statistics.');
+        }
 
-relationshipData=result;
+        relationshipData=result;
 
-updateCounts(result.counts);
+        updateCounts(result.counts);
+        renderRelationship();
 
-renderRelationship();
-
-}catch(error){
-console.error('Gramite relationship loading:',error);
-throw error;
-}
+    }catch(error){
+        console.error('Gramite relationship loading:',error);
+        throw error;
+    }
 }
 
 async function performFriendAction(action){
-if(!currentProfileId||actionInProgress||isOwnProfile)return;
+    if(!currentProfileId||actionInProgress||isOwnProfile)return;
 
-actionInProgress=true;
+    actionInProgress=true;
 
-const buttons=[followBtn,friendBtn,acceptFriendBtn,declineFriendBtn];
-buttons.forEach(function(button){button.disabled=true;});
+    const buttons=[followBtn,friendBtn,acceptFriendBtn,declineFriendBtn];
 
-try{
-const response=await fetch(ACTION_API,{
-method:'POST',
-credentials:'include',
-headers:{
-'Content-Type':'application/json',
-'Accept':'application/json'
-},
-body:JSON.stringify({
-action:action,
-user_id:currentProfileId
-})
-});
+    buttons.forEach(function(button){
+        button.disabled=true;
+    });
 
-const result=await response.json();
+    try{
+        const response=await fetch(ACTION_API,{
+            method:'POST',
+            credentials:'include',
+            headers:{
+                'Content-Type':'application/json',
+                'Accept':'application/json'
+            },
+            body:JSON.stringify({
+                action:action,
+                user_id:currentProfileId
+            })
+        });
 
-if(!response.ok||result.status!=='success'){
-throw new Error(result.message||'Action could not be completed.');
-}
+        const result=await response.json();
 
-showToast(result.message||'Updated successfully.');
-await loadRelationship();
+        if(!response.ok||result.status!=='success'){
+            throw new Error(result.message||'Action could not be completed.');
+        }
 
-}catch(error){
-console.error('Gramite relationship action:',error);
-showToast(error.message||'Something went wrong.');
-}finally{
-actionInProgress=false;
-buttons.forEach(function(button){button.disabled=false;});
-}
+        showToast(result.message||'Updated successfully.');
+
+        await loadRelationship();
+
+    }catch(error){
+        console.error('Gramite relationship action:',error);
+        showToast(error.message||'Something went wrong.');
+    }finally{
+        actionInProgress=false;
+
+        buttons.forEach(function(button){
+            button.disabled=false;
+        });
+    }
 }
 
 followBtn.addEventListener('click',function(){
-if(!relationshipData||isOwnProfile)return;
-const relationship=relationshipData.relationship||{};
-performFriendAction(relationship.is_following?'unfollow':'follow');
+    if(!relationshipData||isOwnProfile)return;
+
+    const relationship=relationshipData.relationship||{};
+
+    performFriendAction(
+        relationship.is_following?'unfollow':'follow'
+    );
 });
 
 friendBtn.addEventListener('click',function(){
-if(!relationshipData||isOwnProfile)return;
+    if(!relationshipData||isOwnProfile)return;
 
-const relationship=relationshipData.relationship||{};
-const status=relationship.friend_status||'none';
+    const relationship=relationshipData.relationship||{};
+    const status=relationship.friend_status||'none';
 
-if(status==='request_sent'){
-performFriendAction('cancel_request');
-}else if(status==='friends'){
-if(confirm('Are you sure you want to remove this friend?')){
-performFriendAction('remove_friend');
-}
-}else if(status==='none'){
-performFriendAction('send_request');
-}
+    if(status==='request_sent'){
+        performFriendAction('cancel_request');
+    }else if(status==='friends'){
+        if(confirm('Are you sure you want to remove this friend?')){
+            performFriendAction('remove_friend');
+        }
+    }else if(status==='none'){
+        performFriendAction('send_request');
+    }
 });
 
 acceptFriendBtn.addEventListener('click',function(){
-performFriendAction('accept_request');
+    performFriendAction('accept_request');
 });
 
 declineFriendBtn.addEventListener('click',function(){
-performFriendAction('decline_request');
+    performFriendAction('decline_request');
 });
 
 function getMediaURL(path){
-if(!path)return null;
-try{
-const url=new URL(path,API_BASE);
-if(url.protocol!=='https:'&&url.protocol!=='http:')return null;
-return url.href;
-}catch(error){
-return null;
-}
+    if(!path)return null;
+
+    try{
+        const url=new URL(path,API_BASE);
+
+        if(url.protocol!=='https:'&&url.protocol!=='http:'){
+            return null;
+        }
+
+        return url.href;
+
+    }catch(error){
+        return null;
+    }
 }
 
 function formatPostDate(value){
-if(!value)return'';
-const date=new Date(String(value).replace(' ','T'));
-if(Number.isNaN(date.getTime()))return value;
-return date.toLocaleString(undefined,{
-day:'numeric',
-month:'short',
-year:'numeric',
-hour:'2-digit',
-minute:'2-digit'
-});
+    if(!value)return'';
+
+    const date=new Date(String(value).replace(' ','T'));
+
+    if(Number.isNaN(date.getTime()))return value;
+
+    return date.toLocaleString(undefined,{
+        day:'numeric',
+        month:'short',
+        year:'numeric',
+        hour:'2-digit',
+        minute:'2-digit'
+    });
 }
 
 function renderVerifiedBadge(container,verified){
-container.querySelectorAll('.verified-badge').forEach(function(badge){
-badge.remove();
-});
+    container.querySelectorAll('.verified-badge').forEach(function(badge){
+        badge.remove();
+    });
 
-if(verified!==true&&Number(verified)!==1)return;
+    if(verified!==true&&Number(verified)!==1)return;
 
-const badge=document.createElement('span');
-badge.className='verified-badge';
-badge.title='Verified by Gramite';
-badge.setAttribute('aria-label','Verified account');
+    const badge=document.createElement('span');
 
-const icon=document.createElement('i');
-icon.className='fas fa-circle-check';
-badge.appendChild(icon);
-container.appendChild(badge);
+    badge.className='verified-badge';
+    badge.title='Verified by Gramite';
+    badge.setAttribute('aria-label','Verified account');
+
+    const icon=document.createElement('i');
+    icon.className='fas fa-circle-check';
+
+    badge.appendChild(icon);
+    container.appendChild(badge);
 }
 
 function updateOnlineStatus(isOnline){
-const dot=document.getElementById('profileOnlineDot');
-if(!dot)return;
-dot.classList.toggle('online',isOnline===true||Number(isOnline)===1);
+    const dot=document.getElementById('profileOnlineDot');
+
+    if(!dot)return;
+
+    dot.classList.toggle(
+        'online',
+        isOnline===true||Number(isOnline)===1
+    );
+}
+
+// ------------------------------------------
+// ACTIVE STATUS ORANGE RING
+// ------------------------------------------
+
+function updateStatusRing(profile){
+
+    const picture=document.getElementById('profilePicture');
+
+    if(!picture)return;
+
+    clearTimeout(statusExpiryTimer);
+    statusExpiryTimer=null;
+
+    const hasStatus=
+        profile &&
+        (
+            profile.has_active_status===true ||
+            Number(profile.has_active_status)===1
+        );
+
+    const expiresAt=Number(profile?.status_expires_at);
+
+    const now=Math.floor(Date.now()/1000);
+
+    const isActive=
+        hasStatus &&
+        Number.isFinite(expiresAt) &&
+        expiresAt>now;
+
+    picture.classList.toggle('has-active-status',isActive);
+
+    if(!isActive)return;
+
+    const remainingMilliseconds=(expiresAt-now)*1000;
+
+    statusExpiryTimer=setTimeout(function(){
+
+        picture.classList.remove('has-active-status');
+        statusExpiryTimer=null;
+
+        refreshViewedProfileStatus();
+
+    },Math.min(remainingMilliseconds+100,2147483647));
+}
+
+// ------------------------------------------
+// SINGLE VIDEO PLAYBACK CONTROLLER
+// ------------------------------------------
+
+if('IntersectionObserver' in window){
+
+    videoVisibilityObserver=new IntersectionObserver(function(entries){
+
+        entries.forEach(function(entry){
+
+            const video=entry.target;
+
+            if(
+                entry.intersectionRatio<0.35 &&
+                !video.paused
+            ){
+
+                video.pause();
+
+                if(activeGramiteVideo===video){
+                    activeGramiteVideo=null;
+                }
+            }
+
+        });
+
+    },{
+        threshold:[0,0.35,0.6]
+    });
+}
+
+// When a video starts, pause all other Gramite videos.
+document.addEventListener('play',function(event){
+
+    const playingVideo=event.target;
+
+    if(
+        !playingVideo ||
+        !playingVideo.classList ||
+        !playingVideo.classList.contains('post-video')
+    ){
+        return;
+    }
+
+    document.querySelectorAll('.post-video').forEach(function(video){
+
+        if(video!==playingVideo){
+            video.pause();
+        }
+
+    });
+
+    activeGramiteVideo=playingVideo;
+
+},true);
+
+// Register every newly created video.
+function attachVideoPlaybackControl(video){
+
+    if(videoVisibilityObserver){
+        videoVisibilityObserver.observe(video);
+    }
+
+    video.addEventListener('pause',function(){
+
+        if(activeGramiteVideo===video){
+            activeGramiteVideo=null;
+        }
+
+    });
+
+    video.addEventListener('ended',function(){
+
+        if(activeGramiteVideo===video){
+            activeGramiteVideo=null;
+        }
+
+    });
 }
 
 async function sendHeartbeat(){
-if(document.visibilityState!=='visible')return false;
+    if(document.visibilityState!=='visible')return false;
 
-try{
-const response=await fetch(HEARTBEAT_API,{
-method:'POST',
-credentials:'include',
-headers:{'Accept':'application/json'}
-});
-return response.ok;
-}catch(error){
-console.warn('Gramite heartbeat error:',error);
-return false;
-}
+    try{
+        const response=await fetch(HEARTBEAT_API,{
+            method:'POST',
+            credentials:'include',
+            headers:{'Accept':'application/json'}
+        });
+
+        return response.ok;
+
+    }catch(error){
+        console.warn('Gramite heartbeat error:',error);
+        return false;
+    }
 }
 
 async function refreshViewedProfileStatus(){
-if(!profileRequestURL||!currentProfileId)return;
 
-try{
-const response=await fetch(profileRequestURL,{
-method:'GET',
-credentials:'include',
-headers:{'Accept':'application/json'}
-});
+    if(!profileRequestURL||!currentProfileId)return;
 
-if(!response.ok)return;
+    try{
 
-const result=await response.json();
+        const response=await fetch(profileRequestURL,{
+            method:'GET',
+            credentials:'include',
+            headers:{'Accept':'application/json'}
+        });
 
-if(
-result.status==='success'&&
-result.profile&&
-Number(result.profile.id)===currentProfileId
-){
-updateOnlineStatus(result.profile.is_online);
-}
-}catch(error){
-console.warn('Could not refresh online status:',error);
-}
+        if(!response.ok)return;
+
+        const result=await response.json();
+
+        if(
+            result.status==='success' &&
+            result.profile &&
+            Number(result.profile.id)===currentProfileId
+        ){
+
+            updateOnlineStatus(result.profile.is_online);
+
+            updateStatusRing(result.profile);
+        }
+
+    }catch(error){
+        console.warn('Could not refresh profile status:',error);
+    }
 }
 
 async function deletePost(postId,button){
-if(!isOwnProfile){
-showToast('You can only delete your own posts.');
-return;
-}
 
-if(!confirm(
-'Are you sure you want to delete this post?\n\n'+
-'This will also remove its likes, comments and reactions. '+
-'This action cannot be undone.'
-))return;
+    if(!isOwnProfile){
+        showToast('You can only delete your own posts.');
+        return;
+    }
 
-button.disabled=true;
-button.innerHTML='<i class="fas fa-spinner fa-spin"></i>';
+    if(!confirm(
+        'Are you sure you want to delete this post?\n\n'+
+        'This will also remove its likes, comments and reactions. '+
+        'This action cannot be undone.'
+    ))return;
 
-try{
-const response=await fetch(DELETE_API,{
-method:'POST',
-credentials:'include',
-headers:{
-'Content-Type':'application/json',
-'Accept':'application/json'
-},
-body:JSON.stringify({post_id:postId})
-});
+    button.disabled=true;
+    button.innerHTML='<i class="fas fa-spinner fa-spin"></i>';
 
-const result=await response.json();
+    try{
 
-if(!response.ok||result.status!=='success'){
-throw new Error(result.message||'Unable to delete this post.');
-}
+        const response=await fetch(DELETE_API,{
+            method:'POST',
+            credentials:'include',
+            headers:{
+                'Content-Type':'application/json',
+                'Accept':'application/json'
+            },
+            body:JSON.stringify({post_id:postId})
+        });
 
-showToast('Post deleted successfully.');
-await loadUserPosts();
+        const result=await response.json();
 
-}catch(error){
-console.error('Gramite delete post:',error);
-showToast(error.message||'Post deletion failed.');
-button.disabled=false;
-button.innerHTML='<i class="fas fa-trash"></i>';
-}
+        if(!response.ok||result.status!=='success'){
+            throw new Error(result.message||'Unable to delete this post.');
+        }
+
+        showToast('Post deleted successfully.');
+
+        await loadUserPosts();
+
+    }catch(error){
+
+        console.error('Gramite delete post:',error);
+
+        showToast(error.message||'Post deletion failed.');
+
+        button.disabled=false;
+        button.innerHTML='<i class="fas fa-trash"></i>';
+    }
 }
 
 function createPostElement(post){
-const card=document.createElement('article');
-card.className='post-card';
 
-const author=document.createElement('div');
-author.className='post-author';
+    const card=document.createElement('article');
+    card.className='post-card';
 
-const authorPicture=document.createElement('img');
-authorPicture.alt='Profile picture';
-authorPicture.src=getMediaURL(post.profile_picture)||
-'https://placehold.co/100x100/16161e/ff3333?text=G';
+    const author=document.createElement('div');
+    author.className='post-author';
 
-authorPicture.onerror=function(){
-this.onerror=null;
-this.src='https://placehold.co/100x100/16161e/ff3333?text=G';
-};
+    const authorPicture=document.createElement('img');
 
-const authorInfo=document.createElement('div');
-authorInfo.className='post-author-info';
+    authorPicture.alt='Profile picture';
 
-const authorName=document.createElement('div');
-authorName.className='post-author-name';
-authorName.textContent=post.full_name||post.username||'Gramite User';
+    authorPicture.src=getMediaURL(post.profile_picture)||
+        'https://placehold.co/100x100/16161e/ff3333?text=G';
 
-const authorHandle=document.createElement('div');
-authorHandle.className='post-author-handle';
-authorHandle.textContent='@'+(post.username||'');
+    authorPicture.onerror=function(){
+        this.onerror=null;
+        this.src='https://placehold.co/100x100/16161e/ff3333?text=G';
+    };
 
-const postDate=document.createElement('div');
-postDate.className='post-date';
-postDate.textContent=formatPostDate(post.created_at);
+    const authorInfo=document.createElement('div');
+    authorInfo.className='post-author-info';
 
-authorInfo.appendChild(authorName);
-authorInfo.appendChild(authorHandle);
-authorInfo.appendChild(postDate);
+    const authorName=document.createElement('div');
+    authorName.className='post-author-name';
+    authorName.textContent=post.full_name||post.username||'Gramite User';
 
-author.appendChild(authorPicture);
-author.appendChild(authorInfo);
+    const authorHandle=document.createElement('div');
+    authorHandle.className='post-author-handle';
+    authorHandle.textContent='@'+(post.username||'');
 
-if(isOwnProfile&&Number(post.user_id)===currentProfileId){
-const deleteButton=document.createElement('button');
-deleteButton.type='button';
-deleteButton.className='delete-post-btn';
-deleteButton.title='Delete post';
-deleteButton.setAttribute('aria-label','Delete post');
-deleteButton.innerHTML='<i class="fas fa-trash"></i>';
+    const postDate=document.createElement('div');
+    postDate.className='post-date';
+    postDate.textContent=formatPostDate(post.created_at);
 
-deleteButton.addEventListener('click',function(){
-deletePost(Number(post.id),deleteButton);
-});
+    authorInfo.appendChild(authorName);
+    authorInfo.appendChild(authorHandle);
+    authorInfo.appendChild(postDate);
 
-author.appendChild(deleteButton);
-}
+    author.appendChild(authorPicture);
+    author.appendChild(authorInfo);
 
-card.appendChild(author);
+    if(isOwnProfile&&Number(post.user_id)===currentProfileId){
 
-if(post.content){
-const content=document.createElement('div');
-content.className='post-content';
-content.textContent=post.content;
-card.appendChild(content);
-}
+        const deleteButton=document.createElement('button');
 
-if(post.media_url){
-const mediaURL=getMediaURL(post.media_url);
+        deleteButton.type='button';
+        deleteButton.className='delete-post-btn';
+        deleteButton.title='Delete post';
+        deleteButton.setAttribute('aria-label','Delete post');
+        deleteButton.innerHTML='<i class="fas fa-trash"></i>';
 
-if(mediaURL){
-if(post.media_type==='video'){
-const video=document.createElement('video');
-video.className='post-video';
-video.src=mediaURL;
-video.controls=true;
-video.preload='metadata';
-video.playsInline=true;
-card.appendChild(video);
-}else if(post.media_type==='image'){
-const image=document.createElement('img');
-image.className='post-media';
-image.src=mediaURL;
-image.alt='Post image';
-image.loading='lazy';
-image.onerror=function(){this.style.display='none';};
-card.appendChild(image);
-}
-}
-}
+        deleteButton.addEventListener('click',function(){
+            deletePost(Number(post.id),deleteButton);
+        });
 
-const footer=document.createElement('div');
-footer.className='post-footer';
+        author.appendChild(deleteButton);
+    }
 
-const likes=document.createElement('span');
-likes.innerHTML='<i class="fas fa-heart"></i>';
-likes.appendChild(document.createTextNode(
-' '+Number(post.likes_count||0)+' Likes'
-));
+    card.appendChild(author);
 
-const comments=document.createElement('span');
-comments.innerHTML='<i class="fas fa-comment"></i>';
-comments.appendChild(document.createTextNode(
-' '+Number(post.comments_count||0)+' Comments'
-));
+    if(post.content){
 
-footer.appendChild(likes);
-footer.appendChild(comments);
-card.appendChild(footer);
+        const content=document.createElement('div');
 
-return card;
+        content.className='post-content';
+        content.textContent=post.content;
+
+        card.appendChild(content);
+    }
+
+    if(post.media_url){
+
+        const mediaURL=getMediaURL(post.media_url);
+
+        if(mediaURL){
+
+            if(post.media_type==='video'){
+
+                const video=document.createElement('video');
+
+                video.className='post-video';
+                video.src=mediaURL;
+                video.controls=true;
+                video.preload='metadata';
+                video.playsInline=true;
+
+                video.setAttribute('playsinline','');
+                video.setAttribute('webkit-playsinline','');
+
+                attachVideoPlaybackControl(video);
+
+                card.appendChild(video);
+
+            }else if(post.media_type==='image'){
+
+                const image=document.createElement('img');
+
+                image.className='post-media';
+                image.src=mediaURL;
+                image.alt='Post image';
+                image.loading='lazy';
+
+                image.onerror=function(){
+                    this.style.display='none';
+                };
+
+                card.appendChild(image);
+            }
+        }
+    }
+
+    const footer=document.createElement('div');
+    footer.className='post-footer';
+
+    const likes=document.createElement('span');
+
+    likes.innerHTML='<i class="fas fa-heart"></i>';
+
+    likes.appendChild(document.createTextNode(
+        ' '+Number(post.likes_count||0)+' Likes'
+    ));
+
+    const comments=document.createElement('span');
+
+    comments.innerHTML='<i class="fas fa-comment"></i>';
+
+    comments.appendChild(document.createTextNode(
+        ' '+Number(post.comments_count||0)+' Comments'
+    ));
+
+    footer.appendChild(likes);
+    footer.appendChild(comments);
+
+    card.appendChild(footer);
+
+    return card;
 }
 
 function showEmptyState(container,type){
-const isReel=type==='reels';
-container.innerHTML='';
 
-const empty=document.createElement('div');
-empty.className='empty-state';
+    const isReel=type==='reels';
 
-const icon=document.createElement('i');
-icon.className=isReel?'fas fa-film':'fas fa-images';
+    container.innerHTML='';
 
-const heading=document.createElement('h3');
-heading.textContent=isReel?'No reels yet':'No posts yet';
+    const empty=document.createElement('div');
+    empty.className='empty-state';
 
-const description=document.createElement('p');
-description.textContent=isReel
-?'This user has not published any reels yet.'
-:'This user has not published any posts yet.';
+    const icon=document.createElement('i');
+    icon.className=isReel?'fas fa-film':'fas fa-images';
 
-empty.appendChild(icon);
-empty.appendChild(heading);
-empty.appendChild(description);
-container.appendChild(empty);
+    const heading=document.createElement('h3');
+    heading.textContent=isReel?'No reels yet':'No posts yet';
+
+    const description=document.createElement('p');
+
+    description.textContent=isReel
+        ?'This user has not published any reels yet.'
+        :'This user has not published any posts yet.';
+
+    empty.appendChild(icon);
+    empty.appendChild(heading);
+    empty.appendChild(description);
+
+    container.appendChild(empty);
 }
 
 function renderPostList(container,posts,type){
-container.innerHTML='';
 
-if(posts.length===0){
-showEmptyState(container,type);
-return;
-}
+    container.innerHTML='';
 
-const list=document.createElement('div');
-list.className='posts-list';
+    if(posts.length===0){
+        showEmptyState(container,type);
+        return;
+    }
 
-posts.forEach(function(post){
-list.appendChild(createPostElement(post));
-});
+    const list=document.createElement('div');
+    list.className='posts-list';
 
-container.appendChild(list);
+    posts.forEach(function(post){
+        list.appendChild(createPostElement(post));
+    });
+
+    container.appendChild(list);
 }
 
 async function loadUserPosts(){
-if(!currentProfileId)return;
 
-userPostsContainer.innerHTML=
-'<div class="empty-state"><i class="fas fa-spinner fa-spin"></i>'+
-'<h3>Loading posts...</h3><p>Please wait while Gramite loads this user\'s posts.</p></div>';
+    if(!currentProfileId)return;
 
-userReelsContainer.innerHTML=
-'<div class="empty-state"><i class="fas fa-spinner fa-spin"></i>'+
-'<h3>Loading reels...</h3><p>Please wait while Gramite loads this user\'s reels.</p></div>';
+    userPostsContainer.innerHTML=
+        '<div class="empty-state"><i class="fas fa-spinner fa-spin"></i>'+
+        '<h3>Loading posts...</h3><p>Please wait while Gramite loads this user\'s posts.</p></div>';
 
-try{
-const response=await fetch(
-POSTS_API+'?user_id='+encodeURIComponent(currentProfileId),
-{
-method:'GET',
-credentials:'include',
-headers:{'Accept':'application/json'}
-}
-);
+    userReelsContainer.innerHTML=
+        '<div class="empty-state"><i class="fas fa-spinner fa-spin"></i>'+
+        '<h3>Loading reels...</h3><p>Please wait while Gramite loads this user\'s reels.</p></div>';
 
-const result=await response.json();
+    try{
 
-if(!response.ok||result.status!=='success'){
-throw new Error(result.message||'Unable to load posts.');
-}
+        const response=await fetch(
+            POSTS_API+'?user_id='+encodeURIComponent(currentProfileId),
+            {
+                method:'GET',
+                credentials:'include',
+                headers:{'Accept':'application/json'}
+            }
+        );
 
-const posts=Array.isArray(result.posts)?result.posts:[];
+        const result=await response.json();
 
-const reels=posts.filter(function(post){
-return post.media_type==='video';
-});
+        if(!response.ok||result.status!=='success'){
+            throw new Error(result.message||'Unable to load posts.');
+        }
 
-const regularPosts=posts.filter(function(post){
-return post.media_type!=='video';
-});
+        const posts=Array.isArray(result.posts)?result.posts:[];
 
-const regularCount=Number(
-result.regular_posts_count??regularPosts.length
-);
+        const reels=posts.filter(function(post){
+            return post.media_type==='video';
+        });
 
-const reelsCount=Number(
-result.reels_count??reels.length
-);
+        const regularPosts=posts.filter(function(post){
+            return post.media_type!=='video';
+        });
 
-setText('postsCount',regularCount);
-setText('postsTabCount','('+regularCount+')');
-setText('reelsTabCount','('+reelsCount+')');
+        const regularCount=Number(
+            result.regular_posts_count??regularPosts.length
+        );
 
-renderPostList(userPostsContainer,regularPosts,'posts');
-renderPostList(userReelsContainer,reels,'reels');
+        const reelsCount=Number(
+            result.reels_count??reels.length
+        );
 
-}catch(error){
-console.error('Gramite posts error:',error);
+        setText('postsCount',regularCount);
+        setText('postsTabCount','('+regularCount+')');
+        setText('reelsTabCount','('+reelsCount+')');
 
-userPostsContainer.innerHTML=
-'<div class="post-load-error">'+
-'<i class="fas fa-exclamation-circle"></i>'+
-'<p style="margin:10px 0;">Unable to load posts.</p>'+
-'<button id="retryPostsBtn" class="btn btn-primary" type="button">Try again</button>'+
-'</div>';
+        renderPostList(userPostsContainer,regularPosts,'posts');
+        renderPostList(userReelsContainer,reels,'reels');
 
-userReelsContainer.innerHTML=
-'<div class="post-load-error">Unable to load reels.</div>';
+    }catch(error){
 
-document.getElementById('retryPostsBtn')
-.addEventListener('click',loadUserPosts);
-}
+        console.error('Gramite posts error:',error);
+
+        userPostsContainer.innerHTML=
+            '<div class="post-load-error">'+
+            '<i class="fas fa-exclamation-circle"></i>'+
+            '<p style="margin:10px 0;">Unable to load posts.</p>'+
+            '<button id="retryPostsBtn" class="btn btn-primary" type="button">Try again</button>'+
+            '</div>';
+
+        userReelsContainer.innerHTML=
+            '<div class="post-load-error">Unable to load reels.</div>';
+
+        document.getElementById('retryPostsBtn')
+            .addEventListener('click',loadUserPosts);
+    }
 }
 
 function showProfile(profile){
-currentProfileId=Number(profile.id);
 
-isOwnProfile=
-profile.is_own_profile===true||
-Number(profile.is_own_profile)===1;
+    currentProfileId=Number(profile.id);
 
-const profileName=document.getElementById('profileName');
+    isOwnProfile=
+        profile.is_own_profile===true||
+        Number(profile.is_own_profile)===1;
 
-profileName.textContent=
-profile.full_name||profile.username||'Gramite User';
+    const profileName=document.getElementById('profileName');
 
-renderVerifiedBadge(profileName,profile.is_verified);
+    profileName.textContent=
+        profile.full_name||profile.username||'Gramite User';
 
-setText('profileUsername','@'+(profile.username||''));
-setText('profileBio',profile.bio||'No bio added yet.');
+    renderVerifiedBadge(profileName,profile.is_verified);
 
-setText(
-'profileLocation',
-profile.location?'📍 '+profile.location:''
-);
+    setText('profileUsername','@'+(profile.username||''));
 
-updateOnlineStatus(profile.is_online);
+    setText('profileBio',profile.bio||'No bio added yet.');
 
-const picture=document.getElementById('profilePicture');
+    setText(
+        'profileLocation',
+        profile.location?'📍 '+profile.location:''
+    );
 
-picture.onerror=function(){
-this.onerror=null;
-this.src='https://placehold.co/300x300/16161e/ff3333?text=G';
-};
+    updateOnlineStatus(profile.is_online);
 
-picture.src=getMediaURL(profile.profile_picture)||
-'https://placehold.co/300x300/16161e/ff3333?text=G';
+    // Apply the active status orange ring.
+    updateStatusRing(profile);
 
-const websiteContainer=document.getElementById('profileWebsite');
-websiteContainer.textContent='';
+    const picture=document.getElementById('profilePicture');
 
-if(profile.website){
-try{
-let websiteValue=profile.website;
+    picture.onerror=function(){
+        this.onerror=null;
+        this.src='https://placehold.co/300x300/16161e/ff3333?text=G';
+    };
 
-if(!/^https?:\/\//i.test(websiteValue)){
-websiteValue='https://'+websiteValue;
+    picture.src=getMediaURL(profile.profile_picture)||
+        'https://placehold.co/300x300/16161e/ff3333?text=G';
+
+    const websiteContainer=document.getElementById('profileWebsite');
+
+    websiteContainer.textContent='';
+
+    if(profile.website){
+
+        try{
+
+            let websiteValue=profile.website;
+
+            if(!/^https?:\/\//i.test(websiteValue)){
+                websiteValue='https://'+websiteValue;
+            }
+
+            const websiteURL=new URL(websiteValue);
+
+            if(
+                websiteURL.protocol==='https:'||
+                websiteURL.protocol==='http:'
+            ){
+
+                const link=document.createElement('a');
+
+                link.href=websiteURL.href;
+                link.target='_blank';
+                link.rel='noopener noreferrer';
+                link.textContent='🌐 '+websiteURL.hostname;
+
+                websiteContainer.appendChild(link);
+            }
+
+        }catch(error){
+            console.warn('Invalid website URL.');
+        }
+    }
+
+    const interests=Array.isArray(profile.interests)
+        ?profile.interests:[];
+
+    const goals=Array.isArray(profile.goals)
+        ?profile.goals:[];
+
+    setText(
+        'profileInterests',
+        interests.length
+            ?'Interests: '+interests.join(', ')
+            :'Interests: Not added yet'
+    );
+
+    setText(
+        'profileGoals',
+        goals.length
+            ?'Goals: '+goals.join(', ')
+            :'Goals: Not added yet'
+    );
+
+    setText('aboutName','Name: '+(profile.full_name||'Not added'));
+
+    setText('aboutUsername','Username: @'+(profile.username||''));
+
+    setText('aboutLocation','Location: '+(profile.location||'Not added'));
+
+    setText('aboutWebsite','Website: '+(profile.website||'Not added'));
+
+    setText(
+        'aboutInterests',
+        'Interests: '+(interests.length?interests.join(', '):'Not added')
+    );
+
+    setText(
+        'aboutGoals',
+        'Goals: '+(goals.length?goals.join(', '):'Not added')
+    );
+
+    setOwnProfileControls(isOwnProfile);
+
+    relationshipData=null;
+
+    if(isOwnProfile){
+        relationshipActions.style.display='none';
+    }else{
+        relationshipActions.style.display='flex';
+    }
 }
 
-const websiteURL=new URL(websiteValue);
-
-if(websiteURL.protocol==='https:'||websiteURL.protocol==='http:'){
-const link=document.createElement('a');
-link.href=websiteURL.href;
-link.target='_blank';
-link.rel='noopener noreferrer';
-link.textContent='🌐 '+websiteURL.hostname;
-websiteContainer.appendChild(link);
-}
-}catch(error){
-console.warn('Invalid website URL.');
-}
-}
-
-const interests=Array.isArray(profile.interests)?profile.interests:[];
-const goals=Array.isArray(profile.goals)?profile.goals:[];
-
-setText(
-'profileInterests',
-interests.length?'Interests: '+interests.join(', '):
-'Interests: Not added yet'
-);
-
-setText(
-'profileGoals',
-goals.length?'Goals: '+goals.join(', '):
-'Goals: Not added yet'
-);
-
-setText('aboutName','Name: '+(profile.full_name||'Not added'));
-setText('aboutUsername','Username: @'+(profile.username||''));
-setText('aboutLocation','Location: '+(profile.location||'Not added'));
-setText('aboutWebsite','Website: '+(profile.website||'Not added'));
-
-setText(
-'aboutInterests',
-'Interests: '+(interests.length?interests.join(', '):'Not added')
-);
-
-setText(
-'aboutGoals',
-'Goals: '+(goals.length?goals.join(', '):'Not added')
-);
-
-setOwnProfileControls(isOwnProfile);
-
-relationshipData=null;
-
-if(isOwnProfile){
-relationshipActions.style.display='none';
-}else{
-relationshipActions.style.display='flex';
-}
-}
+// ------------------------------------------
+// PROFILE PHOTO VIEWER
+// ------------------------------------------
 
 const photoViewer=document.getElementById('photoViewer');
-const expandedProfilePicture=document.getElementById('expandedProfilePicture');
-const profilePicture=document.getElementById('profilePicture');
-const closePhotoViewer=document.getElementById('closePhotoViewer');
+
+const expandedProfilePicture=
+    document.getElementById('expandedProfilePicture');
+
+const profilePicture=
+    document.getElementById('profilePicture');
+
+const closePhotoViewer=
+    document.getElementById('closePhotoViewer');
 
 function openProfilePhoto(){
-const imageURL=getMediaURL(profilePicture.getAttribute('src'));
 
-if(!imageURL){
-showToast('Profile picture is unavailable.');
-return;
-}
+    const imageURL=getMediaURL(
+        profilePicture.getAttribute('src')
+    );
 
-expandedProfilePicture.src=imageURL;
-photoViewer.classList.add('active');
-photoViewer.setAttribute('aria-hidden','false');
-document.body.style.overflow='hidden';
+    if(!imageURL){
+        showToast('Profile picture is unavailable.');
+        return;
+    }
+
+    expandedProfilePicture.src=imageURL;
+
+    photoViewer.classList.add('active');
+
+    photoViewer.setAttribute('aria-hidden','false');
+
+    document.body.style.overflow='hidden';
 }
 
 function closeProfilePhoto(){
-photoViewer.classList.remove('active');
-photoViewer.setAttribute('aria-hidden','true');
-expandedProfilePicture.src='';
-document.body.style.overflow='';
+
+    photoViewer.classList.remove('active');
+
+    photoViewer.setAttribute('aria-hidden','true');
+
+    expandedProfilePicture.src='';
+
+    document.body.style.overflow='';
 }
 
 profilePicture.addEventListener('click',openProfilePhoto);
+
 closePhotoViewer.addEventListener('click',closeProfilePhoto);
 
 photoViewer.addEventListener('click',function(event){
-if(event.target===photoViewer)closeProfilePhoto();
+
+    if(event.target===photoViewer){
+        closeProfilePhoto();
+    }
+
 });
 
 document.addEventListener('keydown',function(event){
-if(event.key==='Escape')closeProfilePhoto();
+
+    if(event.key==='Escape'){
+        closeProfilePhoto();
+    }
+
 });
 
-const messageProfileBtn=document.getElementById('messageProfileBtn');
+// ------------------------------------------
+// MESSAGE BUTTON
+// ------------------------------------------
+
+const messageProfileBtn=
+    document.getElementById('messageProfileBtn');
 
 messageProfileBtn.addEventListener('click',function(event){
-event.preventDefault();
 
-if(!currentProfileId||isOwnProfile){
-showToast('You cannot message your own account.');
-return;
-}
+    event.preventDefault();
 
-window.location.href=
-'chating.html?user_id='+encodeURIComponent(currentProfileId);
+    if(!currentProfileId||isOwnProfile){
+        showToast('You cannot message your own account.');
+        return;
+    }
+
+    window.location.href=
+        'chating.html?user_id='+encodeURIComponent(currentProfileId);
 });
+
+// ------------------------------------------
+// LOAD PROFILE
+// ------------------------------------------
 
 window.loadUserProfile=async function(){
-loadingScreen.style.display='flex';
-errorBox.style.display='none';
 
-try{
-if(!profileRequestURL){
-throw new Error('Invalid profile user ID in the URL.');
-}
+    loadingScreen.style.display='flex';
 
-const response=await fetch(profileRequestURL,{
-method:'GET',
-credentials:'include',
-headers:{'Accept':'application/json'}
-});
+    errorBox.style.display='none';
 
-if(response.status===401||response.status===403){
-window.location.href='login.html';
-return;
-}
+    try{
 
-const result=await response.json();
+        if(!profileRequestURL){
+            throw new Error('Invalid profile user ID in the URL.');
+        }
 
-if(!response.ok||result.status!=='success'||!result.profile){
-throw new Error(result.message||'Could not retrieve profile.');
-}
+        const response=await fetch(profileRequestURL,{
+            method:'GET',
+            credentials:'include',
+            headers:{'Accept':'application/json'}
+        });
 
-showProfile(result.profile);
+        if(response.status===401||response.status===403){
+            window.location.href='login.html';
+            return;
+        }
 
-const results=await Promise.allSettled([
-loadRelationship(),
-loadUserPosts()
-]);
+        const result=await response.json();
 
-results.forEach(function(item){
-if(item.status==='rejected'){
-console.error('Profile component error:',item.reason);
-}
-});
+        if(
+            !response.ok||
+            result.status!=='success'||
+            !result.profile
+        ){
+            throw new Error(result.message||'Could not retrieve profile.');
+        }
 
-}catch(error){
-console.error('Gramite profile error:',error);
-errorBox.style.display='block';
-}finally{
-loadingScreen.style.display='none';
-}
+        showProfile(result.profile);
+
+        const results=await Promise.allSettled([
+            loadRelationship(),
+            loadUserPosts()
+        ]);
+
+        results.forEach(function(item){
+
+            if(item.status==='rejected'){
+                console.error('Profile component error:',item.reason);
+            }
+
+        });
+
+    }catch(error){
+
+        console.error('Gramite profile error:',error);
+
+        errorBox.style.display='block';
+
+    }finally{
+
+        loadingScreen.style.display='none';
+    }
 };
+
+// ------------------------------------------
+// PROFILE TABS
+// ------------------------------------------
 
 const tabs=document.querySelectorAll('.tab');
 
 const sections={
-posts:document.getElementById('posts-section'),
-reels:document.getElementById('reels-section'),
-about:document.getElementById('about-section')
+    posts:document.getElementById('posts-section'),
+    reels:document.getElementById('reels-section'),
+    about:document.getElementById('about-section')
 };
 
 tabs.forEach(function(tab){
-tab.addEventListener('click',function(){
-const selected=this.dataset.tab;
 
-tabs.forEach(function(item){
-item.classList.remove('active');
+    tab.addEventListener('click',function(){
+
+        const selected=this.dataset.tab;
+
+        tabs.forEach(function(item){
+            item.classList.remove('active');
+        });
+
+        this.classList.add('active');
+
+        Object.keys(sections).forEach(function(key){
+
+            sections[key].classList.toggle(
+                'active',
+                key===selected
+            );
+
+        });
+
+    });
+
 });
 
-this.classList.add('active');
-
-Object.keys(sections).forEach(function(key){
-sections[key].classList.toggle('active',key===selected);
-});
-});
-});
+// ------------------------------------------
+// CREATE POST BUTTON
+// ------------------------------------------
 
 document.getElementById('fabBtn').addEventListener('click',function(){
-if(!isOwnProfile){
-showToast('You can only create posts from your own profile.');
-return;
-}
 
-window.location.href='posting.html';
+    if(!isOwnProfile){
+        showToast('You can only create posts from your own profile.');
+        return;
+    }
+
+    window.location.href='posting.html';
 });
 
+// ------------------------------------------
+// HEARTBEAT AND PRESENCE
+// ------------------------------------------
+
 async function sendHeartbeatSafely(){
-if(heartbeatInProgress)return false;
 
-heartbeatInProgress=true;
+    if(heartbeatInProgress)return false;
 
-try{
-return await sendHeartbeat();
-}finally{
-heartbeatInProgress=false;
-}
+    heartbeatInProgress=true;
+
+    try{
+        return await sendHeartbeat();
+    }finally{
+        heartbeatInProgress=false;
+    }
 }
 
 function stopGramitePresence(){
-clearTimeout(initialHeartbeatTimer);
-clearInterval(heartbeatTimer);
-initialHeartbeatTimer=null;
-heartbeatTimer=null;
+
+    clearTimeout(initialHeartbeatTimer);
+
+    clearInterval(heartbeatTimer);
+
+    initialHeartbeatTimer=null;
+
+    heartbeatTimer=null;
 }
 
 function startGramitePresence(){
-stopGramitePresence();
 
-if(document.visibilityState!=='visible')return;
+    stopGramitePresence();
 
-initialHeartbeatTimer=setTimeout(async function(){
-if(document.visibilityState!=='visible')return;
+    if(document.visibilityState!=='visible')return;
 
-await sendHeartbeatSafely();
-await refreshViewedProfileStatus();
+    initialHeartbeatTimer=setTimeout(async function(){
 
-heartbeatTimer=setInterval(async function(){
-if(document.visibilityState!=='visible')return;
+        if(document.visibilityState!=='visible')return;
 
-await sendHeartbeatSafely();
-await refreshViewedProfileStatus();
+        await sendHeartbeatSafely();
 
-},15000);
+        await refreshViewedProfileStatus();
 
-},10000);
+        heartbeatTimer=setInterval(async function(){
+
+            if(document.visibilityState!=='visible')return;
+
+            await sendHeartbeatSafely();
+
+            await refreshViewedProfileStatus();
+
+        },15000);
+
+    },10000);
 }
 
 startGramitePresence();
 
 document.addEventListener('visibilitychange',function(){
-if(document.visibilityState==='visible'){
-if(heartbeatTimer){
-sendHeartbeatSafely();
-refreshViewedProfileStatus();
-}else{
-startGramitePresence();
-}
-}else{
-stopGramitePresence();
-}
+
+    if(document.visibilityState==='visible'){
+
+        if(heartbeatTimer){
+
+            sendHeartbeatSafely();
+
+            refreshViewedProfileStatus();
+
+        }else{
+
+            startGramitePresence();
+        }
+
+    }else{
+
+        stopGramitePresence();
+
+        // Pause videos when the user leaves the page.
+        document.querySelectorAll('.post-video').forEach(function(video){
+            video.pause();
+        });
+    }
+
 });
 
-window.addEventListener('beforeunload',stopGramitePresence);
+window.addEventListener('beforeunload',function(){
+
+    stopGramitePresence();
+
+    clearTimeout(statusExpiryTimer);
+
+    if(videoVisibilityObserver){
+        videoVisibilityObserver.disconnect();
+    }
+
+});
 
 loadUserProfile();
 
