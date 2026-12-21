@@ -257,6 +257,7 @@ button{cursor:pointer}
   width:100%;
   height:100%;
   object-fit:cover;
+  border-radius:50%;
 }
 
 .chat-info{min-width:0;flex:1}
@@ -1319,16 +1320,21 @@ button{cursor:pointer}
   .chat-header .avatar{width:40px;height:40px}
 }
 
-/* GRAMITE AVATAR INDICATORS */
+/* GRAMITE AVATAR INDICATORS - FIXED CIRCULAR CLIPPING */
 
 .avatar{
   position:relative;
-  overflow:visible;
+  overflow:hidden;
+  border-radius:50%;
   isolation:isolate;
 }
 
 .avatar img{
-  border-radius:inherit;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:50%;
+  display:block;
 }
 
 .avatar.has-active-status{
@@ -3842,8 +3848,8 @@ document.getElementById('chatMoreBtn').onclick = function(event) {
     event.stopPropagation();
 
     if (!activeConversation) {
-        showToast('Open a conversation first.');
-        return;
+      showToast('Open a conversation first.');
+      return;
     }
 
     messageOptionsMenu.classList.remove('show');
