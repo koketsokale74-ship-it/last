@@ -86,7 +86,7 @@ button,input,textarea{font:inherit}button{cursor:pointer}
 .profile-popover-actions .primary{background:var(--red);border-color:var(--red)}
 .profile-popover-actions .primary:hover{background:#ff3546}
 
-.messages-area{flex:1;overflow-y:auto;padding:25px 7%;display:flex;flex-direction:column;gap:14px;min-height:0}
+.messages-area{flex:1;overflow-y:auto;padding:20px 7%;display:flex;flex-direction:column;gap:14px;min-height:0}
 .welcome-message{margin:auto;max-width:330px;text-align:center;color:var(--muted);line-height:1.7;font-size:12px}
 .welcome-message .welcome-icon{width:75px;height:75px;margin:0 auto 17px;border-radius:25px;display:grid;place-items:center;background:#291619;color:var(--red);font-size:30px}
 .welcome-message h2{color:white;font-size:19px;margin-bottom:7px}
@@ -102,18 +102,21 @@ button,input,textarea{font:inherit}button{cursor:pointer}
 .voice-message-player{display:flex;align-items:center;gap:9px;min-width:190px;max-width:280px}
 .voice-message-player audio{width:100%;max-width:240px;height:38px}
 .voice-label{font-size:11px;opacity:.9}
-.message-composer{padding:16px 22px 20px;border-top:1px solid var(--border);background:#151515;flex-shrink:0;position:relative}
-.composer-inner{display:flex;align-items:flex-end;gap:10px;max-width:1000px;margin:auto}
-.composer-tools{display:flex;gap:7px;padding-bottom:5px}
-.composer-tools button{width:35px;height:35px;background:transparent;border:none;color:#aaa;font-size:16px}
+
+/* ===== REDUCED HEIGHT COMPOSER ===== */
+.message-composer{padding:7px 16px 8px;border-top:1px solid var(--border);background:#151515;flex-shrink:0;position:relative}
+.composer-inner{display:flex;align-items:center;gap:7px;max-width:1000px;margin:auto}
+.composer-tools{display:flex;gap:4px;align-items:center}
+.composer-tools button{width:30px;height:30px;background:transparent;border:none;color:#aaa;font-size:14px;display:grid;place-items:center}
 .composer-tools button:hover{color:var(--red)}
-.message-input-wrap{flex:1;display:flex;align-items:center;background:#252525;border:1px solid #383838;border-radius:14px;padding:5px 10px;min-width:0}
-.message-input-wrap textarea{flex:1;min-width:0;max-height:120px;resize:none;border:none;outline:none;background:transparent;color:white;padding:9px 5px;font-size:13px}
-.send-btn{width:43px;height:43px;border:none;border-radius:13px;background:var(--red);color:white;font-size:16px;flex-shrink:0}
+.message-input-wrap{flex:1;display:flex;align-items:center;background:#252525;border:1px solid #383838;border-radius:12px;padding:2px 8px;min-width:0;min-height:36px}
+.message-input-wrap textarea{flex:1;min-width:0;max-height:85px;resize:none;border:none;outline:none;background:transparent;color:white;padding:6px 4px;font-size:13px;line-height:1.35}
+.send-btn{width:36px;height:36px;border:none;border-radius:11px;background:var(--red);color:white;font-size:14px;flex-shrink:0;display:grid;place-items:center}
 .send-btn:hover{background:#ff3546}
 .send-btn:disabled{opacity:.5;cursor:not-allowed}
-.status-message{color:var(--muted);font-size:11px;padding:0 5px 8px;min-height:19px}
-.emoji-picker{position:absolute;bottom:calc(100% + 8px);left:22px;width:min(320px,calc(100vw - 90px));max-height:290px;overflow-y:auto;background:#202020;border:1px solid #414141;border-radius:15px;padding:12px;box-shadow:0 10px 35px rgba(0,0,0,.55);z-index:30}
+.status-message{color:var(--muted);font-size:10px;padding:0 4px 4px;min-height:0}
+.status-message:empty{display:none}
+.emoji-picker{position:absolute;bottom:calc(100% + 6px);left:16px;width:min(320px,calc(100vw - 90px));max-height:270px;overflow-y:auto;background:#202020;border:1px solid #414141;border-radius:15px;padding:12px;box-shadow:0 10px 35px rgba(0,0,0,.55);z-index:30}
 .emoji-picker[hidden]{display:none}
 .emoji-picker-title{font-size:12px;color:#bbb;font-weight:700;margin-bottom:10px}
 .emoji-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
@@ -121,32 +124,37 @@ button,input,textarea{font:inherit}button{cursor:pointer}
 .emoji-choice:hover{background:#383838}
 .recording-active{color:#ff3333!important;animation:recordPulse 1s infinite}
 @keyframes recordPulse{0%,100%{opacity:1}50%{opacity:.4}}
-.toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#292929;border:1px solid #444;padding:12px 18px;border-radius:12px;font-size:12px;z-index:50;display:none;max-width:90%}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#292929;border:1px solid #444;padding:10px 16px;border-radius:12px;font-size:12px;z-index:50;display:none;max-width:90%}
 .toast.show{display:block}
 /* Voice recording preview */
-.voice-preview{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#242424;border:1px solid #444;border-radius:12px;padding:10px;margin:0 0 12px}
+.voice-preview{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#242424;border:1px solid #444;border-radius:10px;padding:7px 10px;margin:0 0 7px}
 .voice-preview[hidden]{display:none}
-.voice-preview audio{flex:1;min-width:180px;max-width:100%;height:38px}
+.voice-preview audio{flex:1;min-width:160px;max-width:100%;height:34px}
 .voice-preview-label{font-size:11px;color:#ddd;font-weight:700}
-.voice-preview button{border:0;border-radius:9px;padding:9px 12px;font-size:11px;font-weight:700}
+.voice-preview button{border:0;border-radius:8px;padding:7px 10px;font-size:11px;font-weight:700}
 .cancel-voice-btn{background:#383838;color:white}
 .cancel-voice-btn:hover{background:#555}
 .preview-hint{font-size:10px;color:#aaa;width:100%}
 
+/* ===== PHONE RESPONSIVE ===== */
 @media(max-width:760px){
 .sidebar{width:55px}.side-link{width:39px;height:39px}
+.main{height:100vh;overflow:hidden}
 .chat-list-panel{width:100%;min-width:0;border-right:none}
 .chat-window{display:none;width:100%;height:100vh}
+
+/* Hide sidebar when a chat is open on phone, show it on friends/status list */
+.main.chat-open .sidebar{display:none}
 .main.chat-open .chat-list-panel{display:none}
 .main.chat-open .chat-window{display:flex;height:100vh}
-.main{height:100vh;overflow:hidden}
+
 .mobile-back{display:grid;place-items:center}
-.chat-header{padding:8px 10px;min-height:68px}
+.chat-header{padding:8px 10px;min-height:66px}
 .chat-header .avatar{width:44px;height:44px}
 .chat-header-info h2{font-size:14px}
-.profile-popover{left:10px;right:10px;width:auto;top:74px;position:absolute}
-.messages-area{padding:20px 14px}
-.message-composer{padding:12px}
+.profile-popover{left:10px;right:10px;width:auto;top:70px;position:absolute}
+.messages-area{padding:16px 12px}
+.message-composer{padding:6px 10px 8px}
 .header-actions .icon-btn:nth-child(2){display:none}
 .emoji-picker{left:10px}
 }
@@ -156,7 +164,7 @@ button,input,textarea{font:inherit}button{cursor:pointer}
 .top-heading h1{font-size:20px}
 .message-bubble{max-width:85%}
 .composer-tools{gap:2px}
-.composer-tools button{width:30px}
+.composer-tools button{width:28px;height:28px;font-size:13px}
 .chat-header .avatar{width:40px;height:40px}
 .chat-header-info h2 .profile-hint{display:none}
 }
@@ -172,8 +180,6 @@ button,input,textarea{font:inherit}button{cursor:pointer}
 <a href="callcenter.html" class="side-link" title="Calls"><i class="fas fa-phone"></i></a>
 <a href="notification.html" class="side-link" title="Notifications"><i class="fas fa-bell"></i></a>
 <a href="profile.html" class="side-link" title="Profile"><i class="fas fa-user"></i></a>
-<a href="posting.html" class="side-link" title="Create post"><i class="fas fa-plus"></i></a>
-<a href="marketplace.html" class="side-link" title="Marketplace"><i class="fas fa-store"></i></a>
 </aside>
 <main class="main" id="main">
 <section class="chat-list-panel">
@@ -1265,7 +1271,7 @@ if(event.key==='Escape')emojiPicker.hidden=true;
 
 messageInput.addEventListener('input',()=>{
 messageInput.style.height='auto';
-messageInput.style.height=Math.min(messageInput.scrollHeight,120)+'px';
+messageInput.style.height=Math.min(messageInput.scrollHeight,85)+'px';
 });
 
 searchInput.addEventListener('input',handleSearch);
