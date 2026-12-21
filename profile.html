@@ -272,7 +272,6 @@ position:relative
 }
 
 .tab i{margin-right:6px}
-
 .tab.active{color:var(--primary)}
 
 .tab.active::after{
@@ -628,11 +627,9 @@ body.post-photo-open{overflow:hidden}
 <div class="app-wrapper">
 
 <div class="profile-header">
-
 <div class="profile-bg-glow"></div>
 
 <div class="profile-pic-wrapper">
-
 <img id="profilePicture"
 src="https://placehold.co/300x300/16161e/ff3333?text=G"
 alt="Profile picture" class="profile-pic">
@@ -645,11 +642,9 @@ class="edit-profile-btn own-profile-control"
 title="Edit Profile">
 <i class="fas fa-pen"></i>
 </a>
-
 </div>
 
 <div class="user-info">
-
 <div class="username" id="profileName">Loading...</div>
 <div class="user-handle" id="profileUsername">@loading</div>
 <div class="user-bio" id="profileBio"></div>
@@ -660,31 +655,25 @@ title="Edit Profile">
 <div id="profileInterests"></div>
 <div id="profileGoals"></div>
 </div>
-
 </div>
 
 <div class="follow-stats">
-
 <div class="stat-item">
 <div class="stat-value" id="postsCount">0</div>
 <div class="stat-label">Posts</div>
 </div>
-
 <div class="stat-item">
 <div class="stat-value" id="followersCount">0</div>
 <div class="stat-label">Followers</div>
 </div>
-
 <div class="stat-item">
 <div class="stat-value" id="followingCount">0</div>
 <div class="stat-label">Following</div>
 </div>
-
 <div class="stat-item">
 <div class="stat-value" id="friendsCount">0</div>
 <div class="stat-label">Friends</div>
 </div>
-
 </div>
 
 <div class="action-row">
@@ -717,29 +706,25 @@ Decline
 class="btn btn-outline message-disabled"
 type="button"
 style="display:none;"
-disabled>
+disabled
+aria-disabled="true">
 <i class="fas fa-lock"></i>
-<span>The user must accept your friend request first</span>
+<span>Accept friend request first</span>
 </button>
 
 </div>
-
 </div>
 
 <div class="tabs">
-
 <div class="tab active" data-tab="posts">
 <i class="fas fa-grip"></i>Posts <span class="tab-count" id="postsTabCount">(0)</span>
 </div>
-
 <div class="tab" data-tab="reels">
 <i class="fas fa-film"></i>Reels <span class="tab-count" id="reelsTabCount">(0)</span>
 </div>
-
 <div class="tab" data-tab="about">
 <i class="fas fa-user"></i>About
 </div>
-
 </div>
 
 <div class="content-section active" id="posts-section">
@@ -783,19 +768,15 @@ Try again
 </div>
 
 <div class="bottom-nav">
-
 <a href="Home.html" class="nav-item">
 <i class="fas fa-home"></i><span>Home</span>
 </a>
-
 <a href="chating.html" class="nav-item">
 <i class="fas fa-message"></i><span>Messages</span>
 </a>
-
 <a href="profile.html" class="nav-item active">
 <i class="fas fa-user"></i><span>Profile</span>
 </a>
-
 </div>
 
 <button class="fab" id="fabBtn" title="Create" type="button">
@@ -803,33 +784,21 @@ Try again
 </button>
 
 <div id="photoViewer" class="photo-viewer" aria-hidden="true">
-
-<button type="button" id="closePhotoViewer" class="photo-close"
-aria-label="Close photo">
+<button type="button" id="closePhotoViewer" class="photo-close" aria-label="Close photo">
 <i class="fas fa-times"></i>
 </button>
-
 <img id="expandedProfilePicture" src="" alt="Full-size profile picture">
 <div class="photo-caption">Gramite Profile Photo</div>
-
 </div>
 
 <div id="postPhotoViewer" class="post-photo-viewer" aria-hidden="true">
-
-<button
-type="button"
-id="closePostPhotoViewer"
-class="post-photo-close"
-aria-label="Close image">
+<button type="button" id="closePostPhotoViewer" class="post-photo-close" aria-label="Close image">
 <i class="fas fa-times"></i>
 </button>
-
 <img id="expandedPostPicture" src="" alt="Full-size post image">
-
 </div>
 
 <div class="toast" id="toast"></div>
-
 </div>
 
 <script>
@@ -871,7 +840,6 @@ if(requestedUserId!==null){
 const loadingScreen=document.getElementById('loadingScreen');
 const errorBox=document.getElementById('profileError');
 const toast=document.getElementById('toast');
-
 const profilePicture=document.getElementById('profilePicture');
 
 const followBtn=document.getElementById('followBtn');
@@ -887,9 +855,7 @@ const userReelsContainer=document.getElementById('userReelsContainer');
 function showToast(message){
     toast.textContent=message;
     toast.style.display='block';
-
     clearTimeout(showToast.timer);
-
     showToast.timer=setTimeout(function(){
         toast.style.display='none';
     },3000);
@@ -923,24 +889,28 @@ function updateCounts(counts){
     setText('friendsCount',Number(counts.friends)||0);
 }
 
-/*
-==========================================
-MESSAGE BUTTON AND FRIENDSHIP PERMISSION
-==========================================
-*/
+/* MESSAGE PERMISSION */
 
 function updateMessageButton(friendStatus){
 
     if(isOwnProfile){
         messageProfileBtn.style.display='none';
+        messageProfileBtn.disabled=true;
         return;
     }
 
     messageProfileBtn.style.display='inline-flex';
 
-    if(friendStatus==='friends'){
+    const canMessage=friendStatus==='friends';
 
-        messageProfileBtn.disabled=false;
+    messageProfileBtn.disabled=!canMessage;
+
+    messageProfileBtn.setAttribute(
+        'aria-disabled',
+        String(!canMessage)
+    );
+
+    if(canMessage){
 
         messageProfileBtn.className='btn message-enabled';
 
@@ -952,13 +922,11 @@ function updateMessageButton(friendStatus){
 
     }else{
 
-        messageProfileBtn.disabled=true;
-
         messageProfileBtn.className='btn btn-outline message-disabled';
 
         messageProfileBtn.innerHTML=
             '<i class="fas fa-lock"></i>'+
-            '<span>The user must accept your friend request first</span>';
+            '<span>Accept friend request first</span>';
 
         messageProfileBtn.title=
             'Messaging becomes available after the friend request is accepted';
@@ -967,19 +935,22 @@ function updateMessageButton(friendStatus){
 
 function renderRelationship(){
 
-    if(isOwnProfile||!relationshipData){
+    if(isOwnProfile){
+        relationshipActions.style.display='none';
+        messageProfileBtn.style.display='none';
+        return;
+    }
+
+    if(!relationshipData){
 
         relationshipActions.style.display='none';
-
-        messageProfileBtn.style.display='none';
-
+        updateMessageButton('none');
         return;
     }
 
     relationshipActions.style.display='flex';
 
     const relationship=relationshipData.relationship||{};
-
     const friendStatus=relationship.friend_status||'none';
 
     if(relationship.is_following){
@@ -1018,7 +989,6 @@ function renderRelationship(){
     }else if(friendStatus==='request_received'){
 
         friendBtn.style.display='none';
-
         acceptFriendBtn.style.display='inline-flex';
         declineFriendBtn.style.display='inline-flex';
 
@@ -1030,7 +1000,6 @@ function renderRelationship(){
         friendBtn.className='btn btn-outline';
     }
 
-    // Only accepted friends can activate the Message button.
     updateMessageButton(friendStatus);
 }
 
@@ -1040,6 +1009,10 @@ async function loadRelationship(){
         relationshipActions.style.display='none';
         return;
     }
+
+    // Fail closed while the friendship status is being checked.
+    relationshipData=null;
+    updateMessageButton('none');
 
     try{
 
@@ -1061,26 +1034,20 @@ async function loadRelationship(){
         relationshipData=result;
 
         updateCounts(result.counts);
-
         renderRelationship();
 
     }catch(error){
 
         console.error('Gramite relationship loading:',error);
 
-        // Fail closed: do not enable messaging if friendship status
-        // could not be verified.
         relationshipData=null;
 
-        messageProfileBtn.disabled=true;
+        relationshipActions.style.display='none';
 
-        messageProfileBtn.style.display='inline-flex';
+        updateMessageButton('none');
 
-        messageProfileBtn.className='btn btn-outline message-disabled';
-
-        messageProfileBtn.innerHTML=
-            '<i class="fas fa-lock"></i>'+
-            '<span>Friendship status unavailable</span>';
+        messageProfileBtn.querySelector('span').textContent=
+            'Friendship status unavailable';
 
         throw error;
     }
@@ -1131,7 +1098,6 @@ async function performFriendAction(action){
     }catch(error){
 
         console.error('Gramite relationship action:',error);
-
         showToast(error.message||'Something went wrong.');
 
     }finally{
@@ -1141,6 +1107,9 @@ async function performFriendAction(action){
         buttons.forEach(function(button){
             button.disabled=false;
         });
+
+        // Restore the correct relationship button states.
+        renderRelationship();
     }
 }
 
@@ -1160,7 +1129,6 @@ friendBtn.addEventListener('click',function(){
     if(!relationshipData||isOwnProfile)return;
 
     const relationship=relationshipData.relationship||{};
-
     const status=relationship.friend_status||'none';
 
     if(status==='request_sent'){
@@ -1238,11 +1206,9 @@ function renderVerifiedBadge(container,verified){
     badge.setAttribute('aria-label','Verified account');
 
     const icon=document.createElement('i');
-
     icon.className='fas fa-circle-check';
 
     badge.appendChild(icon);
-
     container.appendChild(badge);
 }
 
@@ -1265,7 +1231,6 @@ function updateStatusRing(profile){
     if(!picture)return;
 
     clearTimeout(statusExpiryTimer);
-
     statusExpiryTimer=null;
 
     const hasStatus=
@@ -1276,7 +1241,6 @@ function updateStatusRing(profile){
         );
 
     const expiresAt=Number(profile?.status_expires_at);
-
     const now=Math.floor(Date.now()/1000);
 
     const isActive=
@@ -1293,7 +1257,6 @@ function updateStatusRing(profile){
     statusExpiryTimer=setTimeout(function(){
 
         picture.classList.remove('has-active-status');
-
         statusExpiryTimer=null;
 
         refreshViewedProfileStatus();
@@ -1301,9 +1264,7 @@ function updateStatusRing(profile){
     },Math.min(remainingMilliseconds+100,2147483647));
 }
 
-// ------------------------------------------
-// VIDEO PLAYBACK CONTROLLER
-// ------------------------------------------
+/* VIDEO PLAYBACK */
 
 if('IntersectionObserver' in window){
 
@@ -1393,7 +1354,6 @@ async function sendHeartbeat(){
     }catch(error){
 
         console.warn('Gramite heartbeat error:',error);
-
         return false;
     }
 }
@@ -1421,7 +1381,6 @@ async function refreshViewedProfileStatus(){
         ){
 
             updateOnlineStatus(result.profile.is_online);
-
             updateStatusRing(result.profile);
         }
 
@@ -1445,7 +1404,6 @@ async function deletePost(postId,button){
     ))return;
 
     button.disabled=true;
-
     button.innerHTML='<i class="fas fa-spinner fa-spin"></i>';
 
     try{
@@ -1467,17 +1425,14 @@ async function deletePost(postId,button){
         }
 
         showToast('Post deleted successfully.');
-
         await loadUserPosts();
 
     }catch(error){
 
         console.error('Gramite delete post:',error);
-
         showToast(error.message||'Post deletion failed.');
 
         button.disabled=false;
-
         button.innerHTML='<i class="fas fa-trash"></i>';
     }
 }
@@ -1485,47 +1440,35 @@ async function deletePost(postId,button){
 function createPostElement(post){
 
     const card=document.createElement('article');
-
     card.className='post-card';
 
     const author=document.createElement('div');
-
     author.className='post-author';
 
     const authorPicture=document.createElement('img');
-
     authorPicture.alt='Profile picture';
 
     authorPicture.src=getMediaURL(post.profile_picture)||
         'https://placehold.co/100x100/16161e/ff3333?text=G';
 
     authorPicture.onerror=function(){
-
         this.onerror=null;
-
         this.src='https://placehold.co/100x100/16161e/ff3333?text=G';
     };
 
     const authorInfo=document.createElement('div');
-
     authorInfo.className='post-author-info';
 
     const authorName=document.createElement('div');
-
     authorName.className='post-author-name';
-
     authorName.textContent=post.full_name||post.username||'Gramite User';
 
     const authorHandle=document.createElement('div');
-
     authorHandle.className='post-author-handle';
-
     authorHandle.textContent='@'+(post.username||'');
 
     const postDate=document.createElement('div');
-
     postDate.className='post-date';
-
     postDate.textContent=formatPostDate(post.created_at);
 
     authorInfo.appendChild(authorName);
@@ -1540,19 +1483,13 @@ function createPostElement(post){
         const deleteButton=document.createElement('button');
 
         deleteButton.type='button';
-
         deleteButton.className='delete-post-btn';
-
         deleteButton.title='Delete post';
-
         deleteButton.setAttribute('aria-label','Delete post');
-
         deleteButton.innerHTML='<i class="fas fa-trash"></i>';
 
         deleteButton.addEventListener('click',function(){
-
             deletePost(Number(post.id),deleteButton);
-
         });
 
         author.appendChild(deleteButton);
@@ -1563,9 +1500,7 @@ function createPostElement(post){
     if(post.content){
 
         const content=document.createElement('div');
-
         content.className='post-content';
-
         content.textContent=post.content;
 
         card.appendChild(content);
@@ -1582,21 +1517,15 @@ function createPostElement(post){
                 const video=document.createElement('video');
 
                 video.className='post-video';
-
                 video.src=mediaURL;
-
                 video.controls=true;
-
                 video.preload='metadata';
-
                 video.playsInline=true;
 
                 video.setAttribute('playsinline','');
-
                 video.setAttribute('webkit-playsinline','');
 
                 attachVideoPlaybackControl(video);
-
                 card.appendChild(video);
 
             }else if(post.media_type==='image'){
@@ -1604,25 +1533,17 @@ function createPostElement(post){
                 const image=document.createElement('img');
 
                 image.className='post-media';
-
                 image.src=mediaURL;
-
                 image.alt='Post image';
-
                 image.loading='lazy';
-
                 image.decoding='async';
 
                 image.addEventListener('click',function(){
-
                     openPostPhoto(mediaURL);
-
                 });
 
                 image.onerror=function(){
-
                     this.style.display='none';
-
                 };
 
                 card.appendChild(image);
@@ -1631,29 +1552,22 @@ function createPostElement(post){
     }
 
     const footer=document.createElement('div');
-
     footer.className='post-footer';
 
     const likes=document.createElement('span');
-
     likes.innerHTML='<i class="fas fa-heart"></i>';
-
     likes.appendChild(document.createTextNode(
         ' '+Number(post.likes_count||0)+' Likes'
     ));
 
     const comments=document.createElement('span');
-
     comments.innerHTML='<i class="fas fa-comment"></i>';
-
     comments.appendChild(document.createTextNode(
         ' '+Number(post.comments_count||0)+' Comments'
     ));
 
     footer.appendChild(likes);
-
     footer.appendChild(comments);
-
     card.appendChild(footer);
 
     return card;
@@ -1666,15 +1580,12 @@ function showEmptyState(container,type){
     container.innerHTML='';
 
     const empty=document.createElement('div');
-
     empty.className='empty-state';
 
     const icon=document.createElement('i');
-
     icon.className=isReel?'fas fa-film':'fas fa-images';
 
     const heading=document.createElement('h3');
-
     heading.textContent=isReel?'No reels yet':'No posts yet';
 
     const description=document.createElement('p');
@@ -1684,9 +1595,7 @@ function showEmptyState(container,type){
         :'This user has not published any posts yet.';
 
     empty.appendChild(icon);
-
     empty.appendChild(heading);
-
     empty.appendChild(description);
 
     container.appendChild(empty);
@@ -1697,20 +1606,15 @@ function renderPostList(container,posts,type){
     container.innerHTML='';
 
     if(posts.length===0){
-
         showEmptyState(container,type);
-
         return;
     }
 
     const list=document.createElement('div');
-
     list.className='posts-list';
 
     posts.forEach(function(post){
-
         list.appendChild(createPostElement(post));
-
     });
 
     container.appendChild(list);
@@ -1748,15 +1652,11 @@ async function loadUserPosts(){
         const posts=Array.isArray(result.posts)?result.posts:[];
 
         const reels=posts.filter(function(post){
-
             return String(post.media_type||'').toLowerCase()==='video';
-
         });
 
         const regularPosts=posts.filter(function(post){
-
             return String(post.media_type||'').toLowerCase()!=='video';
-
         });
 
         const regularCount=Number(
@@ -1768,13 +1668,10 @@ async function loadUserPosts(){
         );
 
         setText('postsCount',regularCount);
-
         setText('postsTabCount','('+regularCount+')');
-
         setText('reelsTabCount','('+reelsCount+')');
 
         renderPostList(userPostsContainer,regularPosts,'posts');
-
         renderPostList(userReelsContainer,reels,'reels');
 
     }catch(error){
@@ -1812,7 +1709,6 @@ function showProfile(profile){
     renderVerifiedBadge(profileName,profile.is_verified);
 
     setText('profileUsername','@'+(profile.username||''));
-
     setText('profileBio',profile.bio||'No bio added yet.');
 
     setText(
@@ -1821,13 +1717,10 @@ function showProfile(profile){
     );
 
     updateOnlineStatus(profile.is_online);
-
     updateStatusRing(profile);
 
     profilePicture.onerror=function(){
-
         this.onerror=null;
-
         this.src='https://placehold.co/300x300/16161e/ff3333?text=G';
     };
 
@@ -1835,7 +1728,6 @@ function showProfile(profile){
         'https://placehold.co/300x300/16161e/ff3333?text=G';
 
     const websiteContainer=document.getElementById('profileWebsite');
-
     websiteContainer.textContent='';
 
     if(profile.website){
@@ -1858,20 +1750,15 @@ function showProfile(profile){
                 const link=document.createElement('a');
 
                 link.href=websiteURL.href;
-
                 link.target='_blank';
-
                 link.rel='noopener noreferrer';
-
                 link.textContent='🌐 '+websiteURL.hostname;
 
                 websiteContainer.appendChild(link);
             }
 
         }catch(error){
-
             console.warn('Invalid website URL.');
-
         }
     }
 
@@ -1896,11 +1783,8 @@ function showProfile(profile){
     );
 
     setText('aboutName','Name: '+(profile.full_name||'Not added'));
-
     setText('aboutUsername','Username: @'+(profile.username||''));
-
     setText('aboutLocation','Location: '+(profile.location||'Not added'));
-
     setText('aboutWebsite','Website: '+(profile.website||'Not added'));
 
     setText(
@@ -1920,20 +1804,17 @@ function showProfile(profile){
     if(isOwnProfile){
 
         relationshipActions.style.display='none';
-
         messageProfileBtn.style.display='none';
+        messageProfileBtn.disabled=true;
 
     }else{
 
-        relationshipActions.style.display='flex';
-
+        relationshipActions.style.display='none';
         updateMessageButton('none');
     }
 }
 
-// ------------------------------------------
-// PROFILE PHOTO VIEWER
-// ------------------------------------------
+/* PROFILE PHOTO VIEWER */
 
 const photoViewer=document.getElementById('photoViewer');
 
@@ -1948,50 +1829,36 @@ function openProfilePhoto(){
     const imageURL=getMediaURL(profilePicture.getAttribute('src'));
 
     if(!imageURL){
-
         showToast('Profile picture is unavailable.');
-
         return;
     }
 
     expandedProfilePicture.src=imageURL;
-
     photoViewer.classList.add('active');
-
     photoViewer.setAttribute('aria-hidden','false');
-
     document.body.style.overflow='hidden';
 }
 
 function closeProfilePhoto(){
 
     photoViewer.classList.remove('active');
-
     photoViewer.setAttribute('aria-hidden','true');
-
     expandedProfilePicture.src='';
-
     document.body.style.overflow='';
 }
 
 profilePicture.addEventListener('click',openProfilePhoto);
-
 closePhotoViewer.addEventListener('click',closeProfilePhoto);
 
 photoViewer.addEventListener('click',function(event){
-
     if(event.target===photoViewer){
         closeProfilePhoto();
     }
-
 });
 
-// ------------------------------------------
-// FULL-SCREEN POST PHOTO VIEWER
-// ------------------------------------------
+/* FULL-SCREEN POST PHOTO VIEWER */
 
-const postPhotoViewer=
-    document.getElementById('postPhotoViewer');
+const postPhotoViewer=document.getElementById('postPhotoViewer');
 
 const expandedPostPicture=
     document.getElementById('expandedPostPicture');
@@ -2002,65 +1869,46 @@ const closePostPhotoViewer=
 function openPostPhoto(imageURL){
 
     if(!imageURL){
-
         showToast('Post picture is unavailable.');
-
         return;
     }
 
     expandedPostPicture.onload=function(){
-
         expandedPostPicture.style.display='block';
-
     };
 
     expandedPostPicture.onerror=function(){
-
         expandedPostPicture.style.display='none';
-
         showToast('Unable to load the full-size picture.');
-
     };
 
     expandedPostPicture.style.display='block';
-
     expandedPostPicture.src=imageURL;
 
     postPhotoViewer.classList.add('active');
-
     postPhotoViewer.setAttribute('aria-hidden','false');
-
     document.body.classList.add('post-photo-open');
-
 }
 
 function closePostPhoto(){
 
     postPhotoViewer.classList.remove('active');
-
     postPhotoViewer.setAttribute('aria-hidden','true');
-
     expandedPostPicture.src='';
-
     expandedPostPicture.style.display='block';
 
     document.body.classList.remove('post-photo-open');
-
 }
 
 closePostPhotoViewer.addEventListener('click',closePostPhoto);
 
 postPhotoViewer.addEventListener('click',function(event){
-
     if(event.target===postPhotoViewer){
         closePostPhoto();
     }
-
 });
 
-// ------------------------------------------
-// KEYBOARD CLOSE
-// ------------------------------------------
+/* KEYBOARD CLOSE */
 
 document.addEventListener('keydown',function(event){
 
@@ -2073,78 +1921,59 @@ document.addEventListener('keydown',function(event){
         if(photoViewer.classList.contains('active')){
             closeProfilePhoto();
         }
-
     }
-
 });
 
-// ------------------------------------------
-// MESSAGE BUTTON
-// ------------------------------------------
+/* MESSAGE BUTTON - FINAL PERMISSION CHECK */
 
 messageProfileBtn.addEventListener('click',function(){
 
-    if(this.disabled){
-        return;
-    }
-
     if(!currentProfileId||isOwnProfile){
-
         showToast('You cannot message your own account.');
-
         return;
     }
 
     const currentRelationship=relationshipData?.relationship||{};
 
-    if(currentRelationship.friend_status!=='friends'){
+    // Never navigate unless the API confirms accepted friendship.
+    if(
+        this.disabled||
+        currentRelationship.friend_status!=='friends'
+    ){
 
-        this.disabled=true;
+        updateMessageButton(
+            currentRelationship.friend_status||'none'
+        );
 
-        updateMessageButton(currentRelationship.friend_status||'none');
-
-        showToast('The user must accept your friend request first.');
-
+        showToast('Accept friend request first.');
         return;
     }
 
     window.location.href=
         'chating.html?user_id='+encodeURIComponent(currentProfileId);
-
 });
 
-// ------------------------------------------
-// LOAD PROFILE
-// ------------------------------------------
+/* LOAD PROFILE */
 
 window.loadUserProfile=async function(){
 
     loadingScreen.style.display='flex';
-
     errorBox.style.display='none';
 
     try{
 
         if(!profileRequestURL){
-
             throw new Error('Invalid profile user ID in the URL.');
-
         }
 
         const response=await fetch(profileRequestURL,{
-
             method:'GET',
-
             credentials:'include',
-
             headers:{'Accept':'application/json'}
-
         });
 
         if(response.status===401||response.status===403){
-
             window.location.href='login.html';
-
             return;
         }
 
@@ -2155,47 +1984,34 @@ window.loadUserProfile=async function(){
             result.status!=='success'||
             !result.profile
         ){
-
             throw new Error(result.message||'Could not retrieve profile.');
-
         }
 
         showProfile(result.profile);
 
         const results=await Promise.allSettled([
-
             loadRelationship(),
-
             loadUserPosts()
-
         ]);
 
         results.forEach(function(item){
-
             if(item.status==='rejected'){
-
                 console.error('Profile component error:',item.reason);
-
             }
-
         });
 
     }catch(error){
 
         console.error('Gramite profile error:',error);
-
         errorBox.style.display='block';
 
     }finally{
 
         loadingScreen.style.display='none';
-
     }
 };
 
-// ------------------------------------------
-// PROFILE TABS
-// ------------------------------------------
+/* PROFILE TABS */
 
 const tabs=document.querySelectorAll('.tab');
 
@@ -2212,9 +2028,7 @@ tabs.forEach(function(tab){
         const selected=this.dataset.tab;
 
         tabs.forEach(function(item){
-
             item.classList.remove('active');
-
         });
 
         this.classList.add('active');
@@ -2225,33 +2039,23 @@ tabs.forEach(function(tab){
                 'active',
                 key===selected
             );
-
         });
-
     });
-
 });
 
-// ------------------------------------------
-// CREATE POST BUTTON
-// ------------------------------------------
+/* CREATE POST BUTTON */
 
 document.getElementById('fabBtn').addEventListener('click',function(){
 
     if(!isOwnProfile){
-
         showToast('You can only create posts from your own profile.');
-
         return;
     }
 
     window.location.href='posting.html';
-
 });
 
-// ------------------------------------------
-// HEARTBEAT AND PRESENCE
-// ------------------------------------------
+/* HEARTBEAT AND PRESENCE */
 
 async function sendHeartbeatSafely(){
 
@@ -2260,24 +2064,18 @@ async function sendHeartbeatSafely(){
     heartbeatInProgress=true;
 
     try{
-
         return await sendHeartbeat();
-
     }finally{
-
         heartbeatInProgress=false;
-
     }
 }
 
 function stopGramitePresence(){
 
     clearTimeout(initialHeartbeatTimer);
-
     clearInterval(heartbeatTimer);
 
     initialHeartbeatTimer=null;
-
     heartbeatTimer=null;
 }
 
@@ -2292,7 +2090,6 @@ function startGramitePresence(){
         if(document.visibilityState!=='visible')return;
 
         await sendHeartbeatSafely();
-
         await refreshViewedProfileStatus();
 
         heartbeatTimer=setInterval(async function(){
@@ -2300,7 +2097,6 @@ function startGramitePresence(){
             if(document.visibilityState!=='visible')return;
 
             await sendHeartbeatSafely();
-
             await refreshViewedProfileStatus();
 
         },15000);
@@ -2315,15 +2111,10 @@ document.addEventListener('visibilitychange',function(){
     if(document.visibilityState==='visible'){
 
         if(heartbeatTimer){
-
             sendHeartbeatSafely();
-
             refreshViewedProfileStatus();
-
         }else{
-
             startGramitePresence();
-
         }
 
     }else{
@@ -2331,27 +2122,19 @@ document.addEventListener('visibilitychange',function(){
         stopGramitePresence();
 
         document.querySelectorAll('.post-video').forEach(function(video){
-
             video.pause();
-
         });
-
     }
-
 });
 
 window.addEventListener('beforeunload',function(){
 
     stopGramitePresence();
-
     clearTimeout(statusExpiryTimer);
 
     if(videoVisibilityObserver){
-
         videoVisibilityObserver.disconnect();
-
     }
-
 });
 
 loadUserProfile();
