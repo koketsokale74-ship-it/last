@@ -1359,6 +1359,54 @@ button{cursor:pointer}
   border-radius:50%;
   z-index:5;
 }
+
+/* FRIENDSHIP GATE BLOCKED STATE */
+
+.chat-blocked {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 40px 24px;
+  text-align: center;
+  min-height: 0;
+}
+
+.chat-blocked-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(255,13,13,.12);
+  border: 1px solid var(--red);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  color: var(--red);
+}
+
+.chat-blocked p {
+  font-size: 14px;
+  line-height: 1.6;
+  max-width: 320px;
+  margin: 0;
+  color: var(--muted);
+}
+
+.chat-blocked a {
+  display: inline-block;
+  padding: 10px 22px;
+  border-radius: 25px;
+  background: var(--red);
+  color: #fff;
+  font-weight: 700;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.chat-blocked a:hover { background: #ff3546; }
 </style>
 </head>
 
@@ -1624,6 +1672,7 @@ button{cursor:pointer}
 const API_BASE='https://api.gramite.online';
 const AUTH=API_BASE+'/auth/';
 const STATUS_API=API_BASE+'/status/';
+const FRIEND_STATUS_API=API_BASE+'/friends/friend-status.php';
 
 const main=document.getElementById('main');
 const friendsList=document.getElementById('friendsList');
@@ -1710,6 +1759,89 @@ let currentStatusIndex=0;
 
 let selectedStatusFile=null;
 let statusEditorPreviewUrl=null;
+
+/* ============================================================
+   FRIENDSHIP GATE
+   ============================================================ */
+
+async function checkFriendshipBeforeChat(userId){
+  if(!userId||!/^[1-9]\d*$/.test(String(userId))){
+    return { ok:false, reason:'invalid' };
+  }
+
+  try{
+    const response=await fetch(
+      FRIEND_STATUS_API+'?user_id='+encodeURIComponent(userId),
+      {
+        method:'GET',
+        credentials:'include',
+        headers:{ 'Accept':'application/json' }
+      }
+    );
+
+    let result;
+    try{
+      result=await response.json();
+    }catch(e){
+      return { ok:false, reason:'error' };
+    }
+
+    if(response.status===401||result.authenticated===false){
+      window.location.href='login.html';
+      return { ok:false, reason:'auth' };
+    }
+
+    if(!response.ok||result.status!=='success'){
+      return { ok:false, reason:'error' };
+    }
+
+    const status=result.relationship?.friend_status||'none';
+
+    return {
+      ok: status==='friends',
+      reason: status
+    };
+
+  }catch(error){
+    console.error('Friendship verification failed:',error);
+    return { ok:false, reason:'error' };
+  }
+}
+
+function friendshipBlockedMessage(reason){
+  const messages={
+    invalid:'This conversation link is invalid.',
+    error:'Unable to verify friendship. Please try again.',
+    none:'You must be friends with this user to chat.',
+    request_sent:'Your friend request is still pending. You can chat once they accept.',
+    request_received:'This user has sent you a friend request. Accept it to start chatting.'
+  };
+  return messages[reason]||messages.none;
+}
+
+function showChatBlockedState(reason,userId){
+  const container=document.querySelector('.chat-window');
+
+  if(!container)return;
+
+  const text=friendshipBlockedMessage(reason);
+
+  const linkHtml=(
+    userId && reason!=='invalid' && reason!=='auth'
+  )
+    ? `<a href="profile.html?user_id=${encodeURIComponent(userId)}">View Profile</a>`
+    : '';
+
+  container.innerHTML=`
+    <div class="chat-blocked">
+      <div class="chat-blocked-icon">🔒</div>
+      <p>${text}</p>
+      ${linkHtml}
+    </div>
+  `;
+
+  main.classList.add('chat-open');
+}
 
 /* API REQUEST */
 
@@ -2066,6 +2198,15 @@ async function openChat(user){
     return;
   }
 
+  /* FRIENDSHIP GATE - must pass before conversation loads */
+  const check=await checkFriendshipBeforeChat(id);
+
+  if(!check.ok){
+    if(check.reason==='auth')return;
+    showChatBlockedState(check.reason,id);
+    return;
+  }
+
   stopTyping();
 
   activeConversation={...user,user_id:id};
@@ -2306,6 +2447,16 @@ async function sendMessage(){
   }
 
   const receiverId=Number(activeConversation.user_id);
+
+  /* FRIENDSHIP GATE - re-check before every send */
+  const check=await checkFriendshipBeforeChat(receiverId);
+
+  if(!check.ok){
+    if(check.reason==='auth')return;
+    showChatBlockedState(check.reason,receiverId);
+    showToast('You must be friends with this user to chat.');
+    return;
+  }
 
   isSending=true;
   sendBtn.disabled=true;
@@ -2694,6 +2845,16 @@ async function sendVoiceMessage(){
 
   if(!receiverId){
     showToast('The recipient could not be identified. Please record again.');
+    return;
+  }
+
+  /* FRIENDSHIP GATE - re-check before sending voice */
+  const check=await checkFriendshipBeforeChat(receiverId);
+
+  if(!check.ok){
+    if(check.reason==='auth')return;
+    showChatBlockedState(check.reason,receiverId);
+    showToast('You must be friends with this user to chat.');
     return;
   }
 
