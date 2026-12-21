@@ -211,6 +211,17 @@ a {text-decoration:none;color:inherit}
 }
 .post-date {color:var(--ink-soft);font-size:11px;margin-top:4px}
 
+/* ============ ORANGE STATUS RING (POSTS + REELS) ============ */
+.post-avatar.has-active-status,
+.reel-avatar.has-active-status {
+    border: 3px solid #ff922b !important;
+    padding: 3px;
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 2px rgba(255, 146, 43, 0.2),
+        0 0 14px rgba(255, 146, 43, 0.45);
+}
+
 .post-relationship-actions {
   display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-start;
   margin:0 0 14px 0;
@@ -364,7 +375,7 @@ a {text-decoration:none;color:inherit}
 .delete-comment-btn:hover {color:#ff9999;text-decoration:underline}
 .delete-comment-btn:disabled {opacity:.5;cursor:not-allowed}
 
-/* ============ COMMENT FORM + SEND BUTTON (FIXED FOR ANDROID TOUCH) ============ */
+/* ============ COMMENT FORM + SEND BUTTON ============ */
 .comment-form {
   display:flex;align-items:center;gap:8px;
 }
@@ -947,6 +958,7 @@ const FRIEND_STATUS_URL = API_BASE + '/friends/friend-status.php';
 const FRIEND_ACTIONS_URL = API_BASE + '/friends/friend-actions.php';
 const CONVERSATIONS_URL = API_BASE + '/auth/get-conversations.php';
 const REALTIME_URL = API_BASE + '/realtime/events.php';
+const ACTIVE_STATUS_URL = API_BASE + '/status/get-active-statuses.php';
 
 let currentUserId = null;
 let messageBadgeInterval = null;
@@ -957,6 +969,10 @@ let activitySyncInProgress = false;
 let realtimeConnection = null;
 let realtimeRefreshTimer = null;
 let lastRealtimeRefresh = 0;
+
+/* Shared set of user IDs that currently have an active status */
+const usersWithActiveStatus = new Set();
+let statusRefreshInterval = null;
 
 async function fetchJSON(url, options = {}) {
   const response = await fetch(url, {
@@ -1038,6 +1054,60 @@ function getPostCard(postId) {
   return document.querySelector(
     `.card[data-post-id="${CSS.escape(String(postId))}"]`
   );
+}
+
+/* ============ STATUS RING ============ */
+function applyStatusRingsToHomePosts() {
+  document.querySelectorAll(
+    '.post-avatar[data-user-id], .reel-avatar[data-user-id]'
+  ).forEach(avatar => {
+    const userId = String(avatar.dataset.userId);
+    const hasStatus = usersWithActiveStatus.has(userId);
+    avatar.classList.toggle('has-active-status', hasStatus);
+  });
+}
+
+async function loadActiveStatuses() {
+  try {
+    const {result} = await fetchJSON(ACTIVE_STATUS_URL);
+
+    if (result.status !== 'success') return;
+
+    usersWithActiveStatus.clear();
+
+    const list = Array.isArray(result.users)
+      ? result.users
+      : Array.isArray(result.statuses)
+        ? result.statuses
+        : Array.isArray(result.active_statuses)
+          ? result.active_statuses
+          : [];
+
+    list.forEach(item => {
+      const id = Number(
+        typeof item === 'object' && item !== null
+          ? (item.user_id ?? item.id)
+          : item
+      );
+      if (Number.isSafeInteger(id) && id > 0) {
+        usersWithActiveStatus.add(String(id));
+      }
+    });
+
+    applyStatusRingsToHomePosts();
+  } catch (error) {
+    console.warn('Unable to load active statuses:', error);
+  }
+}
+
+function startStatusUpdates() {
+  loadActiveStatuses();
+
+  if (statusRefreshInterval !== null) clearInterval(statusRefreshInterval);
+
+  statusRefreshInterval = setInterval(() => {
+    if (!document.hidden) loadActiveStatuses();
+  }, 10000);
 }
 
 const lightbox = document.getElementById('lightbox');
@@ -1156,8 +1226,8 @@ function createReelHTML(post) {
         <a class="reel-author" href="${profileLink}">
           ${
             avatar
-              ? `<img class="reel-avatar" src="${avatar}" alt="" loading="lazy">`
-              : `<div class="reel-avatar" style="display:flex;align-items:center;justify-content:center;font-weight:bold;">${escapeHTML(name.charAt(0).toUpperCase())}</div>`
+              ? `<img class="reel-avatar" data-user-id="${escapeHTML(post.user_id)}" src="${avatar}" alt="" loading="lazy">`
+              : `<div class="reel-avatar" data-user-id="${escapeHTML(post.user_id)}" style="display:flex;align-items:center;justify-content:center;font-weight:bold;">${escapeHTML(name.charAt(0).toUpperCase())}</div>`
           }
           <div>
             <div class="reel-author-name">${escapeHTML(name)}</div>
@@ -1300,6 +1370,9 @@ function openGramiteReels(postId) {
 
   const target = selectedItem || reelsFeed.querySelector('.reel-item');
   if (target) playVisibleReel(target);
+
+  /* Apply status rings right after Reels are injected */
+  applyStatusRingsToHomePosts();
 }
 
 function closeGramiteReels() {
@@ -1647,8 +1720,8 @@ function createPostCard(post) {
   const mediaURL = getMediaURL(post.media_url);
 
   const avatar = avatarURL
-    ? `<img class="profile-pic-small" src="${escapeHTML(avatarURL)}" alt="${escapeHTML(name)}'s profile picture" loading="lazy" onerror="this.style.display='none'">`
-    : `<div class="profile-pic-small" style="display:flex;align-items:center;justify-content:center;color:white;background:#444;font-weight:bold;">${escapeHTML(name.charAt(0).toUpperCase())}</div>`;
+    ? `<img class="profile-pic-small post-avatar" data-user-id="${escapeHTML(post.user_id)}" src="${escapeHTML(avatarURL)}" alt="${escapeHTML(name)}'s profile picture" loading="lazy" onerror="this.style.display='none'">`
+    : `<div class="profile-pic-small post-avatar" data-user-id="${escapeHTML(post.user_id)}" style="display:flex;align-items:center;justify-content:center;color:white;background:#444;font-weight:bold;">${escapeHTML(name.charAt(0).toUpperCase())}</div>`;
 
   let mediaHTML = '';
 
@@ -1782,6 +1855,7 @@ async function loadPosts() {
       posts.map(createPostCard).join('');
 
     await loadPostRelationships();
+    applyStatusRingsToHomePosts();
   } catch (error) {
     console.error('Gramite feed error:',error);
 
@@ -1836,6 +1910,8 @@ async function refreshNewPosts() {
     ];
 
     await Promise.all(newAuthorIds.map(userId => loadRelationshipForUser(userId)));
+
+    applyStatusRingsToHomePosts();
 
     if (!wasNearTop) {
       const newHeight = document.documentElement.scrollHeight;
@@ -2724,6 +2800,10 @@ function scheduleRealtimeRefresh(eventData) {
       await loadPostRelationships();
     }
 
+    if (eventType.includes('status')) {
+      await loadActiveStatuses();
+    }
+
   },250);
 }
 
@@ -2798,6 +2878,7 @@ document.addEventListener('visibilitychange',function() {
   refreshNewPosts();
   syncPostActivity();
   updateMessageBadge();
+  loadActiveStatuses();
 
   if (!realtimeConnection) {
     startGramiteRealtime();
@@ -2815,6 +2896,11 @@ window.addEventListener('pagehide',function() {
   if (reelsObserver) {
     reelsObserver.disconnect();
     reelsObserver = null;
+  }
+
+  if (statusRefreshInterval !== null) {
+    clearInterval(statusRefreshInterval);
+    statusRefreshInterval = null;
   }
 
   stopAllReels();
@@ -2949,11 +3035,6 @@ reelCommentsPanel.addEventListener('click', function(event) {
 
 /* ============================================================
    FIX: Finger-tap send for Android touchscreens.
-   - Normal click still submits the form naturally.
-   - touchend is passive and NEVER calls preventDefault(),
-     so Chrome Android does not cancel the synthetic click.
-   - Accepts taps anywhere inside the button OR its form row.
-   - 600ms guard prevents double submission.
    ============================================================ */
 function bindFingerSubmit(formSelector, buttonSelector) {
   document.querySelectorAll(formSelector).forEach(form => {
@@ -3038,6 +3119,10 @@ document.addEventListener('DOMContentLoaded',async function() {
     }
 
     startMessageBadgeUpdates();
+
+    /* Status rings first so they apply as soon as posts render */
+    await loadActiveStatuses();
+    startStatusUpdates();
 
     await loadPosts();
 
