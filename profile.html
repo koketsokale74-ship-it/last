@@ -539,8 +539,6 @@ body {
     max-width: 90%;
 }
 
-/* FULLSCREEN PROFILE PHOTO VIEWER */
-
 .photo-viewer {
     position: fixed;
     inset: 0;
@@ -657,13 +655,9 @@ body {
 
     <div class="user-info">
 
-        <div class="username" id="profileName">
-            Loading...
-        </div>
+        <div class="username" id="profileName">Loading...</div>
 
-        <div class="user-handle" id="profileUsername">
-            @loading
-        </div>
+        <div class="user-handle" id="profileUsername">@loading</div>
 
         <div class="user-bio" id="profileBio"></div>
 
@@ -824,8 +818,6 @@ body {
     <i class="fas fa-plus"></i>
 </button>
 
-<!-- FULLSCREEN PROFILE PHOTO VIEWER -->
-
 <div id="photoViewer" class="photo-viewer" aria-hidden="true">
 
     <button type="button" id="closePhotoViewer" class="photo-close"
@@ -912,11 +904,24 @@ function setText(id, value) {
     }
 }
 
+/*
+ * PROFILE OWNERSHIP DISPLAY
+ *
+ * Own profile:
+ * - Show Edit Profile links.
+ * - Hide Message button.
+ * - Hide relationship actions.
+ *
+ * Other profile:
+ * - Hide Edit Profile links.
+ * - Show Message button.
+ * - Show relationship actions.
+ */
 function setOwnProfileControls(own) {
 
     document.querySelectorAll('.own-profile-control')
         .forEach(function(element) {
-            element.style.display = own ? 'none' : '';
+            element.style.display = own ? '' : 'none';
         });
 
     const messageButton =
@@ -926,6 +931,12 @@ function setOwnProfileControls(own) {
         messageButton.style.display = own
             ? 'none'
             : 'inline-flex';
+    }
+
+    if (relationshipActions) {
+        relationshipActions.style.display = own
+            ? 'none'
+            : 'flex';
     }
 
     document.title = own
@@ -949,8 +960,8 @@ function renderRelationship() {
 
     relationshipActions.style.display = 'flex';
 
-    const relationship = relationshipData.relationship;
-    const friendStatus = relationship.friend_status;
+    const relationship = relationshipData.relationship || {};
+    const friendStatus = relationship.friend_status || 'none';
 
     if (relationship.is_following) {
         followBtn.innerHTML =
@@ -989,7 +1000,10 @@ function renderRelationship() {
 }
 
 async function loadRelationship() {
-    if (!currentProfileId || isOwnProfile) return;
+    if (!currentProfileId || isOwnProfile) {
+        relationshipActions.style.display = 'none';
+        return;
+    }
 
     const response = await fetch(
         STATUS_API + '?user_id=' +
@@ -1018,7 +1032,7 @@ async function loadRelationship() {
 }
 
 async function performFriendAction(action) {
-    if (!currentProfileId || actionInProgress) return;
+    if (!currentProfileId || actionInProgress || isOwnProfile) return;
 
     actionInProgress = true;
 
@@ -1073,20 +1087,22 @@ async function performFriendAction(action) {
 }
 
 followBtn.addEventListener('click', function() {
-    if (!relationshipData) return;
+    if (!relationshipData || isOwnProfile) return;
 
-    const action =
-        relationshipData.relationship.is_following
-            ? 'unfollow'
-            : 'follow';
+    const relationship = relationshipData.relationship || {};
+
+    const action = relationship.is_following
+        ? 'unfollow'
+        : 'follow';
 
     performFriendAction(action);
 });
 
 friendBtn.addEventListener('click', function() {
-    if (!relationshipData) return;
+    if (!relationshipData || isOwnProfile) return;
 
-    const status = relationshipData.relationship.friend_status;
+    const relationship = relationshipData.relationship || {};
+    const status = relationship.friend_status || 'none';
 
     if (status === 'request_sent') {
         performFriendAction('cancel_request');
@@ -1154,7 +1170,7 @@ function renderVerifiedBadge(container, verified) {
             badge.remove();
         });
 
-    if (!verified) return;
+    if (verified !== true && Number(verified) !== 1) return;
 
     const badge = document.createElement('span');
     badge.className = 'verified-badge';
@@ -1175,7 +1191,10 @@ function updateOnlineStatus(isOnline) {
 
     if (!dot) return;
 
-    dot.classList.toggle('online', isOnline === true);
+    dot.classList.toggle(
+        'online',
+        isOnline === true || Number(isOnline) === 1
+    );
 }
 
 // HEARTBEAT
@@ -1228,7 +1247,7 @@ async function refreshViewedProfileStatus() {
             result.profile &&
             Number(result.profile.id) === currentProfileId
         ) {
-            updateOnlineStatus(result.profile.is_online === true);
+            updateOnlineStatus(result.profile.is_online);
         }
 
     } catch (error) {
@@ -1579,7 +1598,15 @@ async function loadUserPosts() {
 function showProfile(profile) {
 
     currentProfileId = Number(profile.id);
-    isOwnProfile = profile.is_own_profile === true;
+
+    /*
+     * PHP may return the ownership value as:
+     * true, 1, or "1".
+     * Handle all three formats.
+     */
+    isOwnProfile =
+        profile.is_own_profile === true ||
+        Number(profile.is_own_profile) === 1;
 
     const profileName = document.getElementById('profileName');
 
@@ -1588,7 +1615,7 @@ function showProfile(profile) {
 
     renderVerifiedBadge(
         profileName,
-        profile.is_verified === true
+        profile.is_verified
     );
 
     setText(
@@ -1606,7 +1633,7 @@ function showProfile(profile) {
         profile.location ? '📍 ' + profile.location : ''
     );
 
-    updateOnlineStatus(profile.is_online === true);
+    updateOnlineStatus(profile.is_online);
 
     const picture = document.getElementById('profilePicture');
 
@@ -1707,12 +1734,20 @@ function showProfile(profile) {
         (goals.length ? goals.join(', ') : 'Not added')
     );
 
+    // Apply correct buttons after ownership is determined.
     setOwnProfileControls(isOwnProfile);
+
+    // Clear relationship data from any previous profile.
+    relationshipData = null;
+
+    if (isOwnProfile) {
+        relationshipActions.style.display = 'none';
+    } else {
+        relationshipActions.style.display = 'flex';
+    }
 }
 
-// =====================================
 // FULLSCREEN PROFILE PHOTO VIEWER
-// =====================================
 
 const photoViewer = document.getElementById('photoViewer');
 
@@ -1772,9 +1807,7 @@ document.addEventListener('keydown', function(event) {
     }
 });
 
-// =====================================
 // DIRECT PROFILE MESSAGING
-// =====================================
 
 const messageProfileBtn =
     document.getElementById('messageProfileBtn');
