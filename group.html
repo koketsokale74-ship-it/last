@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -74,7 +73,58 @@ button:disabled {opacity:.45;cursor:not-allowed}
     align-items:flex-start;gap:15px;margin-bottom:25px;
 }
 .group-heading h1 {font-size:26px;overflow-wrap:anywhere}
-.muted {color:var(--gray);font-size:13px}
+
+.group-identity {
+    display:flex;
+    align-items:center;
+    gap:15px;
+    margin-bottom:10px;
+}
+.group-avatar-wrap {
+    width:100px;
+    height:100px;
+    flex-shrink:0;
+    position:relative;
+}
+.group-avatar {
+    width:100%;
+    height:100%;
+    border-radius:50%;
+    object-fit:cover;
+    border:3px solid var(--red);
+    background:#252525;
+}
+.group-avatar-placeholder {
+    width:100%;
+    height:100%;
+    border-radius:50%;
+    background:#292929;
+    border:3px solid var(--red);
+    display:grid;
+    place-items:center;
+    font-size:38px;
+    color:#aaa;
+}
+.change-group-picture {
+    position:absolute;
+    right:0;
+    bottom:0;
+    width:34px;
+    height:34px;
+    border-radius:50%;
+    border:2px solid var(--dark);
+    background:var(--red);
+    color:white;
+    display:none;
+    align-items:center;
+    justify-content:center;
+}
+.group-avatar-wrap.can-edit .change-group-picture {
+    display:flex;
+}
+.group-identity-info {
+    min-width:0;
+}
 .group-description {color:#bbb;font-size:13px;margin-top:8px;line-height:1.7}
 .group-stats {display:flex;gap:15px;flex-wrap:wrap;margin-top:12px}
 .stat {font-size:12px;color:#bbb}
@@ -241,7 +291,10 @@ textarea.field {resize:vertical;min-height:85px}
     .main {margin-left:55px;padding:15px 11px}
     .group-cover {height:150px}
     .group-heading h1 {font-size:21px}
-    .group-heading {flex-direction:column}
+    .group-heading {flex-direction:row}
+    .group-avatar-wrap {width:75px;height:75px}
+    .group-avatar-placeholder {font-size:30px}
+    .group-identity {align-items:flex-start}
     .chat-box {height:360px}
 }
 </style>
@@ -281,8 +334,27 @@ textarea.field {resize:vertical;min-height:85px}
 
     <section class="group-heading">
         <div style="flex:1">
-            <h1 id="groupName">Loading group...</h1>
-            <div class="group-description" id="groupDescription"></div>
+            <div class="group-identity">
+                <div class="group-avatar-wrap" id="groupAvatarWrap">
+                    <div class="group-avatar-placeholder" id="groupAvatarPlaceholder">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <img class="group-avatar hidden" id="groupAvatar" alt="Group profile picture">
+                    <button class="change-group-picture"
+                            id="changeGroupPictureBtn"
+                            type="button"
+                            onclick="selectGroupPicture()"
+                            title="Change group picture"
+                            aria-label="Change group picture">
+                        <i class="fas fa-camera"></i>
+                    </button>
+                </div>
+                <div class="group-identity-info">
+                    <h1 id="groupName">Loading group...</h1>
+                    <div class="group-description" id="groupDescription"></div>
+                </div>
+            </div>
+
             <div class="group-stats">
                 <span class="stat"><strong id="memberCount">0</strong> members</span>
                 <span class="stat"><span class="online-dot"></span><strong id="onlineCount">0</strong> online</span>
@@ -305,6 +377,12 @@ textarea.field {resize:vertical;min-height:85px}
             </div>
         </div>
     </section>
+
+    <input type="file"
+           id="groupPictureInput"
+           accept="image/jpeg,image/png,image/webp"
+           class="hidden"
+           onchange="uploadGroupPicture(event)">
 
     <nav class="tabs">
         <button class="tab active" data-tab="feed" onclick="switchSection('feed')"><i class="fas fa-stream"></i> Discussions</button>
@@ -596,6 +674,8 @@ async function loadGroup() {
             canManageMembers = !!group.permissions?.can_manage_members;
 
             $('postForm').classList.toggle('hidden', !canPost);
+            $('chatInput').disabled = false;
+            $('sendMessageBtn').disabled = false;
         }
 
         $('addRuleBtn').classList.toggle('hidden', !group.permissions?.can_manage_rules);
@@ -625,7 +705,7 @@ async function loadGroup() {
 
 function renderGroup() {
     $('groupName').textContent = group.name || 'Group';
-    $('groupDescription').textContent = group.description || 'No description provided.';
+    $('groupDescription').textContent = group.description || 'What is this group about? No description provided.';
     $('memberCount').textContent = group.member_count || 0;
     $('onlineCount').textContent = group.online_count || 0;
     $('adminCount').textContent = group.active_admin_count || 0;
@@ -635,13 +715,116 @@ function renderGroup() {
     $('aboutPrivacy').textContent = 'Privacy: ' + (group.privacy || 'public');
     $('aboutOwner').textContent = 'Created by: ' + (group.owner_full_name || group.owner_username || 'Group owner');
 
+    const picture = imageURL(group.profile_picture);
+
+    if (picture) {
+        $('groupAvatar').src = picture;
+        $('groupAvatar').classList.remove('hidden');
+        $('groupAvatarPlaceholder').classList.add('hidden');
+
+        $('groupAvatar').onerror = function() {
+            this.classList.add('hidden');
+            $('groupAvatarPlaceholder').classList.remove('hidden');
+        };
+    } else {
+        $('groupAvatar').removeAttribute('src');
+        $('groupAvatar').classList.add('hidden');
+        $('groupAvatarPlaceholder').classList.remove('hidden');
+    }
+
+    const canEditPicture = !!(
+        group.is_owner ||
+        (group.is_admin && group.my_membership_status === 'active')
+    );
+
+    $('groupAvatarWrap').classList.toggle('can-edit', canEditPicture);
+
     const cover = imageURL(group.cover_image);
+
     if (cover) {
-        $('groupCover').innerHTML = `<img src="${escapeHTML(cover)}" alt="Group cover" onerror="this.parentElement.innerHTML='<div class=cover-placeholder><i class=fas\\ fa-users></i></div>'">`;
+        $('groupCover').innerHTML =
+            `<img src="${escapeHTML(cover)}" alt="Group cover" onerror="this.parentElement.innerHTML='<div class=cover-placeholder><i class=fas\\\\ fa-users></i></div>'">`;
     }
 
     if (group.status === 'setup') {
         showNotice('pageMessage','This group is in setup mode. The group becomes active after three administrators have accepted their roles.');
+    }
+}
+
+function selectGroupPicture() {
+    if (!group || !(group.is_owner || group.is_admin)) {
+        toast('Only the group owner or an administrator can change this picture.',true);
+        return;
+    }
+
+    $('groupPictureInput').click();
+}
+
+async function uploadGroupPicture(event) {
+    const file = event.target.files[0];
+
+    if (!file) return;
+
+    const allowed = ['image/jpeg','image/png','image/webp'];
+
+    if (!allowed.includes(file.type)) {
+        toast('Choose a JPG, PNG or WEBP image.',true);
+        event.target.value = '';
+        return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+        toast('Your image must be smaller than 5 MB.',true);
+        event.target.value = '';
+        return;
+    }
+
+    const formData = new FormData();
+    formData.append('group_id',String(groupId));
+    formData.append('picture',file);
+
+    const button = $('changeGroupPictureBtn');
+    button.disabled = true;
+
+    try {
+        const response = await fetch(
+            'https://api.gramite.online/groups/update-group-picture.php',
+            {
+                method:'POST',
+                credentials:'include',
+                body:formData
+            }
+        );
+
+        let data;
+
+        try {
+            data = await response.json();
+        } catch {
+            throw new Error('The server returned an invalid response.');
+        }
+
+        if (!response.ok || !data.success) {
+            throw new Error(data.message || 'Could not upload the group picture.');
+        }
+
+        group.profile_picture = data.profile_picture;
+
+        renderGroup();
+
+        const picture = imageURL(data.profile_picture);
+
+        if (picture) {
+            $('groupAvatar').src = picture + '?v=' + Date.now();
+        }
+
+        toast('Group profile picture updated successfully.');
+
+    } catch (error) {
+        toast(error.message,true);
+    } finally {
+        button.disabled = false;
+        event.target.value = '';
     }
 }
 
@@ -680,6 +863,7 @@ function renderFriends() {
     $('friendsList').innerHTML = filtered.map(f => {
         const alreadyMember = members.some(m => Number(m.user_id) === Number(f.id));
         const canInvite = !!(group?.is_owner || group?.is_admin);
+
         return `
             <div class="friend-row">
                 ${avatar(f.profile_picture,f.full_name)}
@@ -707,8 +891,10 @@ async function inviteFriend(userId) {
             group_id:groupId,
             user_id:userId
         });
+
         toast(data.message || 'Invitation sent.');
         await loadInvitations();
+
     } catch (error) {
         toast(error.message,true);
     }
@@ -751,6 +937,7 @@ async function memberAction(userId) {
     if (!action) return;
 
     const clean = action.trim().toLowerCase();
+
     if (!['remove','promote','demote'].includes(clean)) {
         toast('Invalid action.',true);
         return;
@@ -764,8 +951,10 @@ async function memberAction(userId) {
             user_id:userId,
             action:clean
         });
+
         toast(data.message || 'Member updated.');
         await loadGroup();
+
     } catch (error) {
         toast(error.message,true);
     }
@@ -786,6 +975,7 @@ function renderPosts() {
     $('postsList').innerHTML = posts.map(p => {
         const postId = Number(p.id);
         const media = imageURL(p.media_url);
+
         return `
             <article class="post">
                 <div class="post-header">
@@ -834,9 +1024,11 @@ async function createPost() {
             post_type:postType,
             media_url:null
         });
+
         $('postContent').value = '';
         toast(data.message || 'Post published.');
         await loadPosts();
+
     } catch (error) {
         toast(error.message,true);
     }
@@ -848,7 +1040,9 @@ async function reactToPost(postId) {
             post_id:postId,
             reaction:'like'
         });
+
         await loadPosts();
+
     } catch (error) {
         toast(error.message,true);
     }
@@ -857,14 +1051,17 @@ async function reactToPost(postId) {
 async function toggleComments(postId) {
     const area = $('comments-' + postId);
     area.classList.toggle('show');
+
     if (!area.classList.contains('show')) return;
 
     try {
         const data = await apiRequest('get-post-comments.php?post_id=' + postId);
         const comments = Array.isArray(data.comments) ? data.comments : [];
+
         $('comment-list-' + postId).innerHTML = comments.length
             ? comments.map(c => `<div class="comment"><strong>${escapeHTML(c.full_name || c.username)}:</strong> ${escapeHTML(c.content)}</div>`).join('')
             : '<div class="muted">No comments yet.</div>';
+
     } catch (error) {
         $('comment-list-' + postId).textContent = error.message;
     }
@@ -873,6 +1070,7 @@ async function toggleComments(postId) {
 async function addComment(postId) {
     const input = $('comment-input-' + postId);
     const content = input.value.trim();
+
     if (!content) return;
 
     try {
@@ -881,10 +1079,12 @@ async function addComment(postId) {
             parent_id:null,
             content
         });
+
         input.value = '';
         await toggleComments(postId);
         await toggleComments(postId);
         toast('Comment added.');
+
     } catch (error) {
         toast(error.message,true);
     }
@@ -897,6 +1097,7 @@ async function deletePost(postId) {
         await postJSON('delete-post.php',{post_id:postId});
         toast('Post deleted.');
         await loadPosts();
+
     } catch (error) {
         toast(error.message,true);
     }
@@ -904,6 +1105,7 @@ async function deletePost(postId) {
 
 function startChat() {
     if (chatActive) return;
+
     if (!group || group.status !== 'active' || group.my_membership_status !== 'active') {
         $('chatMessages').innerHTML = '<div class="list-empty">Only approved active group members can use this chat.</div>';
         return;
@@ -916,7 +1118,9 @@ function startChat() {
 
 function stopChat() {
     chatActive = false;
+
     if (chatTimer) clearInterval(chatTimer);
+
     chatTimer = null;
 }
 
@@ -944,6 +1148,7 @@ async function loadMessages() {
             renderMessages();
             markMessagesRead();
         }
+
     } catch (error) {
         $('chatStatus').textContent = 'Connection issue';
         console.error('Group chat:',error);
@@ -959,10 +1164,10 @@ function renderMessages() {
     }
 
     box.innerHTML = messages.map(m => {
-        const mine = Number(m.user_id) === Number(groupData.group.owner_id) && groupData.group.my_role === 'owner';
         const myMessage = m.is_mine === true || m.is_mine === 1;
+
         return `
-            <div class="message ${myMessage || mine ? 'mine' : ''}">
+            <div class="message ${myMessage ? 'mine' : ''}">
                 <div class="muted" style="margin-bottom:4px">${escapeHTML(m.full_name || m.username || 'Gramite user')}</div>
                 <div class="message-bubble">${escapeHTML(m.message)}</div>
                 <div class="message-meta">${escapeHTML(m.created_at || '')}</div>
@@ -975,6 +1180,7 @@ function renderMessages() {
 async function sendMessage() {
     const input = $('chatInput');
     const message = input.value.trim();
+
     if (!message) return;
 
     if (!group || group.status !== 'active' || group.my_membership_status !== 'active') {
@@ -989,8 +1195,10 @@ async function sendMessage() {
             group_id:groupId,
             message
         });
+
         input.value = '';
         await loadMessages();
+
     } catch (error) {
         toast(error.message,true);
     } finally {
@@ -1000,6 +1208,7 @@ async function sendMessage() {
 
 async function markMessagesRead() {
     if (!lastMessageId) return;
+
     try {
         await postJSON('mark-messages-read.php',{
             group_id:groupId,
@@ -1015,6 +1224,7 @@ async function loadRules() {
         const data = await apiRequest('get-group.php?group_id=' + groupId);
         rules = Array.isArray(data.rules) ? data.rules : [];
         renderRules();
+
     } catch (error) {
         $('rulesList').innerHTML = `<li>${escapeHTML(error.message)}</li>`;
     }
@@ -1051,9 +1261,11 @@ async function saveRule() {
             title,
             description
         });
+
         closeModal('ruleModal');
         toast('Rule saved.');
         await loadRules();
+
     } catch (error) {
         toast(error.message,true);
     }
@@ -1061,6 +1273,7 @@ async function saveRule() {
 
 function openManage(mode) {
     $('menuPanel').classList.remove('show');
+
     if (!canManage && !canManageMembers) {
         toast('You do not have permission to manage this group.',true);
         return;
@@ -1116,6 +1329,7 @@ async function loadAdminCandidates() {
             </div>
             <button class="primary" onclick="sendAdminInvitations()">Send administrator invitations</button>
         `;
+
     } catch (error) {
         $('manageContent').innerHTML = `<div class="notice">${escapeHTML(error.message)}</div>`;
     }
@@ -1135,9 +1349,11 @@ async function sendAdminInvitations() {
             group_id:groupId,
             admin_user_ids:selected
         });
+
         toast(data.message || 'Administrator invitations sent.');
         closeModal('manageModal');
         await loadGroup();
+
     } catch (error) {
         toast(error.message,true);
     }
@@ -1177,6 +1393,7 @@ async function loadInvitations() {
                 </div>
             `).join('')
             : '<div class="list-empty">No accepted member invitations awaiting approval.</div>';
+
     } catch (error) {
         $('manageContent').innerHTML = `<div class="notice">${escapeHTML(error.message)}</div>`;
     }
@@ -1190,9 +1407,11 @@ async function reviewInvitation(invitationId, action) {
             invitation_id:invitationId,
             action
         });
+
         toast(data.message || 'Invitation reviewed.');
         await loadInvitations();
         await loadGroup();
+
     } catch (error) {
         toast(error.message,true);
     }
@@ -1215,6 +1434,7 @@ async function loadJoinRequests() {
                 </div>
             `).join('')
             : '<div class="list-empty">No pending join requests.</div>';
+
     } catch (error) {
         $('manageContent').innerHTML = `<div class="notice">${escapeHTML(error.message)}</div>`;
     }
@@ -1226,9 +1446,11 @@ async function reviewJoinRequest(requestId, action) {
             request_id:requestId,
             action
         });
+
         toast(data.message || 'Request reviewed.');
         await loadJoinRequests();
         await loadGroup();
+
     } catch (error) {
         toast(error.message,true);
     }
@@ -1253,7 +1475,9 @@ function renderManageRules() {
 
 function editRule(id) {
     const rule = rules.find(r => Number(r.id) === Number(id));
+
     if (!rule) return;
+
     closeModal('manageModal');
     openRuleModal(rule);
 }
@@ -1267,9 +1491,11 @@ async function deleteRule(id) {
             action:'delete',
             rule_id:id
         });
+
         toast('Rule deleted.');
         await loadRules();
         renderManageRules();
+
     } catch (error) {
         toast(error.message,true);
     }
@@ -1282,8 +1508,10 @@ async function leaveGroup() {
 
     try {
         const data = await postJSON('leave-group.php',{group_id:groupId});
+
         toast(data.message || 'You left the group.');
         setTimeout(() => location.href = 'groups.html',1000);
+
     } catch (error) {
         toast(error.message,true);
     }
