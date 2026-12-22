@@ -2,779 +2,599 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Groups · Gramite</title>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary: #ff0000;
-            --primary-dark: #e60000;
-            --dark: #121212;
-            --darker: #0a0a0a;
-            --light: #f8f8f8;
-            --gray: #808080;
-            --dark-gray: #2e2e2e;
-            --card-bg: #1a1a1a;
-            --card-border: #333333;
-            --success: #00ff88;
-            --danger: #ff0000;
-            --font-family: 'Poppins', sans-serif;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: var(--font-family);
-            background-color: var(--dark);
-            color: var(--light);
-            min-height: 100vh;
-            display: flex;
-        }
-
-        /* Scrollbar styling */
-        ::-webkit-scrollbar {
-            width: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: var(--darker);
-        }
-        ::-webkit-scrollbar-thumb {
-            background: var(--primary);
-            border-radius: 3px;
-        }
-
-        /* ===== SIDEBAR ===== */
-        .sidebar {
-            width: 72px;
-            background: var(--darker);
-            height: 100vh;
-            position: fixed;
-            left: 0;
-            top: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 20px 0;
-            border-right: 1px solid var(--dark-gray);
-            z-index: 100;
-            overflow-y: auto;
-        }
-
-        .sidebar .logo {
-            font-size: 22px;
-            font-weight: 700;
-            color: var(--primary);
-            margin-bottom: 30px;
-            letter-spacing: -0.5px;
-        }
-
-        .sidebar .nav-items {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            flex: 1;
-        }
-
-        .sidebar .nav-item {
-            width: 44px;
-            height: 44px;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--gray);
-            transition: all 0.3s ease;
-            cursor: pointer;
-            position: relative;
-        }
-
-        .sidebar .nav-item:hover {
-            background: rgba(255, 255, 255, 0.05);
-            color: var(--light);
-        }
-
-        .sidebar .nav-item.active {
-            background: var(--primary);
-            color: white;
-        }
-
-        .sidebar .nav-item i {
-            font-size: 20px;
-        }
-
-        .sidebar .nav-item .badge {
-            position: absolute;
-            top: -4px;
-            right: -4px;
-            background: var(--primary);
-            color: white;
-            font-size: 9px;
-            padding: 2px 6px;
-            border-radius: 10px;
-            font-weight: 600;
-            min-width: 18px;
-            text-align: center;
-        }
-
-        .sidebar .bottom-nav {
-            margin-top: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        /* ===== MAIN CONTENT ===== */
-        .main-container {
-            margin-left: 72px;
-            flex: 1;
-            padding: 30px 40px;
-            max-width: calc(100% - 72px);
-            overflow-y: auto;
-            height: 100vh;
-        }
-
-        .page-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 30px;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
-
-        .page-header h1 {
-            font-size: 28px;
-            font-weight: 700;
-        }
-
-        .page-header .subtitle {
-            color: var(--gray);
-            font-size: 14px;
-        }
-
-        .create-btn {
-            padding: 10px 24px;
-            background: var(--primary);
-            color: white;
-            border: none;
-            border-radius: 10px;
-            font-family: var(--font-family);
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .create-btn:hover {
-            background: var(--primary-dark);
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(255, 0, 80, 0.3);
-        }
-
-        /* ===== TABS ===== */
-        .tabs-container {
-            display: flex;
-            gap: 4px;
-            margin-bottom: 25px;
-            border-bottom: 1px solid var(--dark-gray);
-            padding-bottom: 0;
-            overflow-x: auto;
-        }
-
-        .tab-btn {
-            padding: 10px 24px;
-            background: transparent;
-            border: none;
-            color: var(--gray);
-            font-family: var(--font-family);
-            font-weight: 500;
-            font-size: 14px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            position: relative;
-            white-space: nowrap;
-        }
-
-        .tab-btn:hover {
-            color: var(--light);
-        }
-
-        .tab-btn.active {
-            color: var(--primary);
-        }
-
-        .tab-btn.active::after {
-            content: '';
-            position: absolute;
-            bottom: -1px;
-            left: 0;
-            right: 0;
-            height: 3px;
-            background: var(--primary);
-            border-radius: 3px 3px 0 0;
-        }
-
-        .tab-btn .count {
-            background: var(--dark-gray);
-            padding: 2px 8px;
-            border-radius: 12px;
-            font-size: 11px;
-            margin-left: 6px;
-        }
-
-        .tab-btn.active .count {
-            background: rgba(255, 0, 80, 0.2);
-            color: var(--primary);
-        }
-
-        /* ===== SEARCH ===== */
-        .search-bar {
-            margin-bottom: 25px;
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-
-        .search-bar input {
-            flex: 1;
-            min-width: 200px;
-            padding: 12px 18px;
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 10px;
-            color: var(--light);
-            font-family: var(--font-family);
-            font-size: 14px;
-            outline: none;
-            transition: border-color 0.3s;
-        }
-
-        .search-bar input:focus {
-            border-color: var(--primary);
-        }
-
-        .search-bar input::placeholder {
-            color: var(--gray);
-        }
-
-        .search-bar .filter-select {
-            padding: 12px 18px;
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 10px;
-            color: var(--light);
-            font-family: var(--font-family);
-            font-size: 14px;
-            outline: none;
-            cursor: pointer;
-            transition: border-color 0.3s;
-        }
-
-        .search-bar .filter-select:focus {
-            border-color: var(--primary);
-        }
-
-        .search-bar .filter-select option {
-            background: var(--darker);
-        }
-
-        /* ===== GROUPS GRID ===== */
-        .groups-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 24px;
-        }
-
-        .group-card {
-            background: var(--card-bg);
-            border-radius: 16px;
-            border: 1px solid var(--card-border);
-            overflow: hidden;
-            transition: all 0.3s ease;
-        }
-
-        .group-card:hover {
-            transform: translateY(-4px);
-            border-color: var(--primary);
-            box-shadow: 0 8px 25px rgba(255, 0, 80, 0.1);
-        }
-
-        .group-card .cover {
-            height: 120px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .group-card .cover img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .group-card .cover .group-type {
-            position: absolute;
-            top: 12px;
-            left: 12px;
-            padding: 4px 12px;
-            border-radius: 12px;
-            font-size: 11px;
-            font-weight: 600;
-            background: rgba(0, 0, 0, 0.7);
-            color: var(--light);
-            backdrop-filter: blur(4px);
-        }
-
-        .group-card .cover .member-count {
-            position: absolute;
-            bottom: 12px;
-            right: 12px;
-            padding: 4px 12px;
-            border-radius: 12px;
-            font-size: 12px;
-            background: rgba(0, 0, 0, 0.7);
-            color: var(--light);
-            backdrop-filter: blur(4px);
-            display: flex;
-            align-items: center;
-            gap: 4px;
-        }
-
-        .group-card .body {
-            padding: 16px 18px 18px;
-        }
-
-        .group-card .body .group-name {
-            font-size: 18px;
-            font-weight: 600;
-            margin-bottom: 4px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .group-card .body .group-name .verified {
-            color: var(--primary);
-            font-size: 14px;
-        }
-
-        .group-card .body .group-desc {
-            color: var(--gray);
-            font-size: 13px;
-            line-height: 1.5;
-            margin-bottom: 12px;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-        }
-
-        .group-card .body .group-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            margin-bottom: 14px;
-        }
-
-        .group-card .body .group-tags span {
-            padding: 2px 10px;
-            border-radius: 12px;
-            font-size: 11px;
-            background: rgba(255, 255, 255, 0.05);
-            color: var(--gray);
-        }
-
-        .group-card .body .group-actions {
-            display: flex;
-            gap: 8px;
-            padding-top: 14px;
-            border-top: 1px solid var(--card-border);
-        }
-
-        .group-card .body .group-actions .join-btn {
-            flex: 1;
-            padding: 8px 16px;
-            border: none;
-            border-radius: 8px;
-            font-family: var(--font-family);
-            font-weight: 600;
-            font-size: 13px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .group-card .body .group-actions .join-btn.join {
-            background: var(--primary);
-            color: white;
-        }
-
-        .group-card .body .group-actions .join-btn.join:hover {
-            background: var(--primary-dark);
-        }
-
-        .group-card .body .group-actions .join-btn.joined {
-            background: rgba(0, 255, 136, 0.15);
-            color: var(--success);
-        }
-
-        .group-card .body .group-actions .join-btn.joined:hover {
-            background: rgba(255, 0, 80, 0.15);
-            color: var(--danger);
-        }
-
-        .group-card .body .group-actions .action-icon {
-            width: 38px;
-            height: 38px;
-            border-radius: 8px;
-            border: 1px solid var(--card-border);
-            background: transparent;
-            color: var(--gray);
-            cursor: pointer;
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .group-card .body .group-actions .action-icon:hover {
-            border-color: var(--primary);
-            color: var(--primary);
-        }
-
-        /* ===== EMPTY STATE ===== */
-        .empty-state {
-            text-align: center;
-            padding: 60px 20px;
-            color: var(--gray);
-        }
-
-        .empty-state i {
-            font-size: 48px;
-            color: var(--dark-gray);
-            margin-bottom: 16px;
-        }
-
-        .empty-state h3 {
-            color: var(--light);
-            margin-bottom: 8px;
-        }
-
-        /* ===== MODAL ===== */
-        .modal-overlay {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0, 0, 0, 0.7);
-            backdrop-filter: blur(8px);
-            z-index: 1000;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-        }
-
-        .modal-overlay.active {
-            display: flex;
-        }
-
-        .modal {
-            background: var(--card-bg);
-            border-radius: 16px;
-            border: 1px solid var(--card-border);
-            max-width: 500px;
-            width: 100%;
-            padding: 30px;
-            max-height: 90vh;
-            overflow-y: auto;
-        }
-
-        .modal .modal-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-        }
-
-        .modal .modal-header h2 {
-            font-size: 22px;
-        }
-
-        .modal .modal-header .close-btn {
-            background: none;
-            border: none;
-            color: var(--gray);
-            font-size: 24px;
-            cursor: pointer;
-            transition: color 0.3s;
-        }
-
-        .modal .modal-header .close-btn:hover {
-            color: var(--light);
-        }
-
-        .modal .form-group {
-            margin-bottom: 16px;
-        }
-
-        .modal .form-group label {
-            display: block;
-            font-weight: 500;
-            font-size: 14px;
-            margin-bottom: 6px;
-        }
-
-        .modal .form-group input,
-        .modal .form-group textarea,
-        .modal .form-group select {
-            width: 100%;
-            padding: 10px 14px;
-            background: var(--darker);
-            border: 1px solid var(--card-border);
-            border-radius: 8px;
-            color: var(--light);
-            font-family: var(--font-family);
-            font-size: 14px;
-            outline: none;
-            transition: border-color 0.3s;
-        }
-
-        .modal .form-group input:focus,
-        .modal .form-group textarea:focus,
-        .modal .form-group select:focus {
-            border-color: var(--primary);
-        }
-
-        .modal .form-group textarea {
-            min-height: 80px;
-            resize: vertical;
-        }
-
-        .modal .form-group select option {
-            background: var(--darker);
-        }
-
-        .modal .submit-btn {
-            width: 100%;
-            padding: 12px;
-            background: var(--primary);
-            color: white;
-            border: none;
-            border-radius: 8px;
-            font-family: var(--font-family);
-            font-weight: 600;
-            font-size: 15px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .modal .submit-btn:hover {
-            background: var(--primary-dark);
-        }
-
-        /* ===== RESPONSIVE ===== */
-        @media (max-width: 1024px) {
-            .main-container {
-                padding: 20px;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .sidebar {
-                width: 60px;
-            }
-            .sidebar .logo {
-                font-size: 18px;
-            }
-            .sidebar .nav-item {
-                width: 40px;
-                height: 40px;
-            }
-            .sidebar .nav-item i {
-                font-size: 17px;
-            }
-            .main-container {
-                margin-left: 60px;
-                max-width: calc(100% - 60px);
-                padding: 16px;
-            }
-            .page-header h1 {
-                font-size: 22px;
-            }
-            .groups-grid {
-                grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-                gap: 16px;
-            }
-            .search-bar {
-                flex-direction: column;
-            }
-            .search-bar input,
-            .search-bar .filter-select {
-                width: 100%;
-            }
-            .tabs-container {
-                gap: 0;
-            }
-            .tab-btn {
-                padding: 8px 16px;
-                font-size: 13px;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .page-header {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-            .create-btn {
-                width: 100%;
-                justify-content: center;
-            }
-            .groups-grid {
-                grid-template-columns: 1fr;
-            }
-            .modal {
-                padding: 20px;
-            }
-        }
-
-        /* Toast notification */
-        .toast {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            background: var(--card-bg);
-            border: 1px solid var(--primary);
-            padding: 16px 24px;
-            border-radius: 12px;
-            box-shadow: 0 8px 30px rgba(0,0,0,0.5);
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            transform: translateY(100px);
-            opacity: 0;
-            transition: all 0.4s ease;
-            z-index: 1001;
-        }
-
-        .toast.show {
-            transform: translateY(0);
-            opacity: 1;
-        }
-
-        .toast i {
-            color: var(--success);
-            font-size: 20px;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0a0a0a">
+<title>Groups · Gramite</title>
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --primary:#ff0000;
+    --primary-dark:#d90000;
+    --dark:#121212;
+    --darker:#0a0a0a;
+    --light:#f8f8f8;
+    --gray:#888;
+    --card-bg:#1a1a1a;
+    --border:#333;
+    --success:#00ff88;
+    --warning:#ffaa00;
+    --font:'Poppins',sans-serif;
+}
+
+* {margin:0;padding:0;box-sizing:border-box}
+
+body {
+    font-family:var(--font);
+    background:var(--dark);
+    color:var(--light);
+    min-height:100vh;
+    display:flex;
+}
+
+button,input,textarea,select {font-family:var(--font)}
+button {cursor:pointer}
+
+.sidebar {
+    width:72px;
+    background:var(--darker);
+    height:100vh;
+    position:fixed;
+    left:0;
+    top:0;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:20px 0;
+    border-right:1px solid var(--border);
+    z-index:100;
+}
+
+.logo {
+    font-size:22px;
+    font-weight:700;
+    color:var(--primary);
+    margin-bottom:30px;
+}
+
+.nav-items,.bottom-nav {
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+}
+
+.nav-items {flex:1}
+
+.nav-item {
+    width:44px;
+    height:44px;
+    border-radius:12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--gray);
+    cursor:pointer;
+    position:relative;
+    transition:.2s;
+}
+
+.nav-item:hover {background:#222;color:white}
+.nav-item.active {background:var(--primary);color:white}
+.nav-item i {font-size:19px}
+
+.main-container {
+    margin-left:72px;
+    flex:1;
+    padding:30px 40px;
+    max-width:calc(100% - 72px);
+    min-height:100vh;
+}
+
+.page-header {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    margin-bottom:30px;
+    flex-wrap:wrap;
+}
+
+.page-header h1 {font-size:28px}
+.subtitle {color:var(--gray);font-size:14px}
+
+.create-btn,.primary-btn {
+    padding:11px 22px;
+    background:var(--primary);
+    color:white;
+    border:0;
+    border-radius:10px;
+    font-weight:600;
+    transition:.2s;
+}
+
+.create-btn:hover,.primary-btn:hover {background:var(--primary-dark)}
+
+.tabs-container {
+    display:flex;
+    gap:4px;
+    border-bottom:1px solid var(--border);
+    margin-bottom:25px;
+    overflow-x:auto;
+}
+
+.tab-btn {
+    padding:12px 20px;
+    background:transparent;
+    border:0;
+    color:var(--gray);
+    white-space:nowrap;
+    position:relative;
+    font-size:13px;
+}
+
+.tab-btn.active {color:var(--primary)}
+.tab-btn.active:after {
+    content:'';
+    height:3px;
+    background:var(--primary);
+    position:absolute;
+    bottom:0;
+    left:0;
+    right:0;
+}
+
+.count {
+    background:#333;
+    padding:2px 8px;
+    border-radius:12px;
+    margin-left:5px;
+    font-size:11px;
+}
+
+.search-bar {
+    display:flex;
+    gap:12px;
+    margin-bottom:20px;
+}
+
+.search-bar input,.search-bar select {
+    padding:12px 16px;
+    background:var(--card-bg);
+    border:1px solid var(--border);
+    border-radius:10px;
+    color:white;
+    outline:none;
+}
+
+.search-bar input {flex:1;min-width:150px}
+.search-bar select {min-width:160px}
+.search-bar input:focus,.search-bar select:focus {border-color:var(--primary)}
+
+.section-title {
+    font-size:16px;
+    margin:24px 0 14px;
+}
+
+.groups-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(270px,1fr));
+    gap:22px;
+}
+
+.group-card {
+    background:var(--card-bg);
+    border:1px solid var(--border);
+    border-radius:15px;
+    overflow:hidden;
+    transition:.2s;
+}
+
+.group-card:hover {
+    border-color:var(--primary);
+    transform:translateY(-3px);
+}
+
+.cover {
+    height:125px;
+    position:relative;
+    background:linear-gradient(135deg,#330000,#990000,#1a1a1a);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+}
+
+.cover img {
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.cover-icon {
+    font-size:42px;
+    color:white;
+}
+
+.group-type,.member-count {
+    position:absolute;
+    background:#000b;
+    padding:5px 10px;
+    border-radius:20px;
+    font-size:11px;
+}
+
+.group-type {top:10px;left:10px}
+.member-count {bottom:10px;right:10px}
+
+.group-body {padding:16px}
+
+.group-name {
+    font-size:17px;
+    font-weight:600;
+    margin-bottom:6px;
+    overflow-wrap:anywhere;
+}
+
+.group-desc {
+    color:var(--gray);
+    font-size:12px;
+    line-height:1.6;
+    min-height:38px;
+    margin-bottom:12px;
+    overflow-wrap:anywhere;
+}
+
+.group-meta {
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-bottom:14px;
+}
+
+.meta-tag {
+    background:#292929;
+    color:#aaa;
+    padding:4px 9px;
+    border-radius:20px;
+    font-size:10px;
+}
+
+.group-actions {
+    display:flex;
+    gap:8px;
+    border-top:1px solid var(--border);
+    padding-top:13px;
+}
+
+.group-actions button {
+    flex:1;
+    padding:9px;
+    border:0;
+    border-radius:8px;
+    font-size:12px;
+    font-weight:600;
+}
+
+.join-btn {background:var(--primary);color:white}
+.join-btn:hover {background:var(--primary-dark)}
+.joined-btn {background:#123d2c;color:var(--success)}
+.pending-btn {background:#493500;color:var(--warning)}
+.view-btn {
+    flex:0 0 40px!important;
+    background:#292929;
+    color:white;
+}
+
+.setup-btn {background:#3a2600;color:var(--warning)}
+
+.empty-state {
+    grid-column:1/-1;
+    text-align:center;
+    padding:60px 20px;
+    color:var(--gray);
+}
+
+.empty-state i {
+    font-size:45px;
+    margin-bottom:15px;
+    color:#444;
+}
+
+.empty-state h3 {color:white;margin-bottom:8px}
+
+.loading {
+    grid-column:1/-1;
+    text-align:center;
+    padding:50px;
+    color:var(--gray);
+}
+
+.invitation-card {
+    background:var(--card-bg);
+    border:1px solid var(--border);
+    padding:15px;
+    border-radius:12px;
+    margin-bottom:12px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+}
+
+.invitation-actions {display:flex;gap:8px}
+.invitation-actions button {
+    padding:8px 12px;
+    border:0;
+    border-radius:7px;
+    font-size:12px;
+    font-weight:600;
+}
+
+.accept-btn {background:var(--success);color:#000}
+.decline-btn {background:#333;color:white}
+
+.modal-overlay {
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:1000;
+    background:#000c;
+    backdrop-filter:blur(6px);
+    align-items:center;
+    justify-content:center;
+    padding:15px;
+}
+
+.modal-overlay.active {display:flex}
+
+.modal {
+    width:100%;
+    max-width:500px;
+    max-height:90vh;
+    overflow-y:auto;
+    background:var(--card-bg);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:25px;
+}
+
+.modal-header {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:22px;
+}
+
+.modal-header h2 {font-size:20px}
+
+.close-btn {
+    background:none;
+    border:0;
+    color:white;
+    font-size:25px;
+}
+
+.form-group {margin-bottom:16px}
+
+.form-group label {
+    display:block;
+    font-size:13px;
+    font-weight:500;
+    margin-bottom:7px;
+}
+
+.form-group input,.form-group textarea,.form-group select {
+    width:100%;
+    padding:11px 13px;
+    background:var(--darker);
+    color:white;
+    border:1px solid var(--border);
+    border-radius:8px;
+    outline:none;
+}
+
+.form-group textarea {min-height:85px;resize:vertical}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus {
+    border-color:var(--primary);
+}
+
+.submit-btn {
+    width:100%;
+    padding:12px;
+    background:var(--primary);
+    color:white;
+    border:0;
+    border-radius:8px;
+    font-weight:600;
+}
+
+.submit-btn:disabled {opacity:.5;cursor:not-allowed}
+
+.candidate-list {
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    margin:15px 0;
+}
+
+.candidate {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:10px;
+    background:#111;
+    border:1px solid var(--border);
+    border-radius:9px;
+}
+
+.candidate input {width:18px;height:18px;accent-color:red}
+
+.avatar {
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    object-fit:cover;
+    background:#333;
+}
+
+.candidate-info {flex:1}
+.candidate-info strong {font-size:13px;display:block}
+.candidate-info small {font-size:11px;color:var(--gray)}
+
+.toast {
+    position:fixed;
+    bottom:25px;
+    right:25px;
+    background:#222;
+    border:1px solid var(--primary);
+    border-radius:10px;
+    padding:14px 18px;
+    z-index:2000;
+    display:none;
+    max-width:calc(100% - 40px);
+    font-size:13px;
+}
+
+.toast.show {display:block}
+.toast.error {border-color:#ff4444}
+.note {
+    font-size:12px;
+    color:var(--gray);
+    line-height:1.6;
+    margin-bottom:15px;
+}
+
+@media(max-width:768px) {
+    .sidebar {width:60px}
+    .nav-item {width:40px;height:40px}
+    .main-container {
+        margin-left:60px;
+        max-width:calc(100% - 60px);
+        padding:18px 14px;
+    }
+    .page-header h1 {font-size:23px}
+    .search-bar {flex-direction:column}
+    .search-bar input,.search-bar select {width:100%}
+    .tab-btn {padding:10px 13px}
+}
+
+@media(max-width:480px) {
+    .page-header {align-items:flex-start;flex-direction:column}
+    .create-btn {width:100%}
+    .groups-grid {grid-template-columns:1fr}
+    .modal {padding:18px}
+}
+</style>
 </head>
+
 <body>
 
-    <!-- ===== SIDEBAR ===== -->
-    <div class="sidebar">
-        <div class="logo">G</div>
-        <div class="nav-items">
-            <div class="nav-item" onclick="window.location.href='Home.html'">
-                <i class="fas fa-home"></i>
-            </div>
-            <div class="nav-item" onclick="window.location.href='chating.html'">
-                <i class="fas fa-comment-dots"></i>
-                <span class="badge">12</span>
-            </div>
-            <div class="nav-item active" onclick="window.location.href='groups.html'">
-                <i class="fas fa-users"></i>
-                <span class="badge">8</span>
-            </div>
-            <div class="nav-item" onclick="window.location.href='notification.html'">
-                <i class="fas fa-bell"></i>
-                <span class="badge">3</span>
-            </div>
-            <div class="nav-item" onclick="window.location.href='searching .html'">
-                <i class="fas fa-search"></i>
-            </div>
-        </div>
-        <div class="bottom-nav">
-            <div class="nav-item" onclick="window.location.href='settings.html'">
-                <i class="fas fa-cog"></i>
-            </div>
-            <div class="nav-item" onclick="window.location.href='menu.html'">
-                <i class="fas fa-bars"></i>
-            </div>
-        </div>
+<div class="sidebar">
+    <div class="logo">G</div>
+
+    <div class="nav-items">
+        <div class="nav-item" onclick="location.href='Home.html'"><i class="fas fa-home"></i></div>
+        <div class="nav-item" onclick="location.href='chating.html'"><i class="fas fa-comment-dots"></i></div>
+        <div class="nav-item active"><i class="fas fa-users"></i></div>
+        <div class="nav-item" onclick="location.href='notification.html'"><i class="fas fa-bell"></i></div>
+        <div class="nav-item" onclick="location.href='searching .html'"><i class="fas fa-search"></i></div>
     </div>
 
-    <!-- ===== MAIN CONTENT ===== -->
-    <div class="main-container">
-        <div class="page-header">
-            <div>
-                <h1>Groups</h1>
-                <div class="subtitle">Discover and join communities that matter to you</div>
-            </div>
-            <button class="create-btn" onclick="openCreateModal()">
-                <i class="fas fa-plus"></i> Create Group
-            </button>
+    <div class="bottom-nav">
+        <div class="nav-item" onclick="location.href='settings.html'"><i class="fas fa-cog"></i></div>
+        <div class="nav-item" onclick="location.href='menu.html'"><i class="fas fa-bars"></i></div>
+    </div>
+</div>
+
+<main class="main-container">
+
+    <div class="page-header">
+        <div>
+            <h1>Groups</h1>
+            <div class="subtitle">Discover and join communities that matter to you</div>
         </div>
 
-        <!-- Tabs -->
-        <div class="tabs-container" id="tabsContainer">
-            <button class="tab-btn active" data-tab="all" onclick="switchTab('all')">
-                <i class="fas fa-globe"></i> All Groups <span class="count">12</span>
-            </button>
-            <button class="tab-btn" data-tab="joined" onclick="switchTab('joined')">
-                <i class="fas fa-check-circle"></i> Joined <span class="count">4</span>
-            </button>
-            <button class="tab-btn" data-tab="pending" onclick="switchTab('pending')">
-                <i class="fas fa-clock"></i> Pending <span class="count">2</span>
-            </button>
-            <button class="tab-btn" data-tab="suggested" onclick="switchTab('suggested')">
-                <i class="fas fa-lightbulb"></i> Suggested <span class="count">6</span>
-            </button>
-        </div>
-
-        <!-- Search -->
-        <div class="search-bar">
-            <input type="text" placeholder="Search groups by name, topic, or member..." id="searchInput" oninput="searchGroups()">
-            <select class="filter-select" id="filterSelect" onchange="filterGroups()">
-                <option value="all">All Categories</option>
-                <option value="tech">Technology</option>
-                <option value="lifestyle">Lifestyle</option>
-                <option value="gaming">Gaming</option>
-                <option value="art">Art & Design</option>
-                <option value="music">Music</option>
-                <option value="sports">Sports</option>
-                <option value="business">Business</option>
-            </select>
-        </div>
-
-        <!-- Groups Grid -->
-        <div class="groups-grid" id="groupsGrid">
-            <!-- Groups will be rendered by JavaScript -->
-        </div>
+        <button class="create-btn" onclick="openCreateModal()">
+            <i class="fas fa-plus"></i> Create Group
+        </button>
     </div>
 
-    <!-- ===== CREATE GROUP MODAL ===== -->
-    <div class="modal-overlay" id="createModal">
-        <div class="modal">
-            <div class="modal-header">
-                <h2>Create New Group</h2>
-                <button class="close-btn" onclick="closeCreateModal()">&times;</button>
-            </div>
+    <div class="tabs-container">
+        <button class="tab-btn active" data-tab="all" onclick="switchTab('all')">
+            <i class="fas fa-globe"></i> All Groups
+        </button>
+
+        <button class="tab-btn" data-tab="joined" onclick="switchTab('joined')">
+            <i class="fas fa-check-circle"></i> Joined
+        </button>
+
+        <button class="tab-btn" data-tab="pending" onclick="switchTab('pending')">
+            <i class="fas fa-clock"></i> Pending
+        </button>
+
+        <button class="tab-btn" data-tab="suggested" onclick="switchTab('suggested')">
+            <i class="fas fa-lightbulb"></i> Suggested
+        </button>
+    </div>
+
+    <div class="search-bar">
+        <input id="searchInput" type="search" placeholder="Search groups..." oninput="scheduleSearch()">
+
+        <select id="filterSelect" onchange="loadGroups()">
+            <option value="all">All Categories</option>
+            <option value="tech">Technology</option>
+            <option value="lifestyle">Lifestyle</option>
+            <option value="gaming">Gaming</option>
+            <option value="art">Art & Design</option>
+            <option value="music">Music</option>
+            <option value="sports">Sports</option>
+            <option value="business">Business</option>
+            <option value="education">Education</option>
+            <option value="science">Science</option>
+            <option value="other">Other</option>
+        </select>
+    </div>
+
+    <div id="invitationsSection" style="display:none">
+        <h3 class="section-title">Administrator invitations</h3>
+        <div id="invitationsList"></div>
+    </div>
+
+    <h3 class="section-title" id="resultsTitle">Groups</h3>
+
+    <div class="groups-grid" id="groupsGrid">
+        <div class="loading"><i class="fas fa-spinner fa-spin"></i> Loading groups...</div>
+    </div>
+
+</main>
+
+<!-- CREATE GROUP MODAL -->
+<div class="modal-overlay" id="createModal">
+    <div class="modal">
+        <div class="modal-header">
+            <h2>Create New Group</h2>
+            <button class="close-btn" onclick="closeCreateModal()">&times;</button>
+        </div>
+
+        <div class="note">
+            You will automatically become the first administrator. You must invite two existing friends to become administrators before the group can become active.
+        </div>
+
+        <form id="createForm">
             <div class="form-group">
                 <label>Group Name</label>
-                <input type="text" id="groupName" placeholder="Enter group name..." maxlength="50">
+                <input id="groupName" maxlength="100" required placeholder="Enter group name">
             </div>
+
             <div class="form-group">
                 <label>Description</label>
-                <textarea id="groupDesc" placeholder="What is this group about?"></textarea>
+                <textarea id="groupDesc" maxlength="5000" placeholder="What is this group about?"></textarea>
             </div>
+
             <div class="form-group">
                 <label>Category</label>
                 <select id="groupCategory">
@@ -785,385 +605,627 @@
                     <option value="music">Music</option>
                     <option value="sports">Sports</option>
                     <option value="business">Business</option>
+                    <option value="education">Education</option>
+                    <option value="science">Science</option>
+                    <option value="other">Other</option>
                 </select>
             </div>
+
             <div class="form-group">
                 <label>Privacy</label>
                 <select id="groupPrivacy">
-                    <option value="public">Public - Anyone can join</option>
-                    <option value="private">Private - Requires approval</option>
-                    <option value="secret">Secret - Invite only</option>
+                    <option value="public">Public</option>
+                    <option value="private">Private</option>
+                    <option value="secret">Secret</option>
                 </select>
             </div>
-            <button class="submit-btn" onclick="createGroup()">
+
+            <button class="submit-btn" id="createSubmit" type="submit">
                 <i class="fas fa-plus"></i> Create Group
             </button>
+        </form>
+    </div>
+</div>
+
+<!-- ADMIN INVITATION MODAL -->
+<div class="modal-overlay" id="adminModal">
+    <div class="modal">
+        <div class="modal-header">
+            <h2>Choose Two Administrators</h2>
+            <button class="close-btn" onclick="closeAdminModal()">&times;</button>
         </div>
+
+        <p class="note">
+            Select exactly two of your existing Gramite friends. They will receive administrator invitations. Your group becomes active after both accept.
+        </p>
+
+        <div id="candidateList" class="candidate-list">
+            <div class="loading">Loading friends...</div>
+        </div>
+
+        <button class="submit-btn" id="inviteSubmit" onclick="sendAdminInvitations()">
+            Send Two Invitations
+        </button>
     </div>
+</div>
 
-    <!-- Toast -->
-    <div class="toast" id="toast">
-        <i class="fas fa-check-circle"></i>
-        <span id="toastMessage">Action completed successfully!</span>
-    </div>
+<div class="toast" id="toast"></div>
 
-    <script>
-        // ===== DATA =====
-        const groupsData = [
-            {
-                id: 1,
-                name: "Tech Innovators",
-                description: "Discuss the latest in technology, AI, and innovation. Share ideas and collaborate.",
-                category: "tech",
-                members: 1247,
-                joined: true,
-                pending: false,
-                cover: "💻",
-                type: "public",
-                tags: ["AI", "Startup", "Innovation"]
-            },
-            {
-                id: 2,
-                name: "Gaming Legends",
-                description: "Connect with gamers from around the world. Play together, share strategies, and have fun.",
-                category: "gaming",
-                members: 3456,
-                joined: true,
-                pending: false,
-                cover: "🎮",
-                type: "public",
-                tags: ["Gaming", "eSports", "Streaming"]
-            },
-            {
-                id: 3,
-                name: "Art & Design Hub",
-                description: "A community for artists, designers, and creatives to share work and get feedback.",
-                category: "art",
-                members: 892,
-                joined: false,
-                pending: true,
-                cover: "🎨",
-                type: "private",
-                tags: ["Art", "Design", "Creative"]
-            },
-            {
-                id: 4,
-                name: "Music Producers",
-                description: "For music producers, beatmakers, and audio engineers to share tips and tracks.",
-                category: "music",
-                members: 567,
-                joined: false,
-                pending: false,
-                cover: "🎵",
-                type: "public",
-                tags: ["Music", "Production", "Audio"]
-            },
-            {
-                id: 5,
-                name: "Fitness Fanatics",
-                description: "Stay motivated with workout tips, nutrition advice, and fitness challenges.",
-                category: "lifestyle",
-                members: 2134,
-                joined: true,
-                pending: false,
-                cover: "💪",
-                type: "public",
-                tags: ["Fitness", "Health", "Wellness"]
-            },
-            {
-                id: 6,
-                name: "Startup Founders",
-                description: "Connect with founders, investors, and entrepreneurs building the future.",
-                category: "business",
-                members: 978,
-                joined: false,
-                pending: false,
-                cover: "🚀",
-                type: "private",
-                tags: ["Startup", "Business", "Entrepreneurship"]
-            },
-            {
-                id: 7,
-                name: "Photography Masters",
-                description: "Share your best shots, get feedback, and learn new techniques.",
-                category: "art",
-                members: 1567,
-                joined: false,
-                pending: false,
-                cover: "📸",
-                type: "public",
-                tags: ["Photography", "Camera", "Visual"]
-            },
-            {
-                id: 8,
-                name: "Crypto Enthusiasts",
-                description: "Discuss cryptocurrency, blockchain, and the future of decentralized finance.",
-                category: "tech",
-                members: 2345,
-                joined: false,
-                pending: false,
-                cover: "₿",
-                type: "public",
-                tags: ["Crypto", "Blockchain", "DeFi"]
-            },
-            {
-                id: 9,
-                name: "Book Lovers Club",
-                description: "A place to discuss your favorite books, share recommendations, and join reading challenges.",
-                category: "lifestyle",
-                members: 678,
-                joined: false,
-                pending: false,
-                cover: "📚",
-                type: "public",
-                tags: ["Books", "Reading", "Literature"]
-            },
-            {
-                id: 10,
-                name: "Sports Talk",
-                description: "Talk about your favorite sports, teams, and athletes. Join live discussions.",
-                category: "sports",
-                members: 4567,
-                joined: false,
-                pending: false,
-                cover: "⚽",
-                type: "public",
-                tags: ["Sports", "Football", "Basketball"]
-            },
-            {
-                id: 11,
-                name: "Digital Marketing Pros",
-                description: "For marketing professionals to share strategies, tools, and industry insights.",
-                category: "business",
-                members: 789,
-                joined: false,
-                pending: false,
-                cover: "📊",
-                type: "private",
-                tags: ["Marketing", "SEO", "Social Media"]
-            },
-            {
-                id: 12,
-                name: "Anime & Manga Hub",
-                description: "Discuss your favorite anime and manga series. Share fan art and theories.",
-                category: "lifestyle",
-                members: 3456,
-                joined: false,
-                pending: false,
-                cover: "🎌",
-                type: "public",
-                tags: ["Anime", "Manga", "Cosplay"]
+<script>
+const API = 'https://api.gramite.online/groups/';
+
+let currentTab = 'all';
+let groups = [];
+let searchTimer = null;
+let selectedGroupId = null;
+let selectedCandidates = new Set();
+
+const grid = document.getElementById('groupsGrid');
+
+async function apiRequest(endpoint, options = {}) {
+    const response = await fetch(API + endpoint, {
+        credentials: 'include',
+        ...options
+    });
+
+    let data;
+
+    try {
+        data = await response.json();
+    } catch {
+        throw new Error('The server returned an invalid response.');
+    }
+
+    if (!response.ok || data.success === false) {
+        throw new Error(data.message || 'Request failed.');
+    }
+
+    return data;
+}
+
+function escapeHTML(value) {
+    return String(value ?? '').replace(/[&<>"']/g, char => ({
+        '&':'&amp;',
+        '<':'&lt;',
+        '>':'&gt;',
+        '"':'&quot;',
+        "'":'&#039;'
+    })[char]);
+}
+
+function imageURL(path) {
+    if (!path) return '';
+
+    if (/^https:\/\//i.test(path)) {
+        try {
+            const url = new URL(path);
+            if (!['gramite.online','www.gramite.online','api.gramite.online'].includes(url.hostname)) {
+                return '';
             }
-        ];
+            return url.href;
+        } catch {
+            return '';
+        }
+    }
 
-        let currentTab = 'all';
-        let currentFilter = 'all';
-        let searchQuery = '';
+    if (path.startsWith('/')) {
+        return 'https://api.gramite.online' + path;
+    }
 
-        // ===== RENDER GROUPS =====
-        function renderGroups() {
-            const grid = document.getElementById('groupsGrid');
-            let filtered = groupsData;
+    return '';
+}
 
-            // Tab filter
-            if (currentTab === 'joined') {
-                filtered = filtered.filter(g => g.joined === true);
-            } else if (currentTab === 'pending') {
-                filtered = filtered.filter(g => g.pending === true);
-            } else if (currentTab === 'suggested') {
-                filtered = filtered.filter(g => g.joined === false && g.pending === false);
-            }
+function showToast(message, error = false) {
+    const toast = document.getElementById('toast');
+    toast.textContent = message;
+    toast.className = 'toast show' + (error ? ' error' : '');
 
-            // Category filter
-            if (currentFilter !== 'all') {
-                filtered = filtered.filter(g => g.category === currentFilter);
-            }
+    clearTimeout(toast.timer);
+    toast.timer = setTimeout(() => {
+        toast.className = 'toast';
+    }, 3500);
+}
 
-            // Search filter
-            if (searchQuery) {
-                const query = searchQuery.toLowerCase();
-                filtered = filtered.filter(g => 
-                    g.name.toLowerCase().includes(query) || 
-                    g.description.toLowerCase().includes(query) ||
-                    g.tags.some(t => t.toLowerCase().includes(query))
-                );
-            }
+function scheduleSearch() {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(loadGroups, 400);
+}
 
-            if (filtered.length === 0) {
-                grid.innerHTML = `
-                    <div class="empty-state" style="grid-column: 1 / -1;">
-                        <i class="fas fa-users-slash"></i>
-                        <h3>No groups found</h3>
-                        <p>Try adjusting your filters or search terms</p>
+function switchTab(tab) {
+    currentTab = tab;
+
+    document.querySelectorAll('.tab-btn').forEach(button => {
+        button.classList.toggle('active', button.dataset.tab === tab);
+    });
+
+    loadGroups();
+}
+
+function formatNumber(number) {
+    number = Number(number || 0);
+
+    if (number >= 1000000) return (number / 1000000).toFixed(1) + 'M';
+    if (number >= 1000) return (number / 1000).toFixed(1) + 'K';
+
+    return number.toString();
+}
+
+function categoryName(category) {
+    const names = {
+        tech:'Technology',
+        lifestyle:'Lifestyle',
+        gaming:'Gaming',
+        art:'Art & Design',
+        music:'Music',
+        sports:'Sports',
+        business:'Business',
+        education:'Education',
+        science:'Science',
+        other:'Other'
+    };
+
+    return names[category] || category || 'Community';
+}
+
+function privacyName(privacy) {
+    return {
+        public:'🌍 Public',
+        private:'🔒 Private',
+        secret:'🔐 Secret'
+    }[privacy] || 'Group';
+}
+
+function renderGroups() {
+    if (!groups.length) {
+        grid.innerHTML = `
+            <div class="empty-state">
+                <i class="fas fa-users-slash"></i>
+                <h3>No groups found</h3>
+                <p>Try another tab or search term, or create a new group.</p>
+            </div>
+        `;
+        return;
+    }
+
+    grid.innerHTML = groups.map(group => {
+        const id = Number(group.id);
+        const name = escapeHTML(group.name);
+        const description = escapeHTML(group.description || 'No description provided.');
+        const privacy = group.privacy || 'public';
+        const category = escapeHTML(categoryName(group.category));
+        const members = formatNumber(group.member_count);
+        const cover = imageURL(group.cover_image);
+        const profile = imageURL(group.profile_picture);
+
+        const membership = group.membership_status || group.my_membership_status || group.status_user || '';
+        const requestStatus = group.join_request_status || '';
+        const adminStatus = group.admin_invitation_status || '';
+        const isOwner = Number(group.owner_id) > 0 &&
+            Number(group.owner_id) === Number(group.current_user_id || 0);
+
+        let action = '';
+
+        if (membership === 'active') {
+            action = `
+                <button class="joined-btn" onclick="leaveGroup(${id})">
+                    <i class="fas fa-check"></i> Joined
+                </button>`;
+        } else if (requestStatus === 'pending') {
+            action = `
+                <button class="pending-btn" disabled>
+                    <i class="fas fa-clock"></i> Request Pending
+                </button>`;
+        } else if (adminStatus === 'pending') {
+            action = `
+                <button class="pending-btn" disabled>
+                    <i class="fas fa-user-shield"></i> Admin Invitation Pending
+                </button>`;
+        } else if (group.status === 'setup' && isOwner) {
+            action = `
+                <button class="setup-btn" onclick="openAdminModal(${id})">
+                    <i class="fas fa-user-plus"></i> Invite Admins
+                </button>`;
+        } else if (privacy === 'secret') {
+            action = `<button class="pending-btn" disabled>Invite Only</button>`;
+        } else {
+            action = `
+                <button class="join-btn" onclick="requestJoin(${id})">
+                    <i class="fas fa-plus"></i> Request to Join
+                </button>`;
+        }
+
+        let coverContent = cover
+            ? `<img src="${escapeHTML(cover)}" alt="Group cover" onerror="this.style.display='none'">`
+            : `<i class="fas fa-users cover-icon"></i>`;
+
+        return `
+            <article class="group-card">
+                <div class="cover">
+                    ${coverContent}
+                    <span class="group-type">${privacyName(privacy)}</span>
+                    <span class="member-count">
+                        <i class="fas fa-user"></i> ${members} members
+                    </span>
+                </div>
+
+                <div class="group-body">
+                    <div class="group-name">${name}</div>
+                    <div class="group-desc">${description}</div>
+
+                    <div class="group-meta">
+                        <span class="meta-tag">${category}</span>
+                        ${group.status === 'setup'
+                            ? '<span class="meta-tag" style="color:#ffaa00">Setting up</span>'
+                            : ''}
                     </div>
-                `;
-                return;
-            }
 
-            grid.innerHTML = filtered.map(group => `
-                <div class="group-card" data-id="${group.id}">
-                    <div class="cover" style="background: linear-gradient(135deg, ${getColor(group.id)}, ${getColor(group.id + 5)}); display:flex;align-items:center;justify-content:center;font-size:48px;">
-                        ${group.cover}
-                        <span class="group-type">${group.type === 'public' ? '🌍 Public' : group.type === 'private' ? '🔒 Private' : '🔐 Secret'}</span>
-                        <span class="member-count"><i class="fas fa-user"></i> ${formatNumber(group.members)}</span>
-                    </div>
-                    <div class="body">
-                        <div class="group-name">
-                            ${group.name}
-                            ${group.type === 'private' ? '<span class="verified"><i class="fas fa-lock"></i></span>' : ''}
-                        </div>
-                        <div class="group-desc">${group.description}</div>
-                        <div class="group-tags">
-                            ${group.tags.map(tag => `<span>#${tag}</span>`).join('')}
-                        </div>
-                        <div class="group-actions">
-                            ${group.joined ? 
-                                `<button class="join-btn joined" onclick="leaveGroup(${group.id})"><i class="fas fa-check"></i> Joined</button>` :
-                                group.pending ? 
-                                    `<button class="join-btn" style="background:rgba(255,170,0,0.15);color:#ffaa00;cursor:default;"><i class="fas fa-clock"></i> Pending</button>` :
-                                    `<button class="join-btn join" onclick="joinGroup(${group.id})"><i class="fas fa-plus"></i> Join Group</button>`
-                            }
-                            <button class="action-icon" onclick="viewGroup(${group.id})"><i class="fas fa-arrow-right"></i></button>
-                        </div>
+                    <div class="group-actions">
+                        ${action}
+                        <button class="view-btn" title="View group"
+                            onclick="viewGroup(${id})">
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
                     </div>
                 </div>
-            `).join('');
-        }
+            </article>
+        `;
+    }).join('');
+}
 
-        // ===== HELPER FUNCTIONS =====
-        function getColor(id) {
-            const colors = ['#ff0050', '#00ff88', '#00aaff', '#ffaa00', '#aa66ff', '#ff44aa', '#ff6633', '#33cc99'];
-            return colors[id % colors.length];
-        }
+async function loadGroups() {
+    grid.innerHTML = `
+        <div class="loading">
+            <i class="fas fa-spinner fa-spin"></i> Loading groups...
+        </div>
+    `;
 
-        function formatNumber(num) {
-            if (num >= 1000) {
-                return (num / 1000).toFixed(1) + 'K';
-            }
-            return num.toString();
-        }
+    const params = new URLSearchParams({
+        tab:currentTab,
+        search:document.getElementById('searchInput').value.trim(),
+        category:document.getElementById('filterSelect').value
+    });
 
-        // ===== TAB SWITCHING =====
-        function switchTab(tab) {
-            currentTab = tab;
-            document.querySelectorAll('.tab-btn').forEach(btn => {
-                btn.classList.toggle('active', btn.dataset.tab === tab);
-            });
-            renderGroups();
-        }
+    try {
+        const data = await apiRequest('get-groups.php?' + params.toString());
 
-        // ===== SEARCH =====
-        function searchGroups() {
-            searchQuery = document.getElementById('searchInput').value;
-            renderGroups();
-        }
+        groups = Array.isArray(data.groups) ? data.groups : [];
 
-        function filterGroups() {
-            currentFilter = document.getElementById('filterSelect').value;
-            renderGroups();
-        }
+        document.getElementById('resultsTitle').textContent =
+            currentTab.charAt(0).toUpperCase() + currentTab.slice(1) + ' Groups';
 
-        // ===== GROUP ACTIONS =====
-        function joinGroup(id) {
-            const group = groupsData.find(g => g.id === id);
-            if (group) {
-                group.joined = true;
-                group.members++;
-                showToast(`Joined "${group.name}" successfully!`);
-                renderGroups();
-            }
-        }
-
-        function leaveGroup(id) {
-            const group = groupsData.find(g => g.id === id);
-            if (group && confirm(`Leave "${group.name}"?`)) {
-                group.joined = false;
-                group.members--;
-                showToast(`Left "${group.name}"`);
-                renderGroups();
-            }
-        }
-
-        function viewGroup(id) {
-            const group = groupsData.find(g => g.id === id);
-            if (group) {
-                showToast(`Viewing "${group.name}" group page`);
-            }
-        }
-
-        // ===== CREATE GROUP =====
-        function openCreateModal() {
-            document.getElementById('createModal').classList.add('active');
-        }
-
-        function closeCreateModal() {
-            document.getElementById('createModal').classList.remove('active');
-            document.getElementById('groupName').value = '';
-            document.getElementById('groupDesc').value = '';
-        }
-
-        function createGroup() {
-            const name = document.getElementById('groupName').value.trim();
-            const desc = document.getElementById('groupDesc').value.trim();
-            const category = document.getElementById('groupCategory').value;
-            const privacy = document.getElementById('groupPrivacy').value;
-
-            if (!name) {
-                showToast('Please enter a group name');
-                return;
-            }
-
-            const newGroup = {
-                id: groupsData.length + 1,
-                name: name,
-                description: desc || 'No description provided',
-                category: category,
-                members: 1,
-                joined: true,
-                pending: false,
-                cover: '🌟',
-                type: privacy,
-                tags: ['New']
-            };
-
-            groupsData.unshift(newGroup);
-            closeCreateModal();
-            renderGroups();
-            showToast(`"${name}" created successfully!`);
-        }
-
-        // ===== TOAST =====
-        function showToast(message) {
-            const toast = document.getElementById('toast');
-            const toastMessage = document.getElementById('toastMessage');
-            toastMessage.textContent = message;
-            toast.classList.add('show');
-            setTimeout(() => {
-                toast.classList.remove('show');
-            }, 3000);
-        }
-
-        // ===== MODAL CLOSE ON OVERLAY CLICK =====
-        document.getElementById('createModal').addEventListener('click', function(e) {
-            if (e.target === this) {
-                closeCreateModal();
-            }
-        });
-
-        // ===== INIT =====
         renderGroups();
 
-        // ===== KEYBOARD SHORTCUTS =====
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape') {
-                closeCreateModal();
-            }
-            if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
-                e.preventDefault();
-                document.getElementById('searchInput').focus();
-            }
+        if (currentTab === 'pending') {
+            loadAdminInvitations();
+        } else {
+            document.getElementById('invitationsSection').style.display = 'none';
+        }
+
+    } catch (error) {
+        grid.innerHTML = `
+            <div class="empty-state">
+                <i class="fas fa-exclamation-circle"></i>
+                <h3>Could not load groups</h3>
+                <p>${escapeHTML(error.message)}</p>
+                <br>
+                <button class="primary-btn" onclick="loadGroups()">Try Again</button>
+            </div>
+        `;
+    }
+}
+
+async function requestJoin(id) {
+    if (!confirm('Send a request to join this group?')) return;
+
+    try {
+        await apiRequest('request-join.php', {
+            method:'POST',
+            headers:{'Content-Type':'application/json'},
+            body:JSON.stringify({group_id:id})
         });
-    </script>
+
+        showToast('Your group membership request has been sent.');
+        await loadGroups();
+
+    } catch (error) {
+        showToast(error.message, true);
+    }
+}
+
+async function leaveGroup(id) {
+    if (!confirm('Are you sure you want to leave this group?')) return;
+
+    try {
+        await apiRequest('leave-group.php', {
+            method:'POST',
+            headers:{'Content-Type':'application/json'},
+            body:JSON.stringify({group_id:id})
+        });
+
+        showToast('You have left the group.');
+        await loadGroups();
+
+    } catch (error) {
+        showToast(error.message, true);
+    }
+}
+
+function viewGroup(id) {
+    location.href = 'group.html?group_id=' + encodeURIComponent(id);
+}
+
+function openCreateModal() {
+    document.getElementById('createModal').classList.add('active');
+}
+
+function closeCreateModal() {
+    document.getElementById('createModal').classList.remove('active');
+}
+
+document.getElementById('createForm').addEventListener('submit', async function(event) {
+    event.preventDefault();
+
+    const button = document.getElementById('createSubmit');
+
+    const payload = {
+        name:document.getElementById('groupName').value.trim(),
+        description:document.getElementById('groupDesc').value.trim(),
+        category:document.getElementById('groupCategory').value,
+        privacy:document.getElementById('groupPrivacy').value
+    };
+
+    if (!payload.name) {
+        showToast('Please enter a group name.', true);
+        return;
+    }
+
+    button.disabled = true;
+    button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating...';
+
+    try {
+        const data = await apiRequest('create-group.php', {
+            method:'POST',
+            headers:{'Content-Type':'application/json'},
+            body:JSON.stringify(payload)
+        });
+
+        const newGroupId = Number(data.group_id || data.id);
+
+        closeCreateModal();
+        this.reset();
+
+        showToast('Group created. Now choose two administrators.');
+
+        await loadGroups();
+
+        if (newGroupId > 0) {
+            openAdminModal(newGroupId);
+        }
+
+    } catch (error) {
+        showToast(error.message, true);
+
+    } finally {
+        button.disabled = false;
+        button.innerHTML = '<i class="fas fa-plus"></i> Create Group';
+    }
+});
+
+async function openAdminModal(groupId) {
+    selectedGroupId = Number(groupId);
+    selectedCandidates.clear();
+
+    document.getElementById('candidateList').innerHTML =
+        '<div class="loading"><i class="fas fa-spinner fa-spin"></i> Loading friends...</div>';
+
+    document.getElementById('adminModal').classList.add('active');
+
+    try {
+        const data = await apiRequest(
+            'get-admin-candidates.php?group_id=' + encodeURIComponent(groupId)
+        );
+
+        const candidates = Array.isArray(data.candidates)
+            ? data.candidates
+            : [];
+
+        const list = document.getElementById('candidateList');
+
+        if (!candidates.length) {
+            list.innerHTML = `
+                <div class="empty-state">
+                    <i class="fas fa-user-friends"></i>
+                    <h3>No eligible friends found</h3>
+                    <p>You need two existing accepted friends who are not already invited or in this group.</p>
+                </div>
+            `;
+            document.getElementById('inviteSubmit').disabled = true;
+            return;
+        }
+
+        document.getElementById('inviteSubmit').disabled = false;
+
+        list.innerHTML = candidates.map(user => {
+            const id = Number(user.id);
+            const name = escapeHTML(user.full_name || user.username || 'Gramite user');
+            const username = escapeHTML(user.username || '');
+            const avatar = imageURL(user.profile_picture);
+
+            return `
+                <label class="candidate">
+                    <input type="checkbox" value="${id}" onchange="toggleCandidate(${id},this.checked)">
+                    <img class="avatar"
+                        src="${avatar || 'https://gramite.online/favicon.ico'}"
+                        alt=""
+                        onerror="this.src='https://gramite.online/favicon.ico'">
+                    <span class="candidate-info">
+                        <strong>${name}</strong>
+                        <small>@${username}</small>
+                    </span>
+                </label>
+            `;
+        }).join('');
+
+    } catch (error) {
+        document.getElementById('candidateList').innerHTML =
+            `<div class="empty-state">${escapeHTML(error.message)}</div>`;
+        document.getElementById('inviteSubmit').disabled = true;
+    }
+}
+
+function toggleCandidate(id, checked) {
+    if (checked) {
+        if (selectedCandidates.size >= 2) {
+            document.querySelector(`input[value="${id}"]`).checked = false;
+            showToast('Select exactly two friends.', true);
+            return;
+        }
+
+        selectedCandidates.add(id);
+    } else {
+        selectedCandidates.delete(id);
+    }
+
+    document.getElementById('inviteSubmit').disabled =
+        selectedCandidates.size !== 2;
+}
+
+function closeAdminModal() {
+    document.getElementById('adminModal').classList.remove('active');
+}
+
+async function sendAdminInvitations() {
+    if (selectedCandidates.size !== 2 || !selectedGroupId) {
+        showToast('Please select exactly two friends.', true);
+        return;
+    }
+
+    const button = document.getElementById('inviteSubmit');
+    button.disabled = true;
+    button.textContent = 'Sending invitations...';
+
+    try {
+        await apiRequest('invite-admins.php', {
+            method:'POST',
+            headers:{'Content-Type':'application/json'},
+            body:JSON.stringify({
+                group_id:selectedGroupId,
+                admin_user_ids:Array.from(selectedCandidates)
+            })
+        });
+
+        closeAdminModal();
+        showToast('Two administrator invitations have been sent.');
+        await loadGroups();
+
+    } catch (error) {
+        showToast(error.message, true);
+
+    } finally {
+        button.disabled = false;
+        button.textContent = 'Send Two Invitations';
+    }
+}
+
+async function loadAdminInvitations() {
+    const section = document.getElementById('invitationsSection');
+    const list = document.getElementById('invitationsList');
+
+    try {
+        const data = await apiRequest('get-admin-invitations.php');
+
+        const invitations = Array.isArray(data.invitations)
+            ? data.invitations
+            : [];
+
+        if (!invitations.length) {
+            section.style.display = 'none';
+            return;
+        }
+
+        section.style.display = 'block';
+
+        list.innerHTML = invitations.map(invitation => {
+            const id = Number(invitation.id || invitation.invitation_id);
+            const name = escapeHTML(invitation.group_name || invitation.name || 'Group');
+            const inviter = escapeHTML(invitation.inviter_name || invitation.invited_by_name || 'A Gramite user');
+
+            return `
+                <div class="invitation-card">
+                    <div>
+                        <strong>${name}</strong>
+                        <div class="subtitle">Administrator invitation from ${inviter}</div>
+                    </div>
+
+                    <div class="invitation-actions">
+                        <button class="accept-btn" onclick="respondAdminInvitation(${id},'accept')">
+                            Accept
+                        </button>
+                        <button class="decline-btn" onclick="respondAdminInvitation(${id},'decline')">
+                            Decline
+                        </button>
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+    } catch (error) {
+        section.style.display = 'none';
+        console.error('Admin invitations:', error);
+    }
+}
+
+async function respondAdminInvitation(id, action) {
+    const message = action === 'accept'
+        ? 'Accept this administrator invitation?'
+        : 'Decline this administrator invitation?';
+
+    if (!confirm(message)) return;
+
+    try {
+        const data = await apiRequest('respond-admin-invitation.php', {
+            method:'POST',
+            headers:{'Content-Type':'application/json'},
+            body:JSON.stringify({
+                invitation_id:id,
+                action:action
+            })
+        });
+
+        showToast(data.message || 'Invitation updated.');
+
+        await loadGroups();
+
+        if (currentTab === 'pending') {
+            await loadAdminInvitations();
+        }
+
+    } catch (error) {
+        showToast(error.message, true);
+    }
+}
+
+// Close modals when clicking outside.
+document.querySelectorAll('.modal-overlay').forEach(modal => {
+    modal.addEventListener('click', event => {
+        if (event.target === modal) {
+            modal.classList.remove('active');
+        }
+    });
+});
+
+// Escape key closes modals.
+document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+        document.querySelectorAll('.modal-overlay').forEach(modal => {
+            modal.classList.remove('active');
+        });
+    }
+});
+
+// Initial loading.
+loadGroups();
+</script>
 
 </body>
 </html>
