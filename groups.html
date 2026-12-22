@@ -875,11 +875,8 @@ button {
 
 <body>
 
-<!-- FIVE-ICON BOTTOM NAVIGATION -->
-
 <nav class="sidebar">
     <div class="nav-items">
-
         <a class="nav-item" title="Home" aria-label="Home" href="Home.html">
             <i class="fas fa-home"></i>
         </a>
@@ -899,7 +896,6 @@ button {
         <a class="nav-item" title="Search" aria-label="Search" href="searching%20.html">
             <i class="fas fa-search"></i>
         </a>
-
     </div>
 </nav>
 
@@ -917,8 +913,6 @@ button {
             <i class="fas fa-plus"></i> Create Group
         </button>
     </div>
-
-    <!-- MY FRIENDS -->
 
     <section class="friends-section">
 
@@ -959,8 +953,6 @@ button {
 
     </section>
 
-    <!-- GROUP TABS -->
-
     <div class="tabs-container">
 
         <button class="tab-btn active" data-tab="all" onclick="switchTab('all')">
@@ -980,8 +972,6 @@ button {
         </button>
 
     </div>
-
-    <!-- SEARCH -->
 
     <div class="search-bar">
 
@@ -1007,8 +997,6 @@ button {
 
     </div>
 
-    <!-- ADMIN INVITATIONS -->
-
     <div id="invitationsSection" style="display:none">
 
         <h3 class="section-title">Administrator invitations</h3>
@@ -1017,17 +1005,13 @@ button {
 
     </div>
 
-    <!-- GROUP RESULTS -->
-
     <h3 class="section-title" id="resultsTitle">Groups</h3>
 
     <div class="groups-grid" id="groupsGrid">
-
         <div class="loading">
             <i class="fas fa-spinner fa-spin"></i>
             Loading groups...
         </div>
-
     </div>
 
 </main>
@@ -1156,60 +1140,152 @@ function escapeHTML(value) {
 }
 
 
-/* SAFE IMAGE URL */
+/* IMAGE URL HELPERS */
 
-function safeImageURL(path, defaultHost = 'gramite.online') {
+/*
+ * Profile pictures may be stored as:
+ * /uploads/profile-pictures/example.jpg
+ * uploads/profile-pictures/example.jpg
+ * https://gramite.online/uploads/profile-pictures/example.jpg
+ * https://api.gramite.online/uploads/profile-pictures/example.jpg
+ *
+ * This function builds possible URLs without changing the image path.
+ */
 
-    if (!path) return '';
+function getImageCandidates(path) {
+
+    if (!path) return [];
+
+    const value = String(path).trim();
+
+    if (!value) return [];
+
+    const allowedHosts = [
+        'gramite.online',
+        'www.gramite.online',
+        'api.gramite.online'
+    ];
 
     try {
 
-        const value = String(path).trim();
+        if (/^https?:\/\//i.test(value)) {
 
-        let url;
+            const original = new URL(value);
 
-        if (/^https:\/\//i.test(value)) {
+            if (
+                original.protocol !== 'https:' ||
+                !allowedHosts.includes(original.hostname)
+            ) {
+                return [];
+            }
 
-            url = new URL(value);
+            const candidates = [original.href];
 
-        } else {
+            const otherHosts = [
+                'gramite.online',
+                'api.gramite.online'
+            ];
 
-            url = new URL(
-                value,
-                'https://' + defaultHost + '/'
-            );
+            otherHosts.forEach(host => {
+
+                if (host !== original.hostname) {
+
+                    const alternate = new URL(original.href);
+
+                    alternate.hostname = host;
+
+                    candidates.push(alternate.href);
+
+                }
+
+            });
+
+            return [...new Set(candidates)];
 
         }
 
-        const allowedHosts = [
-            'gramite.online',
-            'www.gramite.online',
-            'api.gramite.online'
+        if (/^\/\//.test(value)) {
+            return [];
+        }
+
+        const cleanPath = value.replace(/^\/+/, '');
+
+        if (!cleanPath || cleanPath.includes('..')) {
+            return [];
+        }
+
+        return [
+            'https://gramite.online/' + cleanPath,
+            'https://api.gramite.online/' + cleanPath
         ];
 
-        if (
-            url.protocol !== 'https:' ||
-            !allowedHosts.includes(url.hostname)
-        ) {
-            return '';
-        }
+    } catch (error) {
 
-        return url.href;
+        console.error('Invalid image path:', error);
 
-    } catch {
-
-        return '';
+        return [];
 
     }
 
 }
 
 
-/* FRIEND IMAGE URL */
+/* FIRST IMAGE URL */
 
-function friendImageURL(path) {
+function safeImageURL(path) {
 
-    return safeImageURL(path, 'gramite.online');
+    const candidates = getImageCandidates(path);
+
+    return candidates.length ? candidates[0] : '';
+
+}
+
+
+/*
+ * If the first host fails, try the next host.
+ * If all image locations fail, show the fallback avatar.
+ */
+
+function handleFriendImageError(img) {
+
+    const candidates = JSON.parse(
+        img.dataset.imageCandidates || '[]'
+    );
+
+    let nextIndex = Number(img.dataset.imageIndex || 0) + 1;
+
+    if (nextIndex < candidates.length) {
+
+        img.dataset.imageIndex = String(nextIndex);
+
+        img.src = candidates[nextIndex];
+
+        return;
+
+    }
+
+    const fallback = img.dataset.fallback || '';
+
+    img.onerror = null;
+
+    if (fallback) {
+
+        img.src = fallback;
+
+    } else {
+
+        const avatar = img.parentElement;
+
+        if (avatar) {
+
+            avatar.removeChild(img);
+
+            avatar.textContent =
+                img.dataset.initial || 'G';
+
+        }
+
+    }
 
 }
 
@@ -1218,7 +1294,7 @@ function friendImageURL(path) {
 
 function imageURL(path) {
 
-    return safeImageURL(path, 'api.gramite.online');
+    return safeImageURL(path);
 
 }
 
@@ -1371,13 +1447,19 @@ async function loadFriends() {
                 friend.username || ''
             );
 
-            const picture = friendImageURL(
+            /*
+             * The PHP endpoint returns u.profile_picture.
+             * Use that exact field first.
+             */
+
+            const picturePath =
                 friend.profile_picture ||
                 friend.profilePicture ||
                 friend.avatar ||
                 friend.profile_image ||
-                ''
-            );
+                '';
+
+            const candidates = getImageCandidates(picturePath);
 
             const firstLetter = escapeHTML(
                 (
@@ -1393,12 +1475,17 @@ async function loadFriends() {
 
             const profileURL = friendProfileURL(friend);
 
-            const avatar = picture
-                ? `<img
-                    src="${escapeHTML(picture)}"
-                    alt="${fullName}"
-                    loading="lazy"
-                    onerror="this.remove();this.parentElement.textContent='${firstLetter}';">`
+            const avatar = candidates.length
+                ? `
+                    <img
+                        src="${escapeHTML(candidates[0])}"
+                        alt="${fullName}"
+                        loading="lazy"
+                        data-image-candidates="${escapeHTML(JSON.stringify(candidates))}"
+                        data-image-index="0"
+                        data-initial="${firstLetter}"
+                        onerror="handleFriendImageError(this)">
+                  `
                 : firstLetter;
 
             const avatarHTML = `
@@ -1612,13 +1699,6 @@ function renderGroups() {
         );
 
         const members = formatNumber(group.member_count);
-
-        /*
-         GROUP PROFILE PICTURE AND COVER IMAGE ARE SEPARATE.
-
-         profile_picture = circular group avatar
-         cover_image = background image
-        */
 
         const profilePicture = imageURL(
             group.profile_picture || ''
@@ -2220,7 +2300,6 @@ document.addEventListener('keydown', event => {
 /* INITIAL LOAD */
 
 loadFriends();
-
 loadGroups();
 
 </script>
