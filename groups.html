@@ -24,9 +24,7 @@
     --warning:#ffaa00;
     --font:'Poppins',sans-serif;
 }
-
 * {margin:0;padding:0;box-sizing:border-box}
-
 body {
     font-family:var(--font);
     background:var(--dark);
@@ -34,454 +32,177 @@ body {
     min-height:100vh;
     display:flex;
 }
-
 button,input,textarea,select {font-family:var(--font)}
 button {cursor:pointer}
-
 .sidebar {
-    width:72px;
-    background:var(--darker);
-    height:100vh;
-    position:fixed;
-    left:0;
-    top:0;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    padding:20px 0;
-    border-right:1px solid var(--border);
-    z-index:100;
+    width:72px;background:var(--darker);height:100vh;
+    position:fixed;left:0;top:0;display:flex;
+    flex-direction:column;align-items:center;
+    padding:20px 0;border-right:1px solid var(--border);z-index:100;
 }
-
-.logo {
-    font-size:22px;
-    font-weight:700;
-    color:var(--primary);
-    margin-bottom:30px;
-}
-
-.nav-items,.bottom-nav {
-    display:flex;
-    flex-direction:column;
-    gap:8px;
-}
-
+.logo {font-size:22px;font-weight:700;color:var(--primary);margin-bottom:30px}
+.nav-items,.bottom-nav {display:flex;flex-direction:column;gap:8px}
 .nav-items {flex:1}
-
 .nav-item {
-    width:44px;
-    height:44px;
-    border-radius:12px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    color:var(--gray);
-    cursor:pointer;
-    position:relative;
-    transition:.2s;
+    width:44px;height:44px;border-radius:12px;
+    display:flex;align-items:center;justify-content:center;
+    color:var(--gray);cursor:pointer;position:relative;transition:.2s;
 }
-
 .nav-item:hover {background:#222;color:white}
 .nav-item.active {background:var(--primary);color:white}
 .nav-item i {font-size:19px}
-
 .main-container {
-    margin-left:72px;
-    flex:1;
-    padding:30px 40px;
-    max-width:calc(100% - 72px);
-    min-height:100vh;
+    margin-left:72px;flex:1;padding:30px 40px;
+    max-width:calc(100% - 72px);min-height:100vh;
 }
-
 .page-header {
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:15px;
-    margin-bottom:30px;
-    flex-wrap:wrap;
+    display:flex;justify-content:space-between;align-items:center;
+    gap:15px;margin-bottom:30px;flex-wrap:wrap;
 }
-
 .page-header h1 {font-size:28px}
 .subtitle {color:var(--gray);font-size:14px}
-
 .create-btn,.primary-btn {
-    padding:11px 22px;
-    background:var(--primary);
-    color:white;
-    border:0;
-    border-radius:10px;
-    font-weight:600;
-    transition:.2s;
+    padding:11px 22px;background:var(--primary);color:white;
+    border:0;border-radius:10px;font-weight:600;transition:.2s;
 }
-
 .create-btn:hover,.primary-btn:hover {background:var(--primary-dark)}
-
 .tabs-container {
-    display:flex;
-    gap:4px;
-    border-bottom:1px solid var(--border);
-    margin-bottom:25px;
-    overflow-x:auto;
+    display:flex;gap:4px;border-bottom:1px solid var(--border);
+    margin-bottom:25px;overflow-x:auto;
 }
-
 .tab-btn {
-    padding:12px 20px;
-    background:transparent;
-    border:0;
-    color:var(--gray);
-    white-space:nowrap;
-    position:relative;
-    font-size:13px;
+    padding:12px 20px;background:transparent;border:0;
+    color:var(--gray);white-space:nowrap;position:relative;font-size:13px;
 }
-
 .tab-btn.active {color:var(--primary)}
 .tab-btn.active:after {
-    content:'';
-    height:3px;
-    background:var(--primary);
-    position:absolute;
-    bottom:0;
-    left:0;
-    right:0;
+    content:'';height:3px;background:var(--primary);
+    position:absolute;bottom:0;left:0;right:0;
 }
-
-.count {
-    background:#333;
-    padding:2px 8px;
-    border-radius:12px;
-    margin-left:5px;
-    font-size:11px;
-}
-
-.search-bar {
-    display:flex;
-    gap:12px;
-    margin-bottom:20px;
-}
-
+.search-bar {display:flex;gap:12px;margin-bottom:20px}
 .search-bar input,.search-bar select {
-    padding:12px 16px;
-    background:var(--card-bg);
-    border:1px solid var(--border);
-    border-radius:10px;
-    color:white;
-    outline:none;
+    padding:12px 16px;background:var(--card-bg);
+    border:1px solid var(--border);border-radius:10px;
+    color:white;outline:none;
 }
-
 .search-bar input {flex:1;min-width:150px}
 .search-bar select {min-width:160px}
 .search-bar input:focus,.search-bar select:focus {border-color:var(--primary)}
-
-.section-title {
-    font-size:16px;
-    margin:24px 0 14px;
-}
-
+.section-title {font-size:16px;margin:24px 0 14px}
 .groups-grid {
-    display:grid;
-    grid-template-columns:repeat(auto-fill,minmax(270px,1fr));
-    gap:22px;
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px;
 }
-
 .group-card {
-    background:var(--card-bg);
-    border:1px solid var(--border);
-    border-radius:15px;
-    overflow:hidden;
-    transition:.2s;
+    background:var(--card-bg);border:1px solid var(--border);
+    border-radius:15px;overflow:hidden;transition:.2s;
 }
-
-.group-card:hover {
-    border-color:var(--primary);
-    transform:translateY(-3px);
-}
-
+.group-card:hover {border-color:var(--primary);transform:translateY(-3px)}
 .cover {
-    height:125px;
-    position:relative;
+    height:125px;position:relative;
     background:linear-gradient(135deg,#330000,#990000,#1a1a1a);
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    overflow:hidden;
+    display:flex;align-items:center;justify-content:center;overflow:hidden;
 }
-
-.cover img {
-    width:100%;
-    height:100%;
-    object-fit:cover;
-}
-
-.cover-icon {
-    font-size:42px;
-    color:white;
-}
-
+.cover img {width:100%;height:100%;object-fit:cover}
+.cover-icon {font-size:42px;color:white}
 .group-type,.member-count {
-    position:absolute;
-    background:#000b;
-    padding:5px 10px;
-    border-radius:20px;
-    font-size:11px;
+    position:absolute;background:#000b;padding:5px 10px;
+    border-radius:20px;font-size:11px;
 }
-
 .group-type {top:10px;left:10px}
 .member-count {bottom:10px;right:10px}
-
 .group-body {padding:16px}
-
-.group-name {
-    font-size:17px;
-    font-weight:600;
-    margin-bottom:6px;
-    overflow-wrap:anywhere;
-}
-
+.group-name {font-size:17px;font-weight:600;margin-bottom:6px;overflow-wrap:anywhere}
 .group-desc {
-    color:var(--gray);
-    font-size:12px;
-    line-height:1.6;
-    min-height:38px;
-    margin-bottom:12px;
-    overflow-wrap:anywhere;
+    color:var(--gray);font-size:12px;line-height:1.6;
+    min-height:38px;margin-bottom:12px;overflow-wrap:anywhere;
 }
-
-.group-meta {
-    display:flex;
-    gap:8px;
-    flex-wrap:wrap;
-    margin-bottom:14px;
-}
-
-.meta-tag {
-    background:#292929;
-    color:#aaa;
-    padding:4px 9px;
-    border-radius:20px;
-    font-size:10px;
-}
-
-.group-actions {
-    display:flex;
-    gap:8px;
-    border-top:1px solid var(--border);
-    padding-top:13px;
-}
-
+.group-meta {display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.meta-tag {background:#292929;color:#aaa;padding:4px 9px;border-radius:20px;font-size:10px}
+.group-actions {display:flex;gap:8px;border-top:1px solid var(--border);padding-top:13px}
 .group-actions button {
-    flex:1;
-    padding:9px;
-    border:0;
-    border-radius:8px;
-    font-size:12px;
-    font-weight:600;
+    flex:1;padding:9px;border:0;border-radius:8px;
+    font-size:12px;font-weight:600;
 }
-
 .join-btn {background:var(--primary);color:white}
 .join-btn:hover {background:var(--primary-dark)}
 .joined-btn {background:#123d2c;color:var(--success)}
 .pending-btn {background:#493500;color:var(--warning)}
-.view-btn {
-    flex:0 0 40px!important;
-    background:#292929;
-    color:white;
-}
-
+.view-btn {flex:0 0 40px!important;background:#292929;color:white}
 .setup-btn {background:#3a2600;color:var(--warning)}
-
 .empty-state {
-    grid-column:1/-1;
-    text-align:center;
-    padding:60px 20px;
-    color:var(--gray);
+    grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--gray);
 }
-
-.empty-state i {
-    font-size:45px;
-    margin-bottom:15px;
-    color:#444;
-}
-
+.empty-state i {font-size:45px;margin-bottom:15px;color:#444}
 .empty-state h3 {color:white;margin-bottom:8px}
-
-.loading {
-    grid-column:1/-1;
-    text-align:center;
-    padding:50px;
-    color:var(--gray);
-}
-
+.loading {grid-column:1/-1;text-align:center;padding:50px;color:var(--gray)}
 .invitation-card {
-    background:var(--card-bg);
-    border:1px solid var(--border);
-    padding:15px;
-    border-radius:12px;
-    margin-bottom:12px;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:12px;
-    flex-wrap:wrap;
+    background:var(--card-bg);border:1px solid var(--border);
+    padding:15px;border-radius:12px;margin-bottom:12px;
+    display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
 }
-
 .invitation-actions {display:flex;gap:8px}
 .invitation-actions button {
-    padding:8px 12px;
-    border:0;
-    border-radius:7px;
-    font-size:12px;
-    font-weight:600;
+    padding:8px 12px;border:0;border-radius:7px;font-size:12px;font-weight:600;
 }
-
 .accept-btn {background:var(--success);color:#000}
 .decline-btn {background:#333;color:white}
-
 .modal-overlay {
-    display:none;
-    position:fixed;
-    inset:0;
-    z-index:1000;
-    background:#000c;
-    backdrop-filter:blur(6px);
-    align-items:center;
-    justify-content:center;
-    padding:15px;
+    display:none;position:fixed;inset:0;z-index:1000;
+    background:#000c;backdrop-filter:blur(6px);
+    align-items:center;justify-content:center;padding:15px;
 }
-
 .modal-overlay.active {display:flex}
-
 .modal {
-    width:100%;
-    max-width:500px;
-    max-height:90vh;
-    overflow-y:auto;
-    background:var(--card-bg);
-    border:1px solid var(--border);
-    border-radius:16px;
-    padding:25px;
+    width:100%;max-width:500px;max-height:90vh;overflow-y:auto;
+    background:var(--card-bg);border:1px solid var(--border);
+    border-radius:16px;padding:25px;
 }
-
 .modal-header {
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin-bottom:22px;
+    display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;
 }
-
 .modal-header h2 {font-size:20px}
-
-.close-btn {
-    background:none;
-    border:0;
-    color:white;
-    font-size:25px;
-}
-
+.close-btn {background:none;border:0;color:white;font-size:25px}
 .form-group {margin-bottom:16px}
-
-.form-group label {
-    display:block;
-    font-size:13px;
-    font-weight:500;
-    margin-bottom:7px;
-}
-
+.form-group label {display:block;font-size:13px;font-weight:500;margin-bottom:7px}
 .form-group input,.form-group textarea,.form-group select {
-    width:100%;
-    padding:11px 13px;
-    background:var(--darker);
-    color:white;
-    border:1px solid var(--border);
-    border-radius:8px;
-    outline:none;
+    width:100%;padding:11px 13px;background:var(--darker);color:white;
+    border:1px solid var(--border);border-radius:8px;outline:none;
 }
-
 .form-group textarea {min-height:85px;resize:vertical}
-.form-group input:focus,.form-group textarea:focus,.form-group select:focus {
-    border-color:var(--primary);
-}
-
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus {border-color:var(--primary)}
 .submit-btn {
-    width:100%;
-    padding:12px;
-    background:var(--primary);
-    color:white;
-    border:0;
-    border-radius:8px;
-    font-weight:600;
+    width:100%;padding:12px;background:var(--primary);
+    color:white;border:0;border-radius:8px;font-weight:600;
 }
-
 .submit-btn:disabled {opacity:.5;cursor:not-allowed}
-
-.candidate-list {
-    display:flex;
-    flex-direction:column;
-    gap:10px;
-    margin:15px 0;
-}
-
+.candidate-list {display:flex;flex-direction:column;gap:10px;margin:15px 0}
 .candidate {
-    display:flex;
-    align-items:center;
-    gap:12px;
-    padding:10px;
-    background:#111;
-    border:1px solid var(--border);
-    border-radius:9px;
+    display:flex;align-items:center;gap:12px;padding:10px;
+    background:#111;border:1px solid var(--border);border-radius:9px;
 }
-
 .candidate input {width:18px;height:18px;accent-color:red}
-
-.avatar {
-    width:38px;
-    height:38px;
-    border-radius:50%;
-    object-fit:cover;
-    background:#333;
-}
-
+.avatar {width:38px;height:38px;border-radius:50%;object-fit:cover;background:#333}
 .candidate-info {flex:1}
 .candidate-info strong {font-size:13px;display:block}
 .candidate-info small {font-size:11px;color:var(--gray)}
-
 .toast {
-    position:fixed;
-    bottom:25px;
-    right:25px;
-    background:#222;
-    border:1px solid var(--primary);
-    border-radius:10px;
-    padding:14px 18px;
-    z-index:2000;
-    display:none;
-    max-width:calc(100% - 40px);
-    font-size:13px;
+    position:fixed;bottom:25px;right:25px;background:#222;
+    border:1px solid var(--primary);border-radius:10px;
+    padding:14px 18px;z-index:2000;display:none;
+    max-width:calc(100% - 40px);font-size:13px;
 }
-
 .toast.show {display:block}
 .toast.error {border-color:#ff4444}
-.note {
-    font-size:12px;
-    color:var(--gray);
-    line-height:1.6;
-    margin-bottom:15px;
-}
-
+.note {font-size:12px;color:var(--gray);line-height:1.6;margin-bottom:15px}
 @media(max-width:768px) {
     .sidebar {width:60px}
     .nav-item {width:40px;height:40px}
-    .main-container {
-        margin-left:60px;
-        max-width:calc(100% - 60px);
-        padding:18px 14px;
-    }
+    .main-container {margin-left:60px;max-width:calc(100% - 60px);padding:18px 14px}
     .page-header h1 {font-size:23px}
     .search-bar {flex-direction:column}
     .search-bar input,.search-bar select {width:100%}
     .tab-btn {padding:10px 13px}
 }
-
 @media(max-width:480px) {
     .page-header {align-items:flex-start;flex-direction:column}
     .create-btn {width:100%}
@@ -492,10 +213,8 @@ button {cursor:pointer}
 </head>
 
 <body>
-
 <div class="sidebar">
     <div class="logo">G</div>
-
     <div class="nav-items">
         <div class="nav-item" onclick="location.href='Home.html'"><i class="fas fa-home"></i></div>
         <div class="nav-item" onclick="location.href='chating.html'"><i class="fas fa-comment-dots"></i></div>
@@ -503,7 +222,6 @@ button {cursor:pointer}
         <div class="nav-item" onclick="location.href='notification.html'"><i class="fas fa-bell"></i></div>
         <div class="nav-item" onclick="location.href='searching .html'"><i class="fas fa-search"></i></div>
     </div>
-
     <div class="bottom-nav">
         <div class="nav-item" onclick="location.href='settings.html'"><i class="fas fa-cog"></i></div>
         <div class="nav-item" onclick="location.href='menu.html'"><i class="fas fa-bars"></i></div>
@@ -511,13 +229,11 @@ button {cursor:pointer}
 </div>
 
 <main class="main-container">
-
     <div class="page-header">
         <div>
             <h1>Groups</h1>
             <div class="subtitle">Discover and join communities that matter to you</div>
         </div>
-
         <button class="create-btn" onclick="openCreateModal()">
             <i class="fas fa-plus"></i> Create Group
         </button>
@@ -527,15 +243,12 @@ button {cursor:pointer}
         <button class="tab-btn active" data-tab="all" onclick="switchTab('all')">
             <i class="fas fa-globe"></i> All Groups
         </button>
-
         <button class="tab-btn" data-tab="joined" onclick="switchTab('joined')">
             <i class="fas fa-check-circle"></i> Joined
         </button>
-
         <button class="tab-btn" data-tab="pending" onclick="switchTab('pending')">
             <i class="fas fa-clock"></i> Pending
         </button>
-
         <button class="tab-btn" data-tab="suggested" onclick="switchTab('suggested')">
             <i class="fas fa-lightbulb"></i> Suggested
         </button>
@@ -543,7 +256,6 @@ button {cursor:pointer}
 
     <div class="search-bar">
         <input id="searchInput" type="search" placeholder="Search groups..." oninput="scheduleSearch()">
-
         <select id="filterSelect" onchange="loadGroups()">
             <option value="all">All Categories</option>
             <option value="tech">Technology</option>
@@ -565,11 +277,9 @@ button {cursor:pointer}
     </div>
 
     <h3 class="section-title" id="resultsTitle">Groups</h3>
-
     <div class="groups-grid" id="groupsGrid">
         <div class="loading"><i class="fas fa-spinner fa-spin"></i> Loading groups...</div>
     </div>
-
 </main>
 
 <!-- CREATE GROUP MODAL -->
@@ -579,22 +289,18 @@ button {cursor:pointer}
             <h2>Create New Group</h2>
             <button class="close-btn" onclick="closeCreateModal()">&times;</button>
         </div>
-
         <div class="note">
             You will automatically become the first administrator. You must invite two existing friends to become administrators before the group can become active.
         </div>
-
         <form id="createForm">
             <div class="form-group">
                 <label>Group Name</label>
                 <input id="groupName" maxlength="100" required placeholder="Enter group name">
             </div>
-
             <div class="form-group">
                 <label>Description</label>
                 <textarea id="groupDesc" maxlength="5000" placeholder="What is this group about?"></textarea>
             </div>
-
             <div class="form-group">
                 <label>Category</label>
                 <select id="groupCategory">
@@ -610,7 +316,6 @@ button {cursor:pointer}
                     <option value="other">Other</option>
                 </select>
             </div>
-
             <div class="form-group">
                 <label>Privacy</label>
                 <select id="groupPrivacy">
@@ -619,7 +324,6 @@ button {cursor:pointer}
                     <option value="secret">Secret</option>
                 </select>
             </div>
-
             <button class="submit-btn" id="createSubmit" type="submit">
                 <i class="fas fa-plus"></i> Create Group
             </button>
@@ -634,15 +338,12 @@ button {cursor:pointer}
             <h2>Choose Two Administrators</h2>
             <button class="close-btn" onclick="closeAdminModal()">&times;</button>
         </div>
-
         <p class="note">
             Select exactly two of your existing Gramite friends. They will receive administrator invitations. Your group becomes active after both accept.
         </p>
-
         <div id="candidateList" class="candidate-list">
             <div class="loading">Loading friends...</div>
         </div>
-
         <button class="submit-btn" id="inviteSubmit" onclick="sendAdminInvitations()">
             Send Two Invitations
         </button>
@@ -664,12 +365,11 @@ const grid = document.getElementById('groupsGrid');
 
 async function apiRequest(endpoint, options = {}) {
     const response = await fetch(API + endpoint, {
-        credentials: 'include',
+        credentials:'include',
         ...options
     });
 
     let data;
-
     try {
         data = await response.json();
     } catch {
@@ -719,11 +419,8 @@ function showToast(message, error = false) {
     const toast = document.getElementById('toast');
     toast.textContent = message;
     toast.className = 'toast show' + (error ? ' error' : '');
-
     clearTimeout(toast.timer);
-    toast.timer = setTimeout(() => {
-        toast.className = 'toast';
-    }, 3500);
+    toast.timer = setTimeout(() => toast.className = 'toast', 3500);
 }
 
 function scheduleSearch() {
@@ -733,20 +430,16 @@ function scheduleSearch() {
 
 function switchTab(tab) {
     currentTab = tab;
-
     document.querySelectorAll('.tab-btn').forEach(button => {
         button.classList.toggle('active', button.dataset.tab === tab);
     });
-
     loadGroups();
 }
 
 function formatNumber(number) {
     number = Number(number || 0);
-
     if (number >= 1000000) return (number / 1000000).toFixed(1) + 'M';
     if (number >= 1000) return (number / 1000).toFixed(1) + 'K';
-
     return number.toString();
 }
 
@@ -763,7 +456,6 @@ function categoryName(category) {
         science:'Science',
         other:'Other'
     };
-
     return names[category] || category || 'Community';
 }
 
@@ -782,8 +474,7 @@ function renderGroups() {
                 <i class="fas fa-users-slash"></i>
                 <h3>No groups found</h3>
                 <p>Try another tab or search term, or create a new group.</p>
-            </div>
-        `;
+            </div>`;
         return;
     }
 
@@ -795,38 +486,52 @@ function renderGroups() {
         const category = escapeHTML(categoryName(group.category));
         const members = formatNumber(group.member_count);
         const cover = imageURL(group.cover_image);
-        const profile = imageURL(group.profile_picture);
 
-        const membership = group.membership_status || group.my_membership_status || group.status_user || '';
+        const membership = group.membership_status ||
+            group.my_membership_status ||
+            group.status_user || '';
+
         const requestStatus = group.join_request_status || '';
         const adminStatus = group.admin_invitation_status || '';
-        const isOwner = Number(group.owner_id) > 0 &&
-            Number(group.owner_id) === Number(group.current_user_id || 0);
+
+        /*
+         * IMPORTANT:
+         * The creator is an active member while the group is in setup.
+         * Check setup first, so the owner gets the admin setup button
+         * instead of the ordinary Joined/Leave button.
+         */
+        const isSetup = String(group.status || '').toLowerCase() === 'setup';
+        const isActiveMember = membership === 'active';
 
         let action = '';
 
-        if (membership === 'active') {
+        if (isSetup && isActiveMember) {
             action = `
-                <button class="joined-btn" onclick="leaveGroup(${id})">
-                    <i class="fas fa-check"></i> Joined
+                <button class="setup-btn" onclick="openAdminModal(${id})">
+                    <i class="fas fa-user-plus"></i> Set Up Admins
                 </button>`;
-        } else if (requestStatus === 'pending') {
-            action = `
-                <button class="pending-btn" disabled>
-                    <i class="fas fa-clock"></i> Request Pending
-                </button>`;
+
         } else if (adminStatus === 'pending') {
             action = `
                 <button class="pending-btn" disabled>
                     <i class="fas fa-user-shield"></i> Admin Invitation Pending
                 </button>`;
-        } else if (group.status === 'setup' && isOwner) {
+
+        } else if (requestStatus === 'pending') {
             action = `
-                <button class="setup-btn" onclick="openAdminModal(${id})">
-                    <i class="fas fa-user-plus"></i> Invite Admins
+                <button class="pending-btn" disabled>
+                    <i class="fas fa-clock"></i> Request Pending
                 </button>`;
+
+        } else if (isActiveMember) {
+            action = `
+                <button class="joined-btn" onclick="leaveGroup(${id})">
+                    <i class="fas fa-check"></i> Joined
+                </button>`;
+
         } else if (privacy === 'secret') {
             action = `<button class="pending-btn" disabled>Invite Only</button>`;
+
         } else {
             action = `
                 <button class="join-btn" onclick="requestJoin(${id})">
@@ -834,7 +539,7 @@ function renderGroups() {
                 </button>`;
         }
 
-        let coverContent = cover
+        const coverContent = cover
             ? `<img src="${escapeHTML(cover)}" alt="Group cover" onerror="this.style.display='none'">`
             : `<i class="fas fa-users cover-icon"></i>`;
 
@@ -847,18 +552,15 @@ function renderGroups() {
                         <i class="fas fa-user"></i> ${members} members
                     </span>
                 </div>
-
                 <div class="group-body">
                     <div class="group-name">${name}</div>
                     <div class="group-desc">${description}</div>
-
                     <div class="group-meta">
                         <span class="meta-tag">${category}</span>
-                        ${group.status === 'setup'
+                        ${isSetup
                             ? '<span class="meta-tag" style="color:#ffaa00">Setting up</span>'
                             : ''}
                     </div>
-
                     <div class="group-actions">
                         ${action}
                         <button class="view-btn" title="View group"
@@ -867,8 +569,7 @@ function renderGroups() {
                         </button>
                     </div>
                 </div>
-            </article>
-        `;
+            </article>`;
     }).join('');
 }
 
@@ -876,8 +577,7 @@ async function loadGroups() {
     grid.innerHTML = `
         <div class="loading">
             <i class="fas fa-spinner fa-spin"></i> Loading groups...
-        </div>
-    `;
+        </div>`;
 
     const params = new URLSearchParams({
         tab:currentTab,
@@ -887,7 +587,6 @@ async function loadGroups() {
 
     try {
         const data = await apiRequest('get-groups.php?' + params.toString());
-
         groups = Array.isArray(data.groups) ? data.groups : [];
 
         document.getElementById('resultsTitle').textContent =
@@ -900,7 +599,6 @@ async function loadGroups() {
         } else {
             document.getElementById('invitationsSection').style.display = 'none';
         }
-
     } catch (error) {
         grid.innerHTML = `
             <div class="empty-state">
@@ -909,8 +607,7 @@ async function loadGroups() {
                 <p>${escapeHTML(error.message)}</p>
                 <br>
                 <button class="primary-btn" onclick="loadGroups()">Try Again</button>
-            </div>
-        `;
+            </div>`;
     }
 }
 
@@ -923,10 +620,8 @@ async function requestJoin(id) {
             headers:{'Content-Type':'application/json'},
             body:JSON.stringify({group_id:id})
         });
-
         showToast('Your group membership request has been sent.');
         await loadGroups();
-
     } catch (error) {
         showToast(error.message, true);
     }
@@ -941,10 +636,8 @@ async function leaveGroup(id) {
             headers:{'Content-Type':'application/json'},
             body:JSON.stringify({group_id:id})
         });
-
         showToast('You have left the group.');
         await loadGroups();
-
     } catch (error) {
         showToast(error.message, true);
     }
@@ -995,16 +688,13 @@ document.getElementById('createForm').addEventListener('submit', async function(
         this.reset();
 
         showToast('Group created. Now choose two administrators.');
-
         await loadGroups();
 
         if (newGroupId > 0) {
             openAdminModal(newGroupId);
         }
-
     } catch (error) {
         showToast(error.message, true);
-
     } finally {
         button.disabled = false;
         button.innerHTML = '<i class="fas fa-plus"></i> Create Group';
@@ -1018,6 +708,7 @@ async function openAdminModal(groupId) {
     document.getElementById('candidateList').innerHTML =
         '<div class="loading"><i class="fas fa-spinner fa-spin"></i> Loading friends...</div>';
 
+    document.getElementById('inviteSubmit').disabled = true;
     document.getElementById('adminModal').classList.add('active');
 
     try {
@@ -1025,10 +716,7 @@ async function openAdminModal(groupId) {
             'get-admin-candidates.php?group_id=' + encodeURIComponent(groupId)
         );
 
-        const candidates = Array.isArray(data.candidates)
-            ? data.candidates
-            : [];
-
+        const candidates = Array.isArray(data.candidates) ? data.candidates : [];
         const list = document.getElementById('candidateList');
 
         if (!candidates.length) {
@@ -1037,13 +725,12 @@ async function openAdminModal(groupId) {
                     <i class="fas fa-user-friends"></i>
                     <h3>No eligible friends found</h3>
                     <p>You need two existing accepted friends who are not already invited or in this group.</p>
-                </div>
-            `;
+                </div>`;
             document.getElementById('inviteSubmit').disabled = true;
             return;
         }
 
-        document.getElementById('inviteSubmit').disabled = false;
+        document.getElementById('inviteSubmit').disabled = true;
 
         list.innerHTML = candidates.map(user => {
             const id = Number(user.id);
@@ -1053,17 +740,17 @@ async function openAdminModal(groupId) {
 
             return `
                 <label class="candidate">
-                    <input type="checkbox" value="${id}" onchange="toggleCandidate(${id},this.checked)">
+                    <input type="checkbox" value="${id}"
+                        onchange="toggleCandidate(${id},this.checked)">
                     <img class="avatar"
-                        src="${avatar || 'https://gramite.online/favicon.ico'}"
+                        src="${escapeHTML(avatar || 'https://gramite.online/favicon.ico')}"
                         alt=""
                         onerror="this.src='https://gramite.online/favicon.ico'">
                     <span class="candidate-info">
                         <strong>${name}</strong>
                         <small>@${username}</small>
                     </span>
-                </label>
-            `;
+                </label>`;
         }).join('');
 
     } catch (error) {
@@ -1076,11 +763,13 @@ async function openAdminModal(groupId) {
 function toggleCandidate(id, checked) {
     if (checked) {
         if (selectedCandidates.size >= 2) {
-            document.querySelector(`input[value="${id}"]`).checked = false;
+            const checkbox = document.querySelector(
+                '#candidateList input[value="' + id + '"]'
+            );
+            if (checkbox) checkbox.checked = false;
             showToast('Select exactly two friends.', true);
             return;
         }
-
         selectedCandidates.add(id);
     } else {
         selectedCandidates.delete(id);
@@ -1117,10 +806,8 @@ async function sendAdminInvitations() {
         closeAdminModal();
         showToast('Two administrator invitations have been sent.');
         await loadGroups();
-
     } catch (error) {
         showToast(error.message, true);
-
     } finally {
         button.disabled = false;
         button.textContent = 'Send Two Invitations';
@@ -1133,10 +820,7 @@ async function loadAdminInvitations() {
 
     try {
         const data = await apiRequest('get-admin-invitations.php');
-
-        const invitations = Array.isArray(data.invitations)
-            ? data.invitations
-            : [];
+        const invitations = Array.isArray(data.invitations) ? data.invitations : [];
 
         if (!invitations.length) {
             section.style.display = 'none';
@@ -1148,7 +832,9 @@ async function loadAdminInvitations() {
         list.innerHTML = invitations.map(invitation => {
             const id = Number(invitation.id || invitation.invitation_id);
             const name = escapeHTML(invitation.group_name || invitation.name || 'Group');
-            const inviter = escapeHTML(invitation.inviter_name || invitation.invited_by_name || 'A Gramite user');
+            const inviter = escapeHTML(
+                invitation.inviter_name || invitation.invited_by_name || 'A Gramite user'
+            );
 
             return `
                 <div class="invitation-card">
@@ -1156,19 +842,14 @@ async function loadAdminInvitations() {
                         <strong>${name}</strong>
                         <div class="subtitle">Administrator invitation from ${inviter}</div>
                     </div>
-
                     <div class="invitation-actions">
-                        <button class="accept-btn" onclick="respondAdminInvitation(${id},'accept')">
-                            Accept
-                        </button>
-                        <button class="decline-btn" onclick="respondAdminInvitation(${id},'decline')">
-                            Decline
-                        </button>
+                        <button class="accept-btn"
+                            onclick="respondAdminInvitation(${id},'accept')">Accept</button>
+                        <button class="decline-btn"
+                            onclick="respondAdminInvitation(${id},'decline')">Decline</button>
                     </div>
-                </div>
-            `;
+                </div>`;
         }).join('');
-
     } catch (error) {
         section.style.display = 'none';
         console.error('Admin invitations:', error);
@@ -1186,35 +867,26 @@ async function respondAdminInvitation(id, action) {
         const data = await apiRequest('respond-admin-invitation.php', {
             method:'POST',
             headers:{'Content-Type':'application/json'},
-            body:JSON.stringify({
-                invitation_id:id,
-                action:action
-            })
+            body:JSON.stringify({invitation_id:id,action:action})
         });
 
         showToast(data.message || 'Invitation updated.');
-
         await loadGroups();
 
         if (currentTab === 'pending') {
             await loadAdminInvitations();
         }
-
     } catch (error) {
         showToast(error.message, true);
     }
 }
 
-// Close modals when clicking outside.
 document.querySelectorAll('.modal-overlay').forEach(modal => {
     modal.addEventListener('click', event => {
-        if (event.target === modal) {
-            modal.classList.remove('active');
-        }
+        if (event.target === modal) modal.classList.remove('active');
     });
 });
 
-// Escape key closes modals.
 document.addEventListener('keydown', event => {
     if (event.key === 'Escape') {
         document.querySelectorAll('.modal-overlay').forEach(modal => {
@@ -1223,9 +895,7 @@ document.addEventListener('keydown', event => {
     }
 });
 
-// Initial loading.
 loadGroups();
 </script>
-
 </body>
 </html>
