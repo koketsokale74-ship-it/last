@@ -155,8 +155,6 @@ align-items:center;justify-content:center;z-index:1001;
 cursor:pointer;border:none;font-size:20px;box-shadow:0 4px 20px var(--primary-glow)
 }
 
-/* Announcement centre */
-
 .welcome-banner{
 background:linear-gradient(135deg,#251010,#17171f 70%);
 border:1px solid rgba(255,26,26,.25);
@@ -197,6 +195,17 @@ background:#252530;padding:5px 10px;border-radius:20px
 .announcement p{
 font-size:14px;color:var(--text-muted);
 line-height:1.8;white-space:pre-wrap
+}
+
+.announcement-image{
+width:100%;
+max-height:460px;
+object-fit:contain;
+display:block;
+margin:15px 0;
+border-radius:12px;
+background:#0c0c10;
+border:1px solid var(--border-dim)
 }
 
 .announcement-date{
@@ -295,6 +304,40 @@ text-align:center;padding:40px 15px;color:var(--text-muted)
 .loading-state{padding:25px;text-align:center;color:var(--text-muted);font-size:13px}
 
 #adminPanel[hidden]{display:none}
+#cancelEditBtn[hidden]{display:none}
+
+.image-upload-area{
+border:1px dashed #454552;
+border-radius:13px;
+padding:17px;
+background:#101016
+}
+
+.image-upload-actions{
+display:flex;
+gap:9px;
+flex-wrap:wrap;
+margin-top:12px
+}
+
+.image-preview{
+display:block;
+width:100%;
+max-height:300px;
+object-fit:contain;
+border-radius:10px;
+margin-top:13px;
+background:#08080c
+}
+
+.image-preview[hidden]{display:none}
+
+.image-help{
+font-size:11px;
+color:var(--text-muted);
+line-height:1.6;
+margin-top:9px
+}
 
 @media(max-width:1024px){
 .menu-sidebar{width:240px}
@@ -428,6 +471,7 @@ important news, improvements and upcoming features here.
 </section>
 
 <section class="content-card" id="adminPanel" hidden>
+
 <div class="admin-label"><i class="fas fa-crown"></i> CEO CONTROL CENTRE</div>
 
 <h2 class="card-title"><i class="fas fa-edit"></i> Manage Gramite announcements</h2>
@@ -451,6 +495,52 @@ placeholder="Enter announcement title" required>
 <label for="announcementContent">Announcement message</label>
 <textarea class="form-control" id="announcementContent"
 placeholder="Write your official Gramite announcement..." required></textarea>
+</div>
+
+<!-- CEO IMAGE UPLOAD -->
+
+<div class="form-group">
+
+<label>Announcement picture</label>
+
+<div class="image-upload-area">
+
+<p class="card-content">
+Add a picture to your announcement, such as the official Gramite logo,
+a feature preview or an update image.
+</p>
+
+<input
+type="file"
+id="announcementImage"
+accept="image/jpeg,image/png,image/webp,image/gif"
+hidden
+>
+
+<div class="image-upload-actions">
+
+<button type="button" class="btn btn-outline" id="chooseImageBtn">
+<i class="fas fa-image"></i> Choose picture
+</button>
+
+<button type="button" class="btn btn-outline" id="removeImageBtn" hidden>
+<i class="fas fa-trash"></i> Remove picture
+</button>
+
+</div>
+
+<img
+id="announcementImagePreview"
+class="image-preview"
+alt="Announcement image preview"
+hidden
+>
+
+<p class="image-help" id="imageHelp">
+Accepted formats: JPG, PNG, WEBP and GIF. Maximum file size: 5 MB.
+</p>
+
+</div>
 </div>
 
 <div class="form-row">
@@ -482,6 +572,7 @@ Pin this announcement
 </label>
 
 <div class="form-actions">
+
 <button type="submit" class="btn btn-primary" id="saveAnnouncementBtn">
 <i class="fas fa-paper-plane"></i> Save announcement
 </button>
@@ -489,6 +580,7 @@ Pin this announcement
 <button type="button" class="btn btn-outline" id="cancelEditBtn" hidden>
 Cancel editing
 </button>
+
 </div>
 
 <div class="status-message" id="adminMessage" role="status"></div>
@@ -497,14 +589,18 @@ Cancel editing
 </section>
 
 <section>
+
 <div class="content-header" style="margin-bottom:15px">
+
 <h2 style="font-size:19px;font-weight:700">
 <i class="fas fa-newspaper" style="color:var(--primary)"></i>
 Official announcements
 </h2>
+
 <button class="btn btn-outline" id="refreshAnnouncementsBtn" type="button">
 <i class="fas fa-sync-alt"></i> Refresh
 </button>
+
 </div>
 
 <div id="announcementsList">
@@ -512,6 +608,7 @@ Official announcements
 <i class="fas fa-spinner fa-spin"></i> Loading Gramite announcements...
 </div>
 </div>
+
 </section>
 
 </main>
@@ -524,6 +621,7 @@ Official announcements
 const API_BASE = 'https://api.gramite.online';
 const MANAGE_API = API_BASE + '/auth/manage-announcements.php';
 const PUBLIC_API = API_BASE + '/auth/get-announcements.php';
+const UPLOAD_API = API_BASE + '/auth/upload-announcement-image.php';
 
 const nameElement = document.getElementById('menuUserName');
 const handleElement = document.getElementById('menuUserHandle');
@@ -544,13 +642,28 @@ const saveButton = document.getElementById('saveAnnouncementBtn');
 const cancelEditBtn = document.getElementById('cancelEditBtn');
 const announcementsList = document.getElementById('announcementsList');
 
+const announcementImage = document.getElementById('announcementImage');
+const chooseImageBtn = document.getElementById('chooseImageBtn');
+const removeImageBtn = document.getElementById('removeImageBtn');
+const imagePreview = document.getElementById('announcementImagePreview');
+const imageHelp = document.getElementById('imageHelp');
+
 let isCEO = false;
 let announcements = [];
 
+/*
+Image state:
+currentImagePath = image currently saved on the announcement.
+selectedImageFile = newly selected image waiting to upload.
+removeCurrentImage = whether the existing image should be removed.
+*/
 
-/* =====================================
-   PROFILE
-===================================== */
+let currentImagePath = '';
+let selectedImageFile = null;
+let removeCurrentImage = false;
+
+
+/* PROFILE */
 
 async function loadMenuProfile(){
 
@@ -623,9 +736,7 @@ fallback.style.display = 'flex';
 }
 
 
-/* =====================================
-   NOTIFICATION COUNTER
-===================================== */
+/* NOTIFICATION COUNTER */
 
 async function loadNotificationCount(){
 
@@ -663,9 +774,7 @@ badge.textContent = '';
 }
 
 
-/* =====================================
-   SECURITY AND DISPLAY HELPERS
-===================================== */
+/* SECURITY AND DISPLAY HELPERS */
 
 function escapeHTML(value){
 
@@ -716,9 +825,206 @@ return labels[category] || 'Gramite update';
 }
 
 
-/* =====================================
-   LOAD ANNOUNCEMENTS AND DETECT CEO
-===================================== */
+/* SAFE ANNOUNCEMENT IMAGE URL */
+
+function getAnnouncementImageURL(path){
+
+const imagePath = String(path || '').trim();
+
+if(!imagePath){
+return '';
+}
+
+const validPath =
+/^\/uploads\/announcements\/announcement_[a-f0-9]{32}\.(jpg|png|webp|gif)$/i;
+
+if(!validPath.test(imagePath)){
+return '';
+}
+
+return new URL(imagePath,API_BASE).href;
+
+}
+
+
+/* IMAGE PREVIEW */
+
+function showImagePreview(path){
+
+const imageURL = getAnnouncementImageURL(path);
+
+if(!imageURL){
+
+imagePreview.removeAttribute('src');
+imagePreview.hidden = true;
+removeImageBtn.hidden = true;
+
+return;
+
+}
+
+imagePreview.onload = function(){
+imagePreview.hidden = false;
+};
+
+imagePreview.onerror = function(){
+
+imagePreview.hidden = true;
+imageHelp.textContent = 'The image preview could not be loaded.';
+
+};
+
+imagePreview.src = imageURL;
+imagePreview.hidden = false;
+removeImageBtn.hidden = false;
+
+}
+
+
+function clearImagePreview(){
+
+imagePreview.removeAttribute('src');
+imagePreview.hidden = true;
+
+}
+
+
+/* CHOOSE IMAGE */
+
+chooseImageBtn.addEventListener('click',function(){
+
+announcementImage.click();
+
+});
+
+
+announcementImage.addEventListener('change',function(){
+
+const file = this.files && this.files[0];
+
+if(!file){
+return;
+}
+
+const allowedTypes = [
+'image/jpeg',
+'image/png',
+'image/webp',
+'image/gif'
+];
+
+if(!allowedTypes.includes(file.type)){
+
+showAdminMessage('Please choose a JPG, PNG, WEBP or GIF image.','error');
+
+this.value = '';
+return;
+
+}
+
+if(file.size > 5 * 1024 * 1024){
+
+showAdminMessage('The image is larger than 5 MB. Please choose a smaller image.','error');
+
+this.value = '';
+return;
+
+}
+
+selectedImageFile = file;
+removeCurrentImage = false;
+
+const localURL = URL.createObjectURL(file);
+
+imagePreview.onload = function(){
+URL.revokeObjectURL(localURL);
+};
+
+imagePreview.onerror = function(){
+URL.revokeObjectURL(localURL);
+};
+
+imagePreview.src = localURL;
+imagePreview.hidden = false;
+removeImageBtn.hidden = false;
+
+imageHelp.textContent = 'New image selected: ' + file.name;
+
+showAdminMessage('Image selected. It will upload when you save the announcement.','success');
+
+});
+
+
+/* REMOVE IMAGE */
+
+removeImageBtn.addEventListener('click',function(){
+
+selectedImageFile = null;
+announcementImage.value = '';
+
+removeCurrentImage = true;
+currentImagePath = '';
+
+clearImagePreview();
+
+removeImageBtn.hidden = true;
+
+imageHelp.textContent = 'The announcement image will be removed when you save.';
+
+showAdminMessage('Image marked for removal. Save the announcement to confirm.','');
+
+
+});
+
+
+/* UPLOAD IMAGE TO SERVER */
+
+async function uploadAnnouncementImage(file){
+
+const formData = new FormData();
+
+formData.append('image',file);
+
+const response = await fetch(
+UPLOAD_API,
+{
+method:'POST',
+credentials:'include',
+body:formData,
+cache:'no-store'
+}
+);
+
+let result;
+
+try{
+result = await response.json();
+}catch(error){
+throw new Error('The image upload server returned an invalid response.');
+}
+
+if(!response.ok || result.success !== true){
+
+throw new Error(
+result.message || 'Image upload failed.'
+);
+
+}
+
+const uploadedPath = String(result.image_path || '');
+
+if(!getAnnouncementImageURL(uploadedPath)){
+
+throw new Error('The server returned an invalid image path.');
+
+}
+
+return uploadedPath;
+
+}
+
+
+/* LOAD ANNOUNCEMENTS AND DETECT CEO */
 
 async function loadAnnouncements(){
 
@@ -726,9 +1032,6 @@ announcementsList.innerHTML =
 '<div class="loading-state"><i class="fas fa-spinner fa-spin"></i> Loading announcements...</div>';
 
 try{
-
-// The management endpoint identifies the CEO.
-// Non-CEO users receive a 403 and use the public endpoint.
 
 const manageResponse = await fetch(
 MANAGE_API,
@@ -803,9 +1106,7 @@ announcementsList.innerHTML =
 }
 
 
-/* =====================================
-   DISPLAY ANNOUNCEMENTS
-===================================== */
+/* DISPLAY ANNOUNCEMENTS */
 
 function renderAnnouncements(){
 
@@ -828,6 +1129,8 @@ const id = Number(item.id);
 const pinned = Number(item.is_pinned) === 1;
 const status = item.status || 'published';
 
+const imageURL = getAnnouncementImageURL(item.image_path);
+
 return `
 <article class="announcement ${pinned ? 'pinned' : ''}">
 
@@ -845,6 +1148,15 @@ ${escapeHTML(status === 'draft' ? 'Draft' : 'Published')}
 </div>
 
 <h3>${escapeHTML(item.title)}</h3>
+
+${imageURL ? `
+<img
+class="announcement-image"
+src="${escapeHTML(imageURL)}"
+alt="${escapeHTML(item.title || 'Gramite announcement image')}"
+loading="lazy"
+>
+` : ''}
 
 <p>${escapeHTML(item.content)}</p>
 
@@ -885,9 +1197,7 @@ ${isCEO ? `
 }
 
 
-/* =====================================
-   CEO SAVE / CREATE / UPDATE
-===================================== */
+/* CEO SAVE / CREATE / UPDATE */
 
 announcementForm.addEventListener('submit',async function(event){
 
@@ -909,6 +1219,33 @@ return;
 
 const id = Number(announcementId.value) || 0;
 
+saveButton.disabled = true;
+saveButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
+
+try{
+
+let imagePath = currentImagePath;
+
+/*
+Upload only if a new file has been selected.
+*/
+
+if(selectedImageFile){
+
+showAdminMessage('Uploading announcement image...','');
+
+imagePath = await uploadAnnouncementImage(selectedImageFile);
+
+}
+
+/*
+Remove image only when the CEO requested removal.
+*/
+
+if(removeCurrentImage){
+imagePath = '';
+}
+
 const payload = {
 
 action:id ? 'update' : 'create',
@@ -916,18 +1253,14 @@ title:title,
 content:content,
 category:announcementCategory.value,
 status:announcementStatus.value,
-is_pinned:announcementPinned.checked ? 1 : 0
+is_pinned:announcementPinned.checked ? 1 : 0,
+image_path:imagePath
 
 };
 
 if(id){
 payload.id = id;
 }
-
-saveButton.disabled = true;
-saveButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
-
-try{
 
 const response = await fetch(
 MANAGE_API,
@@ -945,15 +1278,20 @@ body:JSON.stringify(payload)
 const result = await response.json();
 
 if(!response.ok || result.success !== true){
+
 throw new Error(result.message || 'Could not save announcement.');
+
 }
 
 showAdminMessage(result.message || 'Announcement saved successfully.','success');
 
 resetForm();
+
 await loadAnnouncements();
 
 }catch(error){
+
+console.error('Announcement save error:',error);
 
 showAdminMessage(error.message || 'Something went wrong.','error');
 
@@ -967,6 +1305,8 @@ saveButton.innerHTML = '<i class="fas fa-paper-plane"></i> Save announcement';
 });
 
 
+/* ADMIN MESSAGES */
+
 function showAdminMessage(message,type){
 
 adminMessage.textContent = message;
@@ -975,11 +1315,28 @@ adminMessage.className = 'status-message ' + (type || '');
 }
 
 
+/* RESET FORM */
+
 function resetForm(){
 
 announcementForm.reset();
+
 announcementId.value = '';
+
+currentImagePath = '';
+selectedImageFile = null;
+removeCurrentImage = false;
+
+announcementImage.value = '';
+
+clearImagePreview();
+
+removeImageBtn.hidden = true;
 cancelEditBtn.hidden = true;
+
+imageHelp.textContent =
+'Accepted formats: JPG, PNG, WEBP and GIF. Maximum file size: 5 MB.';
+
 saveButton.innerHTML = '<i class="fas fa-paper-plane"></i> Save announcement';
 
 }
@@ -988,14 +1345,13 @@ saveButton.innerHTML = '<i class="fas fa-paper-plane"></i> Save announcement';
 cancelEditBtn.addEventListener('click',function(){
 
 resetForm();
+
 showAdminMessage('Editing cancelled.','');
 
 });
 
 
-/* =====================================
-   EDIT / PIN / PUBLISH / DELETE
-===================================== */
+/* EDIT / PIN / PUBLISH / DELETE */
 
 announcementsList.addEventListener('click',async function(event){
 
@@ -1022,13 +1378,35 @@ announcementCategory.value = item.category || 'update';
 announcementStatus.value = item.status || 'draft';
 announcementPinned.checked = Number(item.is_pinned) === 1;
 
+currentImagePath = item.image_path || '';
+selectedImageFile = null;
+removeCurrentImage = false;
+
+announcementImage.value = '';
+
+if(currentImagePath){
+
+showImagePreview(currentImagePath);
+
+imageHelp.textContent = 'Current announcement image. You can replace or remove it.';
+
+}else{
+
+clearImagePreview();
+removeImageBtn.hidden = true;
+
+imageHelp.textContent =
+'Accepted formats: JPG, PNG, WEBP and GIF. Maximum file size: 5 MB.';
+
+}
+
 cancelEditBtn.hidden = false;
 
 saveButton.innerHTML = '<i class="fas fa-save"></i> Update announcement';
 
 showAdminMessage('Editing announcement #' + id,'');
 
-document.getElementById('adminPanel').scrollIntoView({
+adminPanel.scrollIntoView({
 behavior:'smooth',
 block:'start'
 });
@@ -1066,6 +1444,7 @@ throw new Error(result.message || 'Delete failed.');
 }
 
 showAdminMessage('Announcement deleted successfully.','success');
+
 await loadAnnouncements();
 
 }catch(error){
@@ -1103,9 +1482,7 @@ return;
 });
 
 
-/* =====================================
-   UPDATE AN ANNOUNCEMENT
-===================================== */
+/* UPDATE ANNOUNCEMENT */
 
 async function updateAnnouncement(id,changes){
 
@@ -1123,7 +1500,8 @@ title:item.title,
 content:item.content,
 category:item.category,
 status:item.status,
-is_pinned:Number(item.is_pinned) === 1 ? 1 : 0
+is_pinned:Number(item.is_pinned) === 1 ? 1 : 0,
+image_path:item.image_path || ''
 
 };
 
@@ -1160,17 +1538,13 @@ showAdminMessage(error.message,'error');
 }
 
 
-/* =====================================
-   REFRESH
-===================================== */
+/* REFRESH */
 
 document.getElementById('refreshAnnouncementsBtn')
 .addEventListener('click',loadAnnouncements);
 
 
-/* =====================================
-   MOBILE MENU
-===================================== */
+/* MOBILE MENU */
 
 const menuToggle = document.getElementById('menuToggle');
 const menuSidebar = document.getElementById('menuSidebar');
@@ -1206,9 +1580,7 @@ menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
 });
 
 
-/* =====================================
-   ACTIVE MENU ITEM
-===================================== */
+/* ACTIVE MENU ITEM */
 
 const menuItems = document.querySelectorAll('.menu-item');
 
@@ -1234,9 +1606,7 @@ menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
 });
 
 
-/* =====================================
-   LOGOUT CONFIRMATION
-===================================== */
+/* LOGOUT CONFIRMATION */
 
 const logoutBtn = document.getElementById('logoutBtn');
 
@@ -1253,9 +1623,7 @@ event.preventDefault();
 }
 
 
-/* =====================================
-   INITIALISE
-===================================== */
+/* INITIALISE */
 
 loadMenuProfile();
 loadNotificationCount();
