@@ -21,80 +21,200 @@
     --card-bg:#1a1a1a;
     --border:#333;
     --success:#00ff88;
+    --online:#22d66b;
+    --verified:#2495ff;
+    --status:#ff922b;
     --warning:#ffaa00;
     --font:'Poppins',sans-serif;
 }
-* {margin:0;padding:0;box-sizing:border-box}
+
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
 body {
     font-family:var(--font);
     background:var(--dark);
     color:var(--light);
     min-height:100vh;
-    display:flex;
 }
-button,input,textarea,select {font-family:var(--font)}
-button {cursor:pointer}
+
+button,input,textarea,select {
+    font-family:var(--font);
+}
+
+button {
+    cursor:pointer;
+}
+
+/* BOTTOM NAVIGATION */
+
 .sidebar {
-    width:72px;background:var(--darker);height:100vh;
-    position:fixed;left:0;top:0;display:flex;
-    flex-direction:column;align-items:center;
-    padding:20px 0;border-right:1px solid var(--border);z-index:100;
+    position:fixed;
+    left:0;
+    bottom:0;
+    width:100%;
+    height:68px;
+    background:#0a0a0a;
+    border-top:1px solid var(--border);
+    z-index:1000;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:5px 10px;
 }
-.logo {font-size:22px;font-weight:700;color:var(--primary);margin-bottom:30px}
-.nav-items,.bottom-nav {display:flex;flex-direction:column;gap:8px}
-.nav-items {flex:1}
+
+.nav-items {
+    width:100%;
+    max-width:500px;
+    display:flex;
+    align-items:center;
+    justify-content:space-around;
+    gap:8px;
+}
+
 .nav-item {
-    width:44px;height:44px;border-radius:12px;
-    display:flex;align-items:center;justify-content:center;
-    color:var(--gray);cursor:pointer;position:relative;transition:.2s;
+    width:48px;
+    height:48px;
+    flex:0 0 48px;
+    border-radius:14px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--gray);
+    text-decoration:none;
+    transition:.2s;
 }
-.nav-item:hover {background:#222;color:white}
-.nav-item.active {background:var(--primary);color:white}
-.nav-item i {font-size:19px}
+
+.nav-item:hover {
+    background:#222;
+    color:white;
+}
+
+.nav-item.active {
+    background:var(--primary);
+    color:white;
+}
+
+.nav-item i {
+    font-size:20px;
+}
+
+/* MAIN PAGE */
 
 .main-container {
-    margin-left:72px;flex:1;padding:30px 40px;
-    max-width:calc(100% - 72px);min-height:100vh;
+    width:100%;
+    max-width:100%;
+    min-height:100vh;
+    padding:30px 40px 110px;
 }
+
 .page-header {
-    display:flex;justify-content:space-between;align-items:center;
-    gap:15px;margin-bottom:30px;flex-wrap:wrap;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    margin-bottom:30px;
+    flex-wrap:wrap;
 }
-.page-header h1 {font-size:28px}
-.subtitle {color:var(--gray);font-size:14px}
+
+.page-header h1 {
+    font-size:28px;
+}
+
+.subtitle {
+    color:var(--gray);
+    font-size:14px;
+}
+
 .create-btn,.primary-btn {
-    padding:11px 22px;background:var(--primary);color:white;
-    border:0;border-radius:10px;font-weight:600;transition:.2s;
+    padding:11px 22px;
+    background:var(--primary);
+    color:white;
+    border:0;
+    border-radius:10px;
+    font-weight:600;
+    transition:.2s;
 }
-.create-btn:hover,.primary-btn:hover {background:var(--primary-dark)}
+
+.create-btn:hover,.primary-btn:hover {
+    background:var(--primary-dark);
+}
+
+/* TABS */
 
 .tabs-container {
-    display:flex;gap:4px;border-bottom:1px solid var(--border);
-    margin-bottom:25px;overflow-x:auto;
+    display:flex;
+    gap:4px;
+    border-bottom:1px solid var(--border);
+    margin-bottom:25px;
+    overflow-x:auto;
 }
+
 .tab-btn {
-    padding:12px 20px;background:transparent;border:0;
-    color:var(--gray);white-space:nowrap;position:relative;font-size:13px;
+    padding:12px 20px;
+    background:transparent;
+    border:0;
+    color:var(--gray);
+    white-space:nowrap;
+    position:relative;
+    font-size:13px;
 }
-.tab-btn.active {color:var(--primary)}
+
+.tab-btn.active {
+    color:var(--primary);
+}
+
 .tab-btn.active:after {
-    content:'';height:3px;background:var(--primary);
-    position:absolute;bottom:0;left:0;right:0;
+    content:'';
+    height:3px;
+    background:var(--primary);
+    position:absolute;
+    bottom:0;
+    left:0;
+    right:0;
 }
 
-.search-bar {display:flex;gap:12px;margin-bottom:20px}
+/* SEARCH */
+
+.search-bar {
+    display:flex;
+    gap:12px;
+    margin-bottom:20px;
+}
+
 .search-bar input,.search-bar select {
-    padding:12px 16px;background:var(--card-bg);
-    border:1px solid var(--border);border-radius:10px;
-    color:white;outline:none;
+    padding:12px 16px;
+    background:var(--card-bg);
+    border:1px solid var(--border);
+    border-radius:10px;
+    color:white;
+    outline:none;
 }
-.search-bar input {flex:1;min-width:150px}
-.search-bar select {min-width:160px}
-.search-bar input:focus,.search-bar select:focus {border-color:var(--primary)}
 
-.section-title {font-size:16px;margin:24px 0 14px}
+.search-bar input {
+    flex:1;
+    min-width:150px;
+}
 
-/* FRIENDS SECTION */
+.search-bar select {
+    min-width:160px;
+}
+
+.search-bar input:focus,
+.search-bar select:focus {
+    border-color:var(--primary);
+}
+
+.section-title {
+    font-size:16px;
+    margin:24px 0 14px;
+}
+
+/* FRIENDS */
+
 .friends-section {
     background:var(--card-bg);
     border:1px solid var(--border);
@@ -102,6 +222,7 @@ button {cursor:pointer}
     padding:20px;
     margin-bottom:30px;
 }
+
 .friends-heading {
     display:flex;
     align-items:center;
@@ -109,13 +230,18 @@ button {cursor:pointer}
     gap:12px;
     margin-bottom:18px;
 }
+
 .friends-heading h2 {
     font-size:18px;
     display:flex;
     align-items:center;
     gap:10px;
 }
-.friends-heading h2 i {color:var(--primary)}
+
+.friends-heading h2 i {
+    color:var(--primary);
+}
+
 .friends-count {
     background:#292929;
     color:#ddd;
@@ -123,11 +249,13 @@ button {cursor:pointer}
     border-radius:20px;
     font-size:12px;
 }
+
 .friends-grid {
     display:grid;
     grid-template-columns:repeat(auto-fill,minmax(210px,1fr));
     gap:12px;
 }
+
 .friend-card {
     display:flex;
     align-items:center;
@@ -137,11 +265,39 @@ button {cursor:pointer}
     background:#222;
     border:1px solid #333;
     border-radius:12px;
+    transition:.2s;
 }
+
+.friend-card:hover {
+    border-color:#555;
+}
+
+.friend-avatar-link {
+    display:block;
+    flex:0 0 52px;
+    width:52px;
+    height:52px;
+    text-decoration:none;
+}
+
+.friend-avatar-wrap {
+    width:52px;
+    height:52px;
+    border-radius:50%;
+    position:relative;
+    padding:0;
+    border:3px solid transparent;
+    transition:.2s;
+}
+
+.friend-avatar-wrap.has-status {
+    border-color:var(--status);
+    padding:2px;
+}
+
 .friend-avatar {
-    width:48px;
-    height:48px;
-    flex:0 0 48px;
+    width:100%;
+    height:100%;
     border-radius:50%;
     overflow:hidden;
     background:#3a1717;
@@ -152,12 +308,48 @@ button {cursor:pointer}
     font-size:18px;
     font-weight:600;
 }
+
 .friend-avatar img {
     width:100%;
     height:100%;
     object-fit:cover;
+    display:block;
 }
-.friend-info {min-width:0}
+
+.online-dot {
+    position:absolute;
+    width:13px;
+    height:13px;
+    right:-1px;
+    bottom:0;
+    background:var(--online);
+    border:2px solid #222;
+    border-radius:50%;
+    z-index:3;
+}
+
+.verified-badge {
+    position:absolute;
+    width:18px;
+    height:18px;
+    right:-5px;
+    top:-5px;
+    background:var(--verified);
+    border:2px solid #222;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    font-size:9px;
+    z-index:4;
+}
+
+.friend-info {
+    min-width:0;
+    flex:1;
+}
+
 .friend-name {
     font-size:13px;
     font-weight:600;
@@ -165,6 +357,7 @@ button {cursor:pointer}
     text-overflow:ellipsis;
     white-space:nowrap;
 }
+
 .friend-username {
     font-size:11px;
     color:var(--gray);
@@ -172,18 +365,25 @@ button {cursor:pointer}
     text-overflow:ellipsis;
     white-space:nowrap;
 }
-.friends-loading,.friends-empty,.friends-error {
+
+.friends-loading,
+.friends-empty,
+.friends-error {
     text-align:center;
     padding:30px 15px;
     color:var(--gray);
     font-size:13px;
 }
-.friends-empty i,.friends-loading i,.friends-error i {
+
+.friends-empty i,
+.friends-loading i,
+.friends-error i {
     display:block;
     font-size:28px;
     margin-bottom:10px;
     color:#555;
 }
+
 .friends-error button {
     margin-top:12px;
     padding:8px 14px;
@@ -193,158 +393,544 @@ button {cursor:pointer}
     border-radius:7px;
 }
 
+/* FRIEND INDICATOR LEGEND */
+
+.friend-legend {
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
+    margin-top:17px;
+    padding-top:14px;
+    border-top:1px solid #333;
+}
+
+.legend-item {
+    display:flex;
+    align-items:center;
+    gap:6px;
+    font-size:10px;
+    color:#999;
+}
+
+.legend-dot {
+    width:9px;
+    height:9px;
+    border-radius:50%;
+}
+
+.legend-online {
+    background:var(--online);
+}
+
+.legend-verified {
+    background:var(--verified);
+}
+
+.legend-status {
+    width:12px;
+    height:12px;
+    border:2px solid var(--status);
+    border-radius:50%;
+}
+
+/* GROUP CARDS */
+
 .groups-grid {
     display:grid;
-    grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px;
+    grid-template-columns:repeat(auto-fill,minmax(270px,1fr));
+    gap:22px;
 }
+
 .group-card {
-    background:var(--card-bg);border:1px solid var(--border);
-    border-radius:15px;overflow:hidden;transition:.2s;
+    background:var(--card-bg);
+    border:1px solid var(--border);
+    border-radius:15px;
+    overflow:hidden;
+    transition:.2s;
 }
-.group-card:hover {border-color:var(--primary);transform:translateY(-3px)}
+
+.group-card:hover {
+    border-color:var(--primary);
+    transform:translateY(-3px);
+}
+
 .cover {
-    height:125px;position:relative;
+    height:145px;
+    position:relative;
     background:linear-gradient(135deg,#330000,#990000,#1a1a1a);
-    display:flex;align-items:center;justify-content:center;overflow:hidden;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
 }
-.cover img {width:100%;height:100%;object-fit:cover}
-.cover-icon {font-size:42px;color:white}
+
+.cover-background {
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    opacity:.65;
+}
+
+.cover::after {
+    content:'';
+    position:absolute;
+    inset:0;
+    background:linear-gradient(180deg,#0002,#0006);
+    pointer-events:none;
+}
+
+.group-avatar {
+    position:relative;
+    z-index:2;
+    width:82px;
+    height:82px;
+    border-radius:50%;
+    overflow:hidden;
+    border:3px solid white;
+    background:#3a1717;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 4px 15px #0008;
+}
+
+.group-avatar img {
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+}
+
+.group-avatar i {
+    font-size:32px;
+    color:white;
+}
+
 .group-type,.member-count {
-    position:absolute;background:#000b;padding:5px 10px;
-    border-radius:20px;font-size:11px;
+    position:absolute;
+    background:#000b;
+    padding:5px 10px;
+    border-radius:20px;
+    font-size:11px;
+    z-index:3;
 }
-.group-type {top:10px;left:10px}
-.member-count {bottom:10px;right:10px}
-.group-body {padding:16px}
-.group-name {font-size:17px;font-weight:600;margin-bottom:6px;overflow-wrap:anywhere}
+
+.group-type {
+    top:10px;
+    left:10px;
+}
+
+.member-count {
+    bottom:10px;
+    right:10px;
+}
+
+.group-body {
+    padding:16px;
+}
+
+.group-name {
+    font-size:17px;
+    font-weight:600;
+    margin-bottom:6px;
+    overflow-wrap:anywhere;
+}
+
 .group-desc {
-    color:var(--gray);font-size:12px;line-height:1.6;
-    min-height:38px;margin-bottom:12px;overflow-wrap:anywhere;
+    color:var(--gray);
+    font-size:12px;
+    line-height:1.6;
+    min-height:38px;
+    margin-bottom:12px;
+    overflow-wrap:anywhere;
 }
-.group-meta {display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.meta-tag {background:#292929;color:#aaa;padding:4px 9px;border-radius:20px;font-size:10px}
-.group-actions {display:flex;gap:8px;border-top:1px solid var(--border);padding-top:13px}
+
+.group-meta {
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-bottom:14px;
+}
+
+.meta-tag {
+    background:#292929;
+    color:#aaa;
+    padding:4px 9px;
+    border-radius:20px;
+    font-size:10px;
+}
+
+.group-actions {
+    display:flex;
+    gap:8px;
+    border-top:1px solid var(--border);
+    padding-top:13px;
+}
+
 .group-actions button {
-    flex:1;padding:9px;border:0;border-radius:8px;
-    font-size:12px;font-weight:600;
+    flex:1;
+    padding:9px;
+    border:0;
+    border-radius:8px;
+    font-size:12px;
+    font-weight:600;
 }
-.join-btn {background:var(--primary);color:white}
-.join-btn:hover {background:var(--primary-dark)}
-.joined-btn {background:#123d2c;color:var(--success);cursor:default}
-.pending-btn {background:#493500;color:var(--warning);cursor:default}
-.setup-status {background:#493500;color:var(--warning);cursor:default}
-.view-btn {flex:0 0 40px!important;background:#292929;color:white}
-.view-btn:hover {background:var(--primary)}
-.group-actions button:disabled {opacity:1}
+
+.join-btn {
+    background:var(--primary);
+    color:white;
+}
+
+.join-btn:hover {
+    background:var(--primary-dark);
+}
+
+.joined-btn {
+    background:#123d2c;
+    color:var(--success);
+    cursor:default;
+}
+
+.pending-btn {
+    background:#493500;
+    color:var(--warning);
+    cursor:default;
+}
+
+.setup-status {
+    background:#493500;
+    color:var(--warning);
+    cursor:default;
+}
+
+.view-btn {
+    flex:0 0 40px!important;
+    background:#292929;
+    color:white;
+}
+
+.view-btn:hover {
+    background:var(--primary);
+}
+
+.group-actions button:disabled {
+    opacity:1;
+}
+
 .empty-state {
-    grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--gray);
+    grid-column:1/-1;
+    text-align:center;
+    padding:60px 20px;
+    color:var(--gray);
 }
-.empty-state i {font-size:45px;margin-bottom:15px;color:#444}
-.empty-state h3 {color:white;margin-bottom:8px}
-.loading {grid-column:1/-1;text-align:center;padding:50px;color:var(--gray)}
+
+.empty-state i {
+    font-size:45px;
+    margin-bottom:15px;
+    color:#444;
+}
+
+.empty-state h3 {
+    color:white;
+    margin-bottom:8px;
+}
+
+.loading {
+    grid-column:1/-1;
+    text-align:center;
+    padding:50px;
+    color:var(--gray);
+}
+
+/* ADMIN INVITATIONS */
 
 .invitation-card {
-    background:var(--card-bg);border:1px solid var(--border);
-    padding:15px;border-radius:12px;margin-bottom:12px;
-    display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+    background:var(--card-bg);
+    border:1px solid var(--border);
+    padding:15px;
+    border-radius:12px;
+    margin-bottom:12px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
 }
-.invitation-actions {display:flex;gap:8px}
+
+.invitation-actions {
+    display:flex;
+    gap:8px;
+}
+
 .invitation-actions button {
-    padding:8px 12px;border:0;border-radius:7px;font-size:12px;font-weight:600;
+    padding:8px 12px;
+    border:0;
+    border-radius:7px;
+    font-size:12px;
+    font-weight:600;
 }
-.accept-btn {background:var(--success);color:#000}
-.decline-btn {background:#333;color:white}
+
+.accept-btn {
+    background:var(--success);
+    color:#000;
+}
+
+.decline-btn {
+    background:#333;
+    color:white;
+}
+
+/* MODALS */
 
 .modal-overlay {
-    display:none;position:fixed;inset:0;z-index:1000;
-    background:#000c;backdrop-filter:blur(6px);
-    align-items:center;justify-content:center;padding:15px;
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:1100;
+    background:#000c;
+    backdrop-filter:blur(6px);
+    align-items:center;
+    justify-content:center;
+    padding:15px;
 }
-.modal-overlay.active {display:flex}
+
+.modal-overlay.active {
+    display:flex;
+}
+
 .modal {
-    width:100%;max-width:500px;max-height:90vh;overflow-y:auto;
-    background:var(--card-bg);border:1px solid var(--border);
-    border-radius:16px;padding:25px;
+    width:100%;
+    max-width:500px;
+    max-height:90vh;
+    overflow-y:auto;
+    background:var(--card-bg);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:25px;
 }
+
 .modal-header {
-    display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:22px;
 }
-.modal-header h2 {font-size:20px}
-.close-btn {background:none;border:0;color:white;font-size:25px}
-.form-group {margin-bottom:16px}
-.form-group label {display:block;font-size:13px;font-weight:500;margin-bottom:7px}
-.form-group input,.form-group textarea,.form-group select {
-    width:100%;padding:11px 13px;background:var(--darker);color:white;
-    border:1px solid var(--border);border-radius:8px;outline:none;
+
+.modal-header h2 {
+    font-size:20px;
 }
-.form-group textarea {min-height:85px;resize:vertical}
-.form-group input:focus,.form-group textarea:focus,.form-group select:focus {border-color:var(--primary)}
+
+.close-btn {
+    background:none;
+    border:0;
+    color:white;
+    font-size:25px;
+}
+
+.form-group {
+    margin-bottom:16px;
+}
+
+.form-group label {
+    display:block;
+    font-size:13px;
+    font-weight:500;
+    margin-bottom:7px;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width:100%;
+    padding:11px 13px;
+    background:var(--darker);
+    color:white;
+    border:1px solid var(--border);
+    border-radius:8px;
+    outline:none;
+}
+
+.form-group textarea {
+    min-height:85px;
+    resize:vertical;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color:var(--primary);
+}
+
 .submit-btn {
-    width:100%;padding:12px;background:var(--primary);
-    color:white;border:0;border-radius:8px;font-weight:600;
+    width:100%;
+    padding:12px;
+    background:var(--primary);
+    color:white;
+    border:0;
+    border-radius:8px;
+    font-weight:600;
 }
-.submit-btn:disabled {opacity:.5;cursor:not-allowed}
+
+.submit-btn:disabled {
+    opacity:.5;
+    cursor:not-allowed;
+}
+
+/* TOAST */
+
 .toast {
-    position:fixed;bottom:25px;right:25px;background:#222;
-    border:1px solid var(--primary);border-radius:10px;
-    padding:14px 18px;z-index:2000;display:none;
-    max-width:calc(100% - 40px);font-size:13px;
+    position:fixed;
+    bottom:85px;
+    right:25px;
+    background:#222;
+    border:1px solid var(--primary);
+    border-radius:10px;
+    padding:14px 18px;
+    z-index:2000;
+    display:none;
+    max-width:calc(100% - 40px);
+    font-size:13px;
 }
-.toast.show {display:block}
-.toast.error {border-color:#ff4444}
-.note {font-size:12px;color:var(--gray);line-height:1.6;margin-bottom:15px}
+
+.toast.show {
+    display:block;
+}
+
+.toast.error {
+    border-color:#ff4444;
+}
+
+.note {
+    font-size:12px;
+    color:var(--gray);
+    line-height:1.6;
+    margin-bottom:15px;
+}
+
+/* RESPONSIVE */
 
 @media(max-width:768px) {
-    .sidebar {width:60px}
-    .nav-item {width:40px;height:40px}
-    .main-container {margin-left:60px;max-width:calc(100% - 60px);padding:18px 14px}
-    .page-header h1 {font-size:23px}
-    .search-bar {flex-direction:column}
-    .search-bar input,.search-bar select {width:100%}
-    .tab-btn {padding:10px 13px}
+    .main-container {
+        padding:18px 14px 100px;
+    }
+
+    .page-header h1 {
+        font-size:23px;
+    }
+
+    .search-bar {
+        flex-direction:column;
+    }
+
+    .search-bar input,
+    .search-bar select {
+        width:100%;
+    }
+
+    .tab-btn {
+        padding:10px 13px;
+    }
 }
+
 @media(max-width:480px) {
-    .page-header {align-items:flex-start;flex-direction:column}
-    .create-btn {width:100%}
-    .groups-grid {grid-template-columns:1fr}
-    .friends-grid {grid-template-columns:1fr}
-    .modal {padding:18px}
+    .page-header {
+        align-items:flex-start;
+        flex-direction:column;
+    }
+
+    .create-btn {
+        width:100%;
+    }
+
+    .groups-grid {
+        grid-template-columns:1fr;
+    }
+
+    .friends-grid {
+        grid-template-columns:1fr;
+    }
+
+    .modal {
+        padding:18px;
+    }
+
+    .sidebar {
+        height:64px;
+    }
+
+    .nav-item {
+        width:44px;
+        height:44px;
+        flex-basis:44px;
+    }
+
+    .nav-item i {
+        font-size:19px;
+    }
 }
 </style>
 </head>
 
 <body>
-<div class="sidebar">
-    <div class="logo">G</div>
+
+<!-- FIVE-ICON BOTTOM NAVIGATION -->
+
+<nav class="sidebar">
     <div class="nav-items">
-        <div class="nav-item" onclick="location.href='Home.html'"><i class="fas fa-home"></i></div>
-        <div class="nav-item" onclick="location.href='chating.html'"><i class="fas fa-comment-dots"></i></div>
-        <div class="nav-item active"><i class="fas fa-users"></i></div>
-        <div class="nav-item" onclick="location.href='notification.html'"><i class="fas fa-bell"></i></div>
-        <div class="nav-item" onclick="location.href='searching .html'"><i class="fas fa-search"></i></div>
+
+        <a class="nav-item" title="Home" aria-label="Home" href="Home.html">
+            <i class="fas fa-home"></i>
+        </a>
+
+        <a class="nav-item" title="Messages" aria-label="Messages" href="chating.html">
+            <i class="fas fa-comment-dots"></i>
+        </a>
+
+        <a class="nav-item active" title="Groups" aria-label="Groups" href="groups.html">
+            <i class="fas fa-users"></i>
+        </a>
+
+        <a class="nav-item" title="Notifications" aria-label="Notifications" href="notification.html">
+            <i class="fas fa-bell"></i>
+        </a>
+
+        <a class="nav-item" title="Search" aria-label="Search" href="searching%20.html">
+            <i class="fas fa-search"></i>
+        </a>
+
     </div>
-    <div class="bottom-nav">
-        <div class="nav-item" onclick="location.href='settings.html'"><i class="fas fa-cog"></i></div>
-        <div class="nav-item" onclick="location.href='menu.html'"><i class="fas fa-bars"></i></div>
-    </div>
-</div>
+</nav>
 
 <main class="main-container">
+
     <div class="page-header">
         <div>
             <h1>Groups</h1>
-            <div class="subtitle">Discover and join communities that matter to you</div>
+            <div class="subtitle">
+                Discover and join communities that matter to you
+            </div>
         </div>
+
         <button class="create-btn" onclick="openCreateModal()">
             <i class="fas fa-plus"></i> Create Group
         </button>
     </div>
 
-    <!-- MY FRIENDS SECTION -->
+    <!-- MY FRIENDS -->
+
     <section class="friends-section">
+
         <div class="friends-heading">
-            <h2><i class="fas fa-user-friends"></i> My Friends</h2>
-            <span class="friends-count" id="friendsCount">0 friends</span>
+            <h2>
+                <i class="fas fa-user-friends"></i>
+                My Friends
+            </h2>
+
+            <span class="friends-count" id="friendsCount">
+                0 friends
+            </span>
         </div>
 
         <div class="friends-grid" id="friendsGrid">
@@ -353,25 +939,58 @@ button {cursor:pointer}
                 Loading your friends...
             </div>
         </div>
+
+        <div class="friend-legend">
+            <div class="legend-item">
+                <span class="legend-dot legend-online"></span>
+                Online
+            </div>
+
+            <div class="legend-item">
+                <span class="legend-dot legend-verified"></span>
+                Verified
+            </div>
+
+            <div class="legend-item">
+                <span class="legend-status"></span>
+                Active status
+            </div>
+        </div>
+
     </section>
 
+    <!-- GROUP TABS -->
+
     <div class="tabs-container">
+
         <button class="tab-btn active" data-tab="all" onclick="switchTab('all')">
             <i class="fas fa-globe"></i> All Groups
         </button>
+
         <button class="tab-btn" data-tab="joined" onclick="switchTab('joined')">
             <i class="fas fa-check-circle"></i> Joined
         </button>
+
         <button class="tab-btn" data-tab="pending" onclick="switchTab('pending')">
             <i class="fas fa-clock"></i> Pending
         </button>
+
         <button class="tab-btn" data-tab="suggested" onclick="switchTab('suggested')">
             <i class="fas fa-lightbulb"></i> Suggested
         </button>
+
     </div>
 
+    <!-- SEARCH -->
+
     <div class="search-bar">
-        <input id="searchInput" type="search" placeholder="Search groups..." oninput="scheduleSearch()">
+
+        <input
+            id="searchInput"
+            type="search"
+            placeholder="Search groups..."
+            oninput="scheduleSearch()">
+
         <select id="filterSelect" onchange="loadGroups()">
             <option value="all">All Categories</option>
             <option value="tech">Technology</option>
@@ -385,40 +1004,72 @@ button {cursor:pointer}
             <option value="science">Science</option>
             <option value="other">Other</option>
         </select>
+
     </div>
+
+    <!-- ADMIN INVITATIONS -->
 
     <div id="invitationsSection" style="display:none">
+
         <h3 class="section-title">Administrator invitations</h3>
+
         <div id="invitationsList"></div>
+
     </div>
 
+    <!-- GROUP RESULTS -->
+
     <h3 class="section-title" id="resultsTitle">Groups</h3>
+
     <div class="groups-grid" id="groupsGrid">
-        <div class="loading"><i class="fas fa-spinner fa-spin"></i> Loading groups...</div>
+
+        <div class="loading">
+            <i class="fas fa-spinner fa-spin"></i>
+            Loading groups...
+        </div>
+
     </div>
+
 </main>
 
 <!-- CREATE GROUP MODAL -->
+
 <div class="modal-overlay" id="createModal">
+
     <div class="modal">
+
         <div class="modal-header">
+
             <h2>Create New Group</h2>
-            <button class="close-btn" onclick="closeCreateModal()">&times;</button>
+
+            <button class="close-btn" onclick="closeCreateModal()">
+                &times;
+            </button>
+
         </div>
+
         <div class="note">
-            You will automatically become the first administrator. After creating the group, you can invite two existing friends to become administrators from the group's management menu. The group becomes active after both accept.
+            Every logged-in Gramite user can create a group.
+            You will automatically become its first administrator.
+            You can select two other users as administrators from
+            the group's management menu.
         </div>
+
         <form id="createForm">
+
             <div class="form-group">
                 <label>Group Name</label>
                 <input id="groupName" maxlength="100" required placeholder="Enter group name">
             </div>
+
             <div class="form-group">
                 <label>Description</label>
                 <textarea id="groupDesc" maxlength="5000" placeholder="What is this group about?"></textarea>
             </div>
+
             <div class="form-group">
                 <label>Category</label>
+
                 <select id="groupCategory">
                     <option value="tech">Technology</option>
                     <option value="lifestyle">Lifestyle</option>
@@ -432,19 +1083,25 @@ button {cursor:pointer}
                     <option value="other">Other</option>
                 </select>
             </div>
+
             <div class="form-group">
                 <label>Privacy</label>
+
                 <select id="groupPrivacy">
                     <option value="public">Public</option>
                     <option value="private">Private</option>
                     <option value="secret">Secret</option>
                 </select>
             </div>
+
             <button class="submit-btn" id="createSubmit" type="submit">
                 <i class="fas fa-plus"></i> Create Group
             </button>
+
         </form>
+
     </div>
+
 </div>
 
 <div class="toast" id="toast"></div>
@@ -458,7 +1115,11 @@ let searchTimer = null;
 
 const grid = document.getElementById('groupsGrid');
 
+
+/* API REQUEST */
+
 async function apiRequest(endpoint, options = {}) {
+
     const response = await fetch(API + endpoint, {
         credentials:'include',
         ...options
@@ -479,7 +1140,11 @@ async function apiRequest(endpoint, options = {}) {
     return data;
 }
 
+
+/* HTML ESCAPING */
+
 function escapeHTML(value) {
+
     return String(value ?? '').replace(/[&<>"']/g, char => ({
         '&':'&amp;',
         '<':'&lt;',
@@ -487,53 +1152,180 @@ function escapeHTML(value) {
         '"':'&quot;',
         "'":'&#039;'
     })[char]);
+
 }
 
-/*
- * Friend profile pictures are stored on gramite.online.
- * This function allows only Gramite image hosts.
- */
-function friendImageURL(path) {
+
+/* SAFE IMAGE URL */
+
+function safeImageURL(path, defaultHost = 'gramite.online') {
+
     if (!path) return '';
 
     try {
+
+        const value = String(path).trim();
+
         let url;
 
-        if (/^https?:\/\//i.test(path)) {
-            url = new URL(path);
-        } else if (path.startsWith('/')) {
-            url = new URL(path, 'https://gramite.online');
+        if (/^https:\/\//i.test(value)) {
+
+            url = new URL(value);
+
         } else {
-            return '';
+
+            url = new URL(
+                value,
+                'https://' + defaultHost + '/'
+            );
+
         }
 
-        if (!['gramite.online','www.gramite.online','api.gramite.online'].includes(url.hostname)) {
+        const allowedHosts = [
+            'gramite.online',
+            'www.gramite.online',
+            'api.gramite.online'
+        ];
+
+        if (
+            url.protocol !== 'https:' ||
+            !allowedHosts.includes(url.hostname)
+        ) {
             return '';
         }
-
-        if (url.protocol !== 'https:') return '';
 
         return url.href;
+
     } catch {
+
         return '';
+
     }
+
 }
 
+
+/* FRIEND IMAGE URL */
+
+function friendImageURL(path) {
+
+    return safeImageURL(path, 'gramite.online');
+
+}
+
+
+/* GROUP IMAGE URL */
+
+function imageURL(path) {
+
+    return safeImageURL(path, 'api.gramite.online');
+
+}
+
+
+/* BOOLEAN NORMALIZER */
+
+function isTrue(value) {
+
+    return value === true ||
+        value === 1 ||
+        value === '1' ||
+        value === 'true' ||
+        value === 'yes';
+
+}
+
+
+/* FRIEND STATUS HELPERS */
+
+function friendIsOnline(friend) {
+
+    return isTrue(
+        friend.is_online ??
+        friend.online ??
+        friend.isOnline ??
+        friend.online_status ??
+        friend.isOnlineNow ??
+        false
+    );
+
+}
+
+
+function friendIsVerified(friend) {
+
+    return isTrue(
+        friend.is_verified ??
+        friend.verified ??
+        friend.isVerified ??
+        friend.verified_status ??
+        false
+    );
+
+}
+
+
+function friendHasStatus(friend) {
+
+    return isTrue(
+        friend.has_active_status ??
+        friend.has_status ??
+        friend.active_status ??
+        friend.hasActiveStatus ??
+        friend.has_story ??
+        friend.status_active ??
+        friend.hasActiveStory ??
+        false
+    );
+
+}
+
+
+/* FRIEND PROFILE URL */
+
+function friendProfileURL(friend) {
+
+    const userId = Number(
+        friend.user_id ??
+        friend.id ??
+        friend.friend_id ??
+        friend.profile_user_id ??
+        0
+    );
+
+    if (!userId || userId <= 0) {
+        return '';
+    }
+
+    return 'profile.html?user_id=' + encodeURIComponent(userId);
+
+}
+
+
+/* TOAST */
+
 function showToast(message, error = false) {
+
     const toast = document.getElementById('toast');
 
     toast.textContent = message;
-    toast.className = 'toast show' + (error ? ' error' : '');
+
+    toast.className =
+        'toast show' + (error ? ' error' : '');
 
     clearTimeout(toast.timer);
 
     toast.timer = setTimeout(() => {
         toast.className = 'toast';
     }, 3500);
+
 }
 
-/* LOAD AND DISPLAY ALL ACCEPTED FRIENDS */
+
+/* LOAD FRIENDS */
+
 async function loadFriends() {
+
     const friendsGrid = document.getElementById('friendsGrid');
     const friendsCount = document.getElementById('friendsCount');
 
@@ -544,6 +1336,7 @@ async function loadFriends() {
         </div>`;
 
     try {
+
         const data = await apiRequest('get-friends.php');
 
         const friends = Array.isArray(data.friends)
@@ -551,92 +1344,200 @@ async function loadFriends() {
             : [];
 
         friendsCount.textContent =
-            friends.length + (friends.length === 1 ? ' friend' : ' friends');
+            friends.length +
+            (friends.length === 1 ? ' friend' : ' friends');
 
         if (!friends.length) {
+
             friendsGrid.innerHTML = `
                 <div class="friends-empty">
                     <i class="fas fa-user-friends"></i>
                     You don't have any accepted friends yet.
                 </div>`;
+
             return;
         }
 
         friendsGrid.innerHTML = friends.map(friend => {
+
             const fullName = escapeHTML(
-                friend.full_name || friend.username || 'Gramite User'
+                friend.full_name ||
+                friend.name ||
+                friend.username ||
+                'Gramite User'
             );
 
-            const username = escapeHTML(friend.username || '');
+            const username = escapeHTML(
+                friend.username || ''
+            );
 
-            const picture = friendImageURL(friend.profile_picture);
+            const picture = friendImageURL(
+                friend.profile_picture ||
+                friend.profilePicture ||
+                friend.avatar ||
+                friend.profile_image ||
+                ''
+            );
 
             const firstLetter = escapeHTML(
-                (friend.full_name || friend.username || 'G')
-                    .trim()
-                    .charAt(0)
-                    .toUpperCase()
+                (
+                    friend.full_name ||
+                    friend.username ||
+                    'G'
+                ).trim().charAt(0).toUpperCase()
             );
 
+            const online = friendIsOnline(friend);
+            const verified = friendIsVerified(friend);
+            const hasStatus = friendHasStatus(friend);
+
+            const profileURL = friendProfileURL(friend);
+
             const avatar = picture
-                ? `<img src="${escapeHTML(picture)}"
-                       alt="${fullName}"
-                       onerror="this.parentElement.innerHTML='${firstLetter}'">`
+                ? `<img
+                    src="${escapeHTML(picture)}"
+                    alt="${fullName}"
+                    loading="lazy"
+                    onerror="this.remove();this.parentElement.textContent='${firstLetter}';">`
                 : firstLetter;
+
+            const avatarHTML = `
+                <div class="friend-avatar-wrap ${hasStatus ? 'has-status' : ''}">
+
+                    <div class="friend-avatar">
+                        ${avatar}
+                    </div>
+
+                    ${online ? `
+                        <span class="online-dot"
+                            title="Online"
+                            aria-label="Online">
+                        </span>
+                    ` : ''}
+
+                    ${verified ? `
+                        <span class="verified-badge"
+                            title="Verified Gramite user"
+                            aria-label="Verified">
+                            <i class="fas fa-check"></i>
+                        </span>
+                    ` : ''}
+
+                </div>`;
+
+            const clickableAvatar = profileURL
+                ? `<a class="friend-avatar-link"
+                    href="${escapeHTML(profileURL)}"
+                    title="View ${fullName}'s profile">
+                    ${avatarHTML}
+                   </a>`
+                : `<div class="friend-avatar-link">
+                    ${avatarHTML}
+                   </div>`;
 
             return `
                 <div class="friend-card">
-                    <div class="friend-avatar">${avatar}</div>
+
+                    ${clickableAvatar}
 
                     <div class="friend-info">
-                        <div class="friend-name">${fullName}</div>
+
+                        <div class="friend-name">
+                            ${fullName}
+                        </div>
+
                         <div class="friend-username">
                             ${username ? '@' + username : ''}
                         </div>
+
                     </div>
+
                 </div>`;
+
         }).join('');
 
     } catch (error) {
+
         friendsCount.textContent = 'Unavailable';
 
         friendsGrid.innerHTML = `
             <div class="friends-error">
+
                 <i class="fas fa-exclamation-circle"></i>
+
                 Could not load your friends.
+
                 <br>
+
                 ${escapeHTML(error.message)}
+
                 <br>
-                <button onclick="loadFriends()">Try Again</button>
+
+                <button onclick="loadFriends()">
+                    Try Again
+                </button>
+
             </div>`;
+
     }
+
 }
+
+
+/* SEARCH */
 
 function scheduleSearch() {
+
     clearTimeout(searchTimer);
+
     searchTimer = setTimeout(loadGroups, 400);
+
 }
 
+
+/* SWITCH TABS */
+
 function switchTab(tab) {
+
     currentTab = tab;
 
     document.querySelectorAll('.tab-btn').forEach(button => {
-        button.classList.toggle('active', button.dataset.tab === tab);
+
+        button.classList.toggle(
+            'active',
+            button.dataset.tab === tab
+        );
+
     });
 
     loadGroups();
+
 }
+
+
+/* NUMBER FORMAT */
 
 function formatNumber(number) {
+
     number = Number(number || 0);
 
-    if (number >= 1000000) return (number / 1000000).toFixed(1) + 'M';
-    if (number >= 1000) return (number / 1000).toFixed(1) + 'K';
+    if (number >= 1000000) {
+        return (number / 1000000).toFixed(1) + 'M';
+    }
+
+    if (number >= 1000) {
+        return (number / 1000).toFixed(1) + 'K';
+    }
 
     return number.toString();
+
 }
 
+
+/* CATEGORY */
+
 function categoryName(category) {
+
     const names = {
         tech:'Technology',
         lifestyle:'Lifestyle',
@@ -651,293 +1552,534 @@ function categoryName(category) {
     };
 
     return names[category] || category || 'Community';
+
 }
 
+
+/* PRIVACY */
+
 function privacyName(privacy) {
+
     return {
         public:'🌍 Public',
         private:'🔒 Private',
         secret:'🔐 Secret'
     }[privacy] || 'Group';
+
 }
 
-function imageURL(path) {
-    if (!path) return '';
 
-    if (/^https:\/\//i.test(path)) {
-        try {
-            const url = new URL(path);
-
-            if (!['gramite.online','www.gramite.online','api.gramite.online'].includes(url.hostname)) {
-                return '';
-            }
-
-            return url.href;
-        } catch {
-            return '';
-        }
-    }
-
-    if (path.startsWith('/')) {
-        return 'https://api.gramite.online' + path;
-    }
-
-    return '';
-}
+/* RENDER GROUPS */
 
 function renderGroups() {
+
     if (!groups.length) {
+
         grid.innerHTML = `
             <div class="empty-state">
+
                 <i class="fas fa-users-slash"></i>
+
                 <h3>No groups found</h3>
-                <p>Try another tab or search term, or create a new group.</p>
+
+                <p>
+                    Try another tab or search term,
+                    or create a new group.
+                </p>
+
             </div>`;
 
         return;
     }
 
     grid.innerHTML = groups.map(group => {
+
         const id = Number(group.id);
+
+        if (!id || id <= 0) return '';
+
         const name = escapeHTML(group.name);
-        const description = escapeHTML(group.description || 'No description provided.');
+
+        const description = escapeHTML(
+            group.description ||
+            'No description provided.'
+        );
+
         const privacy = group.privacy || 'public';
-        const category = escapeHTML(categoryName(group.category));
+
+        const category = escapeHTML(
+            categoryName(group.category)
+        );
+
         const members = formatNumber(group.member_count);
-        const cover = imageURL(group.cover_image);
 
-        const membership = group.membership_status ||
+        /*
+         GROUP PROFILE PICTURE AND COVER IMAGE ARE SEPARATE.
+
+         profile_picture = circular group avatar
+         cover_image = background image
+        */
+
+        const profilePicture = imageURL(
+            group.profile_picture || ''
+        );
+
+        const coverImage = imageURL(
+            group.cover_image || ''
+        );
+
+        const membership =
+            group.membership_status ||
             group.my_membership_status ||
-            group.status_user || '';
+            group.status_user ||
+            '';
 
-        const requestStatus = group.join_request_status || '';
-        const adminStatus = group.admin_invitation_status || '';
+        const requestStatus =
+            group.join_request_status || '';
 
-        const isSetup = String(group.status || '').toLowerCase() === 'setup';
-        const isActiveMember = membership === 'active';
+        const adminStatus =
+            group.admin_invitation_status || '';
+
+        const isSetup =
+            String(group.status || '').toLowerCase() === 'setup';
+
+        const isActiveMember =
+            membership === 'active';
 
         let action = '';
 
         if (adminStatus === 'pending') {
+
             action = `
                 <button class="pending-btn" disabled>
-                    <i class="fas fa-user-shield"></i> Admin Invitation Pending
+                    <i class="fas fa-user-shield"></i>
+                    Admin Invitation Pending
                 </button>`;
 
         } else if (requestStatus === 'pending') {
+
             action = `
                 <button class="pending-btn" disabled>
-                    <i class="fas fa-clock"></i> Request Pending
+                    <i class="fas fa-clock"></i>
+                    Request Pending
                 </button>`;
 
         } else if (isActiveMember && isSetup) {
+
             action = `
                 <button class="setup-status" disabled>
-                    <i class="fas fa-tools"></i> Setup in Progress
+                    <i class="fas fa-tools"></i>
+                    Setup in Progress
                 </button>`;
 
         } else if (isActiveMember) {
+
             action = `
                 <button class="joined-btn" disabled>
-                    <i class="fas fa-check"></i> Joined
+                    <i class="fas fa-check"></i>
+                    Joined
                 </button>`;
 
         } else if (privacy === 'secret') {
+
             action = `
                 <button class="pending-btn" disabled>
-                    <i class="fas fa-lock"></i> Invite Only
+                    <i class="fas fa-lock"></i>
+                    Invite Only
                 </button>`;
 
         } else {
+
             action = `
-                <button class="join-btn" onclick="requestJoin(${id})">
-                    <i class="fas fa-plus"></i> Request to Join
+                <button class="join-btn"
+                    onclick="requestJoin(${id})">
+
+                    <i class="fas fa-plus"></i>
+                    Request to Join
+
                 </button>`;
+
         }
 
-        const coverContent = cover
-            ? `<img src="${escapeHTML(cover)}" alt="Group cover" onerror="this.style.display='none'">`
-            : `<i class="fas fa-users cover-icon"></i>`;
+        const avatarContent = profilePicture
+            ? `
+                <img
+                    src="${escapeHTML(profilePicture)}"
+                    alt="${name} group profile picture"
+                    loading="lazy"
+                    onerror="this.remove();this.parentElement.innerHTML='<i class=&quot;fas fa-users&quot;></i>';">
+            `
+            : `<i class="fas fa-users"></i>`;
+
+        const coverContent = coverImage
+            ? `
+                <img
+                    class="cover-background"
+                    src="${escapeHTML(coverImage)}"
+                    alt="${name} cover image"
+                    loading="lazy"
+                    onerror="this.remove();">
+            `
+            : '';
 
         return `
+
             <article class="group-card">
+
                 <div class="cover">
+
                     ${coverContent}
 
-                    <span class="group-type">${privacyName(privacy)}</span>
+                    <div class="group-avatar">
+                        ${avatarContent}
+                    </div>
+
+                    <span class="group-type">
+                        ${privacyName(privacy)}
+                    </span>
 
                     <span class="member-count">
-                        <i class="fas fa-user"></i> ${members} members
+                        <i class="fas fa-user"></i>
+                        ${members} members
                     </span>
+
                 </div>
 
                 <div class="group-body">
-                    <div class="group-name">${name}</div>
 
-                    <div class="group-desc">${description}</div>
+                    <div class="group-name">
+                        ${name}
+                    </div>
+
+                    <div class="group-desc">
+                        ${description}
+                    </div>
 
                     <div class="group-meta">
-                        <span class="meta-tag">${category}</span>
+
+                        <span class="meta-tag">
+                            ${category}
+                        </span>
 
                         ${isSetup
-                            ? '<span class="meta-tag" style="color:#ffaa00">Setting up</span>'
-                            : ''}
+                            ? `
+                                <span class="meta-tag"
+                                    style="color:#ffaa00">
+                                    Setting up
+                                </span>
+                            `
+                            : ''
+                        }
+
                     </div>
 
                     <div class="group-actions">
+
                         ${action}
 
                         <button class="view-btn"
                             title="Open group"
                             onclick="viewGroup(${id})">
+
                             <i class="fas fa-arrow-right"></i>
+
                         </button>
+
                     </div>
+
                 </div>
-            </article>`;
+
+            </article>
+
+        `;
+
     }).join('');
+
 }
 
+
+/* LOAD GROUPS */
+
 async function loadGroups() {
+
     grid.innerHTML = `
         <div class="loading">
-            <i class="fas fa-spinner fa-spin"></i> Loading groups...
+            <i class="fas fa-spinner fa-spin"></i>
+            Loading groups...
         </div>`;
 
     const params = new URLSearchParams({
+
         tab:currentTab,
-        search:document.getElementById('searchInput').value.trim(),
-        category:document.getElementById('filterSelect').value
+
+        search:document
+            .getElementById('searchInput')
+            .value.trim(),
+
+        category:document
+            .getElementById('filterSelect')
+            .value
+
     });
 
     try {
-        const data = await apiRequest('get-groups.php?' + params.toString());
 
-        groups = Array.isArray(data.groups) ? data.groups : [];
+        const data = await apiRequest(
+            'get-groups.php?' + params.toString()
+        );
+
+        groups = Array.isArray(data.groups)
+            ? data.groups
+            : [];
 
         document.getElementById('resultsTitle').textContent =
-            currentTab.charAt(0).toUpperCase() + currentTab.slice(1) + ' Groups';
+            currentTab.charAt(0).toUpperCase() +
+            currentTab.slice(1) +
+            ' Groups';
 
         renderGroups();
 
         if (currentTab === 'pending') {
             await loadAdminInvitations();
         } else {
-            document.getElementById('invitationsSection').style.display = 'none';
+            document.getElementById(
+                'invitationsSection'
+            ).style.display = 'none';
         }
 
     } catch (error) {
+
         grid.innerHTML = `
             <div class="empty-state">
+
                 <i class="fas fa-exclamation-circle"></i>
+
                 <h3>Could not load groups</h3>
+
                 <p>${escapeHTML(error.message)}</p>
+
                 <br>
-                <button class="primary-btn" onclick="loadGroups()">Try Again</button>
+
+                <button class="primary-btn" onclick="loadGroups()">
+                    Try Again
+                </button>
+
             </div>`;
+
     }
+
 }
 
+
+/* REQUEST TO JOIN */
+
 async function requestJoin(id) {
-    if (!confirm('Send a request to join this group?')) return;
+
+    if (!confirm('Send a request to join this group?')) {
+        return;
+    }
 
     try {
+
         await apiRequest('request-join.php', {
+
             method:'POST',
-            headers:{'Content-Type':'application/json'},
-            body:JSON.stringify({group_id:id})
+
+            headers:{
+                'Content-Type':'application/json'
+            },
+
+            body:JSON.stringify({
+                group_id:id
+            })
+
         });
 
-        showToast('Your group membership request has been sent.');
+        showToast(
+            'Your group membership request has been sent.'
+        );
 
         await loadGroups();
 
     } catch (error) {
+
         showToast(error.message, true);
+
     }
+
 }
+
+
+/* OPEN GROUP */
 
 function viewGroup(id) {
-    location.href = 'group.html?group_id=' + encodeURIComponent(id);
+
+    location.href =
+        'group.html?group_id=' +
+        encodeURIComponent(id);
+
 }
+
+
+/* CREATE MODAL */
 
 function openCreateModal() {
-    document.getElementById('createModal').classList.add('active');
+
+    document
+        .getElementById('createModal')
+        .classList.add('active');
+
 }
+
 
 function closeCreateModal() {
-    document.getElementById('createModal').classList.remove('active');
+
+    document
+        .getElementById('createModal')
+        .classList.remove('active');
+
 }
 
-document.getElementById('createForm').addEventListener('submit', async function(event) {
+
+/* CREATE GROUP */
+
+document
+.getElementById('createForm')
+.addEventListener('submit', async function(event) {
+
     event.preventDefault();
 
-    const button = document.getElementById('createSubmit');
+    const button =
+        document.getElementById('createSubmit');
 
     const payload = {
-        name:document.getElementById('groupName').value.trim(),
-        description:document.getElementById('groupDesc').value.trim(),
-        category:document.getElementById('groupCategory').value,
-        privacy:document.getElementById('groupPrivacy').value
+
+        name:document
+            .getElementById('groupName')
+            .value.trim(),
+
+        description:document
+            .getElementById('groupDesc')
+            .value.trim(),
+
+        category:document
+            .getElementById('groupCategory')
+            .value,
+
+        privacy:document
+            .getElementById('groupPrivacy')
+            .value
+
     };
 
     if (!payload.name) {
+
         showToast('Please enter a group name.', true);
+
         return;
+
     }
 
     button.disabled = true;
-    button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating...';
+
+    button.innerHTML =
+        '<i class="fas fa-spinner fa-spin"></i> Creating...';
 
     try {
-        const data = await apiRequest('create-group.php', {
-            method:'POST',
-            headers:{'Content-Type':'application/json'},
-            body:JSON.stringify(payload)
-        });
 
-        const newGroupId = Number(data.group_id || data.id);
+        const data = await apiRequest(
+            'create-group.php',
+            {
+
+                method:'POST',
+
+                headers:{
+                    'Content-Type':'application/json'
+                },
+
+                body:JSON.stringify(payload)
+
+            }
+        );
+
+        const newGroupId = Number(
+            data.group_id || data.id
+        );
 
         if (!newGroupId || newGroupId <= 0) {
-            throw new Error('The group was created, but the server did not return its group ID.');
+
+            throw new Error(
+                'The group was created, but the server did not return its group ID.'
+            );
+
         }
 
         closeCreateModal();
+
         this.reset();
 
-        location.href = 'group.html?group_id=' + encodeURIComponent(newGroupId);
+        location.href =
+            'group.html?group_id=' +
+            encodeURIComponent(newGroupId);
 
     } catch (error) {
+
         showToast(error.message, true);
+
     } finally {
+
         button.disabled = false;
-        button.innerHTML = '<i class="fas fa-plus"></i> Create Group';
+
+        button.innerHTML =
+            '<i class="fas fa-plus"></i> Create Group';
+
     }
+
 });
 
+
+/* LOAD ADMIN INVITATIONS */
+
 async function loadAdminInvitations() {
-    const section = document.getElementById('invitationsSection');
-    const list = document.getElementById('invitationsList');
+
+    const section =
+        document.getElementById('invitationsSection');
+
+    const list =
+        document.getElementById('invitationsList');
 
     try {
-        const data = await apiRequest('get-admin-invitations.php');
 
-        const invitations = Array.isArray(data.invitations)
-            ? data.invitations
-            : [];
+        const data = await apiRequest(
+            'get-admin-invitations.php'
+        );
+
+        const invitations =
+            Array.isArray(data.invitations)
+                ? data.invitations
+                : [];
 
         if (!invitations.length) {
+
             section.style.display = 'none';
+
             return;
+
         }
 
         section.style.display = 'block';
 
         list.innerHTML = invitations.map(invitation => {
-            const id = Number(invitation.id || invitation.invitation_id);
+
+            const id = Number(
+                invitation.id ||
+                invitation.invitation_id
+            );
 
             const name = escapeHTML(
-                invitation.group_name || invitation.name || 'Group'
+                invitation.group_name ||
+                invitation.name ||
+                'Group'
             );
 
             const inviter = escapeHTML(
@@ -947,15 +2089,21 @@ async function loadAdminInvitations() {
             );
 
             return `
+
                 <div class="invitation-card">
+
                     <div>
+
                         <strong>${name}</strong>
+
                         <div class="subtitle">
                             Administrator invitation from ${inviter}
                         </div>
+
                     </div>
 
                     <div class="invitation-actions">
+
                         <button class="accept-btn"
                             onclick="respondAdminInvitation(${id},'accept')">
                             Accept
@@ -965,61 +2113,117 @@ async function loadAdminInvitations() {
                             onclick="respondAdminInvitation(${id},'decline')">
                             Decline
                         </button>
+
                     </div>
-                </div>`;
+
+                </div>
+
+            `;
+
         }).join('');
 
     } catch (error) {
+
         section.style.display = 'none';
+
         console.error('Admin invitations:', error);
+
     }
+
 }
 
+
+/* RESPOND TO ADMIN INVITATION */
+
 async function respondAdminInvitation(id, action) {
+
     const message = action === 'accept'
         ? 'Accept this administrator invitation?'
         : 'Decline this administrator invitation?';
 
-    if (!confirm(message)) return;
+    if (!confirm(message)) {
+        return;
+    }
 
     try {
-        const data = await apiRequest('respond-admin-invitation.php', {
-            method:'POST',
-            headers:{'Content-Type':'application/json'},
-            body:JSON.stringify({
-                invitation_id:id,
-                action:action
-            })
-        });
 
-        showToast(data.message || 'Invitation updated.');
+        const data = await apiRequest(
+            'respond-admin-invitation.php',
+            {
+
+                method:'POST',
+
+                headers:{
+                    'Content-Type':'application/json'
+                },
+
+                body:JSON.stringify({
+
+                    invitation_id:id,
+
+                    action:action
+
+                })
+
+            }
+        );
+
+        showToast(
+            data.message || 'Invitation updated.'
+        );
 
         await loadGroups();
 
     } catch (error) {
+
         showToast(error.message, true);
+
     }
+
 }
 
-document.querySelectorAll('.modal-overlay').forEach(modal => {
+
+/* CLOSE MODALS BY CLICKING OUTSIDE */
+
+document
+.querySelectorAll('.modal-overlay')
+.forEach(modal => {
+
     modal.addEventListener('click', event => {
+
         if (event.target === modal) {
             modal.classList.remove('active');
         }
+
     });
+
 });
+
+
+/* CLOSE MODALS WITH ESCAPE */
 
 document.addEventListener('keydown', event => {
+
     if (event.key === 'Escape') {
-        document.querySelectorAll('.modal-overlay').forEach(modal => {
+
+        document
+        .querySelectorAll('.modal-overlay')
+        .forEach(modal => {
             modal.classList.remove('active');
         });
+
     }
+
 });
 
-/* Load friends and groups independently. */
+
+/* INITIAL LOAD */
+
 loadFriends();
+
 loadGroups();
+
 </script>
+
 </body>
 </html>
