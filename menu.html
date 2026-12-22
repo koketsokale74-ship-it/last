@@ -833,24 +833,60 @@
 
                 // REAL PROFILE PICTURE
 
-                if (profile.profile_picture) {
+                const savedPicture = String(
+                    profile.profile_picture || ''
+                ).trim();
+
+                avatar.style.display = 'none';
+                fallback.style.display = 'flex';
+
+                if (savedPicture) {
+
+                    let pictureUrl = savedPicture;
+
+                    // Convert relative paths into API URLs
+
+                    if (pictureUrl.startsWith('/')) {
+
+                        pictureUrl =
+                            'https://api.gramite.online' +
+                            pictureUrl;
+
+                    } else if (
+                        !/^https?:\/\//i.test(pictureUrl)
+                    ) {
+
+                        pictureUrl =
+                            'https://api.gramite.online/' +
+                            pictureUrl.replace(/^\/+/, '');
+
+                    }
 
                     avatar.onload = function() {
+
                         avatar.style.display = 'block';
                         fallback.style.display = 'none';
+
+                        console.log(
+                            'Gramite profile picture loaded:',
+                            pictureUrl
+                        );
+
                     };
 
                     avatar.onerror = function() {
+
                         avatar.style.display = 'none';
                         fallback.style.display = 'flex';
+
+                        console.error(
+                            'Gramite profile picture failed to load:',
+                            pictureUrl
+                        );
+
                     };
 
-                    avatar.src = profile.profile_picture;
-
-                } else {
-
-                    avatar.style.display = 'none';
-                    fallback.style.display = 'flex';
+                    avatar.src = pictureUrl;
 
                 }
 
@@ -971,8 +1007,10 @@
                         item.querySelector('span');
 
                     if (span && pageTitle) {
+
                         pageTitle.textContent =
                             span.textContent.trim();
+
                     }
 
                 }
@@ -998,8 +1036,10 @@
                     this.querySelector('span');
 
                 if (span && pageTitle) {
+
                     pageTitle.textContent =
                         span.textContent.trim();
+
                 }
 
                 if (window.innerWidth <= 768) {
