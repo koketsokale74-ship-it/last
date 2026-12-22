@@ -125,10 +125,12 @@ button {cursor:pointer}
 }
 .join-btn {background:var(--primary);color:white}
 .join-btn:hover {background:var(--primary-dark)}
-.joined-btn {background:#123d2c;color:var(--success)}
-.pending-btn {background:#493500;color:var(--warning)}
+.joined-btn {background:#123d2c;color:var(--success);cursor:default}
+.pending-btn {background:#493500;color:var(--warning);cursor:default}
+.setup-status {background:#493500;color:var(--warning);cursor:default}
 .view-btn {flex:0 0 40px!important;background:#292929;color:white}
-.setup-btn {background:#3a2600;color:var(--warning)}
+.view-btn:hover {background:var(--primary)}
+.group-actions button:disabled {opacity:1}
 .empty-state {
     grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--gray);
 }
@@ -175,16 +177,6 @@ button {cursor:pointer}
     color:white;border:0;border-radius:8px;font-weight:600;
 }
 .submit-btn:disabled {opacity:.5;cursor:not-allowed}
-.candidate-list {display:flex;flex-direction:column;gap:10px;margin:15px 0}
-.candidate {
-    display:flex;align-items:center;gap:12px;padding:10px;
-    background:#111;border:1px solid var(--border);border-radius:9px;
-}
-.candidate input {width:18px;height:18px;accent-color:red}
-.avatar {width:38px;height:38px;border-radius:50%;object-fit:cover;background:#333}
-.candidate-info {flex:1}
-.candidate-info strong {font-size:13px;display:block}
-.candidate-info small {font-size:11px;color:var(--gray)}
 .toast {
     position:fixed;bottom:25px;right:25px;background:#222;
     border:1px solid var(--primary);border-radius:10px;
@@ -290,7 +282,7 @@ button {cursor:pointer}
             <button class="close-btn" onclick="closeCreateModal()">&times;</button>
         </div>
         <div class="note">
-            You will automatically become the first administrator. You must invite two existing friends to become administrators before the group can become active.
+            You will automatically become the first administrator. After creating the group, you can invite two existing friends to become administrators from the group's management menu. The group becomes active after both accept.
         </div>
         <form id="createForm">
             <div class="form-group">
@@ -331,25 +323,6 @@ button {cursor:pointer}
     </div>
 </div>
 
-<!-- ADMIN INVITATION MODAL -->
-<div class="modal-overlay" id="adminModal">
-    <div class="modal">
-        <div class="modal-header">
-            <h2>Choose Two Administrators</h2>
-            <button class="close-btn" onclick="closeAdminModal()">&times;</button>
-        </div>
-        <p class="note">
-            Select exactly two of your existing Gramite friends. They will receive administrator invitations. Your group becomes active after both accept.
-        </p>
-        <div id="candidateList" class="candidate-list">
-            <div class="loading">Loading friends...</div>
-        </div>
-        <button class="submit-btn" id="inviteSubmit" onclick="sendAdminInvitations()">
-            Send Two Invitations
-        </button>
-    </div>
-</div>
-
 <div class="toast" id="toast"></div>
 
 <script>
@@ -358,8 +331,6 @@ const API = 'https://api.gramite.online/groups/';
 let currentTab = 'all';
 let groups = [];
 let searchTimer = null;
-let selectedGroupId = null;
-let selectedCandidates = new Set();
 
 const grid = document.getElementById('groupsGrid');
 
@@ -370,6 +341,7 @@ async function apiRequest(endpoint, options = {}) {
     });
 
     let data;
+
     try {
         data = await response.json();
     } catch {
@@ -399,9 +371,11 @@ function imageURL(path) {
     if (/^https:\/\//i.test(path)) {
         try {
             const url = new URL(path);
+
             if (!['gramite.online','www.gramite.online','api.gramite.online'].includes(url.hostname)) {
                 return '';
             }
+
             return url.href;
         } catch {
             return '';
@@ -417,10 +391,15 @@ function imageURL(path) {
 
 function showToast(message, error = false) {
     const toast = document.getElementById('toast');
+
     toast.textContent = message;
     toast.className = 'toast show' + (error ? ' error' : '');
+
     clearTimeout(toast.timer);
-    toast.timer = setTimeout(() => toast.className = 'toast', 3500);
+
+    toast.timer = setTimeout(() => {
+        toast.className = 'toast';
+    }, 3500);
 }
 
 function scheduleSearch() {
@@ -430,16 +409,20 @@ function scheduleSearch() {
 
 function switchTab(tab) {
     currentTab = tab;
+
     document.querySelectorAll('.tab-btn').forEach(button => {
         button.classList.toggle('active', button.dataset.tab === tab);
     });
+
     loadGroups();
 }
 
 function formatNumber(number) {
     number = Number(number || 0);
+
     if (number >= 1000000) return (number / 1000000).toFixed(1) + 'M';
     if (number >= 1000) return (number / 1000).toFixed(1) + 'K';
+
     return number.toString();
 }
 
@@ -456,6 +439,7 @@ function categoryName(category) {
         science:'Science',
         other:'Other'
     };
+
     return names[category] || category || 'Community';
 }
 
@@ -475,6 +459,7 @@ function renderGroups() {
                 <h3>No groups found</h3>
                 <p>Try another tab or search term, or create a new group.</p>
             </div>`;
+
         return;
     }
 
@@ -494,24 +479,17 @@ function renderGroups() {
         const requestStatus = group.join_request_status || '';
         const adminStatus = group.admin_invitation_status || '';
 
-        /*
-         * IMPORTANT:
-         * The creator is an active member while the group is in setup.
-         * Check setup first, so the owner gets the admin setup button
-         * instead of the ordinary Joined/Leave button.
-         */
         const isSetup = String(group.status || '').toLowerCase() === 'setup';
         const isActiveMember = membership === 'active';
 
         let action = '';
 
-        if (isSetup && isActiveMember) {
-            action = `
-                <button class="setup-btn" onclick="openAdminModal(${id})">
-                    <i class="fas fa-user-plus"></i> Set Up Admins
-                </button>`;
+        /*
+         * Discovery cards only show membership status.
+         * Group management is handled inside group.html.
+         */
 
-        } else if (adminStatus === 'pending') {
+        if (adminStatus === 'pending') {
             action = `
                 <button class="pending-btn" disabled>
                     <i class="fas fa-user-shield"></i> Admin Invitation Pending
@@ -523,14 +501,23 @@ function renderGroups() {
                     <i class="fas fa-clock"></i> Request Pending
                 </button>`;
 
+        } else if (isActiveMember && isSetup) {
+            action = `
+                <button class="setup-status" disabled>
+                    <i class="fas fa-tools"></i> Setup in Progress
+                </button>`;
+
         } else if (isActiveMember) {
             action = `
-                <button class="joined-btn" onclick="leaveGroup(${id})">
+                <button class="joined-btn" disabled>
                     <i class="fas fa-check"></i> Joined
                 </button>`;
 
         } else if (privacy === 'secret') {
-            action = `<button class="pending-btn" disabled>Invite Only</button>`;
+            action = `
+                <button class="pending-btn" disabled>
+                    <i class="fas fa-lock"></i> Invite Only
+                </button>`;
 
         } else {
             action = `
@@ -547,23 +534,32 @@ function renderGroups() {
             <article class="group-card">
                 <div class="cover">
                     ${coverContent}
+
                     <span class="group-type">${privacyName(privacy)}</span>
+
                     <span class="member-count">
                         <i class="fas fa-user"></i> ${members} members
                     </span>
                 </div>
+
                 <div class="group-body">
                     <div class="group-name">${name}</div>
+
                     <div class="group-desc">${description}</div>
+
                     <div class="group-meta">
                         <span class="meta-tag">${category}</span>
+
                         ${isSetup
                             ? '<span class="meta-tag" style="color:#ffaa00">Setting up</span>'
                             : ''}
                     </div>
+
                     <div class="group-actions">
                         ${action}
-                        <button class="view-btn" title="View group"
+
+                        <button class="view-btn"
+                            title="Open group"
                             onclick="viewGroup(${id})">
                             <i class="fas fa-arrow-right"></i>
                         </button>
@@ -587,6 +583,7 @@ async function loadGroups() {
 
     try {
         const data = await apiRequest('get-groups.php?' + params.toString());
+
         groups = Array.isArray(data.groups) ? data.groups : [];
 
         document.getElementById('resultsTitle').textContent =
@@ -595,10 +592,11 @@ async function loadGroups() {
         renderGroups();
 
         if (currentTab === 'pending') {
-            loadAdminInvitations();
+            await loadAdminInvitations();
         } else {
             document.getElementById('invitationsSection').style.display = 'none';
         }
+
     } catch (error) {
         grid.innerHTML = `
             <div class="empty-state">
@@ -620,24 +618,11 @@ async function requestJoin(id) {
             headers:{'Content-Type':'application/json'},
             body:JSON.stringify({group_id:id})
         });
+
         showToast('Your group membership request has been sent.');
-        await loadGroups();
-    } catch (error) {
-        showToast(error.message, true);
-    }
-}
 
-async function leaveGroup(id) {
-    if (!confirm('Are you sure you want to leave this group?')) return;
-
-    try {
-        await apiRequest('leave-group.php', {
-            method:'POST',
-            headers:{'Content-Type':'application/json'},
-            body:JSON.stringify({group_id:id})
-        });
-        showToast('You have left the group.');
         await loadGroups();
+
     } catch (error) {
         showToast(error.message, true);
     }
@@ -684,15 +669,20 @@ document.getElementById('createForm').addEventListener('submit', async function(
 
         const newGroupId = Number(data.group_id || data.id);
 
+        if (!newGroupId || newGroupId <= 0) {
+            throw new Error('The group was created, but the server did not return its group ID.');
+        }
+
         closeCreateModal();
         this.reset();
 
-        showToast('Group created. Now choose two administrators.');
-        await loadGroups();
+        /*
+         * Open the actual group page after creation.
+         * The owner will manage administrator invitations
+         * from the group's three-dot management menu.
+         */
+        location.href = 'group.html?group_id=' + encodeURIComponent(newGroupId);
 
-        if (newGroupId > 0) {
-            openAdminModal(newGroupId);
-        }
     } catch (error) {
         showToast(error.message, true);
     } finally {
@@ -701,126 +691,16 @@ document.getElementById('createForm').addEventListener('submit', async function(
     }
 });
 
-async function openAdminModal(groupId) {
-    selectedGroupId = Number(groupId);
-    selectedCandidates.clear();
-
-    document.getElementById('candidateList').innerHTML =
-        '<div class="loading"><i class="fas fa-spinner fa-spin"></i> Loading friends...</div>';
-
-    document.getElementById('inviteSubmit').disabled = true;
-    document.getElementById('adminModal').classList.add('active');
-
-    try {
-        const data = await apiRequest(
-            'get-admin-candidates.php?group_id=' + encodeURIComponent(groupId)
-        );
-
-        const candidates = Array.isArray(data.candidates) ? data.candidates : [];
-        const list = document.getElementById('candidateList');
-
-        if (!candidates.length) {
-            list.innerHTML = `
-                <div class="empty-state">
-                    <i class="fas fa-user-friends"></i>
-                    <h3>No eligible friends found</h3>
-                    <p>You need two existing accepted friends who are not already invited or in this group.</p>
-                </div>`;
-            document.getElementById('inviteSubmit').disabled = true;
-            return;
-        }
-
-        document.getElementById('inviteSubmit').disabled = true;
-
-        list.innerHTML = candidates.map(user => {
-            const id = Number(user.id);
-            const name = escapeHTML(user.full_name || user.username || 'Gramite user');
-            const username = escapeHTML(user.username || '');
-            const avatar = imageURL(user.profile_picture);
-
-            return `
-                <label class="candidate">
-                    <input type="checkbox" value="${id}"
-                        onchange="toggleCandidate(${id},this.checked)">
-                    <img class="avatar"
-                        src="${escapeHTML(avatar || 'https://gramite.online/favicon.ico')}"
-                        alt=""
-                        onerror="this.src='https://gramite.online/favicon.ico'">
-                    <span class="candidate-info">
-                        <strong>${name}</strong>
-                        <small>@${username}</small>
-                    </span>
-                </label>`;
-        }).join('');
-
-    } catch (error) {
-        document.getElementById('candidateList').innerHTML =
-            `<div class="empty-state">${escapeHTML(error.message)}</div>`;
-        document.getElementById('inviteSubmit').disabled = true;
-    }
-}
-
-function toggleCandidate(id, checked) {
-    if (checked) {
-        if (selectedCandidates.size >= 2) {
-            const checkbox = document.querySelector(
-                '#candidateList input[value="' + id + '"]'
-            );
-            if (checkbox) checkbox.checked = false;
-            showToast('Select exactly two friends.', true);
-            return;
-        }
-        selectedCandidates.add(id);
-    } else {
-        selectedCandidates.delete(id);
-    }
-
-    document.getElementById('inviteSubmit').disabled =
-        selectedCandidates.size !== 2;
-}
-
-function closeAdminModal() {
-    document.getElementById('adminModal').classList.remove('active');
-}
-
-async function sendAdminInvitations() {
-    if (selectedCandidates.size !== 2 || !selectedGroupId) {
-        showToast('Please select exactly two friends.', true);
-        return;
-    }
-
-    const button = document.getElementById('inviteSubmit');
-    button.disabled = true;
-    button.textContent = 'Sending invitations...';
-
-    try {
-        await apiRequest('invite-admins.php', {
-            method:'POST',
-            headers:{'Content-Type':'application/json'},
-            body:JSON.stringify({
-                group_id:selectedGroupId,
-                admin_user_ids:Array.from(selectedCandidates)
-            })
-        });
-
-        closeAdminModal();
-        showToast('Two administrator invitations have been sent.');
-        await loadGroups();
-    } catch (error) {
-        showToast(error.message, true);
-    } finally {
-        button.disabled = false;
-        button.textContent = 'Send Two Invitations';
-    }
-}
-
 async function loadAdminInvitations() {
     const section = document.getElementById('invitationsSection');
     const list = document.getElementById('invitationsList');
 
     try {
         const data = await apiRequest('get-admin-invitations.php');
-        const invitations = Array.isArray(data.invitations) ? data.invitations : [];
+
+        const invitations = Array.isArray(data.invitations)
+            ? data.invitations
+            : [];
 
         if (!invitations.length) {
             section.style.display = 'none';
@@ -831,25 +711,40 @@ async function loadAdminInvitations() {
 
         list.innerHTML = invitations.map(invitation => {
             const id = Number(invitation.id || invitation.invitation_id);
-            const name = escapeHTML(invitation.group_name || invitation.name || 'Group');
+
+            const name = escapeHTML(
+                invitation.group_name || invitation.name || 'Group'
+            );
+
             const inviter = escapeHTML(
-                invitation.inviter_name || invitation.invited_by_name || 'A Gramite user'
+                invitation.inviter_name ||
+                invitation.invited_by_name ||
+                'A Gramite user'
             );
 
             return `
                 <div class="invitation-card">
                     <div>
                         <strong>${name}</strong>
-                        <div class="subtitle">Administrator invitation from ${inviter}</div>
+                        <div class="subtitle">
+                            Administrator invitation from ${inviter}
+                        </div>
                     </div>
+
                     <div class="invitation-actions">
                         <button class="accept-btn"
-                            onclick="respondAdminInvitation(${id},'accept')">Accept</button>
+                            onclick="respondAdminInvitation(${id},'accept')">
+                            Accept
+                        </button>
+
                         <button class="decline-btn"
-                            onclick="respondAdminInvitation(${id},'decline')">Decline</button>
+                            onclick="respondAdminInvitation(${id},'decline')">
+                            Decline
+                        </button>
                     </div>
                 </div>`;
         }).join('');
+
     } catch (error) {
         section.style.display = 'none';
         console.error('Admin invitations:', error);
@@ -867,15 +762,16 @@ async function respondAdminInvitation(id, action) {
         const data = await apiRequest('respond-admin-invitation.php', {
             method:'POST',
             headers:{'Content-Type':'application/json'},
-            body:JSON.stringify({invitation_id:id,action:action})
+            body:JSON.stringify({
+                invitation_id:id,
+                action:action
+            })
         });
 
         showToast(data.message || 'Invitation updated.');
+
         await loadGroups();
 
-        if (currentTab === 'pending') {
-            await loadAdminInvitations();
-        }
     } catch (error) {
         showToast(error.message, true);
     }
@@ -883,7 +779,9 @@ async function respondAdminInvitation(id, action) {
 
 document.querySelectorAll('.modal-overlay').forEach(modal => {
     modal.addEventListener('click', event => {
-        if (event.target === modal) modal.classList.remove('active');
+        if (event.target === modal) {
+            modal.classList.remove('active');
+        }
     });
 });
 
