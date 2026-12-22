@@ -501,6 +501,26 @@ opacity:.5;
 cursor:not-allowed
 }
 
+.friend-request-status{
+display:inline-flex;
+align-items:center;
+gap:6px;
+margin-top:12px;
+padding:7px 11px;
+border-radius:20px;
+background:rgba(34,197,94,.10);
+border:1px solid rgba(34,197,94,.25);
+color:#22c55e;
+font-size:11px;
+font-weight:700
+}
+
+.friend-request-status.declined{
+background:rgba(148,148,163,.10);
+border-color:var(--border);
+color:var(--muted)
+}
+
 .empty-state{
 text-align:center;
 padding:55px 20px;
@@ -672,33 +692,27 @@ Verified <span class="tab-count" id="verifiedCount">0</span>
 </main>
 
 <nav class="bottom-nav">
-
 <a href="Home.html" class="nav-item">
 <i class="fas fa-home"></i>
 <span>Home</span>
 </a>
-
 <a href="chating.html" class="nav-item">
 <i class="fas fa-message"></i>
 <span>Message</span>
 </a>
-
 <a href="posting.html" class="nav-item">
 <i class="fas fa-plus-square"></i>
 <span>Create</span>
 </a>
-
 <a href="notification.html" class="nav-item active">
 <i class="fas fa-bell"></i>
 <span>Notifications</span>
 <span class="nav-badge" id="navBadge"></span>
 </a>
-
 <a href="profile.html" class="nav-item">
 <i class="fas fa-user"></i>
 <span>Profile</span>
 </a>
-
 </nav>
 
 <div class="toast" id="toast"></div>
@@ -774,77 +788,59 @@ return date.toLocaleDateString();
 }
 
 function getNotificationType(type){
-
 if(type==='like')return 'likes';
 if(type==='comment')return 'comments';
 if(type==='follow')return 'follows';
 if(type==='friend_request')return 'friend_requests';
-
 return 'all';
 }
 
 function getIcon(type){
-
 if(type==='like'){
 return '<div class="notification-icon icon-like"><i class="fas fa-heart"></i></div>';
 }
-
 if(type==='comment'){
 return '<div class="notification-icon icon-comment"><i class="fas fa-comment"></i></div>';
 }
-
 if(type==='friend_request'){
 return '<div class="notification-icon icon-request"><i class="fas fa-user-plus"></i></div>';
 }
-
 return '<div class="notification-icon icon-follow"><i class="fas fa-user-plus"></i></div>';
 }
 
 function getMessage(type,notification){
-
 if(type==='like'){
 return Number(notification.comment_id)>0
 ? 'liked your comment.'
 : 'liked your post.';
 }
-
 if(type==='comment')return 'commented or replied.';
 if(type==='follow')return 'started following you.';
 if(type==='friend_request')return 'sent you a friend request.';
-
 return 'interacted with you.';
 }
 
 function getAvatar(value){
-
 if(!value)return '';
 
 try{
-
 const raw=String(value).trim();
-
 if(!raw)return '';
 
 if(/^https?:\/\//i.test(raw)){
 const url=new URL(raw);
-
 if(!['https:','http:'].includes(url.protocol))return '';
-
 return url.href;
 }
 
 return 'https://api.gramite.online/' + raw.replace(/^\/+/,'');
-
 }catch(error){
-
 console.error('Avatar URL error:',error);
 return '';
-
 }
 }
 
 function renderAvatar(avatar,username){
-
 const initial=escapeHTML(
 (username||'G').trim().charAt(0).toUpperCase()||'G'
 );
@@ -874,20 +870,15 @@ Number(n.actor_is_online)===1;
 }
 
 function renderReactionSummary(commentId){
-
 const state=commentReactionStates[commentId];
 
-if(!state || !state.reaction_counts){
-return '';
-}
+if(!state || !state.reaction_counts)return '';
 
 const counts=state.reaction_counts;
 const myReaction=state.my_reaction;
 
 return Object.entries(reactions).map(([key,emoji])=>{
-
 const count=Number(counts[key]||0);
-
 if(count<=0)return '';
 
 const mine=myReaction===key;
@@ -898,8 +889,72 @@ return `
 <span class="count">${count}</span>
 </span>
 `;
-
 }).join('');
+}
+
+/* Friend request status controls */
+function getFriendRequestStatus(n){
+
+return String(n.friend_request_status || '').toLowerCase().trim();
+
+}
+
+function renderFriendRequestActions(n){
+
+const status=getFriendRequestStatus(n);
+
+if(status==='pending'){
+
+return `
+<div class="friend-request-actions">
+
+<button
+type="button"
+class="friend-request-btn accept-request"
+data-friend-action="accept_request"
+data-user-id="${Number(n.actor_id)}"
+>
+<i class="fas fa-check"></i> Accept
+</button>
+
+<button
+type="button"
+class="friend-request-btn decline-request"
+data-friend-action="decline_request"
+data-user-id="${Number(n.actor_id)}"
+>
+Decline
+</button>
+
+</div>
+`;
+
+}
+
+if(status==='accepted'){
+
+return `
+<div class="friend-request-status">
+<i class="fas fa-user-check"></i>
+Friends
+</div>
+`;
+
+}
+
+if(status==='declined'){
+
+return `
+<div class="friend-request-status declined">
+<i class="fas fa-user-minus"></i>
+Request declined
+</div>
+`;
+
+}
+
+return '';
+
 }
 
 function renderCard(n){
@@ -948,31 +1003,10 @@ reactionState ? reactionState.collapsed : false;
 const reactionSummary=
 commentId>0 ? renderReactionSummary(commentId) : '';
 
-const friendRequestActions = type === 'friend_request' ? `
-
-<div class="friend-request-actions">
-
-<button
-type="button"
-class="friend-request-btn accept-request"
-data-friend-action="accept_request"
-data-user-id="${Number(n.actor_id)}"
->
-<i class="fas fa-check"></i> Accept
-</button>
-
-<button
-type="button"
-class="friend-request-btn decline-request"
-data-friend-action="decline_request"
-data-user-id="${Number(n.actor_id)}"
->
-Decline
-</button>
-
-</div>
-
-` : '';
+const friendRequestActions =
+type === 'friend_request'
+? renderFriendRequestActions(n)
+: '';
 
 const commentSection=type==='comment' && commentId>0 ? `
 
@@ -1105,7 +1139,6 @@ ${getIcon(type)}
 }
 
 function updateCounts(){
-
 const verified=notifications.filter(isVerified).length;
 
 document.getElementById('allCount').textContent=notifications.length;
@@ -1121,7 +1154,6 @@ badge.style.display=unreadCount>0?'block':'none';
 }
 
 function emptyState(title,message,icon='fa-bell'){
-
 return `
 <div class="empty-state">
 <div class="icon-big"><i class="fas ${icon}"></i></div>
@@ -1279,12 +1311,10 @@ collapsed:true
 };
 
 actions.querySelectorAll('.comment-reaction').forEach(item=>{
-
 item.classList.toggle(
 'active',
 item.dataset.reaction===result.my_reaction
 );
-
 });
 
 actions.classList.add('collapsed');
@@ -1463,11 +1493,8 @@ button.disabled=false;
 }
 }
 
-/* Tabs */
 document.querySelectorAll('.notification-tab').forEach(button=>{
-
 button.addEventListener('click',()=>{
-
 document.querySelectorAll('.notification-tab').forEach(tab=>
 tab.classList.remove('active')
 );
@@ -1476,16 +1503,11 @@ button.classList.add('active');
 activeTab=button.dataset.tab;
 
 renderNotifications();
-
+});
 });
 
-});
-
-/* Filters */
 document.querySelectorAll('.filter-chip').forEach(button=>{
-
 button.addEventListener('click',()=>{
-
 document.querySelectorAll('.filter-chip').forEach(chip=>
 chip.classList.remove('active')
 );
@@ -1494,49 +1516,36 @@ button.classList.add('active');
 activeFilter=button.dataset.filter;
 
 renderNotifications();
-
+});
 });
 
-});
-
-/* Notification actions */
 document.addEventListener('click',event=>{
 
 const friendButton=event.target.closest('[data-friend-action]');
 
 if(friendButton){
-
 event.preventDefault();
 event.stopPropagation();
-
 handleFriendRequest(friendButton);
-
 return;
-
 }
 
 const reactionButton=event.target.closest('.comment-reaction');
 
 if(reactionButton){
-
 event.preventDefault();
 event.stopPropagation();
-
 reactToComment(reactionButton);
-
 return;
-
 }
 
 const showReactions=event.target.closest('.show-reactions');
 
 if(showReactions){
-
 event.preventDefault();
 event.stopPropagation();
 
 const actions=showReactions.closest('.comment-actions');
-
 actions.classList.remove('collapsed');
 
 const commentId=Number(
@@ -1548,13 +1557,11 @@ commentReactionStates[commentId].collapsed=false;
 }
 
 return;
-
 }
 
 const postButton=event.target.closest('.open-post');
 
 if(postButton){
-
 event.preventDefault();
 event.stopPropagation();
 
@@ -1563,14 +1570,11 @@ const destination=postButton.dataset.post;
 if(destination){
 window.location.assign(destination);
 }
-
 }
 
 });
 
-/* Reply submission */
 document.addEventListener('submit',event=>{
-
 const form=event.target.closest('.reply-area');
 
 if(!form)return;
@@ -1579,37 +1583,26 @@ event.preventDefault();
 event.stopPropagation();
 
 replyToComment(form);
-
 });
 
-/* Refresh */
 document.getElementById('refreshBtn').addEventListener('click',loadNotifications);
-
-/* Mark all as read */
 document.getElementById('markAllBtn').addEventListener('click',markAllAsRead);
 
-/* Initial load */
 loadNotifications();
 
-/* Automatic refresh */
 setInterval(()=>{
-
 if(!document.hidden){
 loadNotifications();
 }
-
 },2000);
 
 document.addEventListener('visibilitychange',()=>{
-
 if(!document.hidden){
 loadNotifications();
 }
-
 });
 
 console.log('Gramite Notifications connected.');
-
 </script>
 
 </body>
