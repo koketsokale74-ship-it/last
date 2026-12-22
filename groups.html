@@ -49,8 +49,6 @@ button {
     cursor:pointer;
 }
 
-/* BOTTOM NAVIGATION */
-
 .sidebar {
     position:fixed;
     left:0;
@@ -102,8 +100,6 @@ button {
     font-size:20px;
 }
 
-/* MAIN PAGE */
-
 .main-container {
     width:100%;
     max-width:100%;
@@ -143,8 +139,6 @@ button {
     background:var(--primary-dark);
 }
 
-/* TABS */
-
 .tabs-container {
     display:flex;
     gap:4px;
@@ -176,8 +170,6 @@ button {
     left:0;
     right:0;
 }
-
-/* SEARCH */
 
 .search-bar {
     display:flex;
@@ -212,8 +204,6 @@ button {
     font-size:16px;
     margin:24px 0 14px;
 }
-
-/* FRIENDS */
 
 .friends-section {
     background:var(--card-bg);
@@ -393,8 +383,6 @@ button {
     border-radius:7px;
 }
 
-/* FRIEND INDICATOR LEGEND */
-
 .friend-legend {
     display:flex;
     flex-wrap:wrap;
@@ -432,8 +420,6 @@ button {
     border:2px solid var(--status);
     border-radius:50%;
 }
-
-/* GROUP CARDS */
 
 .groups-grid {
     display:grid;
@@ -644,8 +630,6 @@ button {
     color:var(--gray);
 }
 
-/* ADMIN INVITATIONS */
-
 .invitation-card {
     background:var(--card-bg);
     border:1px solid var(--border);
@@ -681,8 +665,6 @@ button {
     background:#333;
     color:white;
 }
-
-/* MODALS */
 
 .modal-overlay {
     display:none;
@@ -778,8 +760,6 @@ button {
     cursor:not-allowed;
 }
 
-/* TOAST */
-
 .toast {
     position:fixed;
     bottom:85px;
@@ -808,8 +788,6 @@ button {
     line-height:1.6;
     margin-bottom:15px;
 }
-
-/* RESPONSIVE */
 
 @media(max-width:768px) {
     .main-container {
@@ -880,19 +858,15 @@ button {
         <a class="nav-item" title="Home" aria-label="Home" href="Home.html">
             <i class="fas fa-home"></i>
         </a>
-
         <a class="nav-item" title="Messages" aria-label="Messages" href="chating.html">
             <i class="fas fa-comment-dots"></i>
         </a>
-
         <a class="nav-item active" title="Groups" aria-label="Groups" href="groups.html">
             <i class="fas fa-users"></i>
         </a>
-
         <a class="nav-item" title="Notifications" aria-label="Notifications" href="notification.html">
             <i class="fas fa-bell"></i>
         </a>
-
         <a class="nav-item" title="Search" aria-label="Search" href="searching%20.html">
             <i class="fas fa-search"></i>
         </a>
@@ -915,16 +889,12 @@ button {
     </div>
 
     <section class="friends-section">
-
         <div class="friends-heading">
             <h2>
                 <i class="fas fa-user-friends"></i>
                 My Friends
             </h2>
-
-            <span class="friends-count" id="friendsCount">
-                0 friends
-            </span>
+            <span class="friends-count" id="friendsCount">0 friends</span>
         </div>
 
         <div class="friends-grid" id="friendsGrid">
@@ -939,42 +909,33 @@ button {
                 <span class="legend-dot legend-online"></span>
                 Online
             </div>
-
             <div class="legend-item">
                 <span class="legend-dot legend-verified"></span>
                 Verified
             </div>
-
             <div class="legend-item">
                 <span class="legend-status"></span>
                 Active status
             </div>
         </div>
-
     </section>
 
     <div class="tabs-container">
-
         <button class="tab-btn active" data-tab="all" onclick="switchTab('all')">
             <i class="fas fa-globe"></i> All Groups
         </button>
-
         <button class="tab-btn" data-tab="joined" onclick="switchTab('joined')">
             <i class="fas fa-check-circle"></i> Joined
         </button>
-
         <button class="tab-btn" data-tab="pending" onclick="switchTab('pending')">
             <i class="fas fa-clock"></i> Pending
         </button>
-
         <button class="tab-btn" data-tab="suggested" onclick="switchTab('suggested')">
             <i class="fas fa-lightbulb"></i> Suggested
         </button>
-
     </div>
 
     <div class="search-bar">
-
         <input
             id="searchInput"
             type="search"
@@ -994,15 +955,11 @@ button {
             <option value="science">Science</option>
             <option value="other">Other</option>
         </select>
-
     </div>
 
     <div id="invitationsSection" style="display:none">
-
         <h3 class="section-title">Administrator invitations</h3>
-
         <div id="invitationsList"></div>
-
     </div>
 
     <h3 class="section-title" id="resultsTitle">Groups</h3>
@@ -1016,20 +973,13 @@ button {
 
 </main>
 
-<!-- CREATE GROUP MODAL -->
-
 <div class="modal-overlay" id="createModal">
-
     <div class="modal">
-
         <div class="modal-header">
-
             <h2>Create New Group</h2>
-
             <button class="close-btn" onclick="closeCreateModal()">
                 &times;
             </button>
-
         </div>
 
         <div class="note">
@@ -1040,7 +990,6 @@ button {
         </div>
 
         <form id="createForm">
-
             <div class="form-group">
                 <label>Group Name</label>
                 <input id="groupName" maxlength="100" required placeholder="Enter group name">
@@ -1053,7 +1002,6 @@ button {
 
             <div class="form-group">
                 <label>Category</label>
-
                 <select id="groupCategory">
                     <option value="tech">Technology</option>
                     <option value="lifestyle">Lifestyle</option>
@@ -1070,7 +1018,6 @@ button {
 
             <div class="form-group">
                 <label>Privacy</label>
-
                 <select id="groupPrivacy">
                     <option value="public">Public</option>
                     <option value="private">Private</option>
@@ -1081,11 +1028,8 @@ button {
             <button class="submit-btn" id="createSubmit" type="submit">
                 <i class="fas fa-plus"></i> Create Group
             </button>
-
         </form>
-
     </div>
-
 </div>
 
 <div class="toast" id="toast"></div>
@@ -1142,17 +1086,7 @@ function escapeHTML(value) {
 
 /* IMAGE URL HELPERS */
 
-/*
- * Profile pictures may be stored as:
- * /uploads/profile-pictures/example.jpg
- * uploads/profile-pictures/example.jpg
- * https://gramite.online/uploads/profile-pictures/example.jpg
- * https://api.gramite.online/uploads/profile-pictures/example.jpg
- *
- * This function builds possible URLs without changing the image path.
- */
-
-function getImageCandidates(path) {
+function getImageCandidates(path, preferredHost = 'gramite.online') {
 
     if (!path) return [];
 
@@ -1179,34 +1113,22 @@ function getImageCandidates(path) {
                 return [];
             }
 
-            const candidates = [original.href];
-
-            const otherHosts = [
-                'gramite.online',
-                'api.gramite.online'
+            const hosts = [
+                original.hostname,
+                preferredHost,
+                'api.gramite.online',
+                'gramite.online'
             ];
 
-            otherHosts.forEach(host => {
-
-                if (host !== original.hostname) {
-
-                    const alternate = new URL(original.href);
-
-                    alternate.hostname = host;
-
-                    candidates.push(alternate.href);
-
-                }
-
+            return [...new Set(hosts)].map(host => {
+                const url = new URL(original.href);
+                url.hostname = host;
+                return url.href;
             });
 
-            return [...new Set(candidates)];
-
         }
 
-        if (/^\/\//.test(value)) {
-            return [];
-        }
+        if (/^\/\//.test(value)) return [];
 
         const cleanPath = value.replace(/^\/+/, '');
 
@@ -1214,15 +1136,20 @@ function getImageCandidates(path) {
             return [];
         }
 
-        return [
-            'https://gramite.online/' + cleanPath,
-            'https://api.gramite.online/' + cleanPath
+        const hosts = [
+            preferredHost,
+            preferredHost === 'api.gramite.online'
+                ? 'gramite.online'
+                : 'api.gramite.online'
         ];
+
+        return [...new Set(hosts)].map(host =>
+            `https://${host}/${cleanPath}`
+        );
 
     } catch (error) {
 
         console.error('Invalid image path:', error);
-
         return [];
 
     }
@@ -1240,11 +1167,12 @@ function safeImageURL(path) {
 
 }
 
+function imageURL(path) {
+    return safeImageURL(path);
+}
 
-/*
- * If the first host fails, try the next host.
- * If all image locations fail, show the fallback avatar.
- */
+
+/* FRIEND IMAGE FALLBACK */
 
 function handleFriendImageError(img) {
 
@@ -1252,16 +1180,15 @@ function handleFriendImageError(img) {
         img.dataset.imageCandidates || '[]'
     );
 
-    let nextIndex = Number(img.dataset.imageIndex || 0) + 1;
+    const nextIndex =
+        Number(img.dataset.imageIndex || 0) + 1;
 
     if (nextIndex < candidates.length) {
 
         img.dataset.imageIndex = String(nextIndex);
-
         img.src = candidates[nextIndex];
 
         return;
-
     }
 
     const fallback = img.dataset.fallback || '';
@@ -1269,19 +1196,17 @@ function handleFriendImageError(img) {
     img.onerror = null;
 
     if (fallback) {
-
         img.src = fallback;
-
     } else {
 
         const avatar = img.parentElement;
 
         if (avatar) {
 
-            avatar.removeChild(img);
+            const initial = img.dataset.initial || 'G';
 
-            avatar.textContent =
-                img.dataset.initial || 'G';
+            img.remove();
+            avatar.textContent = initial;
 
         }
 
@@ -1290,11 +1215,45 @@ function handleFriendImageError(img) {
 }
 
 
-/* GROUP IMAGE URL */
+/* GROUP IMAGE FALLBACK */
 
-function imageURL(path) {
+function handleGroupImageError(img) {
 
-    return safeImageURL(path);
+    const candidates = JSON.parse(
+        img.dataset.imageCandidates || '[]'
+    );
+
+    const nextIndex =
+        Number(img.dataset.imageIndex || 0) + 1;
+
+    if (nextIndex < candidates.length) {
+
+        img.dataset.imageIndex = String(nextIndex);
+        img.src = candidates[nextIndex];
+
+        return;
+
+    }
+
+    img.onerror = null;
+
+    if (img.classList.contains('cover-background')) {
+
+        img.remove();
+        return;
+
+    }
+
+    const avatar = img.parentElement;
+
+    if (avatar) {
+
+        img.remove();
+
+        avatar.innerHTML =
+            '<i class="fas fa-users"></i>';
+
+    }
 
 }
 
@@ -1327,7 +1286,6 @@ function friendIsOnline(friend) {
 
 }
 
-
 function friendIsVerified(friend) {
 
     return isTrue(
@@ -1339,7 +1297,6 @@ function friendIsVerified(friend) {
     );
 
 }
-
 
 function friendHasStatus(friend) {
 
@@ -1369,9 +1326,7 @@ function friendProfileURL(friend) {
         0
     );
 
-    if (!userId || userId <= 0) {
-        return '';
-    }
+    if (!userId || userId <= 0) return '';
 
     return 'profile.html?user_id=' + encodeURIComponent(userId);
 
@@ -1432,6 +1387,7 @@ async function loadFriends() {
                 </div>`;
 
             return;
+
         }
 
         friendsGrid.innerHTML = friends.map(friend => {
@@ -1446,11 +1402,6 @@ async function loadFriends() {
             const username = escapeHTML(
                 friend.username || ''
             );
-
-            /*
-             * The PHP endpoint returns u.profile_picture.
-             * Use that exact field first.
-             */
 
             const picturePath =
                 friend.profile_picture ||
@@ -1490,7 +1441,6 @@ async function loadFriends() {
 
             const avatarHTML = `
                 <div class="friend-avatar-wrap ${hasStatus ? 'has-status' : ''}">
-
                     <div class="friend-avatar">
                         ${avatar}
                     </div>
@@ -1509,7 +1459,6 @@ async function loadFriends() {
                             <i class="fas fa-check"></i>
                         </span>
                     ` : ''}
-
                 </div>`;
 
             const clickableAvatar = profileURL
@@ -1524,21 +1473,14 @@ async function loadFriends() {
 
             return `
                 <div class="friend-card">
-
                     ${clickableAvatar}
 
                     <div class="friend-info">
-
-                        <div class="friend-name">
-                            ${fullName}
-                        </div>
-
+                        <div class="friend-name">${fullName}</div>
                         <div class="friend-username">
                             ${username ? '@' + username : ''}
                         </div>
-
                     </div>
-
                 </div>`;
 
         }).join('');
@@ -1549,21 +1491,12 @@ async function loadFriends() {
 
         friendsGrid.innerHTML = `
             <div class="friends-error">
-
                 <i class="fas fa-exclamation-circle"></i>
-
                 Could not load your friends.
-
                 <br>
-
                 ${escapeHTML(error.message)}
-
                 <br>
-
-                <button onclick="loadFriends()">
-                    Try Again
-                </button>
-
+                <button onclick="loadFriends()">Try Again</button>
             </div>`;
 
     }
@@ -1576,7 +1509,6 @@ async function loadFriends() {
 function scheduleSearch() {
 
     clearTimeout(searchTimer);
-
     searchTimer = setTimeout(loadGroups, 400);
 
 }
@@ -1664,19 +1596,16 @@ function renderGroups() {
 
         grid.innerHTML = `
             <div class="empty-state">
-
                 <i class="fas fa-users-slash"></i>
-
                 <h3>No groups found</h3>
-
                 <p>
                     Try another tab or search term,
                     or create a new group.
                 </p>
-
             </div>`;
 
         return;
+
     }
 
     grid.innerHTML = groups.map(group => {
@@ -1700,12 +1629,20 @@ function renderGroups() {
 
         const members = formatNumber(group.member_count);
 
-        const profilePicture = imageURL(
-            group.profile_picture || ''
+        /*
+         * IMPORTANT:
+         * Group images try the API server first.
+         * The main website is the automatic fallback.
+         */
+
+        const profileCandidates = getImageCandidates(
+            group.profile_picture || '',
+            'api.gramite.online'
         );
 
-        const coverImage = imageURL(
-            group.cover_image || ''
+        const coverCandidates = getImageCandidates(
+            group.cover_image || '',
+            'api.gramite.online'
         );
 
         const membership =
@@ -1773,37 +1710,38 @@ function renderGroups() {
             action = `
                 <button class="join-btn"
                     onclick="requestJoin(${id})">
-
                     <i class="fas fa-plus"></i>
                     Request to Join
-
                 </button>`;
 
         }
 
-        const avatarContent = profilePicture
+        const avatarContent = profileCandidates.length
             ? `
                 <img
-                    src="${escapeHTML(profilePicture)}"
+                    src="${escapeHTML(profileCandidates[0])}"
                     alt="${name} group profile picture"
                     loading="lazy"
-                    onerror="this.remove();this.parentElement.innerHTML='<i class=&quot;fas fa-users&quot;></i>';">
-            `
+                    data-image-candidates="${escapeHTML(JSON.stringify(profileCandidates))}"
+                    data-image-index="0"
+                    onerror="handleGroupImageError(this)">
+              `
             : `<i class="fas fa-users"></i>`;
 
-        const coverContent = coverImage
+        const coverContent = coverCandidates.length
             ? `
                 <img
                     class="cover-background"
-                    src="${escapeHTML(coverImage)}"
+                    src="${escapeHTML(coverCandidates[0])}"
                     alt="${name} cover image"
                     loading="lazy"
-                    onerror="this.remove();">
-            `
+                    data-image-candidates="${escapeHTML(JSON.stringify(coverCandidates))}"
+                    data-image-index="0"
+                    onerror="handleGroupImageError(this)">
+              `
             : '';
 
         return `
-
             <article class="group-card">
 
                 <div class="cover">
@@ -1841,15 +1779,11 @@ function renderGroups() {
                             ${category}
                         </span>
 
-                        ${isSetup
-                            ? `
-                                <span class="meta-tag"
-                                    style="color:#ffaa00">
-                                    Setting up
-                                </span>
-                            `
-                            : ''
-                        }
+                        ${isSetup ? `
+                            <span class="meta-tag" style="color:#ffaa00">
+                                Setting up
+                            </span>
+                        ` : ''}
 
                     </div>
 
@@ -1860,18 +1794,14 @@ function renderGroups() {
                         <button class="view-btn"
                             title="Open group"
                             onclick="viewGroup(${id})">
-
                             <i class="fas fa-arrow-right"></i>
-
                         </button>
 
                     </div>
 
                 </div>
 
-            </article>
-
-        `;
+            </article>`;
 
     }).join('');
 
@@ -1931,19 +1861,13 @@ async function loadGroups() {
 
         grid.innerHTML = `
             <div class="empty-state">
-
                 <i class="fas fa-exclamation-circle"></i>
-
                 <h3>Could not load groups</h3>
-
                 <p>${escapeHTML(error.message)}</p>
-
                 <br>
-
                 <button class="primary-btn" onclick="loadGroups()">
                     Try Again
                 </button>
-
             </div>`;
 
     }
@@ -2011,7 +1935,6 @@ function openCreateModal() {
 
 }
 
-
 function closeCreateModal() {
 
     document
@@ -2055,7 +1978,6 @@ document
     if (!payload.name) {
 
         showToast('Please enter a group name.', true);
-
         return;
 
     }
@@ -2142,7 +2064,6 @@ async function loadAdminInvitations() {
         if (!invitations.length) {
 
             section.style.display = 'none';
-
             return;
 
         }
@@ -2169,17 +2090,13 @@ async function loadAdminInvitations() {
             );
 
             return `
-
                 <div class="invitation-card">
 
                     <div>
-
                         <strong>${name}</strong>
-
                         <div class="subtitle">
                             Administrator invitation from ${inviter}
                         </div>
-
                     </div>
 
                     <div class="invitation-actions">
@@ -2196,9 +2113,7 @@ async function loadAdminInvitations() {
 
                     </div>
 
-                </div>
-
-            `;
+                </div>`;
 
         }).join('');
 
@@ -2221,9 +2136,7 @@ async function respondAdminInvitation(id, action) {
         ? 'Accept this administrator invitation?'
         : 'Decline this administrator invitation?';
 
-    if (!confirm(message)) {
-        return;
-    }
+    if (!confirm(message)) return;
 
     try {
 
@@ -2238,11 +2151,8 @@ async function respondAdminInvitation(id, action) {
                 },
 
                 body:JSON.stringify({
-
                     invitation_id:id,
-
                     action:action
-
                 })
 
             }
