@@ -361,7 +361,7 @@ textarea.field {resize:vertical;min-height:85px}
             <button class="icon-btn" onclick="toggleMenu()" aria-label="Group menu">
                 <i class="fas fa-ellipsis-v"></i>
             </button>
-            <div class="menu-panel hidden" id="menuPanel">
+            <div class="menu-panel" id="menuPanel">
                 <button id="adminSetupBtn" onclick="openManage('admins')">
                     <i class="fas fa-user-shield"></i> Administrator setup
                 </button>
@@ -704,14 +704,20 @@ async function loadGroup() {
 
         $('addRuleBtn').classList.toggle('hidden', !group.permissions?.can_manage_rules);
 
+        // Show the management menu only to owners and administrators.
         $('menuPanel').classList.toggle('hidden', !(isOwner || isAdmin));
 
+        // Owner-only actions.
         $('adminSetupBtn').classList.toggle('hidden', !isOwner);
+        $('deleteGroupBtn').classList.toggle('hidden', !isOwner);
+
+        // Owner and active administrator actions.
         $('manageMembersBtn').classList.toggle('hidden', !canManageMembers);
         $('memberInvitationsBtn').classList.toggle('hidden', !canManageMembers);
-        $('manageRulesBtn').classList.toggle('hidden', !group.permissions?.can_manage_rules);
-        $('joinRequestsBtn').classList.toggle('hidden', !(isOwner || isAdmin));
-        $('deleteGroupBtn').classList.toggle('hidden', !isOwner);
+        $('manageRulesBtn').classList.toggle('hidden', !canManageMembers || !group.permissions?.can_manage_rules);
+        $('joinRequestsBtn').classList.toggle('hidden', !canManageMembers);
+
+        // Only active non-owners can leave.
         $('leaveGroupBtn').classList.toggle('hidden', !isActiveMember || isOwner);
 
         if (isSetup && !isOwner && !isAdmin) {
@@ -1447,33 +1453,73 @@ async function reviewInvitation(invitationId, action) {
     }
 }
 
+/* JOIN REQUESTS */
+
 async function loadJoinRequests() {
     if (!group?.is_owner && !group?.is_admin) {
-        $('manageContent').innerHTML = '<div class="notice">Only the group owner and administrators can view join requests.</div>';
+        $('manageContent').innerHTML =
+            '<div class="notice">Only the group owner and administrators can view join requests.</div>';
         return;
     }
 
-    $('manageContent').innerHTML = '<div class="list-empty">Loading join requests...</div>';
+    $('manageContent').innerHTML =
+        '<div class="list-empty">Loading join requests...</div>';
 
     try {
-        const data = await apiRequest('get-join-requests.php?group_id=' + groupId);
-        const requests = Array.isArray(data.requests) ? data.requests : [];
+        // This endpoint returns pending requests across all groups
+        // managed by the current administrator.
+        const data = await apiRequest('get-join-requests.php');
+
+        // Filter to the group currently being viewed.
+        const requests = (Array.isArray(data.requests) ? data.requests : [])
+            .filter(r => Number(r.group_id) === Number(groupId));
 
         $('manageContent').innerHTML = requests.length
-            ? requests.map(r => `
-                <div class="invitation-row">
-                    ${avatar(r.profile_picture,r.full_name || r.username)}
-                    <div class="person-info">
-                        <strong>${escapeHTML(r.full_name || r.username || 'Gramite user')}</strong>
-                        <small>@${escapeHTML(r.username || '')} · Wants to join this group</small>
+            ? requests.map(r => {
+                const requestId = Number(r.request_id);
+
+                const applicantName =
+                    r.applicant_full_name ||
+                    r.applicant_username ||
+                    'Gramite user';
+
+                return `
+                    <div class="invitation-row">
+                        ${avatar(
+                            r.applicant_profile_picture,
+                            applicantName
+                        )}
+
+                        <div class="person-info">
+                            <strong>${escapeHTML(applicantName)}</strong>
+
+                            <small>
+                                @${escapeHTML(r.applicant_username || '')}
+                                · Wants to join this group
+                            </small>
+
+                            ${r.applicant_bio
+                                ? `<small>${escapeHTML(r.applicant_bio)}</small>`
+                                : ''}
+                        </div>
+
+                        <button class="primary"
+                            onclick="reviewJoinRequest(${requestId},'accept')">
+                            Accept
+                        </button>
+
+                        <button class="danger-btn"
+                            onclick="reviewJoinRequest(${requestId},'decline')">
+                            Reject
+                        </button>
                     </div>
-                    <button class="primary" onclick="reviewJoinRequest(${Number(r.id || r.request_id)},'accept')">Accept</button>
-                    <button class="danger-btn" onclick="reviewJoinRequest(${Number(r.id || r.request_id)},'decline')">Reject</button>
-                </div>
-            `).join('')
-            : '<div class="list-empty">No pending join requests.</div>';
+                `;
+            }).join('')
+            : '<div class="list-empty">No pending join requests for this group.</div>';
+
     } catch (error) {
-        $('manageContent').innerHTML = `<div class="notice">${escapeHTML(error.message)}</div>`;
+        $('manageContent').innerHTML =
+            `<div class="notice">${escapeHTML(error.message)}</div>`;
     }
 }
 
@@ -1490,19 +1536,23 @@ async function reviewJoinRequest(requestId, action) {
 
     const decision = action === 'accept' ? 'accept' : 'reject';
 
-    if (!confirm(`Are you sure you want to ${decision} this join request?`)) return;
+    if (!confirm(`Are you sure you want to ${decision} this join request?`)) {
+        return;
+    }
 
     try {
+        // The PHP endpoint requires request_id and action.
         const data = await postJSON('review-join-request.php',{
-            group_id:groupId,
             request_id:requestId,
-            action
+            action:action
         });
 
         toast(data.message || 'Join request reviewed successfully.');
 
+        // Refresh the request list and group membership.
         await loadJoinRequests();
         await loadGroup();
+
     } catch (error) {
         toast(error.message,true);
     }
@@ -1549,9 +1599,12 @@ async function deleteRule(id) {
     }
 }
 
+/* OWNER-ONLY GROUP DELETION */
+
 async function deleteGroup() {
     $('menuPanel').classList.remove('show');
 
+    // Frontend protection. The backend must enforce this independently.
     if (!group || !group.is_owner) {
         toast('Only the group owner can delete this group.',true);
         return;
@@ -1588,6 +1641,7 @@ async function deleteGroup() {
         setTimeout(() => {
             location.href = 'groups.html';
         },1000);
+
     } catch (error) {
         toast(error.message,true);
         button.disabled = false;
