@@ -339,6 +339,90 @@ line-height:1.6;
 margin-top:9px
 }
 
+/* CEO PASSWORD WINDOW */
+
+#ceoPasswordModal[hidden]{
+display:none!important;
+}
+
+#ceoPasswordModal{
+position:fixed;
+inset:0;
+z-index:5000;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:20px;
+}
+
+.ceo-password-backdrop{
+position:absolute;
+inset:0;
+background:rgba(0,0,0,.82);
+backdrop-filter:blur(5px);
+}
+
+.ceo-password-box{
+position:relative;
+z-index:1;
+width:100%;
+max-width:390px;
+padding:27px;
+border:1px solid var(--border-dim);
+border-radius:17px;
+background:#17171e;
+box-shadow:0 20px 70px rgba(0,0,0,.6);
+}
+
+.ceo-password-icon{
+width:48px;
+height:48px;
+display:flex;
+align-items:center;
+justify-content:center;
+background:rgba(255,26,26,.12);
+color:var(--primary);
+border-radius:13px;
+font-size:21px;
+margin-bottom:17px;
+}
+
+.ceo-password-box h2{
+font-size:19px;
+margin-bottom:9px;
+}
+
+.ceo-password-box p{
+color:var(--text-muted);
+font-size:13px;
+line-height:1.6;
+margin-bottom:19px;
+}
+
+#ceoPasswordInput{
+width:100%;
+padding:14px;
+background:#0c0c10;
+border:1px solid var(--border-dim);
+border-radius:10px;
+color:white;
+font-family:inherit;
+font-size:15px;
+outline:none;
+}
+
+#ceoPasswordInput:focus{
+border-color:var(--primary);
+}
+
+.ceo-password-actions{
+display:flex;
+justify-content:flex-end;
+gap:9px;
+flex-wrap:wrap;
+margin-top:18px;
+}
+
 @media(max-width:1024px){
 .menu-sidebar{width:240px}
 .main-content{margin-left:240px;max-width:calc(100% - 240px);padding:25px}
@@ -497,10 +581,7 @@ placeholder="Enter announcement title" required>
 placeholder="Write your official Gramite announcement..." required></textarea>
 </div>
 
-<!-- CEO IMAGE UPLOAD -->
-
 <div class="form-group">
-
 <label>Announcement picture</label>
 
 <div class="image-upload-area">
@@ -613,6 +694,48 @@ Official announcements
 
 </main>
 
+<!-- CEO PASSWORD WINDOW -->
+
+<div id="ceoPasswordModal" hidden>
+<div class="ceo-password-backdrop"></div>
+
+<div class="ceo-password-box">
+
+<div class="ceo-password-icon">
+<i class="fas fa-lock"></i>
+</div>
+
+<h2>CEO Security Verification</h2>
+
+<p>Enter your separate CEO password to continue.</p>
+
+<form id="ceoPasswordForm">
+
+<input
+type="password"
+id="ceoPasswordInput"
+placeholder="Enter CEO password"
+autocomplete="off"
+required
+>
+
+<div class="ceo-password-actions">
+
+<button type="button" id="cancelCeoPassword" class="btn btn-outline">
+Cancel
+</button>
+
+<button type="submit" class="btn btn-primary">
+Verify password
+</button>
+
+</div>
+
+</form>
+
+</div>
+</div>
+
 <script>
 (function(){
 
@@ -648,19 +771,95 @@ const removeImageBtn = document.getElementById('removeImageBtn');
 const imagePreview = document.getElementById('announcementImagePreview');
 const imageHelp = document.getElementById('imageHelp');
 
+const ceoPasswordModal = document.getElementById('ceoPasswordModal');
+const ceoPasswordForm = document.getElementById('ceoPasswordForm');
+const ceoPasswordInput = document.getElementById('ceoPasswordInput');
+const cancelCeoPassword = document.getElementById('cancelCeoPassword');
+
 let isCEO = false;
 let announcements = [];
-
-/*
-Image state:
-currentImagePath = image currently saved on the announcement.
-selectedImageFile = newly selected image waiting to upload.
-removeCurrentImage = whether the existing image should be removed.
-*/
 
 let currentImagePath = '';
 let selectedImageFile = null;
 let removeCurrentImage = false;
+
+let passwordResolver = null;
+let actionInProgress = false;
+
+
+/* CEO PASSWORD WINDOW */
+
+function requestCeoPassword(){
+
+return new Promise(function(resolve){
+
+if(passwordResolver){
+resolve(null);
+return;
+}
+
+passwordResolver = resolve;
+
+ceoPasswordInput.value = '';
+ceoPasswordModal.hidden = false;
+
+setTimeout(function(){
+ceoPasswordInput.focus();
+},100);
+
+});
+
+}
+
+function closeCeoPassword(value){
+
+ceoPasswordModal.hidden = true;
+ceoPasswordInput.value = '';
+
+if(passwordResolver){
+
+const resolve = passwordResolver;
+passwordResolver = null;
+
+resolve(value);
+
+}
+
+}
+
+ceoPasswordForm.addEventListener('submit',function(event){
+
+event.preventDefault();
+
+const password = ceoPasswordInput.value;
+
+if(!password){
+return;
+}
+
+closeCeoPassword(password);
+
+});
+
+cancelCeoPassword.addEventListener('click',function(){
+closeCeoPassword(null);
+});
+
+ceoPasswordModal.addEventListener('click',function(event){
+
+if(event.target.classList.contains('ceo-password-backdrop')){
+closeCeoPassword(null);
+}
+
+});
+
+document.addEventListener('keydown',function(event){
+
+if(event.key === 'Escape' && !ceoPasswordModal.hidden){
+closeCeoPassword(null);
+}
+
+});
 
 
 /* PROFILE */
@@ -774,7 +973,7 @@ badge.textContent = '';
 }
 
 
-/* SECURITY AND DISPLAY HELPERS */
+/* DISPLAY HELPERS */
 
 function escapeHTML(value){
 
@@ -825,7 +1024,7 @@ return labels[category] || 'Gramite update';
 }
 
 
-/* SAFE ANNOUNCEMENT IMAGE URL */
+/* ANNOUNCEMENT IMAGE URL */
 
 function getAnnouncementImageURL(path){
 
@@ -880,7 +1079,6 @@ removeImageBtn.hidden = false;
 
 }
 
-
 function clearImagePreview(){
 
 imagePreview.removeAttribute('src');
@@ -889,14 +1087,21 @@ imagePreview.hidden = true;
 }
 
 
+/* ADMIN MESSAGES */
+
+function showAdminMessage(message,type){
+
+adminMessage.textContent = message;
+adminMessage.className = 'status-message ' + (type || '');
+
+}
+
+
 /* CHOOSE IMAGE */
 
 chooseImageBtn.addEventListener('click',function(){
-
 announcementImage.click();
-
 });
-
 
 announcementImage.addEventListener('change',function(){
 
@@ -973,17 +1178,17 @@ imageHelp.textContent = 'The announcement image will be removed when you save.';
 
 showAdminMessage('Image marked for removal. Save the announcement to confirm.','');
 
-
 });
 
 
-/* UPLOAD IMAGE TO SERVER */
+/* UPLOAD IMAGE */
 
-async function uploadAnnouncementImage(file){
+async function uploadAnnouncementImage(file,ceoPassword){
 
 const formData = new FormData();
 
 formData.append('image',file);
+formData.append('ceo_password',ceoPassword);
 
 const response = await fetch(
 UPLOAD_API,
@@ -1004,19 +1209,13 @@ throw new Error('The image upload server returned an invalid response.');
 }
 
 if(!response.ok || result.success !== true){
-
-throw new Error(
-result.message || 'Image upload failed.'
-);
-
+throw new Error(result.message || 'Image upload failed.');
 }
 
 const uploadedPath = String(result.image_path || '');
 
 if(!getAnnouncementImageURL(uploadedPath)){
-
 throw new Error('The server returned an invalid image path.');
-
 }
 
 return uploadedPath;
@@ -1024,7 +1223,7 @@ return uploadedPath;
 }
 
 
-/* LOAD ANNOUNCEMENTS AND DETECT CEO */
+/* LOAD ANNOUNCEMENTS */
 
 async function loadAnnouncements(){
 
@@ -1197,13 +1396,13 @@ ${isCEO ? `
 }
 
 
-/* CEO SAVE / CREATE / UPDATE */
+/* CREATE / UPDATE ANNOUNCEMENT */
 
 announcementForm.addEventListener('submit',async function(event){
 
 event.preventDefault();
 
-if(!isCEO){
+if(!isCEO || actionInProgress){
 return;
 }
 
@@ -1219,6 +1418,15 @@ return;
 
 const id = Number(announcementId.value) || 0;
 
+const ceoPassword = await requestCeoPassword();
+
+if(ceoPassword === null){
+showAdminMessage('Action cancelled.','');
+return;
+}
+
+actionInProgress = true;
+
 saveButton.disabled = true;
 saveButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
 
@@ -1226,21 +1434,16 @@ try{
 
 let imagePath = currentImagePath;
 
-/*
-Upload only if a new file has been selected.
-*/
-
 if(selectedImageFile){
 
 showAdminMessage('Uploading announcement image...','');
 
-imagePath = await uploadAnnouncementImage(selectedImageFile);
+imagePath = await uploadAnnouncementImage(
+selectedImageFile,
+ceoPassword
+);
 
 }
-
-/*
-Remove image only when the CEO requested removal.
-*/
 
 if(removeCurrentImage){
 imagePath = '';
@@ -1254,7 +1457,8 @@ content:content,
 category:announcementCategory.value,
 status:announcementStatus.value,
 is_pinned:announcementPinned.checked ? 1 : 0,
-image_path:imagePath
+image_path:imagePath,
+ceo_password:ceoPassword
 
 };
 
@@ -1278,9 +1482,7 @@ body:JSON.stringify(payload)
 const result = await response.json();
 
 if(!response.ok || result.success !== true){
-
 throw new Error(result.message || 'Could not save announcement.');
-
 }
 
 showAdminMessage(result.message || 'Announcement saved successfully.','success');
@@ -1297,22 +1499,13 @@ showAdminMessage(error.message || 'Something went wrong.','error');
 
 }finally{
 
+actionInProgress = false;
 saveButton.disabled = false;
 saveButton.innerHTML = '<i class="fas fa-paper-plane"></i> Save announcement';
 
 }
 
 });
-
-
-/* ADMIN MESSAGES */
-
-function showAdminMessage(message,type){
-
-adminMessage.textContent = message;
-adminMessage.className = 'status-message ' + (type || '');
-
-}
 
 
 /* RESET FORM */
@@ -1341,7 +1534,6 @@ saveButton.innerHTML = '<i class="fas fa-paper-plane"></i> Save announcement';
 
 }
 
-
 cancelEditBtn.addEventListener('click',function(){
 
 resetForm();
@@ -1357,7 +1549,9 @@ announcementsList.addEventListener('click',async function(event){
 
 const button = event.target.closest('button[data-action]');
 
-if(!button || !isCEO) return;
+if(!button || !isCEO || actionInProgress){
+return;
+}
 
 const action = button.dataset.action;
 const id = Number(button.dataset.id);
@@ -1368,6 +1562,8 @@ return Number(announcement.id) === id;
 
 if(!item) return;
 
+
+/* EDIT FORM */
 
 if(action === 'edit'){
 
@@ -1416,11 +1612,22 @@ return;
 }
 
 
+/* DELETE */
+
 if(action === 'delete'){
 
 if(!confirm('Are you sure you want to permanently delete this announcement?')){
 return;
 }
+
+const ceoPassword = await requestCeoPassword();
+
+if(ceoPassword === null){
+return;
+}
+
+actionInProgress = true;
+button.disabled = true;
 
 try{
 
@@ -1432,7 +1639,8 @@ credentials:'include',
 headers:{'Content-Type':'application/json'},
 body:JSON.stringify({
 action:'delete',
-id:id
+id:id,
+ceo_password:ceoPassword
 })
 }
 );
@@ -1451,12 +1659,19 @@ await loadAnnouncements();
 
 showAdminMessage(error.message,'error');
 
+}finally{
+
+actionInProgress = false;
+button.disabled = false;
+
 }
 
 return;
 
 }
 
+
+/* PIN / UNPIN */
 
 if(action === 'toggle-pin'){
 
@@ -1468,6 +1683,8 @@ return;
 
 }
 
+
+/* PUBLISH / UNPUBLISH */
 
 if(action === 'toggle-status'){
 
@@ -1486,11 +1703,25 @@ return;
 
 async function updateAnnouncement(id,changes){
 
+if(actionInProgress){
+return;
+}
+
 const item = announcements.find(function(entry){
 return Number(entry.id) === id;
 });
 
 if(!item) return;
+
+const ceoPassword = await requestCeoPassword();
+
+if(ceoPassword === null){
+return;
+}
+
+actionInProgress = true;
+
+try{
 
 const payload = {
 
@@ -1501,20 +1732,22 @@ content:item.content,
 category:item.category,
 status:item.status,
 is_pinned:Number(item.is_pinned) === 1 ? 1 : 0,
-image_path:item.image_path || ''
+image_path:item.image_path || '',
+ceo_password:ceoPassword
 
 };
 
 Object.assign(payload,changes);
-
-try{
 
 const response = await fetch(
 MANAGE_API,
 {
 method:'POST',
 credentials:'include',
-headers:{'Content-Type':'application/json'},
+headers:{
+'Content-Type':'application/json',
+'Accept':'application/json'
+},
 body:JSON.stringify(payload)
 }
 );
@@ -1532,6 +1765,10 @@ showAdminMessage('Announcement updated successfully.','success');
 }catch(error){
 
 showAdminMessage(error.message,'error');
+
+}finally{
+
+actionInProgress = false;
 
 }
 
