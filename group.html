@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -64,7 +65,12 @@ button:disabled {opacity:.45;cursor:not-allowed}
     background:linear-gradient(130deg,#260000,#990000,#171717);
     position:relative;margin-bottom:20px;
 }
-.group-cover img {width:100%;height:100%;object-fit:cover}
+.group-cover img {
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+}
 .cover-placeholder {
     height:100%;display:grid;place-items:center;font-size:65px;
 }
@@ -73,58 +79,29 @@ button:disabled {opacity:.45;cursor:not-allowed}
     align-items:flex-start;gap:15px;margin-bottom:25px;
 }
 .group-heading h1 {font-size:26px;overflow-wrap:anywhere}
-
 .group-identity {
-    display:flex;
-    align-items:center;
-    gap:15px;
-    margin-bottom:10px;
+    display:flex;align-items:center;gap:15px;margin-bottom:10px;
 }
 .group-avatar-wrap {
-    width:100px;
-    height:100px;
-    flex-shrink:0;
-    position:relative;
+    width:100px;height:100px;flex-shrink:0;position:relative;
 }
 .group-avatar {
-    width:100%;
-    height:100%;
-    border-radius:50%;
-    object-fit:cover;
-    border:3px solid var(--red);
-    background:#252525;
+    width:100%;height:100%;border-radius:50%;
+    object-fit:cover;border:3px solid var(--red);background:#252525;
 }
 .group-avatar-placeholder {
-    width:100%;
-    height:100%;
-    border-radius:50%;
-    background:#292929;
-    border:3px solid var(--red);
-    display:grid;
-    place-items:center;
-    font-size:38px;
-    color:#aaa;
+    width:100%;height:100%;border-radius:50%;
+    background:#292929;border:3px solid var(--red);
+    display:grid;place-items:center;font-size:38px;color:#aaa;
 }
 .change-group-picture {
-    position:absolute;
-    right:0;
-    bottom:0;
-    width:34px;
-    height:34px;
-    border-radius:50%;
-    border:2px solid var(--dark);
-    background:var(--red);
-    color:white;
-    display:none;
-    align-items:center;
-    justify-content:center;
+    position:absolute;right:0;bottom:0;width:34px;height:34px;
+    border-radius:50%;border:2px solid var(--dark);
+    background:var(--red);color:white;
+    display:none;align-items:center;justify-content:center;
 }
-.group-avatar-wrap.can-edit .change-group-picture {
-    display:flex;
-}
-.group-identity-info {
-    min-width:0;
-}
+.group-avatar-wrap.can-edit .change-group-picture {display:flex}
+.group-identity-info {min-width:0}
 .group-description {color:#bbb;font-size:13px;margin-top:8px;line-height:1.7}
 .group-stats {display:flex;gap:15px;flex-wrap:wrap;margin-top:12px}
 .stat {font-size:12px;color:#bbb}
@@ -218,8 +195,7 @@ textarea.field {resize:vertical;min-height:85px}
 }
 .check-label input {accent-color:var(--red)}
 .list-empty {
-    padding:25px;text-align:center;color:var(--gray);
-    font-size:12px;
+    padding:25px;text-align:center;color:var(--gray);font-size:12px;
 }
 .notice {
     background:#302400;color:#ffcf70;border:1px solid #614600;
@@ -392,7 +368,6 @@ textarea.field {resize:vertical;min-height:85px}
         <button class="tab" data-tab="rules" onclick="switchSection('rules')"><i class="fas fa-book"></i> Rules</button>
     </nav>
 
-    <!-- DISCUSSIONS -->
     <section class="panel active" id="panel-feed">
         <div class="layout">
             <div>
@@ -425,7 +400,6 @@ textarea.field {resize:vertical;min-height:85px}
         </div>
     </section>
 
-    <!-- CHAT -->
     <section class="panel" id="panel-chat">
         <div id="chatNotice" class="notice hidden"></div>
         <div class="card">
@@ -444,7 +418,6 @@ textarea.field {resize:vertical;min-height:85px}
         </div>
     </section>
 
-    <!-- MEMBERS -->
     <section class="panel" id="panel-members">
         <div class="card">
             <div class="card-title">
@@ -455,7 +428,6 @@ textarea.field {resize:vertical;min-height:85px}
         </div>
     </section>
 
-    <!-- FRIENDS -->
     <section class="panel" id="panel-friends">
         <div class="layout">
             <div class="card">
@@ -480,7 +452,6 @@ textarea.field {resize:vertical;min-height:85px}
         </div>
     </section>
 
-    <!-- RULES -->
     <section class="panel" id="panel-rules">
         <div class="card">
             <div class="card-title">
@@ -495,7 +466,6 @@ textarea.field {resize:vertical;min-height:85px}
 
 </main>
 
-<!-- MANAGEMENT MODAL -->
 <div class="modal-overlay" id="manageModal">
     <div class="modal">
         <div class="card-title">
@@ -506,7 +476,6 @@ textarea.field {resize:vertical;min-height:85px}
     </div>
 </div>
 
-<!-- RULE MODAL -->
 <div class="modal-overlay" id="ruleModal">
     <div class="modal">
         <div class="card-title">
@@ -552,18 +521,24 @@ function escapeHTML(value) {
 
 function imageURL(path) {
     if (!path) return '';
+
     if (/^https:\/\//i.test(path)) {
         try {
             const u = new URL(path);
             return ['gramite.online','www.gramite.online','api.gramite.online'].includes(u.hostname) ? u.href : '';
-        } catch { return ''; }
+        } catch {
+            return '';
+        }
     }
+
     if (path.startsWith('/')) return 'https://api.gramite.online' + path;
+
     return '';
 }
 
 function avatar(path, name) {
     const src = imageURL(path);
+
     return src
         ? `<img class="avatar" src="${escapeHTML(src)}" alt="" onerror="this.style.display='none'">`
         : `<div class="avatar" style="display:grid;place-items:center">${escapeHTML((name || '?').charAt(0).toUpperCase())}</div>`;
@@ -584,12 +559,17 @@ async function apiRequest(endpoint, options = {}) {
     });
 
     let data;
-    try { data = await response.json(); }
-    catch { throw new Error('The server returned an invalid response.'); }
+
+    try {
+        data = await response.json();
+    } catch {
+        throw new Error('The server returned an invalid response.');
+    }
 
     if (!response.ok || data.success === false) {
         throw new Error(data.message || 'Request failed.');
     }
+
     return data;
 }
 
@@ -610,6 +590,7 @@ function switchSection(name) {
     document.querySelectorAll('.tab').forEach(tab =>
         tab.classList.toggle('active', tab.dataset.tab === name)
     );
+
     document.querySelectorAll('.panel').forEach(panel =>
         panel.classList.toggle('active', panel.id === 'panel-' + name)
     );
@@ -627,7 +608,9 @@ function toggleMenu() {
 }
 
 document.addEventListener('click', event => {
-    if (!event.target.closest('.menu-wrap')) $('menuPanel').classList.remove('show');
+    if (!event.target.closest('.menu-wrap')) {
+        $('menuPanel').classList.remove('show');
+    }
 });
 
 async function loadGroup() {
@@ -703,20 +686,41 @@ async function loadGroup() {
     }
 }
 
+/*
+|--------------------------------------------------------------------------
+| GROUP DISPLAY
+|--------------------------------------------------------------------------
+| The large banner and circular profile use the same group.profile_picture.
+| The three-people icon appears only when no picture is available.
+|--------------------------------------------------------------------------
+*/
+
 function renderGroup() {
     $('groupName').textContent = group.name || 'Group';
-    $('groupDescription').textContent = group.description || 'What is this group about? No description provided.';
+
+    $('groupDescription').textContent =
+        group.description || 'What is this group about? No description provided.';
+
     $('memberCount').textContent = group.member_count || 0;
     $('onlineCount').textContent = group.online_count || 0;
     $('adminCount').textContent = group.active_admin_count || 0;
+
     $('groupStatus').textContent = group.status || 'Unknown';
-    $('groupStatus').className = 'status-pill ' + (group.status === 'active' ? 'active' : 'setup');
+
+    $('groupStatus').className =
+        'status-pill ' + (group.status === 'active' ? 'active' : 'setup');
+
     $('aboutCategory').textContent = group.category || 'Community';
-    $('aboutPrivacy').textContent = 'Privacy: ' + (group.privacy || 'public');
-    $('aboutOwner').textContent = 'Created by: ' + (group.owner_full_name || group.owner_username || 'Group owner');
+
+    $('aboutPrivacy').textContent =
+        'Privacy: ' + (group.privacy || 'public');
+
+    $('aboutOwner').textContent =
+        'Created by: ' + (group.owner_full_name || group.owner_username || 'Group owner');
 
     const picture = imageURL(group.profile_picture);
 
+    // CIRCULAR PROFILE PICTURE
     if (picture) {
         $('groupAvatar').src = picture;
         $('groupAvatar').classList.remove('hidden');
@@ -732,6 +736,38 @@ function renderGroup() {
         $('groupAvatarPlaceholder').classList.remove('hidden');
     }
 
+    // LARGE BANNER: USE THE SAME GROUP PROFILE PICTURE
+    const cover = $('groupCover');
+
+    cover.replaceChildren();
+
+    if (picture) {
+        const coverImage = document.createElement('img');
+
+        coverImage.src = picture;
+        coverImage.alt = 'Group profile picture';
+
+        coverImage.onerror = function() {
+            cover.replaceChildren();
+
+            const placeholder = document.createElement('div');
+            placeholder.className = 'cover-placeholder';
+            placeholder.innerHTML = '<i class="fas fa-users"></i>';
+
+            cover.appendChild(placeholder);
+        };
+
+        cover.appendChild(coverImage);
+    } else {
+        const placeholder = document.createElement('div');
+
+        placeholder.className = 'cover-placeholder';
+        placeholder.innerHTML = '<i class="fas fa-users"></i>';
+
+        cover.appendChild(placeholder);
+    }
+
+    // Picture editing permissions
     const canEditPicture = !!(
         group.is_owner ||
         (group.is_admin && group.my_membership_status === 'active')
@@ -739,15 +775,11 @@ function renderGroup() {
 
     $('groupAvatarWrap').classList.toggle('can-edit', canEditPicture);
 
-    const cover = imageURL(group.cover_image);
-
-    if (cover) {
-        $('groupCover').innerHTML =
-            `<img src="${escapeHTML(cover)}" alt="Group cover" onerror="this.parentElement.innerHTML='<div class=cover-placeholder><i class=fas\\\\ fa-users></i></div>'">`;
-    }
-
     if (group.status === 'setup') {
-        showNotice('pageMessage','This group is in setup mode. The group becomes active after three administrators have accepted their roles.');
+        showNotice(
+            'pageMessage',
+            'This group is in setup mode. The group becomes active after three administrators have accepted their roles.'
+        );
     }
 }
 
@@ -810,12 +842,21 @@ async function uploadGroupPicture(event) {
 
         group.profile_picture = data.profile_picture;
 
+        // Update both image areas immediately.
         renderGroup();
 
         const picture = imageURL(data.profile_picture);
 
         if (picture) {
-            $('groupAvatar').src = picture + '?v=' + Date.now();
+            const updatedPicture = picture + '?v=' + Date.now();
+
+            $('groupAvatar').src = updatedPicture;
+
+            const bannerImage = $('groupCover').querySelector('img');
+
+            if (bannerImage) {
+                bannerImage.src = updatedPicture;
+            }
         }
 
         toast('Group profile picture updated successfully.');
@@ -830,6 +871,7 @@ async function uploadGroupPicture(event) {
 
 function renderAdminPreview() {
     const admins = members.filter(m => ['owner','admin'].includes(m.role));
+
     $('adminPreview').innerHTML = admins.length
         ? admins.map(m => `<div class="friend-row">${avatar(m.profile_picture,m.full_name)}<div class="person-info"><strong>${escapeHTML(m.full_name || m.username)}</strong><small>${escapeHTML(m.role)}</small></div></div>`).join('')
         : 'No administrators found.';
@@ -850,6 +892,7 @@ async function loadFriends() {
 
 function renderFriends() {
     const term = ($('friendSearch').value || '').toLowerCase();
+
     const filtered = friends.filter(f =>
         (f.full_name || '').toLowerCase().includes(term) ||
         (f.username || '').toLowerCase().includes(term)
@@ -934,6 +977,7 @@ function renderMembers() {
 
 async function memberAction(userId) {
     const action = prompt('Enter action: remove, promote or demote');
+
     if (!action) return;
 
     const clean = action.trim().toLowerCase();
@@ -1308,8 +1352,10 @@ async function loadAdminCandidates() {
 
     try {
         const data = await apiRequest('get-admin-candidates.php?group_id=' + groupId);
-        const candidates = Array.isArray(data.candidates) ? data.candidates :
-            (Array.isArray(data.friends) ? data.friends : []);
+
+        const candidates = Array.isArray(data.candidates)
+            ? data.candidates
+            : (Array.isArray(data.friends) ? data.friends : []);
 
         if (!candidates.length) {
             $('manageContent').innerHTML = '<div class="list-empty">No eligible friends found. You need two accepted friends who are not already group members or invited.</div>';
