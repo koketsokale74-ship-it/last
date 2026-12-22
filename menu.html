@@ -5,13 +5,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
 <meta name="theme-color" content="#0c0c10">
-<title>Gramite Menu</title>
+<title>Gramite Updates</title>
 
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
+
 :root{
 --primary:#ff1a1a;
 --primary-soft:#ff3333;
@@ -25,6 +26,7 @@
 --text-muted:#9494a3;
 --radius-md:16px;
 }
+
 body{
 font-family:'Inter',sans-serif;
 background:var(--dark);
@@ -33,37 +35,62 @@ min-height:100vh;
 display:flex;
 background-image:radial-gradient(circle at 30% 10%,#1a0e0e 0%,#0c0c10 80%);
 }
+
 .menu-sidebar{
 width:280px;background:var(--darker);height:100vh;
 position:fixed;left:0;top:0;overflow-y:auto;
 padding:20px 0;border-right:1px solid var(--border-dim);
 z-index:1000;transition:transform .3s ease;
 }
+
 .menu-sidebar::-webkit-scrollbar{width:4px}
 .menu-sidebar::-webkit-scrollbar-thumb{background:var(--primary);border-radius:4px}
-.menu-header{padding:0 20px 20px;border-bottom:1px solid var(--border-dim);margin-bottom:15px}
+
+.menu-header{
+padding:0 20px 20px;
+border-bottom:1px solid var(--border-dim);
+margin-bottom:15px
+}
+
 .menu-logo{display:flex;align-items:center;gap:10px;margin-bottom:25px}
+
 .logo-icon{
 width:36px;height:36px;background:var(--primary);border-radius:10px;
 display:flex;align-items:center;justify-content:center;
 font-weight:800;font-size:18px;color:white;
 box-shadow:0 0 20px var(--primary-glow)
 }
+
 .logo-text{font-size:22px;font-weight:700;letter-spacing:-.5px}
+
 .user-profile{display:flex;align-items:center;gap:12px;margin-bottom:20px;min-width:0}
+
 .user-avatar{
 width:50px;height:50px;min-width:50px;border-radius:50%;
-object-fit:cover;border:2px solid var(--primary);
+object-fit:cover;border:2px solid var(--primary)
 }
+
 .user-info{flex:1;min-width:0}
-.user-name{font-weight:600;margin-bottom:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.user-handle{font-size:13px;color:var(--text-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.user-name{
+font-weight:600;margin-bottom:3px;
+overflow:hidden;text-overflow:ellipsis;white-space:nowrap
+}
+
+.user-handle{
+font-size:13px;color:var(--text-muted);
+overflow:hidden;text-overflow:ellipsis;white-space:nowrap
+}
+
 .menu-section{margin-bottom:25px}
+
 .section-title{
 font-size:11px;color:var(--text-muted);text-transform:uppercase;
 letter-spacing:.8px;padding:0 20px;margin-bottom:12px;font-weight:600
 }
+
 .menu-items{list-style:none}
+
 .menu-item{
 display:flex;align-items:center;padding:11px 20px;
 color:var(--text-muted);text-decoration:none;transition:all .25s ease;
@@ -71,66 +98,220 @@ border-left:3px solid transparent;cursor:pointer;font-size:14px;
 font-weight:500;background:transparent;width:100%;
 font-family:'Inter',sans-serif;gap:14px
 }
-.menu-item:hover{background:rgba(255,255,255,.04);color:var(--text-main);border-left-color:var(--primary)}
-.menu-item.active{background:rgba(255,26,26,.08);border-left-color:var(--primary);color:var(--primary)}
+
+.menu-item:hover{
+background:rgba(255,255,255,.04);
+color:var(--text-main);border-left-color:var(--primary)
+}
+
+.menu-item.active{
+background:rgba(255,26,26,.08);
+border-left-color:var(--primary);color:var(--primary)
+}
+
 .menu-item i{width:20px;font-size:17px;text-align:center;flex-shrink:0}
 .menu-item span:first-of-type{flex:1}
+
 .badge{
 background:var(--primary);color:white;padding:2px 9px;
 border-radius:20px;font-size:11px;font-weight:700;
-min-width:20px;text-align:center;flex:none!important;
+min-width:20px;text-align:center;flex:none!important
 }
+
 .badge[hidden]{display:none}
+
 .menu-divider{height:1px;background:var(--border-dim);margin:12px 20px}
+
 .main-content{
 flex:1;margin-left:280px;padding:30px 35px 40px;
 max-width:calc(100% - 280px);min-height:100vh
 }
+
 .content-header{
 display:flex;justify-content:space-between;align-items:center;
-margin-bottom:30px;flex-wrap:wrap;gap:15px
+margin-bottom:25px;flex-wrap:wrap;gap:15px
 }
+
 .page-title{font-size:26px;font-weight:800;letter-spacing:-.5px}
-.content-actions{display:flex;gap:12px;flex-wrap:wrap}
-.btn{
-padding:10px 22px;border-radius:40px;border:none;
-font-family:'Inter',sans-serif;font-weight:600;font-size:14px;
-cursor:pointer;transition:all .25s ease;display:inline-flex;
-align-items:center;gap:8px;text-decoration:none
-}
-.btn-primary{background:var(--primary);color:white;box-shadow:0 4px 20px var(--primary-glow)}
-.btn-primary:hover{background:#e60000;transform:translateY(-2px)}
-.btn-outline{background:transparent;color:var(--text-main);border:1.5px solid var(--border-dim)}
-.btn-outline:hover{background:var(--card-hover);border-color:var(--text-muted)}
+
 .content-card{
 background:var(--card-bg);border-radius:var(--radius-md);
-padding:25px 28px;margin-bottom:24px;border:1px solid var(--border-dim);
-transition:.2s
+padding:25px 28px;margin-bottom:24px;border:1px solid var(--border-dim)
 }
-.content-card:hover{border-color:var(--primary-soft)}
-.card-title{font-size:18px;font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+
+.card-title{
+font-size:18px;font-weight:700;margin-bottom:14px;
+display:flex;align-items:center;gap:10px
+}
+
 .card-title i{color:var(--primary)}
-.card-content{color:var(--text-muted);line-height:1.7;font-size:15px}
+
+.card-content{color:var(--text-muted);line-height:1.7;font-size:14px}
+
 .menu-toggle{
 display:none;position:fixed;top:18px;left:18px;background:var(--primary);
 color:white;width:44px;height:44px;border-radius:50%;
 align-items:center;justify-content:center;z-index:1001;
 cursor:pointer;border:none;font-size:20px;box-shadow:0 4px 20px var(--primary-glow)
 }
+
+/* Announcement centre */
+
+.welcome-banner{
+background:linear-gradient(135deg,#251010,#17171f 70%);
+border:1px solid rgba(255,26,26,.25);
+border-radius:18px;padding:28px;margin-bottom:25px
+}
+
+.welcome-banner h2{font-size:23px;margin-bottom:10px}
+.welcome-banner p{color:var(--text-muted);line-height:1.7;font-size:14px}
+
+.announcement{
+background:var(--card-bg);
+border:1px solid var(--border-dim);
+border-radius:15px;
+padding:21px;
+margin-bottom:15px;
+overflow-wrap:anywhere
+}
+
+.announcement.pinned{border-color:rgba(255,26,26,.55)}
+
+.announcement-top{
+display:flex;align-items:center;justify-content:space-between;
+gap:10px;flex-wrap:wrap;margin-bottom:13px
+}
+
+.announcement-category{
+font-size:11px;text-transform:uppercase;letter-spacing:.6px;
+font-weight:800;color:#ff7777
+}
+
+.announcement-status{
+font-size:11px;color:var(--text-muted);
+background:#252530;padding:5px 10px;border-radius:20px
+}
+
+.announcement h3{font-size:17px;margin-bottom:10px;line-height:1.5}
+
+.announcement p{
+font-size:14px;color:var(--text-muted);
+line-height:1.8;white-space:pre-wrap
+}
+
+.announcement-date{
+font-size:11px;color:var(--text-muted);margin-top:16px
+}
+
+.announcement-actions{
+display:flex;gap:8px;flex-wrap:wrap;margin-top:17px;
+padding-top:14px;border-top:1px solid var(--border-dim)
+}
+
+.small-btn{
+padding:8px 12px;border-radius:8px;
+border:1px solid var(--border-dim);
+background:#20202a;color:var(--text-main);
+font-family:inherit;font-size:12px;font-weight:600;cursor:pointer
+}
+
+.small-btn:hover{border-color:var(--primary)}
+.small-btn.danger{color:#ff7777}
+
+.admin-label{
+display:inline-flex;align-items:center;gap:7px;
+font-size:11px;font-weight:800;color:#ff7777;
+background:rgba(255,26,26,.1);
+border:1px solid rgba(255,26,26,.3);
+padding:7px 11px;border-radius:20px;margin-bottom:15px
+}
+
+.admin-form{display:grid;gap:14px}
+
+.form-group{display:grid;gap:7px}
+
+.form-group label{
+font-size:12px;color:var(--text-muted);font-weight:600
+}
+
+.form-control{
+width:100%;background:#0e0e14;border:1px solid var(--border-dim);
+border-radius:10px;padding:13px;color:var(--text-main);
+font-family:inherit;font-size:14px;outline:none
+}
+
+.form-control:focus{border-color:var(--primary)}
+
+textarea.form-control{min-height:140px;resize:vertical;line-height:1.6}
+
+.form-row{
+display:grid;grid-template-columns:1fr 1fr;gap:13px
+}
+
+.form-check{
+display:flex;align-items:center;gap:9px;
+font-size:13px;color:var(--text-muted)
+}
+
+.form-check input{accent-color:var(--primary);width:17px;height:17px}
+
+.form-actions{display:flex;gap:10px;flex-wrap:wrap}
+
+.btn{
+padding:11px 18px;border-radius:40px;border:none;
+font-family:'Inter',sans-serif;font-weight:700;font-size:13px;
+cursor:pointer;transition:all .2s ease;display:inline-flex;
+align-items:center;justify-content:center;gap:8px;text-decoration:none
+}
+
+.btn-primary{background:var(--primary);color:white}
+.btn-primary:hover{background:#e60000}
+
+.btn-outline{
+background:transparent;color:var(--text-main);
+border:1px solid var(--border-dim)
+}
+
+.btn-outline:hover{background:var(--card-hover)}
+
+.btn:disabled{opacity:.55;cursor:not-allowed}
+
+.status-message{
+font-size:13px;margin-top:12px;line-height:1.5;
+color:var(--text-muted)
+}
+
+.status-message.error{color:#ff7777}
+.status-message.success{color:#63d99a}
+
+.empty-state{
+text-align:center;padding:40px 15px;color:var(--text-muted)
+}
+
+.empty-state i{font-size:30px;color:#555;margin-bottom:15px}
+.empty-state h3{color:var(--text-main);font-size:16px;margin-bottom:8px}
+.empty-state p{font-size:13px;line-height:1.6}
+
+.loading-state{padding:25px;text-align:center;color:var(--text-muted);font-size:13px}
+
+#adminPanel[hidden]{display:none}
+
 @media(max-width:1024px){
 .menu-sidebar{width:240px}
 .main-content{margin-left:240px;max-width:calc(100% - 240px);padding:25px}
 }
+
 @media(max-width:768px){
 .menu-sidebar{transform:translateX(-100%);width:280px}
 .menu-sidebar.active{transform:translateX(0)}
 .main-content{margin-left:0;max-width:100%;padding:20px 18px 30px}
 .menu-toggle{display:flex}
 .content-header{flex-direction:column;align-items:flex-start;margin-top:55px}
-.content-actions{width:100%;justify-content:stretch}
-.content-actions .btn{flex:1;justify-content:center}
 .page-title{font-size:22px}
+.welcome-banner{padding:21px}
+.form-row{grid-template-columns:1fr}
 }
+
 @media(max-width:480px){
 .menu-sidebar{width:100%}
 .content-card{padding:18px 16px}
@@ -232,44 +413,108 @@ G
 
 </div>
 
-<div class="main-content">
+<main class="main-content">
 
 <div class="content-header">
-<h1 class="page-title" id="pageTitle">Celebrity Profile</h1>
-<div class="content-actions">
-<a href="posting.html" class="btn btn-primary"><i class="fas fa-plus"></i>Create Post</a>
-<a href="settings.html" class="btn btn-outline"><i class="fas fa-cog"></i>Settings</a>
-</div>
+<h1 class="page-title" id="pageTitle">Gramite Updates</h1>
 </div>
 
-<div class="content-card">
-<h2 class="card-title"><i class="fas fa-star"></i>Welcome to Your Celebrity Profile</h2>
-<p class="card-content">
-As a verified celebrity on Gramite, you have access to special
-features to help you connect with your fans, promote your content,
-and grow your audience. Use this space to share exclusive content,
-announce upcoming events, and engage with your community.
+<section class="welcome-banner">
+<h2><i class="fas fa-bullhorn" style="color:#ff3333"></i> What's happening on Gramite?</h2>
+<p>
+Welcome to the official Gramite announcement centre. Find platform updates,
+important news, improvements and upcoming features here.
 </p>
-</div>
+</section>
 
-<div class="content-card">
-<h2 class="card-title"><i class="fas fa-chart-line"></i>Performance Insights</h2>
-<p class="card-content">
-Your content performance information will appear here when real
-analytics become available.
+<section class="content-card" id="adminPanel" hidden>
+<div class="admin-label"><i class="fas fa-crown"></i> CEO CONTROL CENTRE</div>
+
+<h2 class="card-title"><i class="fas fa-edit"></i> Manage Gramite announcements</h2>
+
+<p class="card-content" style="margin-bottom:20px">
+Create official announcements for Gramite users. You can save drafts,
+publish updates, pin important announcements, edit or delete them.
 </p>
+
+<form id="announcementForm" class="admin-form">
+
+<input type="hidden" id="announcementId">
+
+<div class="form-group">
+<label for="announcementTitle">Announcement title</label>
+<input class="form-control" id="announcementTitle" maxlength="200"
+placeholder="Enter announcement title" required>
 </div>
 
-<div class="content-card">
-<h2 class="card-title"><i class="fas fa-bullhorn"></i>Promotion Tools</h2>
-<p class="card-content">
-Boost your posts to reach more fans, create sponsored content,
-or launch an advertising campaign. Promotion features will be
-available here when enabled for your account.
-</p>
+<div class="form-group">
+<label for="announcementContent">Announcement message</label>
+<textarea class="form-control" id="announcementContent"
+placeholder="Write your official Gramite announcement..." required></textarea>
+</div>
+
+<div class="form-row">
+
+<div class="form-group">
+<label for="announcementCategory">Category</label>
+<select class="form-control" id="announcementCategory">
+<option value="update">Platform update</option>
+<option value="feature">Upcoming feature</option>
+<option value="maintenance">Maintenance</option>
+<option value="important">Important news</option>
+<option value="news">Gramite news</option>
+</select>
+</div>
+
+<div class="form-group">
+<label for="announcementStatus">Publication status</label>
+<select class="form-control" id="announcementStatus">
+<option value="draft">Save as draft</option>
+<option value="published">Publish to everyone</option>
+</select>
 </div>
 
 </div>
+
+<label class="form-check">
+<input type="checkbox" id="announcementPinned">
+Pin this announcement
+</label>
+
+<div class="form-actions">
+<button type="submit" class="btn btn-primary" id="saveAnnouncementBtn">
+<i class="fas fa-paper-plane"></i> Save announcement
+</button>
+
+<button type="button" class="btn btn-outline" id="cancelEditBtn" hidden>
+Cancel editing
+</button>
+</div>
+
+<div class="status-message" id="adminMessage" role="status"></div>
+
+</form>
+</section>
+
+<section>
+<div class="content-header" style="margin-bottom:15px">
+<h2 style="font-size:19px;font-weight:700">
+<i class="fas fa-newspaper" style="color:var(--primary)"></i>
+Official announcements
+</h2>
+<button class="btn btn-outline" id="refreshAnnouncementsBtn" type="button">
+<i class="fas fa-sync-alt"></i> Refresh
+</button>
+</div>
+
+<div id="announcementsList">
+<div class="loading-state">
+<i class="fas fa-spinner fa-spin"></i> Loading Gramite announcements...
+</div>
+</div>
+</section>
+
+</main>
 
 <script>
 (function(){
@@ -277,6 +522,8 @@ available here when enabled for your account.
 'use strict';
 
 const API_BASE = 'https://api.gramite.online';
+const MANAGE_API = API_BASE + '/auth/manage-announcements.php';
+const PUBLIC_API = API_BASE + '/auth/get-announcements.php';
 
 const nameElement = document.getElementById('menuUserName');
 const handleElement = document.getElementById('menuUserHandle');
@@ -284,10 +531,26 @@ const avatar = document.getElementById('menuUserAvatar');
 const fallback = document.getElementById('menuAvatarFallback');
 const badge = document.getElementById('notificationBadge');
 
+const adminPanel = document.getElementById('adminPanel');
+const announcementForm = document.getElementById('announcementForm');
+const announcementId = document.getElementById('announcementId');
+const announcementTitle = document.getElementById('announcementTitle');
+const announcementContent = document.getElementById('announcementContent');
+const announcementCategory = document.getElementById('announcementCategory');
+const announcementStatus = document.getElementById('announcementStatus');
+const announcementPinned = document.getElementById('announcementPinned');
+const adminMessage = document.getElementById('adminMessage');
+const saveButton = document.getElementById('saveAnnouncementBtn');
+const cancelEditBtn = document.getElementById('cancelEditBtn');
+const announcementsList = document.getElementById('announcementsList');
 
-// ========================================
-// LOAD LOGGED-IN USER PROFILE
-// ========================================
+let isCEO = false;
+let announcements = [];
+
+
+/* =====================================
+   PROFILE
+===================================== */
 
 async function loadMenuProfile(){
 
@@ -328,17 +591,9 @@ fallback.style.display = 'flex';
 
 const savedPicture = String(profile.profile_picture || '').trim();
 
-if(!savedPicture){
-return;
-}
+if(savedPicture){
 
-let pictureUrl;
-
-try{
-pictureUrl = new URL(savedPicture, API_BASE).href;
-}catch(error){
-throw new Error('Invalid profile picture URL.');
-}
+const pictureUrl = new URL(savedPicture, API_BASE).href;
 
 avatar.onload = function(){
 avatar.style.display = 'block';
@@ -348,14 +603,14 @@ fallback.style.display = 'none';
 avatar.onerror = function(){
 avatar.style.display = 'none';
 fallback.style.display = 'flex';
-console.error('Gramite profile picture could not be loaded.');
 };
 
 avatar.src = pictureUrl;
+}
 
 }catch(error){
 
-console.error('Gramite profile error:', error);
+console.error('Gramite profile error:',error);
 
 nameElement.textContent = 'Profile unavailable';
 handleElement.textContent = 'Please log in again';
@@ -368,9 +623,9 @@ fallback.style.display = 'flex';
 }
 
 
-// ========================================
-// LOAD REAL UNREAD NOTIFICATION COUNT
-// ========================================
+/* =====================================
+   NOTIFICATION COUNTER
+===================================== */
 
 async function loadNotificationCount(){
 
@@ -389,29 +644,17 @@ headers:{'Accept':'application/json'}
 const data = await response.json();
 
 if(!response.ok || data.success !== true){
-throw new Error(data.message || 'Could not load notification count.');
+throw new Error('Notification request failed.');
 }
 
-const unreadCount = Math.max(
-0,
-Number(data.unread_count) || 0
-);
+const unreadCount = Math.max(0,Number(data.unread_count) || 0);
 
-if(unreadCount === 0){
-badge.hidden = true;
-badge.textContent = '';
-}else{
-badge.hidden = false;
+badge.hidden = unreadCount === 0;
 badge.textContent = unreadCount > 99 ? '99+' : String(unreadCount);
-}
 
 }catch(error){
 
-console.error('Gramite notification count error:', error);
-
-// Keep the badge hidden if the API request fails.
-// Do not display an invented or outdated number.
-
+console.error('Notification count error:',error);
 badge.hidden = true;
 badge.textContent = '';
 
@@ -420,33 +663,514 @@ badge.textContent = '';
 }
 
 
-// Initial loading
-loadMenuProfile();
-loadNotificationCount();
+/* =====================================
+   SECURITY AND DISPLAY HELPERS
+===================================== */
 
+function escapeHTML(value){
 
-// Refresh when user returns to this page
-window.addEventListener('focus', loadNotificationCount);
+return String(value ?? '').replace(/[&<>"']/g,function(char){
 
-window.addEventListener('pageshow', loadNotificationCount);
+return {
+'&':'&amp;',
+'<':'&lt;',
+'>':'&gt;',
+'"':'&quot;',
+"'":'&#039;'
+}[char];
 
-document.addEventListener('visibilitychange', function(){
-if(!document.hidden){
-loadNotificationCount();
-}
 });
 
-// Periodic refresh while the menu remains open
-setInterval(function(){
-if(!document.hidden){
-loadNotificationCount();
 }
-}, 30000);
+
+function formatDate(value){
+
+if(!value) return '';
+
+const date = new Date(String(value).replace(' ','T'));
+
+if(Number.isNaN(date.getTime())) return '';
+
+return date.toLocaleString(undefined,{
+year:'numeric',
+month:'short',
+day:'numeric',
+hour:'2-digit',
+minute:'2-digit'
+});
+
+}
+
+function categoryLabel(category){
+
+const labels = {
+update:'Platform update',
+feature:'Upcoming feature',
+maintenance:'Maintenance',
+important:'Important news',
+news:'Gramite news'
+};
+
+return labels[category] || 'Gramite update';
+
+}
 
 
-// ========================================
-// MOBILE MENU TOGGLE
-// ========================================
+/* =====================================
+   LOAD ANNOUNCEMENTS AND DETECT CEO
+===================================== */
+
+async function loadAnnouncements(){
+
+announcementsList.innerHTML =
+'<div class="loading-state"><i class="fas fa-spinner fa-spin"></i> Loading announcements...</div>';
+
+try{
+
+// The management endpoint identifies the CEO.
+// Non-CEO users receive a 403 and use the public endpoint.
+
+const manageResponse = await fetch(
+MANAGE_API,
+{
+method:'GET',
+credentials:'include',
+cache:'no-store',
+headers:{'Accept':'application/json'}
+}
+);
+
+let data = null;
+
+if(manageResponse.ok){
+
+const manageData = await manageResponse.json();
+
+if(manageData.success === true && manageData.is_ceo === true){
+
+isCEO = true;
+adminPanel.hidden = false;
+data = manageData;
+
+}
+
+}
+
+if(!data){
+
+isCEO = false;
+adminPanel.hidden = true;
+
+const publicResponse = await fetch(
+PUBLIC_API,
+{
+method:'GET',
+credentials:'include',
+cache:'no-store',
+headers:{'Accept':'application/json'}
+}
+);
+
+const publicData = await publicResponse.json();
+
+if(!publicResponse.ok || publicData.success !== true){
+throw new Error(publicData.message || 'Unable to load announcements.');
+}
+
+data = publicData;
+
+}
+
+announcements = Array.isArray(data.announcements)
+? data.announcements
+: [];
+
+renderAnnouncements();
+
+}catch(error){
+
+console.error('Announcement loading error:',error);
+
+announcementsList.innerHTML =
+'<div class="empty-state">' +
+'<i class="fas fa-exclamation-circle"></i>' +
+'<h3>Unable to load announcements</h3>' +
+'<p>Please check your connection and try again.</p>' +
+'</div>';
+
+}
+
+}
+
+
+/* =====================================
+   DISPLAY ANNOUNCEMENTS
+===================================== */
+
+function renderAnnouncements(){
+
+if(announcements.length === 0){
+
+announcementsList.innerHTML =
+'<div class="content-card empty-state">' +
+'<i class="fas fa-bullhorn"></i>' +
+'<h3>No announcements yet</h3>' +
+'<p>Official Gramite updates will appear here when they are published.</p>' +
+'</div>';
+
+return;
+
+}
+
+announcementsList.innerHTML = announcements.map(function(item){
+
+const id = Number(item.id);
+const pinned = Number(item.is_pinned) === 1;
+const status = item.status || 'published';
+
+return `
+<article class="announcement ${pinned ? 'pinned' : ''}">
+
+<div class="announcement-top">
+
+<span class="announcement-category">
+${escapeHTML(categoryLabel(item.category))}
+</span>
+
+<span class="announcement-status">
+${pinned ? '<i class="fas fa-thumbtack"></i> Pinned · ' : ''}
+${escapeHTML(status === 'draft' ? 'Draft' : 'Published')}
+</span>
+
+</div>
+
+<h3>${escapeHTML(item.title)}</h3>
+
+<p>${escapeHTML(item.content)}</p>
+
+<div class="announcement-date">
+<i class="far fa-clock"></i>
+${escapeHTML(formatDate(item.published_at || item.created_at))}
+</div>
+
+${isCEO ? `
+
+<div class="announcement-actions">
+
+<button class="small-btn" data-action="edit" data-id="${id}">
+<i class="fas fa-edit"></i> Edit
+</button>
+
+<button class="small-btn" data-action="toggle-pin" data-id="${id}">
+<i class="fas fa-thumbtack"></i> ${pinned ? 'Unpin' : 'Pin'}
+</button>
+
+<button class="small-btn" data-action="toggle-status" data-id="${id}">
+<i class="fas fa-eye"></i> ${status === 'published' ? 'Unpublish' : 'Publish'}
+</button>
+
+<button class="small-btn danger" data-action="delete" data-id="${id}">
+<i class="fas fa-trash"></i> Delete
+</button>
+
+</div>
+
+` : ''}
+
+</article>
+`;
+
+}).join('');
+
+}
+
+
+/* =====================================
+   CEO SAVE / CREATE / UPDATE
+===================================== */
+
+announcementForm.addEventListener('submit',async function(event){
+
+event.preventDefault();
+
+if(!isCEO){
+return;
+}
+
+const title = announcementTitle.value.trim();
+const content = announcementContent.value.trim();
+
+if(!title || !content){
+
+showAdminMessage('Please enter both a title and announcement message.','error');
+return;
+
+}
+
+const id = Number(announcementId.value) || 0;
+
+const payload = {
+
+action:id ? 'update' : 'create',
+title:title,
+content:content,
+category:announcementCategory.value,
+status:announcementStatus.value,
+is_pinned:announcementPinned.checked ? 1 : 0
+
+};
+
+if(id){
+payload.id = id;
+}
+
+saveButton.disabled = true;
+saveButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
+
+try{
+
+const response = await fetch(
+MANAGE_API,
+{
+method:'POST',
+credentials:'include',
+headers:{
+'Content-Type':'application/json',
+'Accept':'application/json'
+},
+body:JSON.stringify(payload)
+}
+);
+
+const result = await response.json();
+
+if(!response.ok || result.success !== true){
+throw new Error(result.message || 'Could not save announcement.');
+}
+
+showAdminMessage(result.message || 'Announcement saved successfully.','success');
+
+resetForm();
+await loadAnnouncements();
+
+}catch(error){
+
+showAdminMessage(error.message || 'Something went wrong.','error');
+
+}finally{
+
+saveButton.disabled = false;
+saveButton.innerHTML = '<i class="fas fa-paper-plane"></i> Save announcement';
+
+}
+
+});
+
+
+function showAdminMessage(message,type){
+
+adminMessage.textContent = message;
+adminMessage.className = 'status-message ' + (type || '');
+
+}
+
+
+function resetForm(){
+
+announcementForm.reset();
+announcementId.value = '';
+cancelEditBtn.hidden = true;
+saveButton.innerHTML = '<i class="fas fa-paper-plane"></i> Save announcement';
+
+}
+
+
+cancelEditBtn.addEventListener('click',function(){
+
+resetForm();
+showAdminMessage('Editing cancelled.','');
+
+});
+
+
+/* =====================================
+   EDIT / PIN / PUBLISH / DELETE
+===================================== */
+
+announcementsList.addEventListener('click',async function(event){
+
+const button = event.target.closest('button[data-action]');
+
+if(!button || !isCEO) return;
+
+const action = button.dataset.action;
+const id = Number(button.dataset.id);
+
+const item = announcements.find(function(announcement){
+return Number(announcement.id) === id;
+});
+
+if(!item) return;
+
+
+if(action === 'edit'){
+
+announcementId.value = item.id;
+announcementTitle.value = item.title || '';
+announcementContent.value = item.content || '';
+announcementCategory.value = item.category || 'update';
+announcementStatus.value = item.status || 'draft';
+announcementPinned.checked = Number(item.is_pinned) === 1;
+
+cancelEditBtn.hidden = false;
+
+saveButton.innerHTML = '<i class="fas fa-save"></i> Update announcement';
+
+showAdminMessage('Editing announcement #' + id,'');
+
+document.getElementById('adminPanel').scrollIntoView({
+behavior:'smooth',
+block:'start'
+});
+
+return;
+
+}
+
+
+if(action === 'delete'){
+
+if(!confirm('Are you sure you want to permanently delete this announcement?')){
+return;
+}
+
+try{
+
+const response = await fetch(
+MANAGE_API,
+{
+method:'POST',
+credentials:'include',
+headers:{'Content-Type':'application/json'},
+body:JSON.stringify({
+action:'delete',
+id:id
+})
+}
+);
+
+const result = await response.json();
+
+if(!response.ok || result.success !== true){
+throw new Error(result.message || 'Delete failed.');
+}
+
+showAdminMessage('Announcement deleted successfully.','success');
+await loadAnnouncements();
+
+}catch(error){
+
+showAdminMessage(error.message,'error');
+
+}
+
+return;
+
+}
+
+
+if(action === 'toggle-pin'){
+
+await updateAnnouncement(id,{
+is_pinned:Number(item.is_pinned) === 1 ? 0 : 1
+});
+
+return;
+
+}
+
+
+if(action === 'toggle-status'){
+
+await updateAnnouncement(id,{
+status:item.status === 'published' ? 'draft' : 'published'
+});
+
+return;
+
+}
+
+});
+
+
+/* =====================================
+   UPDATE AN ANNOUNCEMENT
+===================================== */
+
+async function updateAnnouncement(id,changes){
+
+const item = announcements.find(function(entry){
+return Number(entry.id) === id;
+});
+
+if(!item) return;
+
+const payload = {
+
+action:'update',
+id:id,
+title:item.title,
+content:item.content,
+category:item.category,
+status:item.status,
+is_pinned:Number(item.is_pinned) === 1 ? 1 : 0
+
+};
+
+Object.assign(payload,changes);
+
+try{
+
+const response = await fetch(
+MANAGE_API,
+{
+method:'POST',
+credentials:'include',
+headers:{'Content-Type':'application/json'},
+body:JSON.stringify(payload)
+}
+);
+
+const result = await response.json();
+
+if(!response.ok || result.success !== true){
+throw new Error(result.message || 'Update failed.');
+}
+
+await loadAnnouncements();
+
+showAdminMessage('Announcement updated successfully.','success');
+
+}catch(error){
+
+showAdminMessage(error.message,'error');
+
+}
+
+}
+
+
+/* =====================================
+   REFRESH
+===================================== */
+
+document.getElementById('refreshAnnouncementsBtn')
+.addEventListener('click',loadAnnouncements);
+
+
+/* =====================================
+   MOBILE MENU
+===================================== */
 
 const menuToggle = document.getElementById('menuToggle');
 const menuSidebar = document.getElementById('menuSidebar');
@@ -463,8 +1187,6 @@ this.innerHTML = menuSidebar.classList.contains('active')
 
 });
 
-
-// Close menu when clicking outside
 document.addEventListener('click',function(event){
 
 if(window.innerWidth <= 768){
@@ -484,51 +1206,12 @@ menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
 });
 
 
-// ========================================
-// ACTIVE MENU ITEM AND PAGE TITLE
-// ========================================
+/* =====================================
+   ACTIVE MENU ITEM
+===================================== */
 
 const menuItems = document.querySelectorAll('.menu-item');
-const pageTitle = document.getElementById('pageTitle');
 
-function setActiveFromURL(){
-
-const currentPath = window.location.pathname.toLowerCase();
-
-const currentFile = decodeURIComponent(
-currentPath.split('/').pop()
-);
-
-menuItems.forEach(function(item){
-
-item.classList.remove('active');
-
-const href = item.getAttribute('href');
-
-if(!href) return;
-
-const targetFile = decodeURIComponent(
-href.split('/').pop()
-).toLowerCase();
-
-if(currentFile === targetFile){
-
-item.classList.add('active');
-
-const span = item.querySelector('span:first-of-type');
-
-if(span && pageTitle){
-pageTitle.textContent = span.textContent.trim();
-}
-
-}
-
-});
-
-}
-
-
-// Menu item click
 menuItems.forEach(function(item){
 
 item.addEventListener('click',function(){
@@ -538,12 +1221,6 @@ menuItem.classList.remove('active');
 });
 
 this.classList.add('active');
-
-const span = this.querySelector('span:first-of-type');
-
-if(span && pageTitle){
-pageTitle.textContent = span.textContent.trim();
-}
 
 if(window.innerWidth <= 768){
 
@@ -557,9 +1234,9 @@ menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
 });
 
 
-// ========================================
-// LOGOUT CONFIRMATION
-// ========================================
+/* =====================================
+   LOGOUT CONFIRMATION
+===================================== */
 
 const logoutBtn = document.getElementById('logoutBtn');
 
@@ -576,15 +1253,35 @@ event.preventDefault();
 }
 
 
-// ========================================
-// INITIALISE
-// ========================================
+/* =====================================
+   INITIALISE
+===================================== */
 
-setActiveFromURL();
+loadMenuProfile();
+loadNotificationCount();
+loadAnnouncements();
 
-window.addEventListener('hashchange',setActiveFromURL);
+window.addEventListener('focus',loadNotificationCount);
 
-console.log('Gramite Menu loaded successfully.');
+window.addEventListener('pageshow',loadNotificationCount);
+
+document.addEventListener('visibilitychange',function(){
+
+if(!document.hidden){
+loadNotificationCount();
+}
+
+});
+
+setInterval(function(){
+
+if(!document.hidden){
+loadNotificationCount();
+}
+
+},30000);
+
+console.log('Gramite Announcement Centre loaded.');
 
 })();
 </script>
