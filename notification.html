@@ -25,6 +25,7 @@
 --like:#ed4956;
 --comment:#00bfff;
 --online:#22c55e;
+--status:#ff9f0a;
 --unread:rgba(255,26,26,.09);
 --safe-bottom:env(safe-area-inset-bottom,0px)
 }
@@ -81,8 +82,7 @@ background:none;
 border:0;
 color:var(--muted);
 font-size:18px;
-cursor:pointer;
-text-decoration:none
+cursor:pointer
 }
 
 .header-action-btn:hover{color:var(--primary)}
@@ -214,6 +214,8 @@ background:var(--unread);
 border-left:3px solid var(--primary)
 }
 
+/* PROFILE PICTURES */
+
 .avatar-wrap{
 position:relative;
 flex-shrink:0;
@@ -225,7 +227,8 @@ height:46px
 display:block;
 width:46px;
 height:46px;
-border-radius:50%
+border-radius:50%;
+position:relative
 }
 
 .avatar{
@@ -234,7 +237,8 @@ height:46px;
 border-radius:50%;
 object-fit:cover;
 background:var(--hover);
-border:2px solid var(--primary)
+border:2px solid var(--border);
+display:block
 }
 
 .avatar-fallback{
@@ -242,7 +246,7 @@ width:46px;
 height:46px;
 border-radius:50%;
 background:var(--hover);
-border:2px solid var(--primary);
+border:2px solid var(--border);
 display:flex;
 align-items:center;
 justify-content:center;
@@ -251,10 +255,22 @@ font-weight:800;
 font-size:17px
 }
 
+/* ORANGE ACTIVE STATUS RING */
+
+.avatar-link.has-status .avatar,
+.avatar-link.has-status .avatar-fallback{
+border:3px solid var(--status);
+box-shadow:
+0 0 0 2px rgba(255,159,10,.15),
+0 0 10px rgba(255,159,10,.35)
+}
+
+/* GREEN ONLINE INDICATOR */
+
 .online-dot{
 position:absolute;
-right:0;
-bottom:0;
+right:-1px;
+bottom:-1px;
 width:13px;
 height:13px;
 background:var(--online);
@@ -262,14 +278,17 @@ border:2px solid var(--card);
 border-radius:50%;
 z-index:3;
 pointer-events:none;
-box-shadow:0 0 5px rgba(34,197,94,.45)
+box-shadow:0 0 6px rgba(34,197,94,.5)
 }
 
 .notification-card.unread .online-dot{
 border-color:#241316
 }
 
-.notification-content{flex:1;min-width:0}
+.notification-content{
+flex:1;
+min-width:0
+}
 
 .notification-text{
 font-size:13px;
@@ -346,9 +365,7 @@ border-color:var(--primary);
 background:rgba(255,26,26,.15)
 }
 
-.comment-actions.collapsed .comment-reaction{
-display:none
-}
+.comment-actions.collapsed .comment-reaction{display:none}
 
 .show-reactions{
 display:none;
@@ -640,84 +657,89 @@ height:27px
 <body>
 
 <header class="header">
-<div class="header-title">
-Notifications
-<span class="unread-dot" id="unreadDot"></span>
-</div>
+    <div class="header-title">
+        Notifications
+        <span class="unread-dot" id="unreadDot"></span>
+    </div>
 
-<div class="header-actions">
-<button class="header-action-btn" id="refreshBtn" aria-label="Refresh notifications">
-<i class="fas fa-rotate-right"></i>
-</button>
-</div>
+    <div class="header-actions">
+        <button class="header-action-btn" id="refreshBtn" aria-label="Refresh notifications">
+            <i class="fas fa-rotate-right"></i>
+        </button>
+    </div>
 </header>
 
 <main class="notification-container">
 
-<div class="notification-tabs">
-<button class="notification-tab active" data-tab="all">
-All <span class="tab-count" id="allCount">0</span>
-</button>
+    <div class="notification-tabs">
+        <button class="notification-tab active" data-tab="all">
+            All <span class="tab-count" id="allCount">0</span>
+        </button>
 
-<button class="notification-tab" data-tab="verified">
-Verified <span class="tab-count" id="verifiedCount">0</span>
-</button>
-</div>
+        <button class="notification-tab" data-tab="verified">
+            Verified <span class="tab-count" id="verifiedCount">0</span>
+        </button>
+    </div>
 
-<div class="filter-row">
-<button class="filter-chip active" data-filter="all">All</button>
-<button class="filter-chip" data-filter="unread">Unread</button>
-<button class="filter-chip" data-filter="likes">Likes</button>
-<button class="filter-chip" data-filter="comments">Comments</button>
-<button class="filter-chip" data-filter="follows">Follows</button>
-<button class="filter-chip" data-filter="friend_requests">Friend requests</button>
-</div>
+    <div class="filter-row">
+        <button class="filter-chip active" data-filter="all">All</button>
+        <button class="filter-chip" data-filter="unread">Unread</button>
+        <button class="filter-chip" data-filter="likes">Likes</button>
+        <button class="filter-chip" data-filter="comments">Comments</button>
+        <button class="filter-chip" data-filter="follows">Follows</button>
+        <button class="filter-chip" data-filter="friend_requests">Friend requests</button>
+    </div>
 
-<div class="mark-all-row">
-<button class="mark-all-btn" id="markAllBtn">
-<i class="fas fa-check-double"></i> Mark all as read
-</button>
-</div>
+    <div class="mark-all-row">
+        <button class="mark-all-btn" id="markAllBtn">
+            <i class="fas fa-check-double"></i> Mark all as read
+        </button>
+    </div>
 
-<div class="notification-list" id="all-notifications">
-<div class="empty-state">
-<div class="icon-big"><i class="fas fa-spinner fa-spin"></i></div>
-<h3>Loading notifications...</h3>
-<p>Please wait.</p>
-</div>
-</div>
+    <div class="notification-list" id="all-notifications">
+        <div class="empty-state">
+            <div class="icon-big"><i class="fas fa-spinner fa-spin"></i></div>
+            <h3>Loading notifications...</h3>
+            <p>Please wait.</p>
+        </div>
+    </div>
 
-<div class="notification-list hidden" id="verified-notifications"></div>
+    <div class="notification-list hidden" id="verified-notifications"></div>
 
 </main>
 
 <nav class="bottom-nav">
-<a href="Home.html" class="nav-item">
-<i class="fas fa-home"></i>
-<span>Home</span>
-</a>
-<a href="chating.html" class="nav-item">
-<i class="fas fa-message"></i>
-<span>Message</span>
-</a>
-<a href="posting.html" class="nav-item">
-<i class="fas fa-plus-square"></i>
-<span>Create</span>
-</a>
-<a href="notification.html" class="nav-item active">
-<i class="fas fa-bell"></i>
-<span>Notifications</span>
-<span class="nav-badge" id="navBadge"></span>
-</a>
-<a href="profile.html" class="nav-item">
-<i class="fas fa-user"></i>
-<span>Profile</span>
-</a>
+    <a href="Home.html" class="nav-item">
+        <i class="fas fa-home"></i>
+        <span>Home</span>
+    </a>
+
+    <a href="chating.html" class="nav-item">
+        <i class="fas fa-message"></i>
+        <span>Message</span>
+    </a>
+
+    <a href="posting.html" class="nav-item">
+        <i class="fas fa-plus-square"></i>
+        <span>Create</span>
+    </a>
+
+    <a href="notification.html" class="nav-item active">
+        <i class="fas fa-bell"></i>
+        <span>Notifications</span>
+        <span class="nav-badge" id="navBadge"></span>
+    </a>
+
+    <a href="profile.html" class="nav-item">
+        <i class="fas fa-user"></i>
+        <span>Profile</span>
+    </a>
 </nav>
 
 <div class="toast" id="toast"></div>
 
 <script>
+
 const API = 'https://api.gramite.online/auth/';
 
 const NOTIFICATIONS_API = API + 'get-notifications.php';
@@ -733,6 +755,7 @@ let unreadCount = 0;
 let activeTab = 'all';
 let activeFilter = 'all';
 let loading = false;
+let markingAsRead = false;
 
 const commentReactionStates = {};
 
@@ -740,869 +763,1001 @@ const allList = document.getElementById('all-notifications');
 const verifiedList = document.getElementById('verified-notifications');
 
 const reactions = {
-like:'👍',
-love:'❤️',
-haha:'😂',
-wow:'😮',
-sad:'😢',
-angry:'😡'
+    like:'👍',
+    love:'❤️',
+    haha:'😂',
+    wow:'😮',
+    sad:'😢',
+    angry:'😡'
 };
 
 function escapeHTML(value){
-return String(value ?? '').replace(/[&<>"']/g,char=>({
-'&':'&amp;',
-'<':'&lt;',
-'>':'&gt;',
-'"':'&quot;',
-"'":'&#039;'
-})[char]);
+    return String(value ?? '').replace(/[&<>"']/g,char=>({
+        '&':'&amp;',
+        '<':'&lt;',
+        '>':'&gt;',
+        '"':'&quot;',
+        "'":'&#039;'
+    })[char]);
 }
 
 function showToast(message){
-const toast=document.getElementById('toast');
-toast.textContent=message;
-toast.style.display='block';
 
-clearTimeout(showToast.timer);
+    const toast = document.getElementById('toast');
 
-showToast.timer=setTimeout(()=>{
-toast.style.display='none';
-},3000);
+    toast.textContent = message;
+    toast.style.display = 'block';
+
+    clearTimeout(showToast.timer);
+
+    showToast.timer = setTimeout(()=>{
+        toast.style.display = 'none';
+    },3000);
 }
 
 function relativeTime(dateString){
-if(!dateString)return '';
 
-const date=new Date(String(dateString).replace(' ','T'));
+    if(!dateString) return '';
 
-if(isNaN(date.getTime()))return '';
+    const date = new Date(String(dateString).replace(' ','T'));
 
-const seconds=Math.max(0,(Date.now()-date.getTime())/1000);
+    if(isNaN(date.getTime())) return '';
 
-if(seconds<60)return 'Just now';
-if(seconds<3600)return Math.floor(seconds/60)+'m ago';
-if(seconds<86400)return Math.floor(seconds/3600)+'h ago';
-if(seconds<604800)return Math.floor(seconds/86400)+'d ago';
+    const seconds = Math.max(0,(Date.now()-date.getTime())/1000);
 
-return date.toLocaleDateString();
+    if(seconds < 60) return 'Just now';
+    if(seconds < 3600) return Math.floor(seconds/60)+'m ago';
+    if(seconds < 86400) return Math.floor(seconds/3600)+'h ago';
+    if(seconds < 604800) return Math.floor(seconds/86400)+'d ago';
+
+    return date.toLocaleDateString();
 }
 
 function getNotificationType(type){
-if(type==='like')return 'likes';
-if(type==='comment')return 'comments';
-if(type==='follow')return 'follows';
-if(type==='friend_request')return 'friend_requests';
-return 'all';
+
+    if(type==='like') return 'likes';
+    if(type==='comment') return 'comments';
+    if(type==='follow') return 'follows';
+    if(type==='friend_request') return 'friend_requests';
+
+    return 'all';
 }
 
 function getIcon(type){
-if(type==='like'){
-return '<div class="notification-icon icon-like"><i class="fas fa-heart"></i></div>';
-}
-if(type==='comment'){
-return '<div class="notification-icon icon-comment"><i class="fas fa-comment"></i></div>';
-}
-if(type==='friend_request'){
-return '<div class="notification-icon icon-request"><i class="fas fa-user-plus"></i></div>';
-}
-return '<div class="notification-icon icon-follow"><i class="fas fa-user-plus"></i></div>';
+
+    if(type==='like'){
+        return '<div class="notification-icon icon-like"><i class="fas fa-heart"></i></div>';
+    }
+
+    if(type==='comment'){
+        return '<div class="notification-icon icon-comment"><i class="fas fa-comment"></i></div>';
+    }
+
+    if(type==='friend_request'){
+        return '<div class="notification-icon icon-request"><i class="fas fa-user-plus"></i></div>';
+    }
+
+    return '<div class="notification-icon icon-follow"><i class="fas fa-user-plus"></i></div>';
 }
 
 function getMessage(type,notification){
-if(type==='like'){
-return Number(notification.comment_id)>0
-? 'liked your comment.'
-: 'liked your post.';
-}
-if(type==='comment')return 'commented or replied.';
-if(type==='follow')return 'started following you.';
-if(type==='friend_request')return 'sent you a friend request.';
-return 'interacted with you.';
+
+    if(type==='like'){
+        return Number(notification.comment_id)>0
+            ? 'liked your comment.'
+            : 'liked your post.';
+    }
+
+    if(type==='comment') return 'commented or replied.';
+    if(type==='follow') return 'started following you.';
+    if(type==='friend_request') return 'sent you a friend request.';
+
+    return 'interacted with you.';
 }
 
 function getAvatar(value){
-if(!value)return '';
 
-try{
-const raw=String(value).trim();
-if(!raw)return '';
+    if(!value) return '';
 
-if(/^https?:\/\//i.test(raw)){
-const url=new URL(raw);
-if(!['https:','http:'].includes(url.protocol))return '';
-return url.href;
-}
+    try{
 
-return 'https://api.gramite.online/' + raw.replace(/^\/+/,'');
-}catch(error){
-console.error('Avatar URL error:',error);
-return '';
-}
+        const raw = String(value).trim();
+
+        if(!raw) return '';
+
+        if(/^https?:\/\//i.test(raw)){
+            const url = new URL(raw);
+
+            if(!['https:','http:'].includes(url.protocol)) return '';
+
+            return url.href;
+        }
+
+        return 'https://api.gramite.online/' + raw.replace(/^\/+/,'');
+
+    }catch(error){
+
+        console.error('Avatar URL error:',error);
+        return '';
+    }
 }
 
 function renderAvatar(avatar,username){
-const initial=escapeHTML(
-(username||'G').trim().charAt(0).toUpperCase()||'G'
-);
 
-if(!avatar){
-return `<div class="avatar-fallback">${initial}</div>`;
-}
+    const initial = escapeHTML(
+        (username||'G').trim().charAt(0).toUpperCase()||'G'
+    );
 
-return `
-<img
-class="avatar"
-src="${escapeHTML(avatar)}"
-alt="${escapeHTML(username)}"
-onerror="this.outerHTML='<div class=&quot;avatar-fallback&quot;>${initial}</div>'"
->
-`;
+    if(!avatar){
+        return `<div class="avatar-fallback">${initial}</div>`;
+    }
+
+    return `
+        <img
+            class="avatar"
+            src="${escapeHTML(avatar)}"
+            alt="${escapeHTML(username)}"
+            onerror="this.outerHTML='<div class=&quot;avatar-fallback&quot;>${initial}</div>'"
+        >
+    `;
 }
 
 function isVerified(n){
-return n.actor_is_verified===true ||
-Number(n.actor_is_verified)===1;
+
+    return n.actor_is_verified === true ||
+           Number(n.actor_is_verified) === 1;
 }
 
 function isOnline(n){
-return n.actor_is_online===true ||
-Number(n.actor_is_online)===1;
+
+    return n.actor_is_online === true ||
+           Number(n.actor_is_online) === 1;
+}
+
+/*
+ * Orange status ring.
+ *
+ * The API must return actor_has_active_status = 1
+ * only when the viewer is allowed to see that user's status.
+ *
+ * Backend privacy must restrict this to accepted friends
+ * and the profile owner.
+ */
+function hasActiveStatus(n){
+
+    return n.actor_has_active_status === true ||
+           Number(n.actor_has_active_status) === 1;
 }
 
 function renderReactionSummary(commentId){
-const state=commentReactionStates[commentId];
 
-if(!state || !state.reaction_counts)return '';
+    const state = commentReactionStates[commentId];
 
-const counts=state.reaction_counts;
-const myReaction=state.my_reaction;
+    if(!state || !state.reaction_counts) return '';
 
-return Object.entries(reactions).map(([key,emoji])=>{
-const count=Number(counts[key]||0);
-if(count<=0)return '';
+    const counts = state.reaction_counts;
+    const myReaction = state.my_reaction;
 
-const mine=myReaction===key;
+    return Object.entries(reactions).map(([key,emoji])=>{
 
-return `
-<span class="reaction-count ${mine?'mine':''}">
-<span>${emoji}</span>
-<span class="count">${count}</span>
-</span>
-`;
-}).join('');
+        const count = Number(counts[key]||0);
+
+        if(count<=0) return '';
+
+        const mine = myReaction===key;
+
+        return `
+            <span class="reaction-count ${mine?'mine':''}">
+                <span>${emoji}</span>
+                <span class="count">${count}</span>
+            </span>
+        `;
+
+    }).join('');
 }
 
-/* Friend request status controls */
 function getFriendRequestStatus(n){
 
-return String(n.friend_request_status || '').toLowerCase().trim();
-
+    return String(n.friend_request_status||'').toLowerCase().trim();
 }
 
 function renderFriendRequestActions(n){
 
-const status=getFriendRequestStatus(n);
+    const status = getFriendRequestStatus(n);
 
-if(status==='pending'){
+    if(status==='pending'){
 
-return `
-<div class="friend-request-actions">
+        return `
+            <div class="friend-request-actions">
 
-<button
-type="button"
-class="friend-request-btn accept-request"
-data-friend-action="accept_request"
-data-user-id="${Number(n.actor_id)}"
->
-<i class="fas fa-check"></i> Accept
-</button>
+                <button
+                    type="button"
+                    class="friend-request-btn accept-request"
+                    data-friend-action="accept_request"
+                    data-user-id="${Number(n.actor_id)}"
+                >
+                    <i class="fas fa-check"></i> Accept
+                </button>
 
-<button
-type="button"
-class="friend-request-btn decline-request"
-data-friend-action="decline_request"
-data-user-id="${Number(n.actor_id)}"
->
-Decline
-</button>
+                <button
+                    type="button"
+                    class="friend-request-btn decline-request"
+                    data-friend-action="decline_request"
+                    data-user-id="${Number(n.actor_id)}"
+                >
+                    Decline
+                </button>
 
-</div>
-`;
+            </div>
+        `;
+    }
 
-}
+    if(status==='accepted'){
 
-if(status==='accepted'){
+        return `
+            <div class="friend-request-status">
+                <i class="fas fa-user-check"></i>
+                Friends
+            </div>
+        `;
+    }
 
-return `
-<div class="friend-request-status">
-<i class="fas fa-user-check"></i>
-Friends
-</div>
-`;
+    if(status==='declined'){
 
-}
+        return `
+            <div class="friend-request-status declined">
+                <i class="fas fa-user-minus"></i>
+                Request declined
+            </div>
+        `;
+    }
 
-if(status==='declined'){
-
-return `
-<div class="friend-request-status declined">
-<i class="fas fa-user-minus"></i>
-Request declined
-</div>
-`;
-
-}
-
-return '';
-
+    return '';
 }
 
 function renderCard(n){
 
-const rawUsername=n.actor_username || '';
-const username=escapeHTML(rawUsername || 'Gramite user');
-const fullName=escapeHTML(n.actor_full_name || '');
+    const rawUsername = n.actor_username || '';
 
-const avatar=getAvatar(
-n.actor_profile_picture ||
-n.profile_picture ||
-n.actor_avatar ||
-''
-);
+    const username = escapeHTML(rawUsername || 'Gramite user');
 
-const verified=isVerified(n);
-const online=isOnline(n);
+    const fullName = escapeHTML(n.actor_full_name || '');
 
-const isUnread=
-n.is_read===false ||
-n.is_read===0 ||
-n.is_read==='0';
+    const avatar = getAvatar(
+        n.actor_profile_picture ||
+        n.profile_picture ||
+        n.actor_avatar ||
+        ''
+    );
 
-const type=n.type;
-const commentId=Number(n.comment_id||0);
-const postId=Number(n.post_id||0);
+    const verified = isVerified(n);
+    const online = isOnline(n);
+    const activeStatus = hasActiveStatus(n);
 
-const commentContent=escapeHTML(n.comment_content||'');
-const postContent=escapeHTML(n.post_content||'');
+    const isUnread =
+        n.is_read === false ||
+        n.is_read === 0 ||
+        n.is_read === '0';
 
-const profileLink=rawUsername
-? 'profile.html?username='+encodeURIComponent(rawUsername)
-: 'profile.html';
+    const type = n.type;
+    const commentId = Number(n.comment_id||0);
+    const postId = Number(n.post_id||0);
 
-const postLink=postId
-? 'Home.html?post='+encodeURIComponent(postId)
-: '';
+    const commentContent = escapeHTML(n.comment_content||'');
+    const postContent = escapeHTML(n.post_content||'');
 
-const picture=renderAvatar(avatar,rawUsername);
+    const profileLink = rawUsername
+        ? 'profile.html?username='+encodeURIComponent(rawUsername)
+        : 'profile.html';
 
-const reactionState=commentReactionStates[commentId];
+    const postLink = postId
+        ? 'Home.html?post='+encodeURIComponent(postId)
+        : '';
 
-const pickerCollapsed=
-reactionState ? reactionState.collapsed : false;
+    const picture = renderAvatar(avatar,rawUsername);
 
-const reactionSummary=
-commentId>0 ? renderReactionSummary(commentId) : '';
+    const reactionState = commentReactionStates[commentId];
 
-const friendRequestActions =
-type === 'friend_request'
-? renderFriendRequestActions(n)
-: '';
+    const pickerCollapsed =
+        reactionState ? reactionState.collapsed : false;
 
-const commentSection=type==='comment' && commentId>0 ? `
+    const reactionSummary =
+        commentId>0 ? renderReactionSummary(commentId) : '';
 
-${commentContent?`
-<div class="comment-preview">
-<strong>Comment:</strong><br>
-${commentContent}
-</div>
-`:''}
+    const friendRequestActions =
+        type==='friend_request'
+            ? renderFriendRequestActions(n)
+            : '';
 
-<div class="comment-actions ${pickerCollapsed?'collapsed':''}">
+    const commentSection = type==='comment' && commentId>0 ? `
 
-${Object.entries(reactions).map(([key,emoji])=>`
-<button
-class="comment-reaction ${
-reactionState && reactionState.my_reaction===key?'active':''
-}"
-data-action="react"
-data-comment-id="${commentId}"
-data-reaction="${key}"
-type="button"
->${emoji}</button>
-`).join('')}
+        ${commentContent ? `
+            <div class="comment-preview">
+                <strong>Comment:</strong><br>
+                ${commentContent}
+            </div>
+        ` : ''}
 
-<button type="button" class="show-reactions">
-<i class="fas fa-smile"></i> React
-</button>
+        <div class="comment-actions ${pickerCollapsed?'collapsed':''}">
 
-</div>
+            ${Object.entries(reactions).map(([key,emoji])=>`
+                <button
+                    class="comment-reaction ${
+                        reactionState && reactionState.my_reaction===key?'active':''
+                    }"
+                    data-action="react"
+                    data-comment-id="${commentId}"
+                    data-reaction="${key}"
+                    type="button"
+                >${emoji}</button>
+            `).join('')}
 
-<div class="reaction-summary" data-reaction-summary="${commentId}">
-${reactionSummary}
-</div>
+            <button type="button" class="show-reactions">
+                <i class="fas fa-smile"></i> React
+            </button>
 
-<form class="reply-area"
-data-comment-id="${commentId}"
-data-post-id="${postId}">
+        </div>
 
-<input
-class="reply-input"
-type="text"
-maxlength="2000"
-placeholder="Reply to this comment..."
-required
->
+        <div class="reaction-summary" data-reaction-summary="${commentId}">
+            ${reactionSummary}
+        </div>
 
-<button class="reply-send" type="submit" aria-label="Send reply">
-<i class="fas fa-paper-plane"></i>
-</button>
+        <form class="reply-area"
+            data-comment-id="${commentId}"
+            data-post-id="${postId}">
 
-</form>
+            <input
+                class="reply-input"
+                type="text"
+                maxlength="2000"
+                placeholder="Reply to this comment..."
+                required
+            >
 
-`: '';
+            <button class="reply-send" type="submit" aria-label="Send reply">
+                <i class="fas fa-paper-plane"></i>
+            </button>
 
-const preview=type!=='follow' &&
-type!=='friend_request' &&
-postContent
-? `<div class="notification-preview">${postContent}</div>`
-: '';
+        </form>
 
-return `
+    ` : '';
 
-<article
-class="notification-card ${isUnread?'unread':''}"
-data-id="${escapeHTML(n.id)}"
-data-type="${getNotificationType(type)}"
->
+    const preview =
+        type!=='follow' &&
+        type!=='friend_request' &&
+        postContent
+        ? `<div class="notification-preview">${postContent}</div>`
+        : '';
 
-<div class="avatar-wrap">
+    return `
 
-<a
-class="avatar-link"
-href="${escapeHTML(profileLink)}"
-aria-label="View ${username}'s profile"
->
-${picture}
-</a>
+        <article
+            class="notification-card ${isUnread?'unread':''}"
+            data-id="${escapeHTML(n.id)}"
+            data-type="${getNotificationType(type)}"
+        >
 
-${online ? '<span class="online-dot" title="Online" aria-label="Online"></span>' : ''}
+            <div class="avatar-wrap">
 
-</div>
+                <a
+                    class="avatar-link ${activeStatus?'has-status':''}"
+                    href="${escapeHTML(profileLink)}"
+                    aria-label="View ${username}'s profile"
+                    ${activeStatus?'title="Active status"':''}
+                >
+                    ${picture}
+                </a>
 
-<div class="notification-content">
+                ${online ? `
+                    <span
+                        class="online-dot"
+                        title="Online"
+                        aria-label="Online"
+                    ></span>
+                ` : ''}
 
-<div class="notification-text">
+            </div>
 
-<a class="user" href="${escapeHTML(profileLink)}">
-${username}
-</a>
+            <div class="notification-content">
 
-${verified?'<i class="fas fa-check-circle verified" title="Verified" aria-label="Verified"></i>':''}
+                <div class="notification-text">
 
-<span class="action">
-${escapeHTML(getMessage(type,n))}
-</span>
+                    <a class="user" href="${escapeHTML(profileLink)}">
+                        ${username}
+                    </a>
 
-</div>
+                    ${verified ? `
+                        <i class="fas fa-check-circle verified"
+                           title="Verified"
+                           aria-label="Verified"></i>
+                    ` : ''}
 
-${fullName?`
-<div class="notification-time">${fullName}</div>
-`:''}
+                    <span class="action">
+                        ${escapeHTML(getMessage(type,n))}
+                    </span>
 
-<div class="notification-time">
-${escapeHTML(relativeTime(n.created_at))}
-${isUnread?' · <span style="color:var(--primary)">● New</span>':''}
-</div>
+                </div>
 
-${preview}
-${friendRequestActions}
-${commentSection}
+                ${fullName ? `
+                    <div class="notification-time">${fullName}</div>
+                ` : ''}
 
-${type!=='follow' && type!=='friend_request' && postLink?`
-<button
-type="button"
-class="mark-all-btn open-post"
-data-post="${escapeHTML(postLink)}"
->
-<i class="fas fa-arrow-up-right-from-square"></i>
-View original post
-</button>
-`:''}
+                <div class="notification-time">
+                    ${escapeHTML(relativeTime(n.created_at))}
+                    ${isUnread
+                        ? ' · <span style="color:var(--primary)">● New</span>'
+                        : ''}
+                </div>
 
-</div>
+                ${preview}
+                ${friendRequestActions}
+                ${commentSection}
 
-${getIcon(type)}
+                ${type!=='follow' && type!=='friend_request' && postLink ? `
+                    <button
+                        type="button"
+                        class="mark-all-btn open-post"
+                        data-post="${escapeHTML(postLink)}"
+                    >
+                        <i class="fas fa-arrow-up-right-from-square"></i>
+                        View original post
+                    </button>
+                ` : ''}
 
-</article>
+            </div>
 
-`;
+            ${getIcon(type)}
+
+        </article>
+
+    `;
 }
 
 function updateCounts(){
-const verified=notifications.filter(isVerified).length;
 
-document.getElementById('allCount').textContent=notifications.length;
-document.getElementById('verifiedCount').textContent=verified;
+    const verified = notifications.filter(isVerified).length;
 
-document.getElementById('unreadDot').style.display=
-unreadCount>0?'inline-block':'none';
+    document.getElementById('allCount').textContent = notifications.length;
+    document.getElementById('verifiedCount').textContent = verified;
 
-const badge=document.getElementById('navBadge');
+    document.getElementById('unreadDot').style.display =
+        unreadCount>0 ? 'inline-block' : 'none';
 
-badge.textContent=unreadCount>9?'9+':unreadCount;
-badge.style.display=unreadCount>0?'block':'none';
+    const badge = document.getElementById('navBadge');
+
+    badge.textContent = unreadCount>9 ? '9+' : unreadCount;
+
+    badge.style.display = unreadCount>0 ? 'block' : 'none';
 }
 
 function emptyState(title,message,icon='fa-bell'){
-return `
-<div class="empty-state">
-<div class="icon-big"><i class="fas ${icon}"></i></div>
-<h3>${escapeHTML(title)}</h3>
-<p>${escapeHTML(message)}</p>
-</div>
-`;
+
+    return `
+        <div class="empty-state">
+            <div class="icon-big">
+                <i class="fas ${icon}"></i>
+            </div>
+            <h3>${escapeHTML(title)}</h3>
+            <p>${escapeHTML(message)}</p>
+        </div>
+    `;
 }
 
 function renderNotifications(){
 
-const filtered=notifications.filter(n=>{
+    const filtered = notifications.filter(n=>{
 
-const type=getNotificationType(n.type);
+        const type = getNotificationType(n.type);
 
-const isUnread=
-n.is_read===false ||
-n.is_read===0 ||
-n.is_read==='0';
+        const isUnread =
+            n.is_read===false ||
+            n.is_read===0 ||
+            n.is_read==='0';
 
-if(activeTab==='verified'&&!isVerified(n))return false;
+        if(activeTab==='verified' && !isVerified(n)) return false;
 
-if(activeFilter==='unread'&&!isUnread)return false;
+        if(activeFilter==='unread' && !isUnread) return false;
 
-if(
-['likes','comments','follows','friend_requests'].includes(activeFilter) &&
-type!==activeFilter
-)return false;
+        if(
+            ['likes','comments','follows','friend_requests'].includes(activeFilter) &&
+            type!==activeFilter
+        ) return false;
 
-return true;
-});
+        return true;
+    });
 
-const html=filtered.length
-?filtered.map(renderCard).join('')
-:emptyState(
-'No notifications yet',
-'When someone interacts with you on Gramite, you will see it here.'
-);
+    const html = filtered.length
+        ? filtered.map(renderCard).join('')
+        : emptyState(
+            'No notifications yet',
+            'When someone interacts with you on Gramite, you will see it here.'
+        );
 
-allList.innerHTML=html;
-verifiedList.innerHTML=html;
+    allList.innerHTML = html;
+    verifiedList.innerHTML = html;
 
-allList.classList.toggle('hidden',activeTab!=='all');
-verifiedList.classList.toggle('hidden',activeTab!=='verified');
+    allList.classList.toggle('hidden',activeTab!=='all');
+    verifiedList.classList.toggle('hidden',activeTab!=='verified');
+}
+
+/*
+ * Mark all unread notifications as read.
+ * This updates the database and the local interface.
+ */
+async function markAllAsRead(silent=false){
+
+    if(markingAsRead || unreadCount<=0) return;
+
+    markingAsRead = true;
+
+    const button = document.getElementById('markAllBtn');
+
+    button.disabled = true;
+
+    try{
+
+        const response = await fetch(MARK_ALL_READ_API,{
+            method:'POST',
+            credentials:'include',
+            headers:{
+                'Accept':'application/json'
+            }
+        });
+
+        const result = await response.json();
+
+        if(!response.ok || !result.success){
+            throw new Error(
+                result.message || 'Unable to mark notifications as read.'
+            );
+        }
+
+        notifications = notifications.map(n=>({
+            ...n,
+            is_read:1
+        }));
+
+        unreadCount = 0;
+
+        updateCounts();
+        renderNotifications();
+
+        if(!silent){
+            showToast('All notifications marked as read.');
+        }
+
+    }catch(error){
+
+        console.error('Mark notifications as read:',error);
+
+        if(!silent){
+            showToast(error.message || 'Unable to mark notifications as read.');
+        }
+
+    }finally{
+
+        markingAsRead = false;
+        button.disabled = false;
+
+    }
 }
 
 async function loadNotifications(){
 
-if(loading||document.hidden)return;
+    if(loading || document.hidden) return;
 
-if(document.activeElement?.classList.contains('reply-input'))return;
+    if(document.activeElement?.classList.contains('reply-input')) return;
 
-loading=true;
+    loading = true;
 
-const refreshIcon=document.querySelector('#refreshBtn i');
-refreshIcon.classList.add('fa-spin');
+    const refreshIcon = document.querySelector('#refreshBtn i');
 
-try{
+    refreshIcon.classList.add('fa-spin');
 
-const response=await fetch(NOTIFICATIONS_API+'?limit=100',{
-method:'GET',
-credentials:'include',
-cache:'no-store',
-headers:{'Accept':'application/json'}
-});
+    try{
 
-const result=await response.json();
+        const response = await fetch(NOTIFICATIONS_API+'?limit=100',{
+            method:'GET',
+            credentials:'include',
+            cache:'no-store',
+            headers:{
+                'Accept':'application/json'
+            }
+        });
 
-if(!response.ok||!result.success){
-throw new Error(result.message||'Unable to load notifications.');
-}
+        const result = await response.json();
 
-notifications=Array.isArray(result.notifications)
-?result.notifications
-:[];
+        if(!response.ok || !result.success){
+            throw new Error(result.message || 'Unable to load notifications.');
+        }
 
-unreadCount=Number(result.unread_count||0);
+        notifications = Array.isArray(result.notifications)
+            ? result.notifications
+            : [];
 
-updateCounts();
-renderNotifications();
+        unreadCount = Number(result.unread_count||0);
 
-}catch(error){
+        updateCounts();
+        renderNotifications();
 
-console.error('Gramite notifications:',error);
+        // Automatically mark loaded unread notifications as read.
+        if(unreadCount>0){
+            await markAllAsRead(true);
+        }
 
-if(notifications.length===0){
+    }catch(error){
 
-const errorHTML=emptyState(
-'Unable to load notifications',
-error.message||'Please check your internet connection.',
-'fa-triangle-exclamation'
-)+`
-<div style="text-align:center">
-<button class="retry-btn" onclick="loadNotifications()">Try again</button>
-</div>
-`;
+        console.error('Gramite notifications:',error);
 
-allList.innerHTML=errorHTML;
-verifiedList.innerHTML=errorHTML;
+        if(notifications.length===0){
 
-}
+            const errorHTML = emptyState(
+                'Unable to load notifications',
+                error.message || 'Please check your internet connection.',
+                'fa-triangle-exclamation'
+            ) + `
+                <div style="text-align:center">
+                    <button class="retry-btn" onclick="loadNotifications()">
+                        Try again
+                    </button>
+                </div>
+            `;
 
-}finally{
+            allList.innerHTML = errorHTML;
+            verifiedList.innerHTML = errorHTML;
+        }
 
-loading=false;
-refreshIcon.classList.remove('fa-spin');
+    }finally{
 
-}
+        loading = false;
+        refreshIcon.classList.remove('fa-spin');
+
+    }
 }
 
 async function reactToComment(button){
 
-const commentId=Number(button.dataset.commentId);
-const reaction=button.dataset.reaction;
+    const commentId = Number(button.dataset.commentId);
+    const reaction = button.dataset.reaction;
 
-if(!commentId||!reactions[reaction])return;
+    if(!commentId || !reactions[reaction]) return;
 
-const actions=button.closest('.comment-actions');
+    const actions = button.closest('.comment-actions');
 
-if(!actions)return;
+    if(!actions) return;
 
-const buttons=actions.querySelectorAll('.comment-reaction');
+    const buttons = actions.querySelectorAll('.comment-reaction');
 
-buttons.forEach(item=>item.disabled=true);
+    buttons.forEach(item=>item.disabled=true);
 
-try{
+    try{
 
-const response=await fetch(REACT_API,{
-method:'POST',
-credentials:'include',
-headers:{
-'Content-Type':'application/json',
-'Accept':'application/json'
-},
-body:JSON.stringify({
-comment_id:commentId,
-reaction:reaction
-})
-});
+        const response = await fetch(REACT_API,{
+            method:'POST',
+            credentials:'include',
+            headers:{
+                'Content-Type':'application/json',
+                'Accept':'application/json'
+            },
+            body:JSON.stringify({
+                comment_id:commentId,
+                reaction:reaction
+            })
+        });
 
-const result=await response.json();
+        const result = await response.json();
 
-if(!response.ok||result.status!=='success'){
-throw new Error(result.message||'Reaction failed.');
-}
+        if(!response.ok || result.status!=='success'){
+            throw new Error(result.message || 'Reaction failed.');
+        }
 
-if(!result.reaction_counts){
-throw new Error('The server did not return reaction counts.');
-}
+        if(!result.reaction_counts){
+            throw new Error('The server did not return reaction counts.');
+        }
 
-commentReactionStates[commentId]={
-my_reaction:result.my_reaction || null,
-reaction_counts:result.reaction_counts,
-collapsed:true
-};
+        commentReactionStates[commentId] = {
+            my_reaction:result.my_reaction || null,
+            reaction_counts:result.reaction_counts,
+            collapsed:true
+        };
 
-actions.querySelectorAll('.comment-reaction').forEach(item=>{
-item.classList.toggle(
-'active',
-item.dataset.reaction===result.my_reaction
-);
-});
+        actions.querySelectorAll('.comment-reaction').forEach(item=>{
+            item.classList.toggle(
+                'active',
+                item.dataset.reaction===result.my_reaction
+            );
+        });
 
-actions.classList.add('collapsed');
+        actions.classList.add('collapsed');
 
-document.querySelectorAll(
-`.notification-card [data-reaction-summary="${commentId}"]`
-).forEach(item=>{
-item.innerHTML=renderReactionSummary(commentId);
-});
+        document.querySelectorAll(
+            `.notification-card [data-reaction-summary="${commentId}"]`
+        ).forEach(item=>{
+            item.innerHTML = renderReactionSummary(commentId);
+        });
 
-showToast(
-result.my_reaction
-? 'Reaction updated.'
-: 'Reaction removed.'
-);
+        showToast(
+            result.my_reaction
+                ? 'Reaction updated.'
+                : 'Reaction removed.'
+        );
 
-}catch(error){
+    }catch(error){
 
-console.error('Comment reaction error:',error);
-showToast(error.message||'Unable to react.');
+        console.error('Comment reaction error:',error);
+        showToast(error.message || 'Unable to react.');
 
-}finally{
+    }finally{
 
-buttons.forEach(item=>item.disabled=false);
+        buttons.forEach(item=>item.disabled=false);
 
-}
+    }
 }
 
 async function replyToComment(form){
 
-const commentId=Number(form.dataset.commentId);
-const postId=Number(form.dataset.postId);
+    const commentId = Number(form.dataset.commentId);
+    const postId = Number(form.dataset.postId);
 
-const input=form.querySelector('.reply-input');
-const content=input.value.trim();
+    const input = form.querySelector('.reply-input');
+    const content = input.value.trim();
 
-if(!commentId||!postId||!content)return;
+    if(!commentId || !postId || !content) return;
 
-const button=form.querySelector('.reply-send');
-button.disabled=true;
+    const button = form.querySelector('.reply-send');
 
-try{
+    button.disabled = true;
 
-const response=await fetch(COMMENT_API,{
-method:'POST',
-credentials:'include',
-headers:{
-'Content-Type':'application/json',
-'Accept':'application/json'
-},
-body:JSON.stringify({
-post_id:postId,
-parent_comment_id:commentId,
-content:content
-})
-});
+    try{
 
-const result=await response.json();
+        const response = await fetch(COMMENT_API,{
+            method:'POST',
+            credentials:'include',
+            headers:{
+                'Content-Type':'application/json',
+                'Accept':'application/json'
+            },
+            body:JSON.stringify({
+                post_id:postId,
+                parent_comment_id:commentId,
+                content:content
+            })
+        });
 
-if(!response.ok||result.status!=='success'){
-throw new Error(result.message||'Unable to send reply.');
-}
+        const result = await response.json();
 
-input.value='';
+        if(!response.ok || result.status!=='success'){
+            throw new Error(result.message || 'Unable to send reply.');
+        }
 
-showToast('Your reply was sent.');
+        input.value = '';
 
-await loadNotifications();
+        showToast('Your reply was sent.');
 
-}catch(error){
+        await loadNotifications();
 
-console.error(error);
-showToast(error.message||'Unable to send reply.');
+    }catch(error){
 
-}finally{
+        console.error(error);
+        showToast(error.message || 'Unable to send reply.');
 
-button.disabled=false;
+    }finally{
 
-}
+        button.disabled = false;
+
+    }
 }
 
 async function handleFriendRequest(button){
 
-const action=button.dataset.friendAction;
-const userId=Number(button.dataset.userId);
+    const action = button.dataset.friendAction;
+    const userId = Number(button.dataset.userId);
 
-if(!userId || !['accept_request','decline_request'].includes(action)){
-showToast('Invalid friend request.');
-return;
+    if(!userId || !['accept_request','decline_request'].includes(action)){
+        showToast('Invalid friend request.');
+        return;
+    }
+
+    const card = button.closest('.notification-card');
+
+    if(!card) return;
+
+    const buttons = card.querySelectorAll('.friend-request-btn');
+
+    buttons.forEach(item=>item.disabled=true);
+
+    try{
+
+        const response = await fetch(FRIEND_ACTION_API,{
+            method:'POST',
+            credentials:'include',
+            headers:{
+                'Content-Type':'application/json',
+                'Accept':'application/json'
+            },
+            body:JSON.stringify({
+                action:action,
+                user_id:userId
+            })
+        });
+
+        const result = await response.json();
+
+        if(
+            !response.ok ||
+            result.success===false ||
+            result.status==='error'
+        ){
+            throw new Error(result.message || 'Unable to process friend request.');
+        }
+
+        showToast(
+            action==='accept_request'
+                ? 'Friend request accepted.'
+                : 'Friend request declined.'
+        );
+
+        await loadNotifications();
+
+    }catch(error){
+
+        console.error('Friend request error:',error);
+
+        showToast(error.message || 'Something went wrong.');
+
+        buttons.forEach(item=>item.disabled=false);
+
+    }
 }
 
-const card=button.closest('.notification-card');
-
-if(!card)return;
-
-const buttons=card.querySelectorAll('.friend-request-btn');
-
-buttons.forEach(item=>item.disabled=true);
-
-try{
-
-const response=await fetch(FRIEND_ACTION_API,{
-method:'POST',
-credentials:'include',
-headers:{
-'Content-Type':'application/json',
-'Accept':'application/json'
-},
-body:JSON.stringify({
-action:action,
-user_id:userId
-})
-});
-
-const result=await response.json();
-
-if(!response.ok || result.success===false || result.status==='error'){
-throw new Error(result.message || 'Unable to process friend request.');
-}
-
-showToast(
-action==='accept_request'
-? 'Friend request accepted.'
-: 'Friend request declined.'
-);
-
-await loadNotifications();
-
-}catch(error){
-
-console.error('Friend request error:',error);
-showToast(error.message || 'Something went wrong.');
-
-buttons.forEach(item=>item.disabled=false);
-
-}
-}
-
-async function markAllAsRead(){
-
-const button=document.getElementById('markAllBtn');
-button.disabled=true;
-
-try{
-
-const response=await fetch(MARK_ALL_READ_API,{
-method:'POST',
-credentials:'include',
-headers:{'Accept':'application/json'}
-});
-
-const result=await response.json();
-
-if(!response.ok||!result.success){
-throw new Error(result.message||'Unable to mark notifications as read.');
-}
-
-notifications=notifications.map(n=>({...n,is_read:1}));
-
-unreadCount=0;
-
-updateCounts();
-renderNotifications();
-
-showToast('All notifications marked as read.');
-
-}catch(error){
-
-console.error(error);
-showToast(error.message||'Unable to mark notifications as read.');
-
-}finally{
-
-button.disabled=false;
-
-}
-}
+/* Tabs */
 
 document.querySelectorAll('.notification-tab').forEach(button=>{
-button.addEventListener('click',()=>{
-document.querySelectorAll('.notification-tab').forEach(tab=>
-tab.classList.remove('active')
-);
 
-button.classList.add('active');
-activeTab=button.dataset.tab;
+    button.addEventListener('click',()=>{
 
-renderNotifications();
+        document.querySelectorAll('.notification-tab').forEach(tab=>{
+            tab.classList.remove('active');
+        });
+
+        button.classList.add('active');
+
+        activeTab = button.dataset.tab;
+
+        renderNotifications();
+
+    });
+
 });
-});
+
+/* Filters */
 
 document.querySelectorAll('.filter-chip').forEach(button=>{
-button.addEventListener('click',()=>{
-document.querySelectorAll('.filter-chip').forEach(chip=>
-chip.classList.remove('active')
-);
 
-button.classList.add('active');
-activeFilter=button.dataset.filter;
+    button.addEventListener('click',()=>{
 
-renderNotifications();
+        document.querySelectorAll('.filter-chip').forEach(chip=>{
+            chip.classList.remove('active');
+        });
+
+        button.classList.add('active');
+
+        activeFilter = button.dataset.filter;
+
+        renderNotifications();
+
+    });
+
 });
-});
+
+/* Click handling */
 
 document.addEventListener('click',event=>{
 
-const friendButton=event.target.closest('[data-friend-action]');
+    const friendButton = event.target.closest('[data-friend-action]');
 
-if(friendButton){
-event.preventDefault();
-event.stopPropagation();
-handleFriendRequest(friendButton);
-return;
-}
+    if(friendButton){
+        event.preventDefault();
+        event.stopPropagation();
+        handleFriendRequest(friendButton);
+        return;
+    }
 
-const reactionButton=event.target.closest('.comment-reaction');
+    const reactionButton = event.target.closest('.comment-reaction');
 
-if(reactionButton){
-event.preventDefault();
-event.stopPropagation();
-reactToComment(reactionButton);
-return;
-}
+    if(reactionButton){
+        event.preventDefault();
+        event.stopPropagation();
+        reactToComment(reactionButton);
+        return;
+    }
 
-const showReactions=event.target.closest('.show-reactions');
+    const showReactions = event.target.closest('.show-reactions');
 
-if(showReactions){
-event.preventDefault();
-event.stopPropagation();
+    if(showReactions){
 
-const actions=showReactions.closest('.comment-actions');
-actions.classList.remove('collapsed');
+        event.preventDefault();
+        event.stopPropagation();
 
-const commentId=Number(
-actions.querySelector('.comment-reaction')?.dataset.commentId||0
-);
+        const actions = showReactions.closest('.comment-actions');
 
-if(commentId && commentReactionStates[commentId]){
-commentReactionStates[commentId].collapsed=false;
-}
+        actions.classList.remove('collapsed');
 
-return;
-}
+        const commentId = Number(
+            actions.querySelector('.comment-reaction')?.dataset.commentId||0
+        );
 
-const postButton=event.target.closest('.open-post');
+        if(commentId && commentReactionStates[commentId]){
+            commentReactionStates[commentId].collapsed = false;
+        }
 
-if(postButton){
-event.preventDefault();
-event.stopPropagation();
+        return;
+    }
 
-const destination=postButton.dataset.post;
+    const postButton = event.target.closest('.open-post');
 
-if(destination){
-window.location.assign(destination);
-}
-}
+    if(postButton){
+
+        event.preventDefault();
+        event.stopPropagation();
+
+        const destination = postButton.dataset.post;
+
+        if(destination){
+            window.location.assign(destination);
+        }
+
+    }
 
 });
+
+/* Reply submission */
 
 document.addEventListener('submit',event=>{
-const form=event.target.closest('.reply-area');
 
-if(!form)return;
+    const form = event.target.closest('.reply-area');
 
-event.preventDefault();
-event.stopPropagation();
+    if(!form) return;
 
-replyToComment(form);
+    event.preventDefault();
+    event.stopPropagation();
+
+    replyToComment(form);
+
 });
 
-document.getElementById('refreshBtn').addEventListener('click',loadNotifications);
-document.getElementById('markAllBtn').addEventListener('click',markAllAsRead);
+/* Buttons */
+
+document.getElementById('refreshBtn')
+    .addEventListener('click',loadNotifications);
+
+document.getElementById('markAllBtn')
+    .addEventListener('click',()=>markAllAsRead(false));
+
+/* Initial loading */
 
 loadNotifications();
+
+/* Refresh notifications and status indicators */
 
 setInterval(()=>{
-if(!document.hidden){
-loadNotifications();
-}
+
+    if(!document.hidden){
+        loadNotifications();
+    }
+
 },2000);
 
 document.addEventListener('visibilitychange',()=>{
-if(!document.hidden){
-loadNotifications();
-}
+
+    if(!document.hidden){
+        loadNotifications();
+    }
+
 });
 
 console.log('Gramite Notifications connected.');
+
 </script>
 
 </body>
