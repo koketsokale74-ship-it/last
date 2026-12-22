@@ -1629,12 +1629,6 @@ function renderGroups() {
 
         const members = formatNumber(group.member_count);
 
-        /*
-         * IMPORTANT:
-         * Group images try the API server first.
-         * The main website is the automatic fallback.
-         */
-
         const profileCandidates = getImageCandidates(
             group.profile_picture || '',
             'api.gramite.online'
@@ -1681,7 +1675,7 @@ function renderGroups() {
                     Request Pending
                 </button>`;
 
-        } else if (isActiveMember && isSetup) {
+        } else if (isSetup) {
 
             action = `
                 <button class="setup-status" disabled>
