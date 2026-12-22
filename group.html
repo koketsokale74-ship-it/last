@@ -39,8 +39,14 @@ button:disabled {opacity:.45;cursor:not-allowed}
     padding:20px 0;z-index:20;
 }
 .logo {font-size:25px;font-weight:700;color:var(--red);margin-bottom:30px}
-.nav-items,.bottom-nav {display:flex;flex-direction:column;gap:10px}
-.nav-items {flex:1}
+.nav-items {
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    flex:1;
+    justify-content:flex-end;
+    padding-bottom:10px;
+}
 .nav-item {
     width:43px;height:43px;border-radius:12px;
     display:grid;place-items:center;color:var(--gray);
@@ -294,16 +300,27 @@ textarea.field {resize:vertical;min-height:85px}
 
 <aside class="sidebar">
     <div class="logo">G</div>
+
     <div class="nav-items">
-        <a class="nav-item" href="Home.html"><i class="fas fa-home"></i></a>
-        <a class="nav-item" href="chating.html"><i class="fas fa-comment-dots"></i></a>
-        <a class="nav-item active" href="groups.html"><i class="fas fa-users"></i></a>
-        <a class="nav-item" href="notification.html"><i class="fas fa-bell"></i></a>
-        <a class="nav-item" href="searching .html"><i class="fas fa-search"></i></a>
-    </div>
-    <div class="bottom-nav">
-        <a class="nav-item" href="settings.html"><i class="fas fa-cog"></i></a>
-        <a class="nav-item" href="menu.html"><i class="fas fa-bars"></i></a>
+        <a class="nav-item" href="Home.html" title="Home" aria-label="Home">
+            <i class="fas fa-home"></i>
+        </a>
+
+        <a class="nav-item" href="chating.html" title="Messages" aria-label="Messages">
+            <i class="fas fa-comment-dots"></i>
+        </a>
+
+        <a class="nav-item active" href="groups.html" title="Groups" aria-label="Groups">
+            <i class="fas fa-users"></i>
+        </a>
+
+        <a class="nav-item" href="notification.html" title="Notifications" aria-label="Notifications">
+            <i class="fas fa-bell"></i>
+        </a>
+
+        <a class="nav-item" href="searching .html" title="Search" aria-label="Search">
+            <i class="fas fa-search"></i>
+        </a>
     </div>
 </aside>
 
@@ -1466,11 +1483,8 @@ async function loadJoinRequests() {
         '<div class="list-empty">Loading join requests...</div>';
 
     try {
-        // This endpoint returns pending requests across all groups
-        // managed by the current administrator.
         const data = await apiRequest('get-join-requests.php');
 
-        // Filter to the group currently being viewed.
         const requests = (Array.isArray(data.requests) ? data.requests : [])
             .filter(r => Number(r.group_id) === Number(groupId));
 
@@ -1541,7 +1555,6 @@ async function reviewJoinRequest(requestId, action) {
     }
 
     try {
-        // The PHP endpoint requires request_id and action.
         const data = await postJSON('review-join-request.php',{
             request_id:requestId,
             action:action
@@ -1549,7 +1562,6 @@ async function reviewJoinRequest(requestId, action) {
 
         toast(data.message || 'Join request reviewed successfully.');
 
-        // Refresh the request list and group membership.
         await loadJoinRequests();
         await loadGroup();
 
@@ -1604,25 +1616,18 @@ async function deleteRule(id) {
 async function deleteGroup() {
     $('menuPanel').classList.remove('show');
 
-    // Frontend protection. The backend must enforce this independently.
     if (!group || !group.is_owner) {
         toast('Only the group owner can delete this group.',true);
         return;
     }
 
     const confirmed = confirm(
-        'WARNING: You are about to permanently delete "' +
+        'Are you sure you want to permanently delete "' +
         group.name +
-        '". This action cannot be undone. Are you absolutely sure?'
+        '"?\n\nThis action cannot be undone.'
     );
 
-    if (!confirmed) return;
-
-    const secondConfirmation = prompt(
-        'Type DELETE to confirm permanent deletion of this group.'
-    );
-
-    if (secondConfirmation !== 'DELETE') {
+    if (!confirmed) {
         toast('Group deletion cancelled.');
         return;
     }
