@@ -51,6 +51,7 @@ button {cursor:pointer}
 .nav-item:hover {background:#222;color:white}
 .nav-item.active {background:var(--primary);color:white}
 .nav-item i {font-size:19px}
+
 .main-container {
     margin-left:72px;flex:1;padding:30px 40px;
     max-width:calc(100% - 72px);min-height:100vh;
@@ -66,6 +67,7 @@ button {cursor:pointer}
     border:0;border-radius:10px;font-weight:600;transition:.2s;
 }
 .create-btn:hover,.primary-btn:hover {background:var(--primary-dark)}
+
 .tabs-container {
     display:flex;gap:4px;border-bottom:1px solid var(--border);
     margin-bottom:25px;overflow-x:auto;
@@ -79,6 +81,7 @@ button {cursor:pointer}
     content:'';height:3px;background:var(--primary);
     position:absolute;bottom:0;left:0;right:0;
 }
+
 .search-bar {display:flex;gap:12px;margin-bottom:20px}
 .search-bar input,.search-bar select {
     padding:12px 16px;background:var(--card-bg);
@@ -88,9 +91,111 @@ button {cursor:pointer}
 .search-bar input {flex:1;min-width:150px}
 .search-bar select {min-width:160px}
 .search-bar input:focus,.search-bar select:focus {border-color:var(--primary)}
+
 .section-title {font-size:16px;margin:24px 0 14px}
+
+/* FRIENDS SECTION */
+.friends-section {
+    background:var(--card-bg);
+    border:1px solid var(--border);
+    border-radius:15px;
+    padding:20px;
+    margin-bottom:30px;
+}
+.friends-heading {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    margin-bottom:18px;
+}
+.friends-heading h2 {
+    font-size:18px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+.friends-heading h2 i {color:var(--primary)}
+.friends-count {
+    background:#292929;
+    color:#ddd;
+    padding:5px 11px;
+    border-radius:20px;
+    font-size:12px;
+}
+.friends-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(210px,1fr));
+    gap:12px;
+}
+.friend-card {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    min-width:0;
+    padding:12px;
+    background:#222;
+    border:1px solid #333;
+    border-radius:12px;
+}
+.friend-avatar {
+    width:48px;
+    height:48px;
+    flex:0 0 48px;
+    border-radius:50%;
+    overflow:hidden;
+    background:#3a1717;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    font-size:18px;
+    font-weight:600;
+}
+.friend-avatar img {
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+.friend-info {min-width:0}
+.friend-name {
+    font-size:13px;
+    font-weight:600;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+}
+.friend-username {
+    font-size:11px;
+    color:var(--gray);
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+}
+.friends-loading,.friends-empty,.friends-error {
+    text-align:center;
+    padding:30px 15px;
+    color:var(--gray);
+    font-size:13px;
+}
+.friends-empty i,.friends-loading i,.friends-error i {
+    display:block;
+    font-size:28px;
+    margin-bottom:10px;
+    color:#555;
+}
+.friends-error button {
+    margin-top:12px;
+    padding:8px 14px;
+    background:#333;
+    color:white;
+    border:0;
+    border-radius:7px;
+}
+
 .groups-grid {
-    display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px;
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px;
 }
 .group-card {
     background:var(--card-bg);border:1px solid var(--border);
@@ -137,6 +242,7 @@ button {cursor:pointer}
 .empty-state i {font-size:45px;margin-bottom:15px;color:#444}
 .empty-state h3 {color:white;margin-bottom:8px}
 .loading {grid-column:1/-1;text-align:center;padding:50px;color:var(--gray)}
+
 .invitation-card {
     background:var(--card-bg);border:1px solid var(--border);
     padding:15px;border-radius:12px;margin-bottom:12px;
@@ -148,6 +254,7 @@ button {cursor:pointer}
 }
 .accept-btn {background:var(--success);color:#000}
 .decline-btn {background:#333;color:white}
+
 .modal-overlay {
     display:none;position:fixed;inset:0;z-index:1000;
     background:#000c;backdrop-filter:blur(6px);
@@ -186,6 +293,7 @@ button {cursor:pointer}
 .toast.show {display:block}
 .toast.error {border-color:#ff4444}
 .note {font-size:12px;color:var(--gray);line-height:1.6;margin-bottom:15px}
+
 @media(max-width:768px) {
     .sidebar {width:60px}
     .nav-item {width:40px;height:40px}
@@ -199,6 +307,7 @@ button {cursor:pointer}
     .page-header {align-items:flex-start;flex-direction:column}
     .create-btn {width:100%}
     .groups-grid {grid-template-columns:1fr}
+    .friends-grid {grid-template-columns:1fr}
     .modal {padding:18px}
 }
 </style>
@@ -230,6 +339,21 @@ button {cursor:pointer}
             <i class="fas fa-plus"></i> Create Group
         </button>
     </div>
+
+    <!-- MY FRIENDS SECTION -->
+    <section class="friends-section">
+        <div class="friends-heading">
+            <h2><i class="fas fa-user-friends"></i> My Friends</h2>
+            <span class="friends-count" id="friendsCount">0 friends</span>
+        </div>
+
+        <div class="friends-grid" id="friendsGrid">
+            <div class="friends-loading">
+                <i class="fas fa-spinner fa-spin"></i>
+                Loading your friends...
+            </div>
+        </div>
+    </section>
 
     <div class="tabs-container">
         <button class="tab-btn active" data-tab="all" onclick="switchTab('all')">
@@ -365,28 +489,34 @@ function escapeHTML(value) {
     })[char]);
 }
 
-function imageURL(path) {
+/*
+ * Friend profile pictures are stored on gramite.online.
+ * This function allows only Gramite image hosts.
+ */
+function friendImageURL(path) {
     if (!path) return '';
 
-    if (/^https:\/\//i.test(path)) {
-        try {
-            const url = new URL(path);
+    try {
+        let url;
 
-            if (!['gramite.online','www.gramite.online','api.gramite.online'].includes(url.hostname)) {
-                return '';
-            }
-
-            return url.href;
-        } catch {
+        if (/^https?:\/\//i.test(path)) {
+            url = new URL(path);
+        } else if (path.startsWith('/')) {
+            url = new URL(path, 'https://gramite.online');
+        } else {
             return '';
         }
-    }
 
-    if (path.startsWith('/')) {
-        return 'https://api.gramite.online' + path;
-    }
+        if (!['gramite.online','www.gramite.online','api.gramite.online'].includes(url.hostname)) {
+            return '';
+        }
 
-    return '';
+        if (url.protocol !== 'https:') return '';
+
+        return url.href;
+    } catch {
+        return '';
+    }
 }
 
 function showToast(message, error = false) {
@@ -400,6 +530,86 @@ function showToast(message, error = false) {
     toast.timer = setTimeout(() => {
         toast.className = 'toast';
     }, 3500);
+}
+
+/* LOAD AND DISPLAY ALL ACCEPTED FRIENDS */
+async function loadFriends() {
+    const friendsGrid = document.getElementById('friendsGrid');
+    const friendsCount = document.getElementById('friendsCount');
+
+    friendsGrid.innerHTML = `
+        <div class="friends-loading">
+            <i class="fas fa-spinner fa-spin"></i>
+            Loading your friends...
+        </div>`;
+
+    try {
+        const data = await apiRequest('get-friends.php');
+
+        const friends = Array.isArray(data.friends)
+            ? data.friends
+            : [];
+
+        friendsCount.textContent =
+            friends.length + (friends.length === 1 ? ' friend' : ' friends');
+
+        if (!friends.length) {
+            friendsGrid.innerHTML = `
+                <div class="friends-empty">
+                    <i class="fas fa-user-friends"></i>
+                    You don't have any accepted friends yet.
+                </div>`;
+            return;
+        }
+
+        friendsGrid.innerHTML = friends.map(friend => {
+            const fullName = escapeHTML(
+                friend.full_name || friend.username || 'Gramite User'
+            );
+
+            const username = escapeHTML(friend.username || '');
+
+            const picture = friendImageURL(friend.profile_picture);
+
+            const firstLetter = escapeHTML(
+                (friend.full_name || friend.username || 'G')
+                    .trim()
+                    .charAt(0)
+                    .toUpperCase()
+            );
+
+            const avatar = picture
+                ? `<img src="${escapeHTML(picture)}"
+                       alt="${fullName}"
+                       onerror="this.parentElement.innerHTML='${firstLetter}'">`
+                : firstLetter;
+
+            return `
+                <div class="friend-card">
+                    <div class="friend-avatar">${avatar}</div>
+
+                    <div class="friend-info">
+                        <div class="friend-name">${fullName}</div>
+                        <div class="friend-username">
+                            ${username ? '@' + username : ''}
+                        </div>
+                    </div>
+                </div>`;
+        }).join('');
+
+    } catch (error) {
+        friendsCount.textContent = 'Unavailable';
+
+        friendsGrid.innerHTML = `
+            <div class="friends-error">
+                <i class="fas fa-exclamation-circle"></i>
+                Could not load your friends.
+                <br>
+                ${escapeHTML(error.message)}
+                <br>
+                <button onclick="loadFriends()">Try Again</button>
+            </div>`;
+    }
 }
 
 function scheduleSearch() {
@@ -451,6 +661,30 @@ function privacyName(privacy) {
     }[privacy] || 'Group';
 }
 
+function imageURL(path) {
+    if (!path) return '';
+
+    if (/^https:\/\//i.test(path)) {
+        try {
+            const url = new URL(path);
+
+            if (!['gramite.online','www.gramite.online','api.gramite.online'].includes(url.hostname)) {
+                return '';
+            }
+
+            return url.href;
+        } catch {
+            return '';
+        }
+    }
+
+    if (path.startsWith('/')) {
+        return 'https://api.gramite.online' + path;
+    }
+
+    return '';
+}
+
 function renderGroups() {
     if (!groups.length) {
         grid.innerHTML = `
@@ -483,11 +717,6 @@ function renderGroups() {
         const isActiveMember = membership === 'active';
 
         let action = '';
-
-        /*
-         * Discovery cards only show membership status.
-         * Group management is handled inside group.html.
-         */
 
         if (adminStatus === 'pending') {
             action = `
@@ -676,11 +905,6 @@ document.getElementById('createForm').addEventListener('submit', async function(
         closeCreateModal();
         this.reset();
 
-        /*
-         * Open the actual group page after creation.
-         * The owner will manage administrator invitations
-         * from the group's three-dot management menu.
-         */
         location.href = 'group.html?group_id=' + encodeURIComponent(newGroupId);
 
     } catch (error) {
@@ -793,6 +1017,8 @@ document.addEventListener('keydown', event => {
     }
 });
 
+/* Load friends and groups independently. */
+loadFriends();
 loadGroups();
 </script>
 </body>
