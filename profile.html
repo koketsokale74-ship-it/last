@@ -287,7 +287,7 @@ body.verified-profile .profile-details a{
 color:#f2bd52
 }
 
-/* PROFILE STATISTICS */
+/* PUBLIC PROFILE STATISTICS */
 
 .follow-stats{
 display:flex;
@@ -310,6 +310,71 @@ font-size:11px;
 color:var(--muted);
 text-transform:uppercase;
 margin-top:4px
+}
+
+/* VERIFIED OWNER-ONLY STATISTICS */
+
+.verified-owner-stats{
+display:none;
+margin:18px 18px 22px;
+padding:17px 14px;
+border:1px solid rgba(217,164,65,.35);
+border-radius:17px;
+background:linear-gradient(145deg,rgba(48,35,16,.75),rgba(22,22,30,.96));
+box-shadow:0 8px 25px rgba(0,0,0,.18)
+}
+
+.verified-owner-stats-heading{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:8px;
+color:var(--gold-light);
+font-size:12px;
+font-weight:800;
+letter-spacing:1.2px;
+text-transform:uppercase;
+margin-bottom:15px
+}
+
+.verified-owner-stats-grid{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:10px
+}
+
+.verified-owner-stat{
+min-width:0;
+padding:13px 8px;
+text-align:center;
+border:1px solid rgba(217,164,65,.17);
+border-radius:12px;
+background:rgba(0,0,0,.16)
+}
+
+.verified-owner-stat-value{
+color:#fff2d5;
+font-size:23px;
+font-weight:800;
+font-variant-numeric:tabular-nums;
+overflow-wrap:anywhere
+}
+
+.verified-owner-stat-label{
+color:#c8b99b;
+font-size:10px;
+font-weight:700;
+letter-spacing:.8px;
+text-transform:uppercase;
+margin-top:5px
+}
+
+.verified-owner-stats-note{
+color:#a99a7d;
+font-size:11px;
+line-height:1.5;
+text-align:center;
+margin-top:13px
 }
 
 .action-row{
@@ -752,6 +817,12 @@ body.post-photo-open{overflow:hidden}
 margin-left:12px;
 margin-right:12px
 }
+.verified-owner-stats{
+margin-left:12px;
+margin-right:12px;
+padding:14px 10px
+}
+.verified-owner-stat-value{font-size:21px}
 }
 </style>
 </head>
@@ -809,6 +880,7 @@ title="Edit Profile">
 
 <div class="verified-category-label" id="verifiedCategoryLabel"></div>
 
+<!-- EXISTING PUBLIC PROFILE COUNTS -->
 <div class="follow-stats">
 <div class="stat-item">
 <div class="stat-value" id="postsCount">0</div>
@@ -826,6 +898,44 @@ title="Edit Profile">
 <div class="stat-value" id="friendsCount">0</div>
 <div class="stat-label">Friends</div>
 </div>
+</div>
+
+<!-- NEW: VERIFIED ACCOUNT OWNER STATISTICS -->
+<div class="verified-owner-stats" id="verifiedOwnerStats">
+
+    <div class="verified-owner-stats-heading">
+        <i class="fas fa-chart-line"></i>
+        Account Statistics
+    </div>
+
+    <div class="verified-owner-stats-grid">
+
+        <div class="verified-owner-stat">
+            <div class="verified-owner-stat-value" id="verifiedSubscribersCount">—</div>
+            <div class="verified-owner-stat-label">Subscribers</div>
+        </div>
+
+        <div class="verified-owner-stat">
+            <div class="verified-owner-stat-value" id="verifiedLikesCount">0</div>
+            <div class="verified-owner-stat-label">Total Likes</div>
+        </div>
+
+        <div class="verified-owner-stat">
+            <div class="verified-owner-stat-value" id="verifiedPostsCount">0</div>
+            <div class="verified-owner-stat-label">Total Posts</div>
+        </div>
+
+        <div class="verified-owner-stat">
+            <div class="verified-owner-stat-value" id="verifiedFollowersCount">0</div>
+            <div class="verified-owner-stat-label">Total Followers</div>
+        </div>
+
+    </div>
+
+    <div class="verified-owner-stats-note">
+        Subscriber statistics will become available when Gramite subscriptions launch.
+    </div>
+
 </div>
 
 <div class="action-row">
@@ -972,6 +1082,7 @@ const requestedUserId=urlParams.get('user_id');
 let profileRequestURL=PROFILE_API;
 let currentProfileId=null;
 let isOwnProfile=false;
+let isVerifiedProfile=false;
 let relationshipData=null;
 let actionInProgress=false;
 let heartbeatTimer=null;
@@ -1004,6 +1115,62 @@ const messageProfileBtn=document.getElementById('messageProfileBtn');
 const userPostsContainer=document.getElementById('userPostsContainer');
 const userReelsContainer=document.getElementById('userReelsContainer');
 
+/* VERIFIED OWNER STATISTICS */
+
+function updateVerifiedOwnerStatsVisibility(){
+
+    const panel=document.getElementById('verifiedOwnerStats');
+
+    if(!panel)return;
+
+    const shouldShow=isOwnProfile&&isVerifiedProfile;
+
+    panel.style.display=shouldShow?'block':'none';
+}
+
+function updateVerifiedOwnerStats(values){
+
+    if(!isOwnProfile||!isVerifiedProfile)return;
+
+    values=values||{};
+
+    if(
+        values.likes!==undefined&&
+        Number.isFinite(Number(values.likes))
+    ){
+        setText(
+            'verifiedLikesCount',
+            Number(values.likes).toLocaleString()
+        );
+    }
+
+    if(
+        values.posts!==undefined&&
+        Number.isFinite(Number(values.posts))
+    ){
+        setText(
+            'verifiedPostsCount',
+            Number(values.posts).toLocaleString()
+        );
+    }
+
+    if(
+        values.followers!==undefined&&
+        Number.isFinite(Number(values.followers))
+    ){
+        setText(
+            'verifiedFollowersCount',
+            Number(values.followers).toLocaleString()
+        );
+    }
+
+    /*
+      Subscribers intentionally remain "—".
+      Gramite subscriptions are not implemented yet.
+      Do not display a fabricated subscriber count.
+    */
+}
+
 function showToast(message){
     toast.textContent=message;
     toast.style.display='block';
@@ -1031,14 +1198,22 @@ function setOwnProfileControls(own){
     }
 
     document.title=own?'Gramite · My Profile':'Gramite · Profile';
+
+    updateVerifiedOwnerStatsVisibility();
 }
 
 function updateCounts(counts){
     if(!counts||typeof counts!=='object')return;
 
-    setText('followersCount',Number(counts.followers)||0);
+    const followers=Number(counts.followers)||0;
+
+    setText('followersCount',followers);
     setText('followingCount',Number(counts.following)||0);
     setText('friendsCount',Number(counts.friends)||0);
+
+    updateVerifiedOwnerStats({
+        followers:followers
+    });
 }
 
 /* VERIFIED PROFILE BADGE AND PREMIUM DESIGN */
@@ -1062,7 +1237,14 @@ function renderVerifiedBadge(container,verified,category){
         premiumDescription.textContent='An officially verified Gramite account.';
     }
 
-    if(verified!==true&&Number(verified)!==1)return;
+    isVerifiedProfile=
+        verified===true||
+        Number(verified)===1;
+
+    if(!isVerifiedProfile){
+        updateVerifiedOwnerStatsVisibility();
+        return;
+    }
 
     document.body.classList.add('verified-profile');
 
@@ -1118,6 +1300,8 @@ function renderVerifiedBadge(container,verified,category){
     if(premiumDescription){
         premiumDescription.textContent=description;
     }
+
+    updateVerifiedOwnerStatsVisibility();
 }
 
 /* MESSAGE PERMISSION */
@@ -1888,6 +2072,32 @@ async function loadUserPosts(){
         setText('postsTabCount','('+regularCount+')');
         setText('reelsTabCount','('+reelsCount+')');
 
+        /*
+          Verified owner statistics:
+          - Total posts counts both regular posts and reels.
+          - Total likes adds the likes_count from each returned post.
+          - The subscriber count is not guessed or fabricated.
+        */
+
+        const totalPosts=
+            result.total_posts!==undefined&&
+            Number.isFinite(Number(result.total_posts))
+                ?Number(result.total_posts)
+                :posts.length;
+
+        const totalLikes=posts.reduce(function(total,post){
+
+            const likes=Number(post.likes_count);
+
+            return total+(Number.isFinite(likes)&&likes>0?likes:0);
+
+        },0);
+
+        updateVerifiedOwnerStats({
+            posts:totalPosts,
+            likes:totalLikes
+        });
+
         renderPostList(userPostsContainer,regularPosts,'posts');
         renderPostList(userReelsContainer,reels,'reels');
 
@@ -2021,6 +2231,9 @@ function showProfile(profile){
     );
 
     setOwnProfileControls(isOwnProfile);
+
+    // Ensure the owner-only panel is recalculated after ownership is known.
+    updateVerifiedOwnerStatsVisibility();
 
     relationshipData=null;
 
