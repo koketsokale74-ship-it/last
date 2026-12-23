@@ -1,0 +1,594 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Get Verified | Gramite</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Inter, Arial, sans-serif;
+    background: #090909;
+    color: #fff;
+    min-height: 100vh;
+    padding: 25px 15px 50px;
+}
+
+.container {
+    max-width: 720px;
+    margin: auto;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.logo {
+    color: #ff2424;
+    font-size: 27px;
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+.back-btn {
+    color: #ddd;
+    text-decoration: none;
+    border: 1px solid #333;
+    padding: 10px 15px;
+    border-radius: 9px;
+    font-size: 13px;
+}
+
+h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #999;
+    line-height: 1.6;
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+.info-box {
+    background: #171111;
+    border: 1px solid #512020;
+    padding: 16px;
+    border-radius: 12px;
+    color: #ddd;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.section-title {
+    font-size: 17px;
+    margin: 25px 0 13px;
+}
+
+.categories {
+    display: grid;
+    gap: 12px;
+}
+
+.category {
+    display: block;
+    border: 1px solid #303030;
+    background: #141414;
+    border-radius: 12px;
+    padding: 17px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.category:hover {
+    border-color: #a52b2b;
+}
+
+.category.selected {
+    border: 1px solid #ff2424;
+    background: #211313;
+}
+
+.category input {
+    margin-right: 9px;
+    accent-color: #ff2424;
+}
+
+.category-name {
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.category-description {
+    display: block;
+    color: #999;
+    font-size: 12px;
+    margin: 8px 0 0 23px;
+}
+
+.category-price {
+    display: block;
+    color: #ff5555;
+    font-size: 15px;
+    font-weight: 800;
+    margin: 12px 0 0 23px;
+}
+
+.form-group {
+    margin-bottom: 17px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #ddd;
+}
+
+input, textarea {
+    width: 100%;
+    background: #151515;
+    border: 1px solid #333;
+    border-radius: 9px;
+    padding: 13px;
+    color: #fff;
+    font-size: 14px;
+    outline: none;
+}
+
+input:focus, textarea:focus {
+    border-color: #ff2424;
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+small {
+    display: block;
+    color: #888;
+    margin-top: 6px;
+    font-size: 11px;
+}
+
+.fee-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #171717;
+    padding: 18px;
+    border-radius: 11px;
+    border: 1px solid #333;
+    margin: 25px 0;
+}
+
+.fee-label {
+    color: #aaa;
+    font-size: 13px;
+}
+
+.fee-value {
+    color: #ff4545;
+    font-size: 23px;
+    font-weight: 900;
+}
+
+.submit-btn {
+    width: 100%;
+    border: none;
+    background: #ed2020;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 800;
+    padding: 16px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.submit-btn:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.message {
+    display: none;
+    padding: 15px;
+    border-radius: 9px;
+    margin-top: 18px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.message.success {
+    display: block;
+    background: #102418;
+    border: 1px solid #267341;
+    color: #a8edbb;
+}
+
+.message.error {
+    display: block;
+    background: #291212;
+    border: 1px solid #803030;
+    color: #ffaaaa;
+}
+
+.footer-note {
+    color: #777;
+    text-align: center;
+    font-size: 11px;
+    line-height: 1.6;
+    margin-top: 22px;
+}
+
+@media(max-width:480px) {
+    h1 {
+        font-size: 25px;
+    }
+
+    body {
+        padding: 18px 12px 40px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header class="header">
+        <div class="logo">GRAMITE</div>
+        <a href="profile.html" class="back-btn">← Back to profile</a>
+    </header>
+
+    <h1>Get Verified <span style="color:#ff3030">✓</span></h1>
+
+    <p class="subtitle">
+        Apply for official Gramite verification and establish
+        authenticity and credibility on the platform.
+    </p>
+
+    <div class="info-box">
+        <strong>Important:</strong> Verification applications are
+        reviewed by Gramite administrators. Paying an application
+        fee does not guarantee approval. Your profile receives
+        the verified design only after approval.
+    </div>
+
+    <form id="verificationForm">
+
+        <h2 class="section-title">1. Select your category</h2>
+
+        <div class="categories">
+
+            <label class="category">
+                <input type="radio" name="category"
+                    value="public_figure" required>
+                <span class="category-name">Public Figure</span>
+                <span class="category-description">
+                    Public personalities and recognised individuals.
+                </span>
+                <span class="category-price">R199 once-off</span>
+            </label>
+
+            <label class="category">
+                <input type="radio" name="category"
+                    value="business_organisation">
+                <span class="category-name">
+                    Business & Organisation
+                </span>
+                <span class="category-description">
+                    Registered businesses, companies and organisations.
+                </span>
+                <span class="category-price">R299 once-off</span>
+            </label>
+
+            <label class="category">
+                <input type="radio" name="category"
+                    value="creator_innovator">
+                <span class="category-name">
+                    Creator & Innovator
+                </span>
+                <span class="category-description">
+                    Content creators, inventors and innovators.
+                </span>
+                <span class="category-price">R99 once-off</span>
+            </label>
+
+        </div>
+
+        <h2 class="section-title">2. Applicant information</h2>
+
+        <div class="form-group">
+            <label for="applicantName">Full name *</label>
+            <input type="text" id="applicantName"
+                maxlength="150" required
+                placeholder="Enter your full name">
+        </div>
+
+        <div class="form-group">
+            <label for="organisationName">
+                Business or organisation name
+            </label>
+            <input type="text" id="organisationName"
+                maxlength="200"
+                placeholder="Optional">
+        </div>
+
+        <div class="form-group">
+            <label for="website">Official website</label>
+            <input type="url" id="website"
+                maxlength="255"
+                placeholder="https://example.com">
+        </div>
+
+        <div class="form-group">
+            <label for="socialLinks">
+                Other social media links
+            </label>
+            <textarea id="socialLinks"
+                maxlength="5000"
+                placeholder="Enter your social media links"></textarea>
+            <small>You can include multiple links.</small>
+        </div>
+
+        <h2 class="section-title">3. Why should Gramite verify you?</h2>
+
+        <div class="form-group">
+            <label for="reason">Application motivation *</label>
+            <textarea id="reason" required
+                minlength="30" maxlength="5000"
+                placeholder="Explain who you are, what you do and why your account should be verified..."></textarea>
+            <small>Minimum 30 characters.</small>
+        </div>
+
+        <div class="form-group">
+            <label for="evidence">Supporting evidence or references</label>
+            <textarea id="evidence" maxlength="5000"
+                placeholder="Provide relevant evidence, references or links supporting your application."></textarea>
+        </div>
+
+        <div class="fee-box">
+            <div>
+                <div class="fee-label">Application fee</div>
+                <small id="feeDescription">
+                    Select a category to see your fee.
+                </small>
+            </div>
+            <div class="fee-value" id="feeValue">R0</div>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitBtn">
+            Submit Verification Application
+        </button>
+
+        <div id="message" class="message"></div>
+
+    </form>
+
+    <p class="footer-note">
+        Gramite verification is subject to administrator review.
+        False information or misleading evidence may result in rejection.
+    </p>
+
+</div>
+
+<script>
+const API = 'https://api.gramite.online';
+
+const fees = {
+    public_figure: 199,
+    business_organisation: 299,
+    creator_innovator: 99
+};
+
+let currentUsername = '';
+
+const form = document.getElementById('verificationForm');
+const feeValue = document.getElementById('feeValue');
+const feeDescription = document.getElementById('feeDescription');
+const messageBox = document.getElementById('message');
+const submitBtn = document.getElementById('submitBtn');
+
+function showMessage(message, type) {
+    messageBox.className = 'message ' + type;
+    messageBox.textContent = message;
+}
+
+function updateFee() {
+
+    const selected = document.querySelector(
+        'input[name="category"]:checked'
+    );
+
+    document.querySelectorAll('.category').forEach(card => {
+        card.classList.remove('selected');
+    });
+
+    if (!selected) {
+        feeValue.textContent = 'R0';
+        feeDescription.textContent =
+            'Select a category to see your fee.';
+        return;
+    }
+
+    selected.closest('.category').classList.add('selected');
+
+    // Display-only exemption. The server makes the actual decision.
+    const isKoketso = currentUsername.toLowerCase() === 'kale';
+
+    const fee = isKoketso ? 0 : fees[selected.value];
+
+    feeValue.textContent = 'R' + fee.toFixed(2);
+
+    feeDescription.textContent = isKoketso
+        ? 'Your Gramite account is exempt from the application fee.'
+        : 'Once-off application fee. Approval is not guaranteed.';
+}
+
+document.querySelectorAll(
+    'input[name="category"]'
+).forEach(input => {
+    input.addEventListener('change', updateFee);
+});
+
+// Load the logged-in user's profile.
+async function loadProfile() {
+
+    try {
+
+        const response = await fetch(
+            API + '/auth/get-profile.php',
+            {
+                method: 'GET',
+                credentials: 'include',
+                headers: {
+                    'Accept': 'application/json'
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || data.status !== 'success') {
+            throw new Error(data.message || 'Please log in first.');
+        }
+
+        const profile = data.profile;
+
+        currentUsername = profile.username || '';
+
+        document.getElementById('applicantName').value =
+            profile.full_name || '';
+
+        updateFee();
+
+    } catch (error) {
+
+        showMessage(
+            error.message || 'Unable to load your Gramite account.',
+            'error'
+        );
+
+        submitBtn.disabled = true;
+    }
+}
+
+form.addEventListener('submit', async function(event) {
+
+    event.preventDefault();
+
+    const selected = document.querySelector(
+        'input[name="category"]:checked'
+    );
+
+    if (!selected) {
+        showMessage('Please select a verification category.', 'error');
+        return;
+    }
+
+    const reason = document.getElementById('reason').value.trim();
+
+    if (reason.length < 30) {
+        showMessage(
+            'Your application motivation must contain at least 30 characters.',
+            'error'
+        );
+        return;
+    }
+
+    const applicationData = {
+        category: selected.value,
+        applicant_name:
+            document.getElementById('applicantName').value.trim(),
+        organisation_name:
+            document.getElementById('organisationName').value.trim(),
+        website:
+            document.getElementById('website').value.trim(),
+        social_links:
+            document.getElementById('socialLinks').value.trim(),
+        reason: reason,
+        evidence:
+            document.getElementById('evidence').value.trim()
+    };
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Submitting application...';
+
+    messageBox.className = 'message';
+    messageBox.textContent = '';
+
+    try {
+
+        const response = await fetch(
+            API + '/auth/submit-verification-application.php',
+            {
+                method: 'POST',
+                credentials: 'include',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify(applicationData)
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || data.status !== 'success') {
+            throw new Error(
+                data.message || 'Application submission failed.'
+            );
+        }
+
+        const application = data.application;
+
+        let successMessage = data.message +
+            ' Reference: ' + application.reference +
+            '. Application fee: R' + application.fee + '.';
+
+        if (application.status === 'awaiting_payment') {
+            successMessage +=
+                ' Your application is waiting for payment integration.';
+        }
+
+        showMessage(successMessage, 'success');
+
+        form.reset();
+        updateFee();
+
+        submitBtn.textContent = 'Application Submitted';
+
+    } catch (error) {
+
+        showMessage(
+            error.message || 'Something went wrong. Please try again.',
+            'error'
+        );
+
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Submit Verification Application';
+    }
+
+});
+
+loadProfile();
+</script>
+
+</body>
+</html>
