@@ -170,169 +170,57 @@ a {text-decoration:none;color:inherit}
 }
 .empty-state p {font-size:15px;margin:0}
 
-/* =====================================
-   GRAMITE HORIZONTAL GROUPS
-===================================== */
-
-.gramite-groups-section {
-  width:100%;
-  padding:15px 0 20px;
-  overflow:hidden;
-}
-
+/* ============ GRAMITE HORIZONTAL GROUPS ============ */
+.gramite-groups-section {width:100%;padding:5px 0 20px;overflow:hidden}
 .groups-heading {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:0 15px;
-  margin-bottom:18px;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:0 16px;margin-bottom:16px;
 }
-
 .groups-heading h2 {
-  color:#fff;
-  font-size:19px;
-  font-weight:800;
-  letter-spacing:1px;
-  margin:0;
+  font-family:'Bebas Neue',sans-serif;font-size:22px;
+  color:var(--light);letter-spacing:1px;margin:0;
 }
-
-#groups-total {
-  color:#999;
-  font-size:11px;
-  font-weight:600;
-}
-
+#groups-total {color:#999;font-size:11px;font-weight:600;letter-spacing:.5px}
 .groups-scroll {
-  display:flex;
-  flex-direction:row;
-  align-items:flex-start;
-  gap:20px;
-
-  width:100%;
-  padding:5px 15px 15px;
-
-  overflow-x:auto;
-  overflow-y:hidden;
-
-  scroll-behavior:smooth;
-  -webkit-overflow-scrolling:touch;
-  scrollbar-width:none;
-  overscroll-behavior-x:contain;
+  display:flex;flex-direction:row;align-items:flex-start;gap:18px;
+  width:100%;padding:5px 16px 15px;
+  overflow-x:auto;overflow-y:hidden;
+  scroll-behavior:smooth;-webkit-overflow-scrolling:touch;
+  scrollbar-width:none;overscroll-behavior-x:contain;
 }
-
-.groups-scroll::-webkit-scrollbar {
-  display:none;
-}
-
+.groups-scroll::-webkit-scrollbar {display:none}
 .group-item {
-  position:relative;
-  flex:0 0 90px;
-  width:90px;
-
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-
-  cursor:pointer;
-  user-select:none;
-  -webkit-user-select:none;
+  position:relative;flex:0 0 90px;width:90px;
+  display:flex;flex-direction:column;align-items:center;
+  cursor:pointer;user-select:none;-webkit-user-select:none;
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent;
 }
-
-.group-avatar-wrapper {
-  position:relative;
-  width:72px;
-  height:72px;
-  margin-bottom:9px;
-}
-
+.group-avatar-wrapper {position:relative;width:72px;height:72px;margin-bottom:9px}
 .group-avatar {
-  width:72px;
-  height:72px;
-
-  border-radius:50%;
-  object-fit:cover;
-
-  border:2px solid #ff2020;
-  background:#252525;
-
-  transition:transform .2s ease;
+  width:72px;height:72px;border-radius:50%;object-fit:cover;
+  border:2px solid var(--primary);background:#252525;
+  display:block;transition:transform .2s ease;
 }
-
-/* Unread message count - BOTTOM RIGHT */
+.group-item:active .group-avatar {transform:scale(.94)}
 .group-unread {
-  position:absolute;
-  bottom:-5px;
-  right:-5px;
-
-  min-width:25px;
-  height:25px;
-  padding:0 6px;
-
-  display:flex;
-  align-items:center;
-  justify-content:center;
-
-  background:#ff2020;
-  color:#fff;
-
-  font-size:11px;
-  font-weight:800;
-
-  border:2px solid var(--page-bg);
-  border-radius:50px;
-
-  z-index:2;
+  position:absolute;top:-5px;right:-7px;
+  min-width:24px;height:24px;padding:0 6px;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--primary);color:#fff;
+  font-size:11px;font-weight:800;
+  border:2px solid #080808;border-radius:50px;
 }
-
 .group-name {
-  width:100%;
-
-  color:#fff;
-  font-size:12px;
-  font-weight:600;
-
-  text-align:center;
-
-  overflow:hidden;
-  text-overflow:ellipsis;
-  white-space:nowrap;
+  width:100%;color:#fff;font-size:12px;font-weight:600;
+  text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
 }
-
-.group-item:active .group-avatar {
-  transform:scale(.94);
+.groups-loading,.groups-empty,.groups-error {
+  width:100%;padding:25px 16px;text-align:center;color:#888;font-size:13px;
 }
-
-.groups-loading,
-.groups-empty,
-.groups-error {
-  width:100%;
-  padding:25px 15px;
-
-  text-align:center;
-  color:#888;
-  font-size:13px;
-}
-
 .groups-retry {
-  background:#ff2020;
-  border:none;
-  color:white;
-
-  padding:9px 18px;
-  margin-top:10px;
-
-  border-radius:20px;
-  cursor:pointer;
-}
-
-@media (min-width:700px) {
-  .groups-scroll {
-    gap:25px;
-  }
-  .group-item {
-    flex-basis:100px;
-    width:100px;
-  }
+  background:var(--primary);border:none;color:#fff;padding:9px 18px;
+  margin-top:10px;border-radius:20px;cursor:pointer;font-family:'Montserrat',sans-serif;
+  font-weight:600;font-size:13px;touch-action:manipulation;
 }
 
 /* ============ POST CARD ============ */
@@ -941,6 +829,9 @@ body.reels-open {overflow:hidden}
     border-radius:14px;
     padding:18px;
   }
+  .groups-heading {padding:0 64px}
+  .groups-scroll {gap:25px;padding-left:64px;padding-right:64px}
+  .group-item {flex-basis:100px;width:100px}
   .reel-item {background:#080808}
   .reel-video {max-width:480px;left:50%;transform:translateX(-50%)}
   .reel-shade {max-width:480px;left:50%;transform:translateX(-50%)}
@@ -1022,16 +913,25 @@ body.reels-open {overflow:hidden}
   </div>
 
   <main class="main-content">
+    <section>
+      <h2 class="section-title">Friends Groups</h2>
+      <div class="button-group">
+        <a href="celebrity.html"><button>Celebrity</button></a>
+        <a href="trading.html"><button>Trending</button></a>
+        <a href="world.html"><button>World</button></a>
+        <a href="thingyoulike.html"><button>You Like</button></a>
+        <a href="friendpost.html"><button class="red-button">Friends Post</button></a>
+      </div>
 
-    <!-- ====== HORIZONTAL GROUPS SECTION ====== -->
-    <section class="gramite-groups-section">
-      <div class="groups-heading">
-        <h2>YOUR GROUPS</h2>
-        <span id="groups-total">0 GROUPS</span>
-      </div>
-      <div class="groups-scroll" id="groups-container">
-        <div class="groups-loading">Loading your groups...</div>
-      </div>
+      <section class="gramite-groups-section">
+        <div class="groups-heading">
+          <h2>YOUR GROUPS</h2>
+          <span id="groups-total">0 GROUPS</span>
+        </div>
+        <div class="groups-scroll" id="groups-container">
+          <div class="groups-loading">Loading your groups...</div>
+        </div>
+      </section>
     </section>
 
     <section>
@@ -1125,7 +1025,7 @@ const REALTIME_URL = API_BASE + '/realtime/events.php';
 /* CHANGE THIS if your active-status endpoint has a different path */
 const ACTIVE_STATUS_URL = API_BASE + '/status/get-active-statuses.php';
 
-/* CHANGE THIS to your real groups endpoint */
+/* CHANGE THIS if your groups endpoint has a different path */
 const GROUPS_API_URL = API_BASE + '/groups/get-my-groups.php';
 
 let currentUserId = null;
@@ -1141,6 +1041,10 @@ let lastRealtimeRefresh = 0;
 /* Shared set of user IDs that currently have an active status */
 const usersWithActiveStatus = new Set();
 let statusRefreshInterval = null;
+
+/* Groups state */
+let groupsSignature = '';
+let groupsRefreshInterval = null;
 
 async function fetchJSON(url, options = {}) {
   const response = await fetch(url, {
@@ -1224,131 +1128,6 @@ function getPostCard(postId) {
   );
 }
 
-/* ==================================
-   GRAMITE GROUPS LOADER
-================================== */
-
-const groupsContainer = document.getElementById('groups-container');
-const groupsTotal = document.getElementById('groups-total');
-
-const DEFAULT_GROUP_AVATAR =
-  'data:image/svg+xml;utf8,' + encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72">' +
-    '<rect width="72" height="72" fill="#252525"/>' +
-    '<text x="36" y="46" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" ' +
-    'font-size="26" font-weight="700" fill="#ff2020">G</text></svg>'
-  );
-
-async function loadMyGroups() {
-  if (!groupsContainer) return;
-
-  try {
-    const response = await fetch(GROUPS_API_URL, {
-      method: 'GET',
-      credentials: 'include',
-      cache: 'no-store',
-      headers: { 'Accept': 'application/json' }
-    });
-
-    if (response.status === 401) {
-      window.location.href = 'login.html';
-      return;
-    }
-
-    if (!response.ok) throw new Error('Unable to load groups.');
-
-    const result = await response.json();
-
-    const ok = result.success === true || result.status === 'success';
-    if (!ok) {
-      throw new Error(result.message || 'Could not load groups.');
-    }
-
-    const groups = Array.isArray(result.groups) ? result.groups : [];
-
-    groupsContainer.innerHTML = '';
-
-    if (groupsTotal) {
-      groupsTotal.textContent =
-        groups.length + (groups.length === 1 ? ' GROUP' : ' GROUPS');
-    }
-
-    if (groups.length === 0) {
-      groupsContainer.innerHTML =
-        '<div class="groups-empty">You haven\'t joined any groups yet.</div>';
-      return;
-    }
-
-    const fragment = document.createDocumentFragment();
-
-    groups.forEach(group => {
-      const groupItem = document.createElement('div');
-      groupItem.className = 'group-item';
-
-      const avatarWrapper = document.createElement('div');
-      avatarWrapper.className = 'group-avatar-wrapper';
-
-      const avatar = document.createElement('img');
-      avatar.className = 'group-avatar';
-      avatar.loading = 'lazy';
-      avatar.alt = group.group_name || 'Group';
-      avatar.src = group.group_picture || DEFAULT_GROUP_AVATAR;
-
-      avatar.onerror = function() {
-        this.onerror = null;
-        this.src = DEFAULT_GROUP_AVATAR;
-      };
-
-      avatarWrapper.appendChild(avatar);
-
-      const unread = Number(group.unread_count || 0);
-
-      if (unread > 0) {
-        const badge = document.createElement('span');
-        badge.className = 'group-unread';
-        badge.textContent = unread > 99 ? '99+' : String(unread);
-        avatarWrapper.appendChild(badge);
-      }
-
-      const name = document.createElement('div');
-      name.className = 'group-name';
-      name.textContent = group.group_name || 'Unnamed group';
-
-      groupItem.appendChild(avatarWrapper);
-      groupItem.appendChild(name);
-
-      groupItem.addEventListener('click', function() {
-        if (group.chat_url) {
-          window.location.href = group.chat_url;
-        } else {
-          window.location.href =
-            'group.html?group_id=' + encodeURIComponent(group.group_id);
-        }
-      });
-
-      fragment.appendChild(groupItem);
-    });
-
-    groupsContainer.appendChild(fragment);
-
-  } catch (error) {
-    console.error('Gramite Groups:', error);
-
-    groupsContainer.innerHTML = `
-      <div class="groups-error">
-        Unable to load your groups.
-        <br>
-        <button class="groups-retry" type="button" id="groupsRetryBtn">
-          Try Again
-        </button>
-      </div>
-    `;
-
-    const retryBtn = document.getElementById('groupsRetryBtn');
-    if (retryBtn) retryBtn.addEventListener('click', loadMyGroups);
-  }
-}
-
 /* ============ STATUS RING LOGIC ============ */
 function applyStatusRingsToHomePosts() {
   document.querySelectorAll(
@@ -1403,6 +1182,144 @@ function startStatusUpdates() {
   }, 10000);
 }
 
+/* ============ HORIZONTAL GROUPS ============ */
+const groupsContainer = document.getElementById('groups-container');
+const groupsTotal = document.getElementById('groups-total');
+
+function groupsSignatureOf(groups) {
+  return groups.map(g =>
+    [g.group_id, g.group_name, g.group_picture, Number(g.unread_count) || 0]
+      .join('|')
+  ).join('||');
+}
+
+function renderGroupAvatar(group) {
+  const fallback = 'https://gramite.online/assets/default-group.png';
+  const picture = getMediaURL(group.group_picture) || fallback;
+  return `
+    <div class="group-avatar-wrapper">
+      <img class="group-avatar"
+           src="${escapeHTML(picture)}"
+           alt="${escapeHTML(group.group_name || 'Group')}"
+           loading="lazy"
+           data-fallback="${escapeHTML(fallback)}">
+      ${Number(group.unread_count) > 0
+        ? `<span class="group-unread">${
+            Number(group.unread_count) > 99 ? '99+' : Number(group.unread_count)
+          }</span>`
+        : ''}
+    </div>
+    <div class="group-name">${escapeHTML(group.group_name || 'Unnamed group')}</div>
+  `;
+}
+
+async function loadMyGroups(force) {
+  if (!groupsContainer) return;
+
+  try {
+    const {result} = await fetchJSON(GROUPS_API_URL);
+
+    if (result.status !== 'success') {
+      throw new Error(result.message || 'Could not load groups.');
+    }
+
+    const groups = Array.isArray(result.groups) ? result.groups : [];
+    const signature = groupsSignatureOf(groups);
+
+    if (groupsTotal) {
+      groupsTotal.textContent =
+        groups.length + (groups.length === 1 ? ' GROUP' : ' GROUPS');
+    }
+
+    if (groups.length === 0) {
+      groupsContainer.innerHTML =
+        '<div class="groups-empty">You haven\'t joined any groups yet.</div>';
+      groupsSignature = '';
+      return;
+    }
+
+    if (!force && signature === groupsSignature) return;
+
+    groupsSignature = signature;
+    groupsContainer.innerHTML = groups.map(group => `
+      <div class="group-item"
+           role="button"
+           tabindex="0"
+           data-group-id="${escapeHTML(group.group_id)}"
+           data-chat-url="${escapeHTML(group.chat_url || '')}">
+        ${renderGroupAvatar(group)}
+      </div>
+    `).join('');
+
+  } catch (error) {
+    console.error('Gramite groups error:', error);
+
+    if (!groupsContainer.querySelector('.group-item')) {
+      groupsContainer.innerHTML = `
+        <div class="groups-error">
+          Unable to load your groups.<br>
+          <button class="groups-retry" type="button">Try Again</button>
+        </div>
+      `;
+    }
+  }
+}
+
+function openGroupFromItem(item) {
+  if (!item) return;
+  const chatURL = item.dataset.chatUrl;
+  if (chatURL) {
+    window.location.href = chatURL;
+  } else {
+    window.location.href =
+      'group.html?group_id=' + encodeURIComponent(item.dataset.groupId);
+  }
+}
+
+if (groupsContainer) {
+  groupsContainer.addEventListener('error', function(event) {
+    const img = event.target;
+    if (!img.matches || !img.matches('.group-avatar')) return;
+    const fallback = img.dataset.fallback;
+    if (!fallback || img.src === fallback) return;
+    img.src = fallback;
+  }, true);
+
+  groupsContainer.addEventListener('click', function(event) {
+    const retry = event.target.closest('.groups-retry');
+    if (retry) { loadMyGroups(true); return; }
+
+    const item = event.target.closest('.group-item');
+    if (item) openGroupFromItem(item);
+  });
+
+  groupsContainer.addEventListener('keydown', function(event) {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    const item = event.target.closest('.group-item');
+    if (!item) return;
+    event.preventDefault();
+    openGroupFromItem(item);
+  });
+
+  groupsContainer.addEventListener('touchend', function(event) {
+    const touch = event.changedTouches && event.changedTouches[0];
+    if (!touch) return;
+    const target = document.elementFromPoint(touch.clientX, touch.clientY);
+    const item = target && target.closest('.group-item');
+    if (!item) return;
+    event.preventDefault();
+    openGroupFromItem(item);
+  }, {passive: false});
+}
+
+function startGroupsUpdates() {
+  loadMyGroups(true);
+  if (groupsRefreshInterval !== null) clearInterval(groupsRefreshInterval);
+  groupsRefreshInterval = setInterval(() => {
+    if (!document.hidden) loadMyGroups(false);
+  }, 15000);
+}
+
 /* ============ LIGHTBOX ============ */
 const lightbox = document.getElementById('lightbox');
 const lightboxImg = document.getElementById('lightboxImg');
@@ -1434,7 +1351,7 @@ document.addEventListener('keydown', function(event) {
 
 /* Capture-phase image lightbox — ignores taps on interactive elements */
 document.addEventListener('click', function(event) {
-  if (event.target.closest('button, form, a, input, textarea, select, label, .comment-submit, .comment-form, .reel-comment-form, .reel-action, .relationship-btn, .action-btn')) {
+  if (event.target.closest('button, form, a, input, textarea, select, label, .comment-submit, .comment-form, .reel-comment-form, .reel-action, .relationship-btn, .action-btn, .group-item')) {
     return;
   }
 
@@ -3101,7 +3018,7 @@ function scheduleRealtimeRefresh(eventData) {
     }
 
     if (eventType.includes('group')) {
-      await loadMyGroups();
+      await loadMyGroups(false);
     }
 
   },250);
@@ -3179,7 +3096,7 @@ document.addEventListener('visibilitychange',function() {
   syncPostActivity();
   updateMessageBadge();
   loadActiveStatuses();
-  loadMyGroups();
+  loadMyGroups(false);
 
   if (!realtimeConnection) {
     startGramiteRealtime();
@@ -3202,6 +3119,11 @@ window.addEventListener('pagehide',function() {
   if (statusRefreshInterval !== null) {
     clearInterval(statusRefreshInterval);
     statusRefreshInterval = null;
+  }
+
+  if (groupsRefreshInterval !== null) {
+    clearInterval(groupsRefreshInterval);
+    groupsRefreshInterval = null;
   }
 
   stopAllReels();
@@ -3423,11 +3345,7 @@ document.addEventListener('DOMContentLoaded',async function() {
 
     startStatusUpdates();
 
-    /* Load groups (separate from posts so failures don't block the feed) */
-    loadMyGroups();
-    setInterval(() => {
-      if (!document.hidden) loadMyGroups();
-    }, 15000);
+    startGroupsUpdates();
 
     await loadPosts();
 
