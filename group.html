@@ -28,187 +28,411 @@ body {
     color:var(--white);
     font-family:Poppins,sans-serif;
     min-height:100vh;
+    padding-bottom:85px;
 }
 button,input,textarea,select {font:inherit}
 button {cursor:pointer}
 button:disabled {opacity:.45;cursor:not-allowed}
+
+/* BOTTOM NAVIGATION */
 .sidebar {
-    width:70px;position:fixed;inset:0 auto 0 0;
-    background:var(--darker);border-right:1px solid var(--border);
-    display:flex;align-items:center;flex-direction:column;
-    padding:20px 0;z-index:20;
+    position:fixed;
+    left:0;
+    right:0;
+    bottom:0;
+    width:100%;
+    height:68px;
+    background:var(--darker);
+    border-top:1px solid var(--border);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:7px 12px;
+    z-index:90;
 }
-.logo {font-size:25px;font-weight:700;color:var(--red);margin-bottom:30px}
+.logo {display:none}
 .nav-items {
-    display:flex;flex-direction:column;gap:10px;
-    flex:1;justify-content:flex-end;padding-bottom:10px;
+    display:flex;
+    flex-direction:row;
+    align-items:center;
+    justify-content:space-around;
+    gap:10px;
+    width:100%;
+    max-width:500px;
 }
 .nav-item {
-    width:43px;height:43px;border-radius:12px;
-    display:grid;place-items:center;color:var(--gray);
-    cursor:pointer;text-decoration:none;
+    width:48px;
+    height:46px;
+    border-radius:12px;
+    display:grid;
+    place-items:center;
+    color:var(--gray);
+    cursor:pointer;
+    text-decoration:none;
+    flex:1;
+    max-width:65px;
 }
-.nav-item:hover,.nav-item.active {background:var(--red);color:white}
-.nav-item i {font-size:18px}
+.nav-item:hover,.nav-item.active {
+    background:var(--red);
+    color:white;
+}
+.nav-item i {font-size:19px}
+
 .main {
-    margin-left:70px;padding:25px 35px;
-    max-width:1200px;margin-right:auto;
+    margin:0 auto;
+    padding:25px 35px;
+    max-width:1200px;
+    width:100%;
 }
 .topbar {
-    display:flex;align-items:center;gap:15px;
-    justify-content:space-between;margin-bottom:20px;
+    display:flex;
+    align-items:center;
+    gap:15px;
+    justify-content:space-between;
+    margin-bottom:20px;
 }
 .back-btn,.icon-btn {
-    border:1px solid var(--border);background:#222;
-    color:white;border-radius:9px;padding:10px 13px;
+    border:1px solid var(--border);
+    background:#222;
+    color:white;
+    border-radius:9px;
+    padding:10px 13px;
 }
 .group-cover {
-    height:220px;border-radius:16px;overflow:hidden;
+    height:220px;
+    border-radius:16px;
+    overflow:hidden;
     background:linear-gradient(130deg,#260000,#990000,#171717);
-    position:relative;margin-bottom:20px;
+    position:relative;
+    margin-bottom:20px;
 }
-.group-cover img {width:100%;height:100%;object-fit:cover;display:block}
-.cover-placeholder {height:100%;display:grid;place-items:center;font-size:65px}
+.group-cover img {
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+}
+.cover-placeholder {
+    height:100%;
+    display:grid;
+    place-items:center;
+    font-size:65px;
+}
 .group-heading {
-    display:flex;justify-content:space-between;
-    align-items:flex-start;gap:15px;margin-bottom:25px;
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:15px;
+    margin-bottom:25px;
 }
-.group-heading h1 {font-size:26px;overflow-wrap:anywhere}
-.group-identity {display:flex;align-items:center;gap:15px;margin-bottom:10px}
-.group-avatar-wrap {width:100px;height:100px;flex-shrink:0;position:relative}
+.group-heading h1 {
+    font-size:26px;
+    overflow-wrap:anywhere;
+}
+.group-identity {
+    display:flex;
+    align-items:center;
+    gap:15px;
+    margin-bottom:10px;
+}
+.group-avatar-wrap {
+    width:100px;
+    height:100px;
+    flex-shrink:0;
+    position:relative;
+}
 .group-avatar {
-    width:100%;height:100%;border-radius:50%;
-    object-fit:cover;border:3px solid var(--red);background:#252525;
+    width:100%;
+    height:100%;
+    border-radius:50%;
+    object-fit:cover;
+    border:3px solid var(--red);
+    background:#252525;
     cursor:zoom-in;
 }
 .group-avatar-placeholder {
-    width:100%;height:100%;border-radius:50%;
-    background:#292929;border:3px solid var(--red);
-    display:grid;place-items:center;font-size:38px;color:#aaa;
+    width:100%;
+    height:100%;
+    border-radius:50%;
+    background:#292929;
+    border:3px solid var(--red);
+    display:grid;
+    place-items:center;
+    font-size:38px;
+    color:#aaa;
 }
 .change-group-picture {
-    position:absolute;right:0;bottom:0;width:34px;height:34px;
-    border-radius:50%;border:2px solid var(--dark);
-    background:var(--red);color:white;
-    display:none;align-items:center;justify-content:center;
+    position:absolute;
+    right:0;
+    bottom:0;
+    width:34px;
+    height:34px;
+    border-radius:50%;
+    border:2px solid var(--dark);
+    background:var(--red);
+    color:white;
+    display:none;
+    align-items:center;
+    justify-content:center;
 }
 .group-avatar-wrap.can-edit .change-group-picture {display:flex}
 .group-identity-info {min-width:0}
-.group-description {color:#bbb;font-size:13px;margin-top:8px;line-height:1.7}
-.group-stats {display:flex;gap:15px;flex-wrap:wrap;margin-top:12px}
+.group-description {
+    color:#bbb;
+    font-size:13px;
+    margin-top:8px;
+    line-height:1.7;
+}
+.group-stats {
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-top:12px;
+}
 .stat {font-size:12px;color:#bbb}
 .stat strong {color:white}
 .online-dot {
-    display:inline-block;width:8px;height:8px;
-    background:var(--green);border-radius:50%;margin-right:5px;
+    display:inline-block;
+    width:8px;
+    height:8px;
+    background:var(--green);
+    border-radius:50%;
+    margin-right:5px;
 }
-.status-pill {display:inline-block;padding:5px 10px;border-radius:20px;background:#333;font-size:11px}
+.status-pill {
+    display:inline-block;
+    padding:5px 10px;
+    border-radius:20px;
+    background:#333;
+    font-size:11px;
+}
 .status-pill.setup {color:#ffc04d;background:#493500}
 .status-pill.active {color:var(--green);background:#123d2c}
 .menu-wrap {position:relative}
 .menu-panel {
-    display:none;position:absolute;right:0;top:48px;
-    width:230px;background:#222;border:1px solid var(--border);
-    border-radius:12px;padding:8px;z-index:50;
+    display:none;
+    position:absolute;
+    right:0;
+    top:48px;
+    width:230px;
+    background:#222;
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:8px;
+    z-index:50;
     box-shadow:0 10px 30px #0009;
 }
 .menu-panel.show {display:block}
 .menu-panel button {
-    display:block;width:100%;text-align:left;
-    padding:11px;border:0;background:transparent;
-    color:white;border-radius:7px;font-size:12px;
+    display:block;
+    width:100%;
+    text-align:left;
+    padding:11px;
+    border:0;
+    background:transparent;
+    color:white;
+    border-radius:7px;
+    font-size:12px;
 }
 .menu-panel button:hover {background:#383838}
 .menu-panel button.danger {color:#ff7777}
 .tabs {
-    display:flex;gap:5px;border-bottom:1px solid var(--border);
-    overflow-x:auto;margin:25px 0;
+    display:flex;
+    gap:5px;
+    border-bottom:1px solid var(--border);
+    overflow-x:auto;
+    margin:25px 0;
 }
 .tab {
-    white-space:nowrap;padding:12px 16px;border:0;
-    background:transparent;color:var(--gray);font-size:12px;position:relative;
+    white-space:nowrap;
+    padding:12px 16px;
+    border:0;
+    background:transparent;
+    color:var(--gray);
+    font-size:12px;
+    position:relative;
 }
 .tab.active {color:var(--red)}
 .tab.active:after {
-    content:"";position:absolute;bottom:0;left:0;right:0;
-    height:3px;background:var(--red);
+    content:"";
+    position:absolute;
+    bottom:0;
+    left:0;
+    right:0;
+    height:3px;
+    background:var(--red);
 }
 .panel {display:none}
 .panel.active {display:block}
 .layout {
-    display:grid;grid-template-columns:minmax(0,1fr) 310px;
-    gap:20px;align-items:start;
+    display:grid;
+    grid-template-columns:minmax(0,1fr) 310px;
+    gap:20px;
+    align-items:start;
 }
 .card {
-    background:var(--card);border:1px solid var(--border);
-    border-radius:13px;padding:17px;margin-bottom:15px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:13px;
+    padding:17px;
+    margin-bottom:15px;
 }
 .card h3 {font-size:15px;margin-bottom:13px}
 .card-title {
-    display:flex;justify-content:space-between;
-    align-items:center;gap:10px;margin-bottom:13px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    margin-bottom:13px;
 }
 .primary,.secondary,.danger-btn {
-    padding:9px 13px;border:0;border-radius:8px;
-    font-size:12px;font-weight:600;
+    padding:9px 13px;
+    border:0;
+    border-radius:8px;
+    font-size:12px;
+    font-weight:600;
 }
 .primary {background:var(--red);color:white}
 .primary:hover {background:#d90000}
 .secondary {background:#333;color:white}
 .danger-btn {background:#4a1717;color:#ffaaaa}
 .field {
-    width:100%;padding:11px;background:#101010;
-    color:white;border:1px solid var(--border);
-    border-radius:8px;outline:none;margin-bottom:10px;
+    width:100%;
+    padding:11px;
+    background:#101010;
+    color:white;
+    border:1px solid var(--border);
+    border-radius:8px;
+    outline:none;
+    margin-bottom:10px;
 }
 .field:focus {border-color:var(--red)}
 textarea.field {resize:vertical;min-height:85px}
 .friend-row,.member-row,.invitation-row {
-    display:flex;align-items:center;gap:11px;
-    padding:11px 0;border-bottom:1px solid #303030;
+    display:flex;
+    align-items:center;
+    gap:11px;
+    padding:11px 0;
+    border-bottom:1px solid #303030;
 }
 .friend-row:last-child,.member-row:last-child,.invitation-row:last-child {border-bottom:0}
 .avatar {
-    width:40px;height:40px;border-radius:50%;
-    background:#333;object-fit:cover;flex-shrink:0;
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    background:#333;
+    object-fit:cover;
+    flex-shrink:0;
 }
 .person-info {flex:1;min-width:0}
-.person-info strong {display:block;font-size:12px;overflow-wrap:anywhere}
-.person-info small {display:block;color:var(--gray);font-size:10px}
+.person-info strong {
+    display:block;
+    font-size:12px;
+    overflow-wrap:anywhere;
+}
+.person-info small {
+    display:block;
+    color:var(--gray);
+    font-size:10px;
+}
 .friend-row button,.member-row button {font-size:10px}
-.check-label {display:flex;align-items:center;gap:8px;font-size:12px;padding:8px 0}
+.check-label {
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-size:12px;
+    padding:8px 0;
+}
 .check-label input {accent-color:var(--red)}
-.list-empty {padding:25px;text-align:center;color:var(--gray);font-size:12px}
+.list-empty {
+    padding:25px;
+    text-align:center;
+    color:var(--gray);
+    font-size:12px;
+}
 .notice {
-    background:#302400;color:#ffcf70;border:1px solid #614600;
-    border-radius:9px;padding:12px;font-size:12px;margin-bottom:14px;
+    background:#302400;
+    color:#ffcf70;
+    border:1px solid #614600;
+    border-radius:9px;
+    padding:12px;
+    font-size:12px;
+    margin-bottom:14px;
 }
 .post-form textarea {min-height:100px}
 .post {
-    background:var(--card);border:1px solid var(--border);
-    border-radius:13px;padding:17px;margin-bottom:14px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:13px;
+    padding:17px;
+    margin-bottom:14px;
 }
-.post-header {display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.post-header {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:12px;
+}
 .post-header .person-info {flex:1}
-.post-content {font-size:13px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
-.post-image {max-width:100%;max-height:400px;object-fit:contain;margin-top:12px;border-radius:10px}
-.post-actions {display:flex;gap:15px;margin-top:14px;flex-wrap:wrap}
-.post-actions button {border:0;background:transparent;color:#aaa;font-size:11px}
+.post-content {
+    font-size:13px;
+    line-height:1.7;
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
+}
+.post-image {
+    max-width:100%;
+    max-height:400px;
+    object-fit:contain;
+    margin-top:12px;
+    border-radius:10px;
+}
+.post-actions {
+    display:flex;
+    gap:15px;
+    margin-top:14px;
+    flex-wrap:wrap;
+}
+.post-actions button {
+    border:0;
+    background:transparent;
+    color:#aaa;
+    font-size:11px;
+}
 .post-actions button:hover {color:var(--red)}
-.comment-area {display:none;margin-top:12px;border-top:1px solid var(--border);padding-top:12px}
+.comment-area {
+    display:none;
+    margin-top:12px;
+    border-top:1px solid var(--border);
+    padding-top:12px;
+}
 .comment-area.show {display:block}
-.comment {font-size:11px;padding:8px 0;border-bottom:1px solid #333}
+.comment {
+    font-size:11px;
+    padding:8px 0;
+    border-bottom:1px solid #333;
+}
 .comment strong {color:white}
 .chat-box {
-    height:420px;overflow-y:auto;background:#101010;
-    border:1px solid var(--border);border-radius:12px;
-    padding:14px;display:flex;flex-direction:column;gap:12px;
+    height:420px;
+    overflow-y:auto;
+    background:#101010;
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:14px;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
 }
 .message {max-width:80%;align-self:flex-start}
 .message.mine {align-self:flex-end}
 .message-bubble {
-    background:#292929;padding:10px 13px;border-radius:12px;
-    font-size:12px;line-height:1.6;overflow-wrap:anywhere;
+    background:#292929;
+    padding:10px 13px;
+    border-radius:12px;
+    font-size:12px;
+    line-height:1.6;
+    overflow-wrap:anywhere;
 }
 .message.mine .message-bubble {background:#651010}
 .message-meta {font-size:9px;color:#888;margin-top:4px}
@@ -217,51 +441,88 @@ textarea.field {resize:vertical;min-height:85px}
 .rules-list {padding-left:20px}
 .rules-list li {padding:7px 0;font-size:12px;color:#ccc}
 .modal-overlay {
-    display:none;position:fixed;inset:0;background:#000c;
-    z-index:100;align-items:center;justify-content:center;padding:15px;
+    display:none;
+    position:fixed;
+    inset:0;
+    background:#000c;
+    z-index:100;
+    align-items:center;
+    justify-content:center;
+    padding:15px;
 }
 .modal-overlay.show {display:flex}
 .modal {
-    width:100%;max-width:500px;max-height:90vh;overflow:auto;
-    background:#1c1c1c;border:1px solid var(--border);
-    border-radius:15px;padding:22px;
+    width:100%;
+    max-width:500px;
+    max-height:90vh;
+    overflow:auto;
+    background:#1c1c1c;
+    border:1px solid var(--border);
+    border-radius:15px;
+    padding:22px;
 }
 .modal h2 {font-size:18px;margin-bottom:17px}
 .modal-actions {display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
 .image-viewer {
-    display:none;position:fixed;inset:0;width:100%;height:100%;
-    background:rgba(0,0,0,0.97);z-index:300;
-    align-items:center;justify-content:center;padding:15px;
+    display:none;
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.97);
+    z-index:300;
+    align-items:center;
+    justify-content:center;
+    padding:15px;
 }
 .image-viewer.show {display:flex}
 .image-viewer img {
-    display:block;max-width:100%;max-height:100%;
-    width:auto;height:auto;object-fit:contain;border-radius:8px;
+    display:block;
+    max-width:100%;
+    max-height:100%;
+    width:auto;
+    height:auto;
+    object-fit:contain;
+    border-radius:8px;
 }
 .image-viewer-close {
-    position:absolute;top:18px;right:18px;width:46px;height:46px;
-    border:1px solid #555;border-radius:50%;background:#222;
-    color:white;font-size:21px;z-index:2;
+    position:absolute;
+    top:18px;
+    right:18px;
+    width:46px;
+    height:46px;
+    border:1px solid #555;
+    border-radius:50%;
+    background:#222;
+    color:white;
+    font-size:21px;
+    z-index:2;
 }
 .image-viewer-close:hover {background:#ff0000}
 .toast {
-    position:fixed;bottom:20px;right:20px;
-    padding:13px 17px;border-radius:9px;background:#252525;
-    border:1px solid var(--red);z-index:200;display:none;
-    font-size:12px;max-width:90%;
+    position:fixed;
+    bottom:85px;
+    right:20px;
+    padding:13px 17px;
+    border-radius:9px;
+    background:#252525;
+    border:1px solid var(--red);
+    z-index:200;
+    display:none;
+    font-size:12px;
+    max-width:90%;
 }
 .toast.show {display:block}
 .toast.error {border-color:#ff7777}
 .hidden {display:none!important}
 .muted {color:var(--gray);font-size:11px}
+
 @media(max-width:850px) {
     .layout {grid-template-columns:1fr}
     .main {padding:20px 17px}
 }
 @media(max-width:600px) {
-    .sidebar {width:55px}
-    .nav-item {width:39px;height:39px}
-    .main {margin-left:55px;padding:15px 11px}
+    .main {padding:15px 11px 25px}
     .group-cover {height:150px}
     .group-heading h1 {font-size:21px}
     .group-heading {flex-direction:row}
@@ -270,6 +531,9 @@ textarea.field {resize:vertical;min-height:85px}
     .group-identity {align-items:flex-start}
     .chat-box {height:360px}
     .invitation-row {flex-wrap:wrap}
+    .nav-items {gap:5px}
+    .nav-item {height:43px;width:43px}
+    .nav-item i {font-size:17px}
 }
 </style>
 </head>
@@ -277,7 +541,6 @@ textarea.field {resize:vertical;min-height:85px}
 <body>
 
 <aside class="sidebar">
-    <div class="logo">G</div>
     <div class="nav-items">
         <a class="nav-item" href="Home.html" title="Home" aria-label="Home"><i class="fas fa-home"></i></a>
         <a class="nav-item" href="chating.html" title="Messages" aria-label="Messages"><i class="fas fa-comment-dots"></i></a>
@@ -321,7 +584,7 @@ textarea.field {resize:vertical;min-height:85px}
             <div class="group-stats">
                 <span class="stat"><strong id="memberCount">0</strong> members</span>
                 <span class="stat"><span class="online-dot"></span><strong id="onlineCount">0</strong> online</span>
-                <span class="stat">Admins: <strong id="adminCount">0</strong>/3</span>
+                <span class="stat">Admins: <strong id="adminCount">0</strong></span>
                 <span class="status-pill" id="groupStatus">Loading</span>
             </div>
         </div>
@@ -329,7 +592,7 @@ textarea.field {resize:vertical;min-height:85px}
         <div class="menu-wrap">
             <button class="icon-btn" onclick="toggleMenu()" aria-label="Group menu"><i class="fas fa-ellipsis-v"></i></button>
             <div class="menu-panel" id="menuPanel">
-                <button id="adminSetupBtn" onclick="openManage('admins')"><i class="fas fa-user-shield"></i> Administrator setup</button>
+                <button id="adminSetupBtn" onclick="openManage('admins')"><i class="fas fa-user-shield"></i> Add administrators</button>
                 <button id="manageMembersBtn" onclick="openManage('members')"><i class="fas fa-users-cog"></i> Manage members</button>
                 <button id="memberInvitationsBtn" onclick="openManage('invitations')"><i class="fas fa-envelope"></i> Member invitations</button>
                 <button id="manageRulesBtn" onclick="openManage('rules')"><i class="fas fa-gavel"></i> Manage rules</button>
@@ -623,17 +886,12 @@ async function loadGroup() {
         renderRules();
         renderAdminPreview();
 
-        const isSetup = group.status === 'setup';
         const isActiveMember = group.is_member && group.my_membership_status === 'active';
         const isOwner = !!group.is_owner;
         const isAdmin = !!group.is_admin;
 
         canPost = isActiveMember && !!group.permissions?.can_post;
         canManage = isOwner && !!group.permissions?.can_manage_group;
-
-        // The owner is the first administrator and has management access.
-        // Active admins also have management access.
-        // The backend still verifies every management action.
         canManageMembers = isActiveMember && (isOwner || isAdmin);
 
         $('postForm').classList.toggle('hidden', !canPost);
@@ -654,8 +912,8 @@ async function loadGroup() {
 
         $('leaveGroupBtn').classList.toggle('hidden', !isActiveMember || isOwner);
 
-        if (isSetup && !isOwner && !isAdmin) {
-            showNotice('pageMessage','This group is still being set up. Group chat and discussions are unavailable until setup is complete.');
+        if (group.status !== 'active') {
+            showNotice('pageMessage','This group is not active yet. Please contact the group owner.');
         }
 
         if (!isActiveMember) {
@@ -668,7 +926,7 @@ async function loadGroup() {
         $('chatStatus').textContent =
             group.status === 'active' && isActiveMember
                 ? 'Connected'
-                : 'Unavailable during setup';
+                : 'Unavailable';
 
     } catch (error) {
         showNotice('pageMessage',error.message);
@@ -731,10 +989,6 @@ function renderGroup() {
         (group.is_admin && group.my_membership_status === 'active')
     );
     $('groupAvatarWrap').classList.toggle('can-edit', canEditPicture);
-
-    if (group.status === 'setup') {
-        showNotice('pageMessage','This group is in setup mode. The group becomes active after three administrators have accepted their roles.');
-    }
 }
 
 function selectGroupPicture() {
@@ -1176,7 +1430,7 @@ function openManage(mode) {
     const isAdmin = !!group?.is_admin;
 
     if (mode === 'admins' && !isOwner) {
-        toast('Only the group owner can set up administrators.',true);
+        toast('Only the group owner can invite additional administrators.',true);
         return;
     }
 
@@ -1194,7 +1448,7 @@ function openManage(mode) {
     $('manageModal').classList.add('show');
 
     const titles = {
-        admins:'Administrator Setup',
+        admins:'Add Administrators',
         members:'Manage Members',
         invitations:'Member Invitations',
         rules:'Manage Rules',
@@ -1212,21 +1466,24 @@ function openManage(mode) {
 }
 
 async function loadAdminCandidates() {
-    if (!group.is_owner || group.status !== 'setup') {
-        $('manageContent').innerHTML = '<div class="notice">Only the group owner can select the two additional administrators during setup.</div>';
+    if (!group?.is_owner || group.status !== 'active') {
+        $('manageContent').innerHTML = '<div class="notice">Only the owner of an active group can invite additional administrators.</div>';
         return;
     }
+
     try {
         const data = await apiRequest('get-admin-candidates.php?group_id=' + groupId);
-        const candidates = Array.isArray(data.candidates) ? data.candidates : (Array.isArray(data.friends) ? data.friends : []);
+        const candidates = Array.isArray(data.candidates)
+            ? data.candidates
+            : (Array.isArray(data.friends) ? data.friends : []);
 
         if (!candidates.length) {
-            $('manageContent').innerHTML = '<div class="list-empty">No eligible friends found. You need two accepted friends who are not already group members or invited.</div>';
+            $('manageContent').innerHTML = '<div class="list-empty">No eligible friends found. Your accepted friends who are not already members or invited can be selected.</div>';
             return;
         }
 
         $('manageContent').innerHTML = `
-            <p class="muted">Select exactly two accepted friends. They must accept their administrator invitations before the group becomes active.</p>
+            <p class="muted">Select two accepted friends to invite as additional administrators. Your group stays active while they receive and respond to their invitations.</p>
             <div id="adminCandidateList">
                 ${candidates.map(c => `
                     <label class="check-label">
@@ -1244,13 +1501,19 @@ async function loadAdminCandidates() {
 }
 
 async function sendAdminInvitations() {
-    const selected = [...document.querySelectorAll('input[name="adminCandidate"]:checked')].map(input => Number(input.value));
+    const selected = [...document.querySelectorAll('input[name="adminCandidate"]:checked')]
+        .map(input => Number(input.value));
+
     if (selected.length !== 2) {
         toast('Select exactly two friends.',true);
         return;
     }
+
     try {
-        const data = await postJSON('invite-admins.php',{group_id:groupId,admin_user_ids:selected});
+        const data = await postJSON('invite-admins.php',{
+            group_id:groupId,
+            admin_user_ids:selected
+        });
         toast(data.message || 'Administrator invitations sent.');
         closeModal('manageModal');
         await loadGroup();
@@ -1276,8 +1539,6 @@ function renderManageMembers() {
         : '<div class="list-empty">No members.</div>';
 }
 
-/* FIXED: LOAD ACCEPTED MEMBER INVITATIONS FOR OWNER/ADMIN REVIEW */
-
 async function loadInvitations() {
     $('manageContent').innerHTML =
         '<div class="list-empty">Loading member invitations...</div>';
@@ -1301,24 +1562,12 @@ async function loadInvitations() {
                 return `
                     <div class="invitation-row">
                         ${avatar(inv.invited_picture,name)}
-
                         <div class="person-info">
                             <strong>${escapeHTML(name)}</strong>
-                            <small>
-                                @${escapeHTML(inv.invited_username || '')}
-                                · Accepted invitation · Awaiting approval
-                            </small>
+                            <small>@${escapeHTML(inv.invited_username || '')} · Accepted invitation · Awaiting approval</small>
                         </div>
-
-                        <button class="primary"
-                            onclick="reviewInvitation(${invitationId},'approve')">
-                            Approve
-                        </button>
-
-                        <button class="danger-btn"
-                            onclick="reviewInvitation(${invitationId},'reject')">
-                            Reject
-                        </button>
+                        <button class="primary" onclick="reviewInvitation(${invitationId},'approve')">Approve</button>
+                        <button class="danger-btn" onclick="reviewInvitation(${invitationId},'reject')">Reject</button>
                     </div>
                 `;
             }).join('')
@@ -1360,8 +1609,6 @@ async function reviewInvitation(invitationId, action) {
         toast(error.message,true);
     }
 }
-
-/* JOIN REQUESTS */
 
 async function loadJoinRequests() {
     if (!group?.is_owner && !group?.is_admin) {
@@ -1412,7 +1659,10 @@ async function reviewJoinRequest(requestId, action) {
     if (!confirm(`Are you sure you want to ${action === 'accept' ? 'accept' : 'reject'} this join request?`)) return;
 
     try {
-        const data = await postJSON('review-join-request.php',{request_id:requestId,action:action});
+        const data = await postJSON('review-join-request.php',{
+            request_id:requestId,
+            action:action
+        });
         toast(data.message || 'Join request reviewed successfully.');
         await loadJoinRequests();
         await loadGroup();
@@ -1448,7 +1698,11 @@ function editRule(id) {
 async function deleteRule(id) {
     if (!confirm('Delete this rule?')) return;
     try {
-        await postJSON('manage-rules.php',{group_id:groupId,action:'delete',rule_id:id});
+        await postJSON('manage-rules.php',{
+            group_id:groupId,
+            action:'delete',
+            rule_id:id
+        });
         toast('Rule deleted.');
         await loadRules();
         renderManageRules();
@@ -1456,8 +1710,6 @@ async function deleteRule(id) {
         toast(error.message,true);
     }
 }
-
-/* OWNER-ONLY GROUP DELETION */
 
 async function deleteGroup() {
     $('menuPanel').classList.remove('show');
