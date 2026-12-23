@@ -21,6 +21,8 @@
   --text:#fff;
   --muted:#999;
   --green:#35c879;
+  --blue:#1d9bf0;
+  --orange:#ff8c00;
 }
 
 *{box-sizing:border-box;margin:0;padding:0}
@@ -251,6 +253,8 @@ button{cursor:pointer}
   flex-shrink:0;
   font-weight:800;
   color:white;
+  position:relative;
+  isolation:isolate;
 }
 
 .avatar img{
@@ -276,6 +280,15 @@ button{cursor:pointer}
   overflow:hidden;
   white-space:nowrap;
   text-overflow:ellipsis;
+  display:flex;
+  align-items:center;
+  gap:5px;
+}
+
+.chat-name .verified-badge{
+  color:var(--blue);
+  font-size:12px;
+  flex-shrink:0;
 }
 
 .chat-time{
@@ -474,6 +487,12 @@ button{cursor:pointer}
   gap:6px;
 }
 
+.chat-header-info h2 .verified-badge{
+  color:var(--blue);
+  font-size:13px;
+  flex-shrink:0;
+}
+
 .chat-header-info p{
   color:var(--muted);
   font-size:11px;
@@ -487,6 +506,39 @@ button{cursor:pointer}
   display:flex;
   gap:7px;
   flex-shrink:0;
+  align-items:center;
+}
+
+/* VIEW PROFILE BUTTON (chat header) */
+
+.view-profile-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  height:36px;
+  padding:0 12px;
+  border-radius:11px;
+  border:1px solid #3a3a3a;
+  background:#252525;
+  color:#fff;
+  font-size:12px;
+  font-weight:700;
+  white-space:nowrap;
+  transition:.2s;
+}
+
+.view-profile-btn i{
+  font-size:12px;
+  color:var(--red);
+}
+
+.view-profile-btn:hover{
+  background:var(--red);
+  border-color:var(--red);
+}
+
+.view-profile-btn:hover i{
+  color:#fff;
 }
 
 .mobile-back{
@@ -601,12 +653,13 @@ button{cursor:pointer}
 .messages-area{
   flex:1;
   overflow-y:auto;
-  padding:16px 6%;
+  padding:16px 4%;
   display:flex;
   flex-direction:column;
-  gap:12px;
+  gap:4px;
   min-height:0;
   -webkit-overflow-scrolling:touch;
+  scroll-behavior:smooth;
 }
 
 .welcome-message{
@@ -636,32 +689,111 @@ button{cursor:pointer}
   margin-bottom:6px;
 }
 
-.message-row{display:flex;width:100%}
+/* DATE SEPARATOR - WhatsApp style */
+
+.date-separator{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin:10px 0;
+}
+
+.date-separator span{
+  background:rgba(32,32,32,.92);
+  color:#b0b0b0;
+  font-size:10.5px;
+  font-weight:600;
+  padding:5px 13px;
+  border-radius:20px;
+  border:1px solid #2c2c2c;
+  letter-spacing:.2px;
+  backdrop-filter:blur(6px);
+}
+
+/* MESSAGE BUBBLES - Stylish WhatsApp-inspired */
+
+.message-row{
+  display:flex;
+  width:100%;
+  margin-bottom:2px;
+}
+
 .message-row.mine{justify-content:flex-end}
 
+.message-row:not(.mine){
+  justify-content:flex-start;
+}
+
 .message-bubble{
-  max-width:min(75%,480px);
-  padding:10px 14px;
-  background:#242424;
+  position:relative;
+  max-width:min(74%,520px);
+  padding:8px 12px 9px;
+  background:linear-gradient(145deg,#262626 0%,#1f1f1f 100%);
   border:1px solid #333;
-  border-radius:15px 15px 15px 4px;
-  font-size:13px;
-  line-height:1.55;
+  border-radius:16px 16px 16px 4px;
+  font-size:13.5px;
+  line-height:1.5;
   overflow-wrap:anywhere;
+  box-shadow:0 1px 2px rgba(0,0,0,.35);
+  transition:box-shadow .2s,transform .2s;
+}
+
+.message-bubble::before{
+  content:"";
+  position:absolute;
+  left:-1px;
+  bottom:-1px;
+  width:12px;
+  height:12px;
+  background:linear-gradient(145deg,#262626,#1f1f1f);
+  border-left:1px solid #333;
+  border-bottom:1px solid #333;
+  border-bottom-left-radius:12px;
+  clip-path:polygon(0 0,100% 0,0 100%);
 }
 
 .message-row.mine .message-bubble{
-  background:var(--red);
-  border-color:var(--red);
-  border-radius:15px 15px 4px 15px;
+  background:linear-gradient(145deg,#ff0d0d 0%,#d90a0a 100%);
+  border-color:#ff2a2a;
+  border-radius:16px 16px 4px 16px;
+  box-shadow:0 2px 6px rgba(255,13,13,.25);
+}
+
+.message-row.mine .message-bubble::before{
+  content:"";
+  position:absolute;
+  left:auto;
+  right:-1px;
+  bottom:-1px;
+  width:12px;
+  height:12px;
+  background:linear-gradient(145deg,#ff0d0d,#d90a0a);
+  border-left:none;
+  border-bottom:none;
+  border-right:1px solid #ff2a2a;
+  border-bottom:1px solid #ff2a2a;
+  border-bottom-right-radius:12px;
+  clip-path:polygon(100% 0,0 0,100% 100%);
+}
+
+.message-bubble > div:first-child{
+  white-space:pre-wrap;
+  word-break:break-word;
 }
 
 .message-time{
-  display:block;
-  text-align:right;
-  color:rgba(255,255,255,.65);
-  font-size:9px;
-  margin-top:5px;
+  display:inline-block;
+  color:rgba(255,255,255,.55);
+  font-size:9.5px;
+  margin-top:4px;
+  margin-left:6px;
+  float:right;
+  font-weight:500;
+  letter-spacing:.2px;
+}
+
+.message-row.mine .message-time{
+  color:rgba(255,255,255,.8);
 }
 
 .message-receipt{
@@ -670,27 +802,55 @@ button{cursor:pointer}
   font-size:9px;
   margin-top:2px;
   font-weight:700;
+  letter-spacing:.1px;
 }
 
 .receipt-sent{color:rgba(255,255,255,.75)}
 .receipt-delivered{color:#fff}
 .receipt-seen{color:#80d8ff}
 
+/* VOICE MESSAGE - Stylish player */
+
 .voice-message-player{
   display:flex;
   align-items:center;
-  gap:9px;
-  min-width:180px;
-  max-width:260px;
+  gap:10px;
+  min-width:190px;
+  max-width:270px;
+  padding:2px 0;
 }
 
 .voice-message-player audio{
   width:100%;
   max-width:230px;
   height:36px;
+  border-radius:18px;
+  outline:none;
+  filter:invert(1) hue-rotate(180deg) brightness(1.1);
+  opacity:.92;
 }
 
-.voice-label{font-size:11px;opacity:.9}
+.message-row.mine .voice-message-player audio{
+  filter:none;
+}
+
+.voice-label{
+  font-size:10.5px;
+  opacity:.75;
+  display:flex;
+  align-items:center;
+  gap:5px;
+  font-weight:600;
+  letter-spacing:.2px;
+}
+
+.voice-label::before{
+  content:"\f130";
+  font-family:"Font Awesome 6 Free";
+  font-weight:900;
+  font-size:11px;
+  opacity:.85;
+}
 
 /* COMPOSER */
 
@@ -1289,7 +1449,7 @@ button{cursor:pointer}
     position:absolute;
   }
 
-  .messages-area{padding:14px 10px}
+  .messages-area{padding:12px 8px}
 
   .message-composer{
     padding:6px 10px calc(6px + env(safe-area-inset-bottom,0px));
@@ -1297,6 +1457,19 @@ button{cursor:pointer}
 
   .header-actions .icon-btn:nth-child(2){display:none}
   .emoji-picker{left:10px}
+
+  .message-bubble{max-width:82%}
+
+  /* Compact view profile button on mobile */
+  .view-profile-btn{
+    height:34px;
+    padding:0 9px;
+    font-size:11px;
+  }
+
+  .view-profile-btn span{
+    display:none;
+  }
 }
 
 @media(min-width:761px){
@@ -1323,24 +1496,8 @@ button{cursor:pointer}
 
 /* GRAMITE AVATAR INDICATORS - FIXED */
 
-.avatar{
-  position:relative;
-  overflow:hidden;
-  border-radius:50%;
-  background:#333;
-  isolation:isolate;
-}
-
-.avatar img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  border-radius:50%;
-  display:block;
-}
-
 .avatar.has-active-status{
-  box-shadow:0 0 0 3px #ff8c00;
+  box-shadow:0 0 0 2.5px #ff8c00;
 }
 
 .chat-header .avatar.has-active-status{
@@ -1510,6 +1667,18 @@ button{cursor:pointer}
     </div>
 
     <div class="header-actions">
+
+      <!-- NEW: View Profile button -->
+      <button
+          type="button"
+          id="viewFriendProfileBtn"
+          class="view-profile-btn"
+          onclick="viewChatFriendProfile()"
+          title="View friend profile">
+          <i class="fas fa-user"></i>
+          <span>View Profile</span>
+      </button>
+
       <button class="icon-btn" id="audioCallBtn" title="Audio call"><i class="fas fa-phone"></i></button>
       <button class="icon-btn" id="videoCallBtn" title="Video call"><i class="fas fa-video"></i></button>
       <button class="icon-btn" id="chatMoreBtn" title="More"><i class="fas fa-ellipsis-vertical"></i></button>
@@ -1761,6 +1930,30 @@ let selectedStatusFile=null;
 let statusEditorPreviewUrl=null;
 
 /* ============================================================
+   VIEW FRIEND PROFILE
+   ============================================================ */
+
+function viewChatFriendProfile() {
+
+    // Get the ID of the person currently selected in the chat
+    const friendId =
+        window.currentChatUserId ||
+        window.selectedUserId ||
+        window.chatUserId;
+
+    // Validate the friend's ID
+    if (!friendId || isNaN(Number(friendId))) {
+        console.error("Friend ID not found:", friendId);
+        alert("Unable to open this friend's profile. Please reopen the conversation.");
+        return;
+    }
+
+    // Open the friend's profile, NOT your own profile
+    window.location.href =
+        `profile.html?user_id=${encodeURIComponent(friendId)}`;
+}
+
+/* ============================================================
    FRIENDSHIP GATE
    ============================================================ */
 
@@ -1901,6 +2094,32 @@ function formatTime(value){
   return date.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
 }
 
+/* DATE HELPERS */
+
+function parseMessageDate(value){
+  if(!value)return null;
+  const d=new Date(String(value).replace(' ','T'));
+  return isNaN(d.getTime())?null:d;
+}
+
+function getDateKey(date){
+  return date.getFullYear()+'-'+String(date.getMonth()+1).padStart(2,'0')+'-'+String(date.getDate()).padStart(2,'0');
+}
+
+function formatDateSeparator(date){
+  const now=new Date();
+  const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  const msgDay=new Date(date.getFullYear(),date.getMonth(),date.getDate());
+  const diffDays=Math.round((today-msgDay)/(1000*60*60*24));
+
+  if(diffDays===0)return 'Today';
+  if(diffDays===1)return 'Yesterday';
+  if(diffDays<7){
+    return date.toLocaleDateString([], {weekday:'long'});
+  }
+  return date.toLocaleDateString([], {day:'numeric',month:'short',year:date.getFullYear()!==now.getFullYear()?'numeric':undefined});
+}
+
 function setAvatar(element,name,picture){
   element.replaceChildren();
 
@@ -1925,13 +2144,26 @@ function setAvatar(element,name,picture){
 function gramiteDecorateAvatar(element,userId,isOnline){
   const id=Number(userId);
 
-  element.classList.toggle('is-online',Boolean(Number(isOnline)));
+  const online=Boolean(Number(isOnline));
+  element.classList.toggle('is-online',online);
 
   const hasActiveStatus=gramiteStatuses.some(status=>
     Number(status.user_id)===id
   );
 
   element.classList.toggle('has-active-status',hasActiveStatus);
+}
+
+/* VERIFIED BADGE HELPER */
+
+function addVerifiedBadge(container,user){
+  const isVerified=Number(user.is_verified)===1 || user.verified===true || user.verified===1;
+  if(isVerified){
+    const badge=document.createElement('i');
+    badge.className='fas fa-circle-check verified-badge';
+    badge.title='Verified account';
+    container.appendChild(badge);
+  }
 }
 
 /* CURRENT USER */
@@ -2032,6 +2264,7 @@ function renderFriends(){
     const title=document.createElement('div');
     title.className='chat-name';
     title.textContent=name;
+    addVerifiedBadge(title,user);
 
     const time=document.createElement('div');
     time.className='chat-time';
@@ -2121,6 +2354,7 @@ async function searchUsers(query,requestNumber){
       const title=document.createElement('div');
       title.className='chat-name';
       title.textContent=name;
+      addVerifiedBadge(title,user);
 
       const action=document.createElement('div');
       action.className='chat-time';
@@ -2211,9 +2445,18 @@ async function openChat(user){
 
   activeConversation={...user,user_id:id};
 
+  /* IMPORTANT: expose the active friend ID for View Profile */
+  window.currentChatUserId = id;
+
   const name=user.full_name||user.username||'Gramite user';
 
   chatName.textContent=name;
+
+  /* Insert verified badge in header if verified */
+  chatName.replaceChildren();
+  chatName.appendChild(document.createTextNode(name));
+  addVerifiedBadge(chatName,user);
+
   chatStatus.textContent='@'+(user.username||'user');
 
   startTypingPolling(id);
@@ -2297,7 +2540,7 @@ function getReceipt(message){
   return{text:'Sent ✓',className:'receipt-sent'};
 }
 
-/* DISPLAY MESSAGES */
+/* DISPLAY MESSAGES - With date separators */
 
 function renderMessages(){
   messagesArea.replaceChildren();
@@ -2324,102 +2567,134 @@ function renderMessages(){
     return;
   }
 
+  /* Group messages by date key, preserving order */
+
+  const groups=[];
+  let currentGroup=null;
+
   messages.forEach(message=>{
-    const mine=Number(message.sender_id)===currentUserId;
+    const date=parseMessageDate(message.created_at);
+    const key=date?getDateKey(date):'unknown';
 
-    const row=document.createElement('div');
-    row.className='message-row'+(mine?' mine':'');
-
-    const bubble=document.createElement('div');
-    bubble.className='message-bubble';
-
-    /* LONG-PRESS TO OPEN DELETE OPTIONS */
-
-    if (mine) {
-
-      bubble.addEventListener('contextmenu', function(event) {
-        event.preventDefault();
-
-        showMessageOptions(
-          message,
-          event.clientX,
-          event.clientY
-        );
-      });
-
-      bubble.addEventListener('touchstart', function(event) {
-
-        const touch = event.touches[0];
-
-        const x = touch.clientX;
-        const y = touch.clientY;
-
-        longPressTimer = setTimeout(() => {
-
-          showMessageOptions(message, x, y);
-
-        }, 550);
-
-      }, { passive: true });
-
-      bubble.addEventListener('touchend', function() {
-        clearTimeout(longPressTimer);
-      });
-
-      bubble.addEventListener('touchmove', function() {
-        clearTimeout(longPressTimer);
-      });
-
-      bubble.addEventListener('touchcancel', function() {
-        clearTimeout(longPressTimer);
-      });
-
+    if(!currentGroup||currentGroup.key!==key){
+      currentGroup={key,date,items:[]};
+      groups.push(currentGroup);
     }
 
-    if(message.message_type==='voice'&&message.media_url){
-      const playerWrap=document.createElement('div');
-      playerWrap.className='voice-message-player';
+    currentGroup.items.push(message);
+  });
 
-      const audio=document.createElement('audio');
-      audio.controls=true;
-      audio.preload='metadata';
-      audio.src=message.media_url;
+  groups.forEach(group=>{
+    /* Date separator */
 
-      audio.addEventListener('error',()=>{
-        console.error('Voice playback error:',audio.error,message.media_url);
-      });
+    const separator=document.createElement('div');
+    separator.className='date-separator';
 
-      const label=document.createElement('span');
-      label.className='voice-label';
-      label.textContent='Voice message';
+    const label=document.createElement('span');
+    label.textContent=group.date?formatDateSeparator(group.date):'Earlier';
+    separator.appendChild(label);
 
-      playerWrap.append(audio);
-      bubble.append(playerWrap,label);
+    messagesArea.appendChild(separator);
 
-    }else{
-      const content=document.createElement('div');
-      content.textContent=String(message.content??'');
-      bubble.appendChild(content);
-    }
+    /* Messages for this day */
 
-    const time=document.createElement('span');
-    time.className='message-time';
-    time.textContent=formatTime(message.created_at);
+    group.items.forEach(message=>{
+      const mine=Number(message.sender_id)===currentUserId;
 
-    bubble.appendChild(time);
+      const row=document.createElement('div');
+      row.className='message-row'+(mine?' mine':'');
 
-    if(mine){
-      const receipt=getReceipt(message);
+      const bubble=document.createElement('div');
+      bubble.className='message-bubble';
 
-      const receiptElement=document.createElement('span');
-      receiptElement.className='message-receipt '+receipt.className;
-      receiptElement.textContent=receipt.text;
+      /* LONG-PRESS TO OPEN DELETE OPTIONS */
 
-      bubble.appendChild(receiptElement);
-    }
+      if (mine) {
 
-    row.appendChild(bubble);
-    messagesArea.appendChild(row);
+        bubble.addEventListener('contextmenu', function(event) {
+          event.preventDefault();
+
+          showMessageOptions(
+            message,
+            event.clientX,
+            event.clientY
+          );
+        });
+
+        bubble.addEventListener('touchstart', function(event) {
+
+          const touch = event.touches[0];
+
+          const x = touch.clientX;
+          const y = touch.clientY;
+
+          longPressTimer = setTimeout(() => {
+
+            showMessageOptions(message, x, y);
+
+          }, 550);
+
+        }, { passive: true });
+
+        bubble.addEventListener('touchend', function() {
+          clearTimeout(longPressTimer);
+        });
+
+        bubble.addEventListener('touchmove', function() {
+          clearTimeout(longPressTimer);
+        });
+
+        bubble.addEventListener('touchcancel', function() {
+          clearTimeout(longPressTimer);
+        });
+
+      }
+
+      if(message.message_type==='voice'&&message.media_url){
+        const playerWrap=document.createElement('div');
+        playerWrap.className='voice-message-player';
+
+        const audio=document.createElement('audio');
+        audio.controls=true;
+        audio.preload='metadata';
+        audio.src=message.media_url;
+
+        audio.addEventListener('error',()=>{
+          console.error('Voice playback error:',audio.error,message.media_url);
+        });
+
+        const label=document.createElement('span');
+        label.className='voice-label';
+        label.textContent='Voice message';
+
+        playerWrap.append(audio);
+        bubble.append(playerWrap,label);
+
+      }else{
+        const content=document.createElement('div');
+        content.textContent=String(message.content??'');
+        bubble.appendChild(content);
+      }
+
+      const time=document.createElement('span');
+      time.className='message-time';
+      time.textContent=formatTime(message.created_at);
+
+      bubble.appendChild(time);
+
+      if(mine){
+        const receipt=getReceipt(message);
+
+        const receiptElement=document.createElement('span');
+        receiptElement.className='message-receipt '+receipt.className;
+        receiptElement.textContent=receipt.text;
+
+        bubble.appendChild(receiptElement);
+      }
+
+      row.appendChild(bubble);
+      messagesArea.appendChild(row);
+    });
   });
 
   messagesArea.scrollTop=messagesArea.scrollHeight;
