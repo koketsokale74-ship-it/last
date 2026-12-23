@@ -211,6 +211,7 @@ small {
     margin-top: 18px;
     font-size: 13px;
     line-height: 1.5;
+    overflow-wrap: anywhere;
 }
 
 .message.success {
@@ -327,7 +328,7 @@ small {
             </label>
             <input type="text" id="organisationName"
                 maxlength="200"
-                placeholder="Optional">
+                placeholder="Business or organisation name">
         </div>
 
         <div class="form-group">
@@ -344,7 +345,7 @@ small {
             <textarea id="socialLinks"
                 maxlength="5000"
                 placeholder="Enter your social media links"></textarea>
-            <small>You can include multiple links.</small>
+            <small>You can include multiple links. This field is optional.</small>
         </div>
 
         <h2 class="section-title">3. Why should Gramite verify you?</h2>
@@ -370,7 +371,7 @@ small {
                     Select a category to see your fee.
                 </small>
             </div>
-            <div class="fee-value" id="feeValue">R0</div>
+            <div class="fee-value" id="feeValue">R0.00</div>
         </div>
 
         <button type="submit" class="submit-btn" id="submitBtn">
@@ -410,6 +411,12 @@ function showMessage(message, type) {
     messageBox.textContent = message;
 }
 
+function isGramiteCEO() {
+    const username = currentUsername.toLowerCase();
+
+    return username === 'kale' || username === 'gramite';
+}
+
 function updateFee() {
 
     const selected = document.querySelector(
@@ -421,7 +428,7 @@ function updateFee() {
     });
 
     if (!selected) {
-        feeValue.textContent = 'R0';
+        feeValue.textContent = 'R0.00';
         feeDescription.textContent =
             'Select a category to see your fee.';
         return;
@@ -429,26 +436,55 @@ function updateFee() {
 
     selected.closest('.category').classList.add('selected');
 
-    // Display-only exemption. The server makes the actual decision.
-    const isKoketso = currentUsername.toLowerCase() === 'kale';
-
-    const fee = isKoketso ? 0 : fees[selected.value];
+    const fee = isGramiteCEO() ? 0 : fees[selected.value];
 
     feeValue.textContent = 'R' + fee.toFixed(2);
 
-    feeDescription.textContent = isKoketso
-        ? 'Your Gramite account is exempt from the application fee.'
+    feeDescription.textContent = isGramiteCEO()
+        ? 'CEO account fee exemption. Administrator review is still required.'
         : 'Once-off application fee. Approval is not guaranteed.';
+}
+
+function updateOrganisationDefaults() {
+
+    const selected = document.querySelector(
+        'input[name="category"]:checked'
+    );
+
+    if (
+        selected &&
+        selected.value === 'business_organisation' &&
+        isGramiteCEO()
+    ) {
+        const organisationInput =
+            document.getElementById('organisationName');
+
+        const websiteInput =
+            document.getElementById('website');
+
+        if (!organisationInput.value.trim()) {
+            organisationInput.value = 'Gramite';
+        }
+
+        if (!websiteInput.value.trim()) {
+            websiteInput.value = 'https://gramite.online';
+        }
+    }
 }
 
 document.querySelectorAll(
     'input[name="category"]'
 ).forEach(input => {
-    input.addEventListener('change', updateFee);
+    input.addEventListener('change', function() {
+        updateFee();
+        updateOrganisationDefaults();
+    });
 });
 
 // Load the logged-in user's profile.
 async function loadProfile() {
+
+    submitBtn.disabled = true;
 
     try {
 
@@ -477,6 +513,9 @@ async function loadProfile() {
             profile.full_name || '';
 
         updateFee();
+        updateOrganisationDefaults();
+
+        submitBtn.disabled = false;
 
     } catch (error) {
 
@@ -502,7 +541,49 @@ form.addEventListener('submit', async function(event) {
         return;
     }
 
-    const reason = document.getElementById('reason').value.trim();
+    const applicantName =
+        document.getElementById('applicantName').value.trim();
+
+    const organisationName =
+        document.getElementById('organisationName').value.trim();
+
+    const website =
+        document.getElementById('website').value.trim();
+
+    const reason =
+        document.getElementById('reason').value.trim();
+
+    if (!applicantName) {
+        showMessage('Please enter the applicant full name.', 'error');
+        return;
+    }
+
+    if (
+        selected.value === 'business_organisation' &&
+        !organisationName
+    ) {
+        showMessage(
+            'Please enter the business or organisation name.',
+            'error'
+        );
+        return;
+    }
+
+    if (website) {
+        try {
+            const parsedURL = new URL(website);
+
+            if (!['http:', 'https:'].includes(parsedURL.protocol)) {
+                throw new Error();
+            }
+        } catch {
+            showMessage(
+                'Please enter a valid website address starting with https:// or http://.',
+                'error'
+            );
+            return;
+        }
+    }
 
     if (reason.length < 30) {
         showMessage(
@@ -514,12 +595,9 @@ form.addEventListener('submit', async function(event) {
 
     const applicationData = {
         category: selected.value,
-        applicant_name:
-            document.getElementById('applicantName').value.trim(),
-        organisation_name:
-            document.getElementById('organisationName').value.trim(),
-        website:
-            document.getElementById('website').value.trim(),
+        applicant_name: applicantName,
+        organisation_name: organisationName,
+        website: website,
         social_links:
             document.getElementById('socialLinks').value.trim(),
         reason: reason,
@@ -558,9 +636,16 @@ form.addEventListener('submit', async function(event) {
 
         const application = data.application;
 
+        if (!application) {
+            throw new Error(
+                'Application response was incomplete. Please check the admin dashboard before submitting again.'
+            );
+        }
+
         let successMessage = data.message +
             ' Reference: ' + application.reference +
-            '. Application fee: R' + application.fee + '.';
+            '. Application fee: R' +
+            Number(application.fee).toFixed(2) + '.';
 
         if (application.status === 'awaiting_payment') {
             successMessage +=
@@ -592,3 +677,4 @@ loadProfile();
 
 </body>
 </html>
+
