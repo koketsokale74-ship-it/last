@@ -648,33 +648,6 @@ button{cursor:pointer}
 
 .profile-popover-actions .primary:hover{background:#ff3546}
 
-/* POPUP VIEW PROFILE BUTTON */
-
-.profile-popover-actions .view-profile-btn{
-  flex:1;
-  height:36px;
-  border-radius:11px;
-  font-size:12px;
-  font-weight:700;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:6px;
-  border:1px solid var(--red);
-  background:var(--red);
-  color:#fff;
-}
-
-.profile-popover-actions .view-profile-btn i{
-  color:#fff;
-  font-size:12px;
-}
-
-.profile-popover-actions .view-profile-btn:hover{
-  background:#ff3546;
-  border-color:#ff3546;
-}
-
 /* MESSAGES */
 
 .messages-area{
@@ -1487,7 +1460,7 @@ button{cursor:pointer}
 
   .message-bubble{max-width:82%}
 
-  /* Compact view profile button on mobile (header) */
+  /* Compact view profile button on mobile */
   .view-profile-btn{
     height:34px;
     padding:0 9px;
@@ -1694,6 +1667,18 @@ button{cursor:pointer}
     </div>
 
     <div class="header-actions">
+
+      <!-- Chat header View Profile button -->
+      <button
+          type="button"
+          id="viewFriendProfileBtn"
+          class="view-profile-btn"
+          onclick="viewChatFriendProfile()"
+          title="View friend profile">
+          <i class="fas fa-user"></i>
+          <span>View Profile</span>
+      </button>
+
       <button class="icon-btn" id="audioCallBtn" title="Audio call"><i class="fas fa-phone"></i></button>
       <button class="icon-btn" id="videoCallBtn" title="Video call"><i class="fas fa-video"></i></button>
       <button class="icon-btn" id="chatMoreBtn" title="More"><i class="fas fa-ellipsis-vertical"></i></button>
@@ -1709,14 +1694,6 @@ button{cursor:pointer}
       <span id="profilePopoverMeta2"><i class="fas fa-shield-halved"></i> Gramite member</span>
     </div>
     <div class="profile-popover-actions">
-      <button
-          type="button"
-          id="viewFriendProfileBtn"
-          class="view-profile-btn primary"
-          onclick="viewChatFriendProfile()">
-          <i class="fas fa-user"></i>
-          <span>View profile</span>
-      </button>
       <button type="button" id="profilePopoverClose"><i class="fas fa-xmark"></i> Close</button>
     </div>
   </div>
@@ -2551,7 +2528,7 @@ function getReceipt(message){
   return{text:'Sent ✓',className:'receipt-sent'};
 }
 
-/* DISPLAY MESSAGES - With date separators */
+/* DISPLAY MESSAGES - With date separators + fixed voice playback */
 
 function renderMessages(){
   messagesArea.replaceChildren();
@@ -2668,7 +2645,14 @@ function renderMessages(){
         const audio=document.createElement('audio');
         audio.controls=true;
         audio.preload='metadata';
-        audio.src=message.media_url;
+
+        const voiceUrl = message.media_url;
+
+        audio.src = /^https?:\/\//i.test(voiceUrl)
+          ? voiceUrl
+          : API_BASE.replace(/\/+$/, '') + '/' + voiceUrl.replace(/^\/+/, '');
+
+        audio.load();
 
         audio.addEventListener('error',()=>{
           console.error('Voice playback error:',audio.error,message.media_url);
