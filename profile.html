@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -23,7 +22,9 @@
 --hover:#1f1f2a;
 --border:#2a2a36;
 --text:#f0f0f8;
---muted:#9494a3
+--muted:#9494a3;
+--gold:#d9a441;
+--gold-light:#f4c66d
 }
 
 body{
@@ -142,6 +143,16 @@ display:inline-flex;
 align-items:center
 }
 
+.verified-badge.business-verified{
+color:#f2bd52;
+filter:drop-shadow(0 0 5px rgba(242,189,82,.35))
+}
+
+.verified-badge.public-verified,
+.verified-badge.creator-verified{
+color:#2997ff
+}
+
 .user-handle{
 color:var(--muted);
 font-size:14px;
@@ -167,6 +178,116 @@ overflow-wrap:anywhere
 color:var(--primary-soft);
 text-decoration:none
 }
+
+/* PREMIUM VERIFIED PROFILE */
+
+.premium-profile-banner{
+display:none;
+position:relative;
+margin:15px 18px 12px;
+padding:15px;
+border:1px solid rgba(255,190,70,.35);
+border-radius:16px;
+background:linear-gradient(135deg,#241b0d,#17151a 65%,#24130e);
+text-align:center;
+overflow:hidden
+}
+
+body.verified-profile .premium-profile-banner{
+display:block
+}
+
+.premium-profile-banner::before{
+content:"";
+position:absolute;
+width:180px;
+height:180px;
+top:-120px;
+left:50%;
+transform:translateX(-50%);
+background:#d9a441;
+filter:blur(65px);
+opacity:.25;
+pointer-events:none
+}
+
+.premium-profile-label{
+position:relative;
+color:#f4c66d;
+font-size:11px;
+font-weight:800;
+letter-spacing:2px;
+text-transform:uppercase
+}
+
+.premium-profile-description{
+position:relative;
+color:#c8b99b;
+font-size:12px;
+margin-top:6px;
+line-height:1.5
+}
+
+.verified-category-label{
+display:none;
+margin:10px auto 0;
+width:fit-content;
+padding:6px 12px;
+border:1px solid rgba(217,164,65,.35);
+border-radius:30px;
+background:rgba(217,164,65,.09);
+color:#f2c56d;
+font-size:10px;
+font-weight:700;
+letter-spacing:.7px;
+text-transform:uppercase
+}
+
+body.verified-profile .verified-category-label{
+display:block
+}
+
+body.verified-profile .profile-header{
+background:linear-gradient(
+180deg,
+rgba(174,119,35,.10),
+rgba(12,12,16,0) 75%
+)
+}
+
+body.verified-profile .profile-bg-glow{
+background:#d7a43e;
+opacity:.22
+}
+
+body.verified-profile .profile-pic{
+border-color:#d9a441;
+box-shadow:
+0 0 0 3px rgba(217,164,65,.16),
+0 0 38px rgba(217,164,65,.30)
+}
+
+body.verified-profile .username{
+color:#fff5df
+}
+
+body.verified-profile .tabs{
+border-bottom-color:rgba(217,164,65,.25)
+}
+
+body.verified-profile .tab.active{
+color:#f2bd52
+}
+
+body.verified-profile .tab.active::after{
+background:#d9a441
+}
+
+body.verified-profile .profile-details a{
+color:#f2bd52
+}
+
+/* PROFILE STATISTICS */
 
 .follow-stats{
 display:flex;
@@ -254,6 +375,8 @@ color:white;
 border:1px solid var(--primary)
 }
 
+/* TABS */
+
 .tabs{
 display:flex;
 border-bottom:1px solid var(--border);
@@ -298,6 +421,8 @@ padding:0 18px 30px
 
 .content-section.active{display:block}
 
+/* EMPTY STATES */
+
 .empty-state{
 text-align:center;
 padding:55px 20px;
@@ -322,6 +447,8 @@ color:var(--muted);
 font-size:13px;
 line-height:1.6
 }
+
+/* POSTS */
 
 .posts-list{
 display:flex;
@@ -433,6 +560,8 @@ border-radius:15px;
 border:1px solid var(--border)
 }
 
+/* NAVIGATION */
+
 .bottom-nav{
 position:fixed;
 bottom:0;
@@ -476,6 +605,8 @@ cursor:pointer;
 box-shadow:0 5px 25px var(--primary-glow);
 z-index:90
 }
+
+/* LOADING AND ERRORS */
 
 .loading-screen{
 position:fixed;
@@ -521,6 +652,8 @@ text-align:center;
 max-width:90%
 }
 
+/* PROFILE PHOTO VIEWER */
+
 .photo-viewer{
 position:fixed;
 inset:0;
@@ -564,6 +697,8 @@ color:#aaa;
 font-size:12px;
 margin-top:15px
 }
+
+/* POST PHOTO VIEWER */
 
 .post-photo-viewer{
 position:fixed;
@@ -613,6 +748,10 @@ body.post-photo-open{overflow:hidden}
 .stat-item{padding:5px}
 .btn{padding:10px 16px}
 .tab{font-size:11px}
+.premium-profile-banner{
+margin-left:12px;
+margin-right:12px
+}
 }
 </style>
 </head>
@@ -656,6 +795,19 @@ title="Edit Profile">
 <div id="profileGoals"></div>
 </div>
 </div>
+
+<!-- PREMIUM VERIFIED PROFILE BANNER -->
+<div class="premium-profile-banner" id="premiumProfileBanner">
+    <div class="premium-profile-label">
+        <i class="fas fa-crown"></i>
+        GRAMITE VERIFIED
+    </div>
+    <div class="premium-profile-description" id="premiumProfileDescription">
+        An officially verified Gramite account.
+    </div>
+</div>
+
+<div class="verified-category-label" id="verifiedCategoryLabel"></div>
 
 <div class="follow-stats">
 <div class="stat-item">
@@ -889,6 +1041,85 @@ function updateCounts(counts){
     setText('friendsCount',Number(counts.friends)||0);
 }
 
+/* VERIFIED PROFILE BADGE AND PREMIUM DESIGN */
+
+function renderVerifiedBadge(container,verified,category){
+
+    container.querySelectorAll('.verified-badge').forEach(function(badge){
+        badge.remove();
+    });
+
+    document.body.classList.remove('verified-profile');
+
+    const categoryLabel=document.getElementById('verifiedCategoryLabel');
+    const premiumDescription=document.getElementById('premiumProfileDescription');
+
+    if(categoryLabel){
+        categoryLabel.textContent='';
+    }
+
+    if(premiumDescription){
+        premiumDescription.textContent='An officially verified Gramite account.';
+    }
+
+    if(verified!==true&&Number(verified)!==1)return;
+
+    document.body.classList.add('verified-profile');
+
+    const badge=document.createElement('span');
+
+    badge.className='verified-badge';
+
+    let label='Verified by Gramite';
+    let categoryText='Verified Account';
+    let description='An officially verified Gramite account.';
+
+    switch(String(category||'').toLowerCase()){
+
+        case 'business_organisation':
+            badge.classList.add('business-verified');
+            label='Verified Business & Organisation';
+            categoryText='Verified Business & Organisation';
+            description='An officially verified business or organisation on Gramite.';
+            break;
+
+        case 'public_figure':
+            badge.classList.add('public-verified');
+            label='Verified Public Figure';
+            categoryText='Verified Public Figure';
+            description='An officially verified public figure on Gramite.';
+            break;
+
+        case 'creator_innovator':
+            badge.classList.add('creator-verified');
+            label='Verified Creator & Innovator';
+            categoryText='Verified Creator & Innovator';
+            description='An officially verified creator and innovator on Gramite.';
+            break;
+
+        default:
+            label='Verified by Gramite';
+            categoryText='Verified Account';
+    }
+
+    badge.title=label;
+    badge.setAttribute('aria-label',label);
+
+    const icon=document.createElement('i');
+    icon.className='fas fa-circle-check';
+
+    badge.appendChild(icon);
+    container.appendChild(badge);
+
+    if(categoryLabel){
+        categoryLabel.textContent=categoryText;
+    }
+
+    if(premiumDescription){
+        premiumDescription.textContent=description;
+    }
+}
+
 /* MESSAGE PERMISSION */
 
 function updateMessageButton(friendStatus){
@@ -1108,7 +1339,6 @@ async function performFriendAction(action){
             button.disabled=false;
         });
 
-        // Restore the correct relationship button states.
         renderRelationship();
     }
 }
@@ -1189,27 +1419,6 @@ function formatPostDate(value){
         hour:'2-digit',
         minute:'2-digit'
     });
-}
-
-function renderVerifiedBadge(container,verified){
-
-    container.querySelectorAll('.verified-badge').forEach(function(badge){
-        badge.remove();
-    });
-
-    if(verified!==true&&Number(verified)!==1)return;
-
-    const badge=document.createElement('span');
-
-    badge.className='verified-badge';
-    badge.title='Verified by Gramite';
-    badge.setAttribute('aria-label','Verified account');
-
-    const icon=document.createElement('i');
-    icon.className='fas fa-circle-check';
-
-    badge.appendChild(icon);
-    container.appendChild(badge);
 }
 
 function updateOnlineStatus(isOnline){
@@ -1337,6 +1546,8 @@ function attachVideoPlaybackControl(video){
     });
 }
 
+/* HEARTBEAT */
+
 async function sendHeartbeat(){
 
     if(document.visibilityState!=='visible')return false;
@@ -1390,6 +1601,8 @@ async function refreshViewedProfileStatus(){
     }
 }
 
+/* DELETE POSTS */
+
 async function deletePost(postId,button){
 
     if(!isOwnProfile){
@@ -1436,6 +1649,8 @@ async function deletePost(postId,button){
         button.innerHTML='<i class="fas fa-trash"></i>';
     }
 }
+
+/* POST CARD */
 
 function createPostElement(post){
 
@@ -1620,6 +1835,8 @@ function renderPostList(container,posts,type){
     container.appendChild(list);
 }
 
+/* LOAD POSTS AND REELS */
+
 async function loadUserPosts(){
 
     if(!currentProfileId)return;
@@ -1693,6 +1910,8 @@ async function loadUserPosts(){
     }
 }
 
+/* DISPLAY PROFILE */
+
 function showProfile(profile){
 
     currentProfileId=Number(profile.id);
@@ -1706,7 +1925,11 @@ function showProfile(profile){
     profileName.textContent=
         profile.full_name||profile.username||'Gramite User';
 
-    renderVerifiedBadge(profileName,profile.is_verified);
+    renderVerifiedBadge(
+        profileName,
+        profile.is_verified,
+        profile.verification_category
+    );
 
     setText('profileUsername','@'+(profile.username||''));
     setText('profileBio',profile.bio||'No bio added yet.');
