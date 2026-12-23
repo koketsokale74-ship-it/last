@@ -287,7 +287,7 @@ async function readResponse(response) {
         return JSON.parse(text);
     } catch {
         throw new Error(
-            'Gramite API returned an invalid response. Please try again.'
+            'Gramite returned an invalid server response.'
         );
     }
 }
@@ -304,7 +304,10 @@ document.getElementById('toggle-password')
 
 async function redirectAfterLogin() {
 
-    showMessage('Verifying your Gramite account...', 'success');
+    showMessage(
+        'Password accepted. Verifying your session...',
+        'success'
+    );
 
     const response = await fetch(API + 'get-profile.php', {
         method: 'GET',
@@ -318,18 +321,19 @@ async function redirectAfterLogin() {
     const result = await readResponse(response);
 
     if (!response.ok || result.status !== 'success') {
+
         throw new Error(
-            'Your password was accepted, but your session could not be verified: ' +
-            (result.message || 'Please try again.')
+            'Your password was accepted, but your session check failed: ' +
+            (result.message || 'Please log in again.')
         );
     }
 
-    // Your get-profile.php returns the account inside result.user.
-    const user = result.user || result.profile;
+    // get-profile.php returns the user inside result.profile.
+    const user = result.profile;
 
     if (!user || !user.id) {
         throw new Error(
-            'Your session was verified, but account information was missing.'
+            'Your session was verified, but your profile information is missing.'
         );
     }
 
