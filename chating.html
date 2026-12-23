@@ -648,6 +648,33 @@ button{cursor:pointer}
 
 .profile-popover-actions .primary:hover{background:#ff3546}
 
+/* POPUP VIEW PROFILE BUTTON */
+
+.profile-popover-actions .view-profile-btn{
+  flex:1;
+  height:36px;
+  border-radius:11px;
+  font-size:12px;
+  font-weight:700;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  border:1px solid var(--red);
+  background:var(--red);
+  color:#fff;
+}
+
+.profile-popover-actions .view-profile-btn i{
+  color:#fff;
+  font-size:12px;
+}
+
+.profile-popover-actions .view-profile-btn:hover{
+  background:#ff3546;
+  border-color:#ff3546;
+}
+
 /* MESSAGES */
 
 .messages-area{
@@ -1460,7 +1487,7 @@ button{cursor:pointer}
 
   .message-bubble{max-width:82%}
 
-  /* Compact view profile button on mobile */
+  /* Compact view profile button on mobile (header) */
   .view-profile-btn{
     height:34px;
     padding:0 9px;
@@ -1667,18 +1694,6 @@ button{cursor:pointer}
     </div>
 
     <div class="header-actions">
-
-      <!-- NEW: View Profile button -->
-      <button
-          type="button"
-          id="viewFriendProfileBtn"
-          class="view-profile-btn"
-          onclick="viewChatFriendProfile()"
-          title="View friend profile">
-          <i class="fas fa-user"></i>
-          <span>View Profile</span>
-      </button>
-
       <button class="icon-btn" id="audioCallBtn" title="Audio call"><i class="fas fa-phone"></i></button>
       <button class="icon-btn" id="videoCallBtn" title="Video call"><i class="fas fa-video"></i></button>
       <button class="icon-btn" id="chatMoreBtn" title="More"><i class="fas fa-ellipsis-vertical"></i></button>
@@ -1694,7 +1709,14 @@ button{cursor:pointer}
       <span id="profilePopoverMeta2"><i class="fas fa-shield-halved"></i> Gramite member</span>
     </div>
     <div class="profile-popover-actions">
-      <a class="primary" id="profilePopoverView" href="profile.html"><i class="fas fa-user"></i> View profile</a>
+      <button
+          type="button"
+          id="viewFriendProfileBtn"
+          class="view-profile-btn primary"
+          onclick="viewChatFriendProfile()">
+          <i class="fas fa-user"></i>
+          <span>View profile</span>
+      </button>
       <button type="button" id="profilePopoverClose"><i class="fas fa-xmark"></i> Close</button>
     </div>
   </div>
@@ -1891,7 +1913,6 @@ const profilePopover=document.getElementById('profilePopover');
 const profilePopoverAvatar=document.getElementById('profilePopoverAvatar');
 const profilePopoverName=document.getElementById('profilePopoverName');
 const profilePopoverUsername=document.getElementById('profilePopoverUsername');
-const profilePopoverView=document.getElementById('profilePopoverView');
 const profilePopoverClose=document.getElementById('profilePopoverClose');
 
 let currentUserId=null;
@@ -1934,23 +1955,16 @@ let statusEditorPreviewUrl=null;
    ============================================================ */
 
 function viewChatFriendProfile() {
+    const friendId = Number(window.currentChatUserId);
 
-    // Get the ID of the person currently selected in the chat
-    const friendId =
-        window.currentChatUserId ||
-        window.selectedUserId ||
-        window.chatUserId;
-
-    // Validate the friend's ID
-    if (!friendId || isNaN(Number(friendId))) {
-        console.error("Friend ID not found:", friendId);
-        alert("Unable to open this friend's profile. Please reopen the conversation.");
+    if (!Number.isInteger(friendId) || friendId <= 0) {
+        console.error("Invalid chat friend ID:", window.currentChatUserId);
+        alert("Unable to identify this friend.");
         return;
     }
 
-    // Open the friend's profile, NOT your own profile
     window.location.href =
-        `profile.html?user_id=${encodeURIComponent(friendId)}`;
+        "profile.html?user_id=" + encodeURIComponent(friendId);
 }
 
 /* ============================================================
@@ -2473,9 +2487,6 @@ async function openChat(user){
 
   profilePopoverName.textContent=name;
   profilePopoverUsername.textContent='@'+(user.username||'user');
-
-  profilePopoverView.href=
-    'profile.html?user='+encodeURIComponent(user.username||id);
 
   profilePopover.hidden=true;
 
