@@ -280,6 +280,18 @@ function showMessage(message, type = 'error') {
     messageBox.className = 'message show ' + type;
 }
 
+async function readResponse(response) {
+    const text = await response.text();
+
+    try {
+        return JSON.parse(text);
+    } catch {
+        throw new Error(
+            'Gramite API returned an invalid response. Please try again.'
+        );
+    }
+}
+
 document.getElementById('toggle-password')
 .addEventListener('click', function() {
 
@@ -292,10 +304,7 @@ document.getElementById('toggle-password')
 
 async function redirectAfterLogin() {
 
-    showMessage(
-        'Login accepted. Testing your session...',
-        'success'
-    );
+    showMessage('Verifying your Gramite account...', 'success');
 
     const response = await fetch(API + 'get-profile.php', {
         method: 'GET',
@@ -306,21 +315,35 @@ async function redirectAfterLogin() {
         }
     });
 
-    const result = await response.json();
+    const result = await readResponse(response);
 
     if (!response.ok || result.status !== 'success') {
-
         throw new Error(
-            'LOGIN API ACCEPTED YOUR PASSWORD, BUT SESSION CHECK FAILED: ' +
-            (result.message || 'Unknown session error')
+            'Your password was accepted, but your session could not be verified: ' +
+            (result.message || 'Please try again.')
         );
     }
 
-    showMessage('Login successful! Opening your profile...', 'success');
+    // Your get-profile.php returns the account inside result.user.
+    const user = result.user || result.profile;
+
+    if (!user || !user.id) {
+        throw new Error(
+            'Your session was verified, but account information was missing.'
+        );
+    }
+
+    showMessage(
+        'Login successful! Opening Gramite...',
+        'success'
+    );
+
+    const completed = user.profile_completed;
 
     if (
-        result.profile.profile_completed === true ||
-        result.profile.profile_completed === 1
+        completed === true ||
+        completed === 1 ||
+        completed === '1'
     ) {
         window.location.replace('Home.html');
     } else {
@@ -333,6 +356,7 @@ form.addEventListener('submit', async function(event) {
     event.preventDefault();
 
     messageBox.className = 'message';
+
     submitButton.disabled = true;
     submitButton.textContent = 'Logging in...';
 
@@ -352,7 +376,7 @@ form.addEventListener('submit', async function(event) {
             })
         });
 
-        const result = await response.json();
+        const result = await readResponse(response);
 
         if (!response.ok || result.status !== 'success') {
             throw new Error(
@@ -367,7 +391,10 @@ form.addEventListener('submit', async function(event) {
 
     } catch (error) {
 
-        showMessage(error.message, 'error');
+        showMessage(
+            error.message || 'Something went wrong. Please try again.',
+            'error'
+        );
 
         submitButton.disabled = false;
         submitButton.textContent = 'Log in';
