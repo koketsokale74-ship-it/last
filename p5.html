@@ -1,179 +1,970 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Advanced Camera Page</title>
-    <style>
-        /* Basic Reset */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#080808">
+<title>Gramite Advanced Camera</title>
 
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #000;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            margin: 0;
-        }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        /* Container for the camera and controls */
-        .camera-container {
-            position: relative;
-            width: 100%;
-            max-width: 400px;
-            background-color: #222;
-            border-radius: 20px;
-            overflow: hidden;
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
-        }
+body {
+    font-family: Arial, sans-serif;
+    background: #080808;
+    color: white;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
 
-        /* Video feed from the camera */
-        video {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            border-radius: 20px;
-        }
+.camera-app {
+    width: 100%;
+    max-width: 600px;
+    min-height: 100vh;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    background: #080808;
+}
 
-        /* Capture button */
-        .capture-btn {
-            position: absolute;
-            bottom: 30px;
-            left: 50%;
-            transform: translateX(-50%);
-            background-color: #ff3b3f;
-            color: white;
-            font-size: 24px;
-            border: none;
-            padding: 15px;
-            border-radius: 50%;
-            cursor: pointer;
-            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
-            transition: background-color 0.3s ease;
-            width: 50px;
-            height: 50px;
-        }
+header {
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 18px;
+}
 
-        .capture-btn:hover {
-            background-color: #ff2a2d;
-        }
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: #ff3030;
+}
 
-        .capture-btn:active {
-            background-color: red;
-        }
+.header-status {
+    font-size: 12px;
+    color: #aaa;
+}
 
-        /* Captured photo preview */
-        .photo-preview {
-            position: absolute;
-            top: 10px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 80%;
-            height: 100%;
-            border-radius: 10px;
-            background-color: rgba(0, 0, 0, 0.6);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
-        }
+.camera-area {
+    position: relative;
+    flex: 1;
+    min-height: 350px;
+    max-height: 72vh;
+    background: #171717;
+    overflow: hidden;
+    border-radius: 18px;
+    margin: 0 10px;
+}
 
-        .photo-preview img {
-            width: 100%;
-            border-radius: 10px;
-            object-fit: cover;
-        }
+#video {
+    width: 100%;
+    height: 100%;
+    min-height: 350px;
+    max-height: 72vh;
+    object-fit: cover;
+    display: block;
+    background: #111;
+}
 
-        /* Style for the camera footer (optional) */
-        .camera-footer {
-            position: absolute;
-            bottom: 10px;
-            left: 50%;
-            transform: translateX(-50%);
-            font-size: 14px;
-            color: #fff;
-        }
+.top-controls {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    right: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
 
-        .camera-footer span {
-            font-weight: bold;
-        }
-    </style>
+.control-btn {
+    width: 43px;
+    height: 43px;
+    border-radius: 50%;
+    border: 1px solid #ffffff35;
+    background: #0009;
+    color: white;
+    font-size: 19px;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+}
+
+.control-btn:disabled {
+    opacity: .3;
+}
+
+#recording-indicator {
+    display: none;
+    background: #d90000;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+#recording-indicator.active {
+    display: block;
+}
+
+#zoom-panel {
+    position: absolute;
+    bottom: 90px;
+    left: 15px;
+    right: 15px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #0009;
+    padding: 10px;
+    border-radius: 15px;
+}
+
+#zoom {
+    flex: 1;
+    accent-color: #ff3030;
+}
+
+.zoom-value {
+    font-size: 12px;
+    min-width: 35px;
+}
+
+.camera-bottom {
+    padding: 20px 15px 30px;
+}
+
+.modes {
+    display: flex;
+    justify-content: center;
+    gap: 35px;
+    margin-bottom: 24px;
+}
+
+.mode {
+    background: none;
+    border: none;
+    color: #888;
+    font-size: 14px;
+    padding: 8px;
+    cursor: pointer;
+}
+
+.mode.active {
+    color: #ff3030;
+    font-weight: bold;
+    border-bottom: 2px solid #ff3030;
+}
+
+.capture-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 330px;
+    margin: auto;
+}
+
+.side-control {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: #222;
+    border: 1px solid #444;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.capture-btn {
+    width: 78px;
+    height: 78px;
+    border-radius: 50%;
+    border: 5px solid white;
+    background: #ff3030;
+    outline: 3px solid #ff303055;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+}
+
+.capture-btn:disabled {
+    opacity: .4;
+}
+
+.capture-inner {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: white;
+    transition: .2s;
+}
+
+.capture-btn.recording .capture-inner {
+    width: 27px;
+    height: 27px;
+    border-radius: 6px;
+    background: white;
+}
+
+.timer-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-top: 22px;
+    font-size: 13px;
+    color: #aaa;
+}
+
+select {
+    background: #222;
+    color: white;
+    border: 1px solid #444;
+    padding: 8px;
+    border-radius: 8px;
+}
+
+.hint {
+    text-align: center;
+    color: #666;
+    font-size: 12px;
+    margin-top: 20px;
+}
+
+.preview-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    background: #000f;
+    padding: 20px;
+    align-items: center;
+    justify-content: center;
+}
+
+.preview-modal.show {
+    display: flex;
+}
+
+.preview-content {
+    width: 100%;
+    max-width: 500px;
+    text-align: center;
+}
+
+.preview-content img,
+.preview-content video {
+    max-width: 100%;
+    max-height: 65vh;
+    object-fit: contain;
+    border-radius: 12px;
+}
+
+.preview-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 22px;
+}
+
+.action-btn {
+    border: none;
+    border-radius: 12px;
+    padding: 14px 20px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.save-btn {
+    background: #ff3030;
+    color: white;
+}
+
+.retake-btn {
+    background: #292929;
+    color: white;
+}
+
+#camera-error {
+    display: none;
+    position: absolute;
+    inset: 0;
+    background: #151515;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 25px;
+    text-align: center;
+    gap: 15px;
+}
+
+#camera-error button {
+    background: #ff3030;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 20px;
+}
+
+@media (max-height: 650px) {
+    .camera-area {
+        max-height: 58vh;
+    }
+    #video {
+        max-height: 58vh;
+    }
+}
+</style>
 </head>
+
 <body>
 
-    <!-- Camera Container -->
-    <div class="camera-container">
-        <!-- Live video feed -->
-        <video id="video" autoplay></video>
-     <div class="box">
-        <!-- Capture button -->
-        <button class="capture-btn" id="capture-btn"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 0 1 5.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 0 0 2.25 2.25h15A2.25 2.25 0 0 0 21.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 0 0-1.134-.175 2.31 2.31 0 0 1-1.64-1.055l-.822-1.316a2.192 2.192 0 0 0-1.736-1.039 48.774 48.774 0 0 0-5.232 0 2.192 2.192 0 0 0-1.736 1.039l-.821 1.316Z" />
-            <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0ZM18.75 10.5h.008v.008h-.008V10.5Z" />
-          </svg></button>
+<div class="camera-app">
 
-        <!-- Photo Preview (hidden by default) -->
-        <div class="photo-preview" id="photo-preview">
-            <img id="captured-photo" alt="Captured Photo">
+<header>
+    <div class="logo">GRAMITE</div>
+    <div class="header-status" id="camera-status">
+        Starting camera...
+    </div>
+</header>
+
+<div class="camera-area">
+
+    <video id="video" autoplay playsinline muted></video>
+
+    <div class="top-controls">
+
+        <button class="control-btn" id="flash-btn"
+            title="Flashlight">⚡</button>
+
+        <div id="recording-indicator">
+            ● REC 00:00
         </div>
-     </div>
-        <!-- Camera Footer -->
-        <div class="camera-footer">
-            <span>Press 📸 to Capture</span>
-        </div>
+
+        <button class="control-btn" id="switch-btn"
+            title="Switch camera">🔄</button>
+
     </div>
 
-    <script>
-        // Get references to DOM elements
-        const video = document.getElementById('video');
-        const captureBtn = document.getElementById('capture-btn');
-        const photoPreview = document.getElementById('photo-preview');
-        const capturedPhoto = document.getElementById('captured-photo');
+    <div id="zoom-panel">
+        <span>−</span>
+        <input type="range" id="zoom"
+            min="1" max="1" step="0.1" value="1">
+        <span>+</span>
+        <span class="zoom-value" id="zoom-value">1x</span>
+    </div>
 
-        // Access the camera using getUserMedia API
-        async function startCamera() {
-            try {
-                const stream = await navigator.mediaDevices.getUserMedia({
-                    video: true
-                });
-                video.srcObject = stream;
-            } catch (error) {
-                alert("Error accessing the camera: " + error.message);
-            }
+    <div id="camera-error">
+        <h2>Camera unavailable</h2>
+        <p id="error-message">
+            Please allow camera access.
+        </p>
+        <button id="retry-btn">Try Again</button>
+    </div>
+
+</div>
+
+<div class="camera-bottom">
+
+    <div class="modes">
+        <button class="mode active" data-mode="photo">
+            PHOTO
+        </button>
+
+        <button class="mode" data-mode="video">
+            VIDEO
+        </button>
+    </div>
+
+    <div class="capture-controls">
+
+        <button class="side-control" id="timer-btn"
+            title="Photo timer">⏱</button>
+
+        <button class="capture-btn" id="capture-btn"
+            disabled>
+            <span class="capture-inner"></span>
+        </button>
+
+        <button class="side-control" id="switch-bottom"
+            title="Switch camera">🔄</button>
+
+    </div>
+
+    <div class="timer-row">
+        <span>PHOTO TIMER</span>
+        <select id="timer-select">
+            <option value="0">Off</option>
+            <option value="3">3 seconds</option>
+            <option value="10">10 seconds</option>
+        </select>
+    </div>
+
+    <p class="hint" id="hint">
+        Tap the button to take a photo
+    </p>
+
+</div>
+
+</div>
+
+<!-- Capture preview -->
+
+<div class="preview-modal" id="preview-modal">
+
+    <div class="preview-content">
+
+        <h2 style="margin-bottom:15px">Your capture</h2>
+
+        <img id="preview-image" alt="Captured photo"
+            style="display:none">
+
+        <video id="preview-video" controls playsinline
+            style="display:none"></video>
+
+        <div class="preview-actions">
+
+            <button class="action-btn retake-btn"
+                id="retake-btn">
+                Retake
+            </button>
+
+            <button class="action-btn save-btn"
+                id="save-btn">
+                ↓ Save to phone
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+const video = document.getElementById("video");
+const captureBtn = document.getElementById("capture-btn");
+const cameraStatus = document.getElementById("camera-status");
+const flashBtn = document.getElementById("flash-btn");
+const switchBtn = document.getElementById("switch-btn");
+const switchBottom = document.getElementById("switch-bottom");
+const zoomInput = document.getElementById("zoom");
+const zoomValue = document.getElementById("zoom-value");
+const recordingIndicator = document.getElementById("recording-indicator");
+const previewModal = document.getElementById("preview-modal");
+const previewImage = document.getElementById("preview-image");
+const previewVideo = document.getElementById("preview-video");
+
+let stream = null;
+let facingMode = "environment";
+let mode = "photo";
+let recorder = null;
+let recordedChunks = [];
+let capturedBlob = null;
+let capturedType = null;
+let flashOn = false;
+let recording = false;
+let recordingStart = 0;
+let recordingInterval = null;
+let currentObjectURL = null;
+let captureInProgress = false;
+let activeZoom = 1;
+
+const sleep = ms =>
+    new Promise(resolve => setTimeout(resolve, ms));
+
+function showError(message) {
+    document.getElementById("camera-error").style.display = "flex";
+    document.getElementById("error-message").textContent = message;
+    cameraStatus.textContent = "Camera unavailable";
+}
+
+function clearError() {
+    document.getElementById("camera-error").style.display = "none";
+}
+
+async function startCamera() {
+
+    clearError();
+    cameraStatus.textContent = "Connecting...";
+
+    try {
+
+        if (stream) {
+            stream.getTracks().forEach(track => track.stop());
+            stream = null;
         }
 
-        // Capture photo when the capture button is clicked
-        captureBtn.addEventListener('click', () => {
-            const canvas = document.createElement('canvas');
-            const ctx = canvas.getContext('2d');
-            canvas.width = video.videoWidth;
-            canvas.height = video.videoHeight;
-
-            // Draw the current frame from the video feed onto the canvas
-            ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-
-            // Convert the canvas to an image URL
-            const imageData = canvas.toDataURL('image/png');
-
-            // Display the captured photo in the preview section
-            capturedPhoto.src = imageData;
-            photoPreview.style.display = 'flex';
-
-            // Hide the photo preview after 3 seconds
-            setTimeout(() => {
-                photoPreview.style.display = 'none';
-            }, 3000);
+        stream = await navigator.mediaDevices.getUserMedia({
+            video: {
+                facingMode: { ideal: facingMode },
+                width: { ideal: 1920 },
+                height: { ideal: 1080 }
+            },
+            audio: true
         });
 
-        // Start the camera when the page loads
-        startCamera();
-    </script>
+        video.srcObject = stream;
+        await video.play();
+
+        video.style.transform =
+            facingMode === "user" ? "scaleX(-1)" : "none";
+
+        cameraStatus.textContent =
+            facingMode === "user" ? "Front camera" : "Rear camera";
+
+        captureBtn.disabled = false;
+        flashOn = false;
+        flashBtn.style.background = "#0009";
+
+        updateCameraFeatures();
+
+    } catch (error) {
+
+        console.error(error);
+
+        captureBtn.disabled = true;
+
+        if (error.name === "NotAllowedError") {
+            showError("Camera or microphone permission was denied. Allow access in your browser settings.");
+        } else if (error.name === "NotFoundError") {
+            showError("No suitable camera was found on this device.");
+        } else {
+            showError(error.message || "Unable to start camera.");
+        }
+    }
+}
+
+function updateCameraFeatures() {
+
+    const track = stream?.getVideoTracks()[0];
+
+    if (!track) return;
+
+    const capabilities =
+        track.getCapabilities ? track.getCapabilities() : {};
+
+    // Flashlight support
+    flashBtn.disabled = !capabilities.torch;
+    flashBtn.style.opacity =
+        capabilities.torch ? "1" : ".35";
+
+    // Zoom support
+    if (capabilities.zoom) {
+
+        zoomInput.min = capabilities.zoom.min;
+        zoomInput.max = capabilities.zoom.max;
+        zoomInput.step = capabilities.zoom.step || 0.1;
+
+        activeZoom = capabilities.zoom.min;
+        zoomInput.value = activeZoom;
+        zoomValue.textContent = activeZoom.toFixed(1) + "x";
+
+        zoomInput.disabled = false;
+
+    } else {
+
+        zoomInput.min = 1;
+        zoomInput.max = 1;
+        zoomInput.value = 1;
+        zoomValue.textContent = "1x";
+        zoomInput.disabled = true;
+    }
+}
+
+// Switch front and back camera
+async function switchCamera() {
+
+    if (recording) {
+        alert("Stop recording before switching cameras.");
+        return;
+    }
+
+    facingMode =
+        facingMode === "environment" ? "user" : "environment";
+
+    await startCamera();
+}
+
+switchBtn.addEventListener("click", switchCamera);
+switchBottom.addEventListener("click", switchCamera);
+
+// Flashlight
+flashBtn.addEventListener("click", async () => {
+
+    const track = stream?.getVideoTracks()[0];
+
+    if (!track) return;
+
+    try {
+
+        flashOn = !flashOn;
+
+        await track.applyConstraints({
+            advanced: [{ torch: flashOn }]
+        });
+
+        flashBtn.style.background =
+            flashOn ? "#ff3030" : "#0009";
+
+    } catch (error) {
+
+        flashOn = false;
+        alert("Flashlight is not supported in this camera mode.");
+
+    }
+});
+
+// Zoom
+zoomInput.addEventListener("input", async () => {
+
+    const track = stream?.getVideoTracks()[0];
+
+    if (!track) return;
+
+    activeZoom = Number(zoomInput.value);
+    zoomValue.textContent = activeZoom.toFixed(1) + "x";
+
+    try {
+        await track.applyConstraints({
+            advanced: [{ zoom: activeZoom }]
+        });
+    } catch (error) {
+        console.log("Zoom unavailable", error);
+    }
+});
+
+// Select PHOTO or VIDEO
+document.querySelectorAll(".mode").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        if (recording || captureInProgress) return;
+
+        mode = button.dataset.mode;
+
+        document.querySelectorAll(".mode").forEach(btn => {
+            btn.classList.toggle("active", btn === button);
+        });
+
+        captureBtn.classList.remove("recording");
+
+        document.getElementById("timer-btn").style.opacity =
+            mode === "photo" ? "1" : ".35";
+
+        document.getElementById("hint").textContent =
+            mode === "photo"
+                ? "Tap the button to take a photo"
+                : "Tap to start recording. Tap again to stop.";
+
+    });
+
+});
+
+// Timer
+document.getElementById("timer-btn").addEventListener("click", () => {
+    document.getElementById("timer-select").focus();
+});
+
+// Take photo
+async function takePhoto() {
+
+    if (!stream || video.videoWidth === 0) return;
+
+    captureInProgress = true;
+    captureBtn.disabled = true;
+
+    const seconds = Number(
+        document.getElementById("timer-select").value
+    );
+
+    if (seconds > 0) {
+
+        for (let i = seconds; i > 0; i--) {
+            document.getElementById("hint").textContent =
+                "Photo in " + i + "...";
+            await sleep(1000);
+        }
+    }
+
+    try {
+
+        const canvas = document.createElement("canvas");
+
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+
+        const ctx = canvas.getContext("2d");
+
+        if (facingMode === "user") {
+            ctx.translate(canvas.width, 0);
+            ctx.scale(-1, 1);
+        }
+
+        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+        const blob = await new Promise(resolve => {
+            canvas.toBlob(resolve, "image/jpeg", 0.95);
+        });
+
+        if (!blob) throw new Error("Photo capture failed.");
+
+        capturedBlob = blob;
+        capturedType = "photo";
+
+        showPreview();
+
+    } catch (error) {
+
+        alert(error.message);
+
+    } finally {
+
+        captureInProgress = false;
+        captureBtn.disabled = false;
+
+        document.getElementById("hint").textContent =
+            "Tap the button to take a photo";
+    }
+}
+
+// Video recording
+function getVideoMimeType() {
+
+    const types = [
+        "video/mp4",
+        "video/webm;codecs=vp9,opus",
+        "video/webm;codecs=vp8,opus",
+        "video/webm"
+    ];
+
+    return types.find(type =>
+        MediaRecorder.isTypeSupported(type)
+    ) || "";
+}
+
+function startRecording() {
+
+    if (!stream) return;
+
+    if (!window.MediaRecorder) {
+        alert("Video recording is not supported by this browser.");
+        return;
+    }
+
+    try {
+
+        recordedChunks = [];
+
+        const mimeType = getVideoMimeType();
+
+        const options = mimeType ? { mimeType } : {};
+
+        recorder = new MediaRecorder(stream, options);
+
+        recorder.ondataavailable = event => {
+            if (event.data && event.data.size > 0) {
+                recordedChunks.push(event.data);
+            }
+        };
+
+        recorder.onerror = event => {
+            alert("Recording error: " +
+                (event.error?.message || "Unknown error"));
+        };
+
+        recorder.onstop = () => {
+
+            const type = recorder.mimeType || "video/webm";
+
+            capturedBlob = new Blob(recordedChunks, {
+                type: type
+            });
+
+            capturedType = "video";
+
+            recording = false;
+            captureBtn.classList.remove("recording");
+            recordingIndicator.classList.remove("active");
+
+            clearInterval(recordingInterval);
+
+            showPreview();
+        };
+
+        recorder.start(1000);
+
+        recording = true;
+        recordingStart = Date.now();
+
+        captureBtn.classList.add("recording");
+        recordingIndicator.classList.add("active");
+
+        recordingInterval = setInterval(() => {
+
+            const elapsed = Math.floor(
+                (Date.now() - recordingStart) / 1000
+            );
+
+            const minutes = String(
+                Math.floor(elapsed / 60)
+            ).padStart(2, "0");
+
+            const seconds = String(
+                elapsed % 60
+            ).padStart(2, "0");
+
+            recordingIndicator.textContent =
+                "● REC " + minutes + ":" + seconds;
+
+        }, 500);
+
+    } catch (error) {
+
+        alert("Could not start recording: " + error.message);
+
+    }
+}
+
+function stopRecording() {
+
+    if (recorder && recording &&
+        recorder.state !== "inactive") {
+
+        recorder.stop();
+    }
+}
+
+// Capture button
+captureBtn.addEventListener("click", () => {
+
+    if (captureInProgress) return;
+
+    if (mode === "photo") {
+
+        takePhoto();
+
+    } else {
+
+        if (recording) {
+            stopRecording();
+        } else {
+            startRecording();
+        }
+    }
+
+});
+
+// Preview
+function showPreview() {
+
+    if (currentObjectURL) {
+        URL.revokeObjectURL(currentObjectURL);
+    }
+
+    currentObjectURL = URL.createObjectURL(capturedBlob);
+
+    if (capturedType === "photo") {
+
+        previewImage.src = currentObjectURL;
+        previewImage.style.display = "block";
+        previewVideo.style.display = "none";
+
+    } else {
+
+        previewVideo.src = currentObjectURL;
+        previewVideo.style.display = "block";
+        previewImage.style.display = "none";
+
+        previewVideo.load();
+    }
+
+    previewModal.classList.add("show");
+}
+
+// Save photo or video to phone
+document.getElementById("save-btn").addEventListener("click", () => {
+
+    if (!capturedBlob) return;
+
+    const extension = capturedType === "photo"
+        ? "jpg"
+        : capturedBlob.type.includes("mp4") ? "mp4" : "webm";
+
+    const filename =
+        "Gramite_" + capturedType + "_" +
+        new Date().toISOString().replace(/[:.]/g, "-") +
+        "." + extension;
+
+    const url = URL.createObjectURL(capturedBlob);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = filename;
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+
+    document.getElementById("save-btn").textContent =
+        "✓ Download requested";
+
+});
+
+// Retake / close preview
+document.getElementById("retake-btn").addEventListener("click", () => {
+
+    previewModal.classList.remove("show");
+
+    previewVideo.pause();
+    previewVideo.removeAttribute("src");
+    previewVideo.load();
+
+    previewImage.removeAttribute("src");
+
+    if (currentObjectURL) {
+        URL.revokeObjectURL(currentObjectURL);
+        currentObjectURL = null;
+    }
+
+    capturedBlob = null;
+
+    document.getElementById("save-btn").textContent =
+        "↓ Save to phone";
+
+});
+
+// Retry
+document.getElementById("retry-btn").addEventListener("click", startCamera);
+
+// Stop camera when leaving page
+window.addEventListener("beforeunload", () => {
+
+    if (stream) {
+        stream.getTracks().forEach(track => track.stop());
+    }
+
+    if (currentObjectURL) {
+        URL.revokeObjectURL(currentObjectURL);
+    }
+});
+
+// Start
+if (navigator.mediaDevices?.getUserMedia) {
+    startCamera();
+} else {
+    showError("Camera requires HTTPS and a browser that supports camera access.");
+}
+
+</script>
 
 </body>
 </html>
