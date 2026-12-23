@@ -3,47 +3,56 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#080808">
-<title>Gramite Advanced Camera</title>
+<title>Gramite Camera</title>
 
 <style>
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
 }
 
-body {
-    font-family: Arial, sans-serif;
-    background: #080808;
+html, body {
+    width: 100%;
+    height: 100%;
+    min-height: 100%;
+    overflow: hidden;
+    background: #000;
     color: white;
-    min-height: 100vh;
-    overflow-x: hidden;
+    font-family: Arial, sans-serif;
 }
 
 .camera-app {
+    position: fixed;
+    inset: 0;
     width: 100%;
-    max-width: 600px;
-    min-height: 100vh;
-    margin: auto;
+    height: 100%;
+    height: 100dvh;
     display: flex;
     flex-direction: column;
-    background: #080808;
+    background: #000;
+    overflow: hidden;
 }
 
 header {
-    height: 65px;
+    height: 60px;
+    flex-shrink: 0;
+    padding: env(safe-area-inset-top) 18px 0;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 18px;
+    background: #080808;
+    z-index: 2;
 }
 
 .logo {
-    font-size: 23px;
-    font-weight: bold;
     color: #ff3030;
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: 1px;
 }
 
 .header-status {
@@ -54,22 +63,20 @@ header {
 .camera-area {
     position: relative;
     flex: 1;
-    min-height: 350px;
-    max-height: 72vh;
-    background: #171717;
+    width: 100%;
+    min-height: 0;
+    background: #000;
     overflow: hidden;
-    border-radius: 18px;
-    margin: 0 10px;
 }
 
 #video {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
-    min-height: 350px;
-    max-height: 72vh;
     object-fit: cover;
     display: block;
-    background: #111;
+    background: #000;
 }
 
 .top-controls {
@@ -80,16 +87,17 @@ header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    z-index: 3;
 }
 
 .control-btn {
-    width: 43px;
-    height: 43px;
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
-    border: 1px solid #ffffff35;
+    border: 1px solid #ffffff40;
     background: #0009;
     color: white;
-    font-size: 19px;
+    font-size: 20px;
     display: grid;
     place-items: center;
     cursor: pointer;
@@ -101,8 +109,8 @@ header {
 
 #recording-indicator {
     display: none;
-    background: #d90000;
-    padding: 8px 12px;
+    background: #e00000;
+    padding: 9px 13px;
     border-radius: 20px;
     font-size: 12px;
     font-weight: bold;
@@ -114,15 +122,16 @@ header {
 
 #zoom-panel {
     position: absolute;
-    bottom: 90px;
+    bottom: 15px;
     left: 15px;
     right: 15px;
     display: flex;
     align-items: center;
     gap: 12px;
     background: #0009;
-    padding: 10px;
+    padding: 12px;
     border-radius: 15px;
+    z-index: 3;
 }
 
 #zoom {
@@ -136,14 +145,17 @@ header {
 }
 
 .camera-bottom {
-    padding: 20px 15px 30px;
+    flex-shrink: 0;
+    padding: 12px 15px calc(15px + env(safe-area-inset-bottom));
+    background: #080808;
+    z-index: 2;
 }
 
 .modes {
     display: flex;
     justify-content: center;
     gap: 35px;
-    margin-bottom: 24px;
+    margin-bottom: 17px;
 }
 
 .mode {
@@ -170,8 +182,8 @@ header {
 }
 
 .side-control {
-    width: 55px;
-    height: 55px;
+    width: 54px;
+    height: 54px;
     border-radius: 50%;
     background: #222;
     border: 1px solid #444;
@@ -181,8 +193,8 @@ header {
 }
 
 .capture-btn {
-    width: 78px;
-    height: 78px;
+    width: 76px;
+    height: 76px;
     border-radius: 50%;
     border: 5px solid white;
     background: #ff3030;
@@ -197,27 +209,26 @@ header {
 }
 
 .capture-inner {
-    width: 55px;
-    height: 55px;
+    width: 54px;
+    height: 54px;
     border-radius: 50%;
     background: white;
     transition: .2s;
 }
 
 .capture-btn.recording .capture-inner {
-    width: 27px;
-    height: 27px;
-    border-radius: 6px;
-    background: white;
+    width: 26px;
+    height: 26px;
+    border-radius: 5px;
 }
 
 .timer-row {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 15px;
-    margin-top: 22px;
-    font-size: 13px;
+    gap: 12px;
+    margin-top: 14px;
+    font-size: 12px;
     color: #aaa;
 }
 
@@ -225,15 +236,37 @@ select {
     background: #222;
     color: white;
     border: 1px solid #444;
-    padding: 8px;
+    padding: 7px;
     border-radius: 8px;
 }
 
 .hint {
     text-align: center;
-    color: #666;
-    font-size: 12px;
-    margin-top: 20px;
+    color: #777;
+    font-size: 11px;
+    margin-top: 12px;
+}
+
+#camera-error {
+    display: none;
+    position: absolute;
+    inset: 0;
+    background: #151515;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 25px;
+    text-align: center;
+    gap: 15px;
+    z-index: 5;
+}
+
+#camera-error button {
+    background: #ff3030;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 20px;
 }
 
 .preview-modal {
@@ -291,33 +324,40 @@ select {
     color: white;
 }
 
-#camera-error {
-    display: none;
-    position: absolute;
-    inset: 0;
-    background: #151515;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    padding: 25px;
-    text-align: center;
-    gap: 15px;
-}
-
-#camera-error button {
-    background: #ff3030;
-    color: white;
-    border: none;
-    border-radius: 10px;
-    padding: 12px 20px;
-}
-
 @media (max-height: 650px) {
-    .camera-area {
-        max-height: 58vh;
+    header {
+        height: 48px;
     }
-    #video {
-        max-height: 58vh;
+
+    .camera-bottom {
+        padding-top: 7px;
+    }
+
+    .modes {
+        margin-bottom: 7px;
+    }
+
+    .capture-btn {
+        width: 65px;
+        height: 65px;
+    }
+
+    .capture-inner {
+        width: 45px;
+        height: 45px;
+    }
+
+    .side-control {
+        width: 46px;
+        height: 46px;
+    }
+
+    .timer-row {
+        margin-top: 8px;
+    }
+
+    .hint {
+        margin-top: 7px;
     }
 }
 </style>
@@ -332,6 +372,8 @@ select {
     <div class="header-status" id="camera-status">
         Starting camera...
     </div>
+    <button class="control-btn" id="fullscreen-btn"
+        title="Fullscreen">⛶</button>
 </header>
 
 <div class="camera-area">
@@ -373,6 +415,7 @@ select {
 <div class="camera-bottom">
 
     <div class="modes">
+
         <button class="mode active" data-mode="photo">
             PHOTO
         </button>
@@ -380,6 +423,7 @@ select {
         <button class="mode" data-mode="video">
             VIDEO
         </button>
+
     </div>
 
     <div class="capture-controls">
@@ -399,6 +443,7 @@ select {
 
     <div class="timer-row">
         <span>PHOTO TIMER</span>
+
         <select id="timer-select">
             <option value="0">Off</option>
             <option value="3">3 seconds</option>
@@ -411,22 +456,21 @@ select {
     </p>
 
 </div>
-
 </div>
-
-<!-- Capture preview -->
 
 <div class="preview-modal" id="preview-modal">
 
     <div class="preview-content">
 
-        <h2 style="margin-bottom:15px">Your capture</h2>
+        <h2 style="margin-bottom:15px">
+            Your capture
+        </h2>
 
-        <img id="preview-image" alt="Captured photo"
-            style="display:none">
+        <img id="preview-image"
+            alt="Captured photo" style="display:none">
 
-        <video id="preview-video" controls playsinline
-            style="display:none"></video>
+        <video id="preview-video"
+            controls playsinline style="display:none"></video>
 
         <div class="preview-actions">
 
@@ -473,10 +517,6 @@ let recordingStart = 0;
 let recordingInterval = null;
 let currentObjectURL = null;
 let captureInProgress = false;
-let activeZoom = 1;
-
-const sleep = ms =>
-    new Promise(resolve => setTimeout(resolve, ms));
 
 function showError(message) {
     document.getElementById("camera-error").style.display = "flex";
@@ -527,13 +567,12 @@ async function startCamera() {
     } catch (error) {
 
         console.error(error);
-
         captureBtn.disabled = true;
 
         if (error.name === "NotAllowedError") {
-            showError("Camera or microphone permission was denied. Allow access in your browser settings.");
+            showError("Camera or microphone permission was denied. Allow access in browser settings.");
         } else if (error.name === "NotFoundError") {
-            showError("No suitable camera was found on this device.");
+            showError("No suitable camera was found.");
         } else {
             showError(error.message || "Unable to start camera.");
         }
@@ -543,27 +582,23 @@ async function startCamera() {
 function updateCameraFeatures() {
 
     const track = stream?.getVideoTracks()[0];
-
     if (!track) return;
 
     const capabilities =
         track.getCapabilities ? track.getCapabilities() : {};
 
-    // Flashlight support
     flashBtn.disabled = !capabilities.torch;
-    flashBtn.style.opacity =
-        capabilities.torch ? "1" : ".35";
+    flashBtn.style.opacity = capabilities.torch ? "1" : ".35";
 
-    // Zoom support
     if (capabilities.zoom) {
 
         zoomInput.min = capabilities.zoom.min;
         zoomInput.max = capabilities.zoom.max;
         zoomInput.step = capabilities.zoom.step || 0.1;
+        zoomInput.value = capabilities.zoom.min;
 
-        activeZoom = capabilities.zoom.min;
-        zoomInput.value = activeZoom;
-        zoomValue.textContent = activeZoom.toFixed(1) + "x";
+        zoomValue.textContent =
+            Number(zoomInput.value).toFixed(1) + "x";
 
         zoomInput.disabled = false;
 
@@ -577,13 +612,9 @@ function updateCameraFeatures() {
     }
 }
 
-// Switch front and back camera
 async function switchCamera() {
 
-    if (recording) {
-        alert("Stop recording before switching cameras.");
-        return;
-    }
+    if (recording || captureInProgress) return;
 
     facingMode =
         facingMode === "environment" ? "user" : "environment";
@@ -594,11 +625,9 @@ async function switchCamera() {
 switchBtn.addEventListener("click", switchCamera);
 switchBottom.addEventListener("click", switchCamera);
 
-// Flashlight
 flashBtn.addEventListener("click", async () => {
 
     const track = stream?.getVideoTracks()[0];
-
     if (!track) return;
 
     try {
@@ -616,30 +645,26 @@ flashBtn.addEventListener("click", async () => {
 
         flashOn = false;
         alert("Flashlight is not supported in this camera mode.");
-
     }
 });
 
-// Zoom
 zoomInput.addEventListener("input", async () => {
 
     const track = stream?.getVideoTracks()[0];
-
     if (!track) return;
 
-    activeZoom = Number(zoomInput.value);
-    zoomValue.textContent = activeZoom.toFixed(1) + "x";
+    zoomValue.textContent =
+        Number(zoomInput.value).toFixed(1) + "x";
 
     try {
         await track.applyConstraints({
-            advanced: [{ zoom: activeZoom }]
+            advanced: [{ zoom: Number(zoomInput.value) }]
         });
     } catch (error) {
         console.log("Zoom unavailable", error);
     }
 });
 
-// Select PHOTO or VIDEO
 document.querySelectorAll(".mode").forEach(button => {
 
     button.addEventListener("click", () => {
@@ -661,17 +686,15 @@ document.querySelectorAll(".mode").forEach(button => {
             mode === "photo"
                 ? "Tap the button to take a photo"
                 : "Tap to start recording. Tap again to stop.";
-
     });
-
 });
 
-// Timer
 document.getElementById("timer-btn").addEventListener("click", () => {
     document.getElementById("timer-select").focus();
 });
 
-// Take photo
+const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+
 async function takePhoto() {
 
     if (!stream || video.videoWidth === 0) return;
@@ -683,19 +706,15 @@ async function takePhoto() {
         document.getElementById("timer-select").value
     );
 
-    if (seconds > 0) {
+    try {
 
         for (let i = seconds; i > 0; i--) {
             document.getElementById("hint").textContent =
                 "Photo in " + i + "...";
             await sleep(1000);
         }
-    }
-
-    try {
 
         const canvas = document.createElement("canvas");
-
         canvas.width = video.videoWidth;
         canvas.height = video.videoHeight;
 
@@ -733,7 +752,6 @@ async function takePhoto() {
     }
 }
 
-// Video recording
 function getVideoMimeType() {
 
     const types = [
@@ -750,9 +768,7 @@ function getVideoMimeType() {
 
 function startRecording() {
 
-    if (!stream) return;
-
-    if (!window.MediaRecorder) {
+    if (!stream || !window.MediaRecorder) {
         alert("Video recording is not supported by this browser.");
         return;
     }
@@ -762,7 +778,6 @@ function startRecording() {
         recordedChunks = [];
 
         const mimeType = getVideoMimeType();
-
         const options = mimeType ? { mimeType } : {};
 
         recorder = new MediaRecorder(stream, options);
@@ -811,13 +826,8 @@ function startRecording() {
                 (Date.now() - recordingStart) / 1000
             );
 
-            const minutes = String(
-                Math.floor(elapsed / 60)
-            ).padStart(2, "0");
-
-            const seconds = String(
-                elapsed % 60
-            ).padStart(2, "0");
+            const minutes = String(Math.floor(elapsed / 60)).padStart(2, "0");
+            const seconds = String(elapsed % 60).padStart(2, "0");
 
             recordingIndicator.textContent =
                 "● REC " + minutes + ":" + seconds;
@@ -825,9 +835,7 @@ function startRecording() {
         }, 500);
 
     } catch (error) {
-
         alert("Could not start recording: " + error.message);
-
     }
 }
 
@@ -835,32 +843,25 @@ function stopRecording() {
 
     if (recorder && recording &&
         recorder.state !== "inactive") {
-
         recorder.stop();
     }
 }
 
-// Capture button
 captureBtn.addEventListener("click", () => {
 
     if (captureInProgress) return;
 
     if (mode === "photo") {
-
         takePhoto();
-
     } else {
-
         if (recording) {
             stopRecording();
         } else {
             startRecording();
         }
     }
-
 });
 
-// Preview
 function showPreview() {
 
     if (currentObjectURL) {
@@ -887,7 +888,6 @@ function showPreview() {
     previewModal.classList.add("show");
 }
 
-// Save photo or video to phone
 document.getElementById("save-btn").addEventListener("click", () => {
 
     if (!capturedBlob) return;
@@ -902,7 +902,6 @@ document.getElementById("save-btn").addEventListener("click", () => {
         "." + extension;
 
     const url = URL.createObjectURL(capturedBlob);
-
     const link = document.createElement("a");
 
     link.href = url;
@@ -916,10 +915,8 @@ document.getElementById("save-btn").addEventListener("click", () => {
 
     document.getElementById("save-btn").textContent =
         "✓ Download requested";
-
 });
 
-// Retake / close preview
 document.getElementById("retake-btn").addEventListener("click", () => {
 
     previewModal.classList.remove("show");
@@ -927,7 +924,6 @@ document.getElementById("retake-btn").addEventListener("click", () => {
     previewVideo.pause();
     previewVideo.removeAttribute("src");
     previewVideo.load();
-
     previewImage.removeAttribute("src");
 
     if (currentObjectURL) {
@@ -939,31 +935,50 @@ document.getElementById("retake-btn").addEventListener("click", () => {
 
     document.getElementById("save-btn").textContent =
         "↓ Save to phone";
-
 });
 
-// Retry
 document.getElementById("retry-btn").addEventListener("click", startCamera);
 
-// Stop camera when leaving page
-window.addEventListener("beforeunload", () => {
+// Fullscreen
+document.getElementById("fullscreen-btn").addEventListener("click", async () => {
+
+    try {
+
+        if (!document.fullscreenElement) {
+            await document.documentElement.requestFullscreen();
+        } else {
+            await document.exitFullscreen();
+        }
+
+    } catch (error) {
+        alert("Fullscreen is not supported in this browser.");
+    }
+});
+
+document.addEventListener("fullscreenchange", () => {
+
+    document.getElementById("fullscreen-btn").textContent =
+        document.fullscreenElement ? "⤢" : "⛶";
+});
+
+// Stop camera when leaving
+window.addEventListener("pagehide", () => {
+
+    if (recording && recorder &&
+        recorder.state !== "inactive") {
+        recorder.stop();
+    }
 
     if (stream) {
         stream.getTracks().forEach(track => track.stop());
     }
-
-    if (currentObjectURL) {
-        URL.revokeObjectURL(currentObjectURL);
-    }
 });
 
-// Start
 if (navigator.mediaDevices?.getUserMedia) {
     startCamera();
 } else {
-    showError("Camera requires HTTPS and a browser that supports camera access.");
+    showError("Camera requires HTTPS and a supported browser.");
 }
-
 </script>
 
 </body>
