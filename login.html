@@ -7,6 +7,8 @@
 <meta name="theme-color" content="#c91f32">
 <title>Log in | Gramite</title>
 
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+
 <style>
 :root {
     color-scheme: light;
@@ -147,6 +149,40 @@ a {
     cursor: wait;
 }
 
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin: 23px 0;
+    color: #999;
+    font-size: 13px;
+}
+
+.divider::before,
+.divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+}
+
+.google-area {
+    display: flex;
+    justify-content: center;
+    min-height: 44px;
+    width: 100%;
+}
+
+.google-area > div {
+    max-width: 100%;
+}
+
+.google-loading {
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+}
+
 .message {
     display: none;
     margin: 16px 0 0;
@@ -244,9 +280,17 @@ Log in to continue connecting, sharing and discovering on Gramite.
 Log in
 </button>
 
-<div class="message" id="message" role="status"></div>
-
 </form>
+
+<div class="divider">OR</div>
+
+<div class="google-area" id="google-area">
+    <div class="google-loading" id="google-loading">
+        Loading Google sign-in...
+    </div>
+</div>
+
+<div class="message" id="message" role="status" aria-live="polite"></div>
 
 <p class="signup">
 New to Gramite?
@@ -266,11 +310,18 @@ New to Gramite?
 <script>
 const API = 'https://api.gramite.online/auth/';
 
+const GOOGLE_CLIENT_ID =
+'885136030500-vs1o00mgkc00b8vb3qgib3chnb6ftklg.apps.googleusercontent.com';
+
 const form = document.getElementById('login-form');
 const loginInput = document.getElementById('login');
 const passwordInput = document.getElementById('password');
 const submitButton = document.getElementById('submit-button');
 const messageBox = document.getElementById('message');
+const googleArea = document.getElementById('google-area');
+const googleLoading = document.getElementById('google-loading');
+
+let googleLoginInProgress = false;
 
 document.getElementById('year').textContent =
     new Date().getFullYear();
@@ -302,6 +353,31 @@ document.getElementById('toggle-password')
 
 });
 
+function redirectToProfile(user) {
+
+    if (!user || !user.id) {
+        throw new Error(
+            'Your login succeeded, but your profile information is missing.'
+        );
+    }
+
+    const completed =
+        user.profile_completed === true ||
+        user.profile_completed === 1 ||
+        user.profile_completed === '1';
+
+    showMessage(
+        'Login successful! Opening Gramite...',
+        'success'
+    );
+
+    if (completed) {
+        window.location.replace('Home.html');
+    } else {
+        window.location.replace('profile-setup.html');
+    }
+}
+
 async function redirectAfterLogin() {
 
     showMessage(
@@ -321,39 +397,16 @@ async function redirectAfterLogin() {
     const result = await readResponse(response);
 
     if (!response.ok || result.status !== 'success') {
-
         throw new Error(
             'Your password was accepted, but your session check failed: ' +
             (result.message || 'Please log in again.')
         );
     }
 
-    // get-profile.php returns the user inside result.profile.
-    const user = result.profile;
-
-    if (!user || !user.id) {
-        throw new Error(
-            'Your session was verified, but your profile information is missing.'
-        );
-    }
-
-    showMessage(
-        'Login successful! Opening Gramite...',
-        'success'
-    );
-
-    const completed = user.profile_completed;
-
-    if (
-        completed === true ||
-        completed === 1 ||
-        completed === '1'
-    ) {
-        window.location.replace('Home.html');
-    } else {
-        window.location.replace('profile-setup.html');
-    }
+    redirectToProfile(result.profile);
 }
+
+/* NORMAL GRAMITE LOGIN */
 
 form.addEventListener('submit', async function(event) {
 
@@ -406,6 +459,183 @@ form.addEventListener('submit', async function(event) {
     }
 
 });
+
+/* GOOGLE LOGIN */
+
+async function handleGoogleCredential(response) {
+
+    if (googleLoginInProgress) {
+        return;
+    }
+
+    if (!response || !response.credential) {
+        showMessage(
+            'Google did not return a valid sign-in credential. Please try again.',
+            'error'
+        );
+        return;
+    }
+
+    googleLoginInProgress = true;
+    messageBox.className = 'message';
+
+    showMessage('Signing in with Google...', 'success');
+
+    try {
+
+        const apiResponse = await fetch(
+            API + 'google-login.php',
+            {
+                method: 'POST',
+                credentials: 'include',
+                cache: 'no-store',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({
+                    credential: response.credential
+                })
+            }
+        );
+
+        const result = await readResponse(apiResponse);
+
+        if (!apiResponse.ok || result.status !== 'success') {
+            throw new Error(
+                result.message ||
+                'Google login failed. Please try again.'
+            );
+        }
+
+        /*
+         * The Google endpoint should return the logged-in
+         * user's information in result.user.
+         */
+
+        let user = result.user || result.profile || null;
+
+        /*
+         * If the endpoint did not return the profile,
+         * retrieve it using the new login session.
+         */
+
+        if (!user || !user.id) {
+
+            const profileResponse = await fetch(
+                API + 'get-profile.php',
+                {
+                    method: 'GET',
+                    credentials: 'include',
+                    cache: 'no-store',
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                }
+            );
+
+            const profileResult =
+                await readResponse(profileResponse);
+
+            if (
+                !profileResponse.ok ||
+                profileResult.status !== 'success'
+            ) {
+                throw new Error(
+                    'Google accepted your account, but Gramite could not verify your login session: ' +
+                    (profileResult.message || 'Please try again.')
+                );
+            }
+
+            user = profileResult.profile;
+        }
+
+        redirectToProfile(user);
+
+    } catch (error) {
+
+        showMessage(
+            error.message ||
+            'Google sign-in failed. Please try again.',
+            'error'
+        );
+
+        googleLoginInProgress = false;
+    }
+}
+
+/* Google Identity Services callback must be global. */
+window.handleGoogleCredential = handleGoogleCredential;
+
+/* DISPLAY THE OFFICIAL GOOGLE BUTTON */
+
+function initializeGoogleSignIn() {
+
+    if (
+        !window.google ||
+        !window.google.accounts ||
+        !window.google.accounts.id
+    ) {
+        googleLoading.textContent =
+            'Google sign-in is temporarily unavailable. Refresh the page to try again.';
+        return;
+    }
+
+    try {
+
+        window.google.accounts.id.initialize({
+            client_id: GOOGLE_CLIENT_ID,
+            callback: handleGoogleCredential,
+            auto_select: false,
+            cancel_on_tap_outside: true
+        });
+
+        googleArea.innerHTML = '<div id="google-button"></div>';
+
+        window.google.accounts.id.renderButton(
+            document.getElementById('google-button'),
+            {
+                type: 'standard',
+                theme: 'outline',
+                size: 'large',
+                text: 'continue_with',
+                shape: 'rectangular',
+                width: 320,
+                logo_alignment: 'left'
+            }
+        );
+
+    } catch (error) {
+
+        googleArea.textContent =
+            'Could not load Google sign-in. Please refresh the page.';
+
+    }
+}
+
+/* Handle Google's asynchronous script loading. */
+
+const googleScript = document.querySelector(
+    'script[src="https://accounts.google.com/gsi/client"]'
+);
+
+if (window.google && window.google.accounts) {
+
+    initializeGoogleSignIn();
+
+} else {
+
+    googleScript.addEventListener(
+        'load',
+        initializeGoogleSignIn
+    );
+
+    googleScript.addEventListener('error', function() {
+        googleLoading.textContent =
+            'Google sign-in could not load. Check your internet connection.';
+    });
+
+}
 </script>
 
 </body>
