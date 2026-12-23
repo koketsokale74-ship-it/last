@@ -1149,7 +1149,8 @@ const ACTIVE_STATUS_URL = API_BASE + '/status/get-active-statuses.php';
 const GROUPS_API_URL = API_BASE + '/groups/get-my-groups.php';
 
 const DEFAULT_PROFILE_IMAGE = 'https://gramite.online/assets/default-profile.png';
-const DEFAULT_GROUP_IMAGE = 'https://gramite.online/assets/default-group.png';
+const DEFAULT_GROUP_IMAGE = API_BASE + '/uploads/groups/default-group.png';
+const DEFAULT_GROUP_IMAGE_FALLBACK = 'https://gramite.online/assets/default-group.png';
 
 let currentUserId = null;
 let messageBadgeInterval = null;
@@ -1222,13 +1223,14 @@ function getMediaURL(path) {
   }
 }
 
+/* Media paths returned by the API live on the API subdomain. */
 function resolvePublicMedia(path, fallback) {
   if (!path) return fallback || '';
 
   if (/^https?:\/\//i.test(path)) return path;
 
   const clean = String(path).startsWith('/') ? path : '/' + path;
-  return 'https://gramite.online' + clean;
+  return API_BASE + clean;
 }
 
 function formatPostDate(dateValue) {
@@ -1380,9 +1382,21 @@ async function loadGramiteGroups(force) {
       picture.loading = 'lazy';
       picture.src = resolvePublicMedia(group.profile_picture, DEFAULT_GROUP_IMAGE);
 
+      /* Fallback chain:
+         0 -> real group picture failed, try API default
+         1 -> API default failed, try main-domain default
+         2 -> give up to avoid a retry loop */
       picture.onerror = function () {
-        this.onerror = null;
-        this.src = DEFAULT_GROUP_IMAGE;
+        const stage = Number(this.dataset.fbStage || 0);
+        if (stage === 0) {
+          this.dataset.fbStage = '1';
+          this.src = DEFAULT_GROUP_IMAGE;
+        } else if (stage === 1) {
+          this.dataset.fbStage = '2';
+          this.src = DEFAULT_GROUP_IMAGE_FALLBACK;
+        } else {
+          this.onerror = null;
+        }
       };
 
       const name = document.createElement('span');
