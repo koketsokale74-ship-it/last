@@ -589,6 +589,16 @@ button{cursor:pointer}
   font-size:16px;
   font-weight:800;
   color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+}
+
+.profile-popover-name .verified-badge{
+  color:var(--blue);
+  font-size:14px;
+  flex-shrink:0;
 }
 
 .profile-popover-username{
@@ -1668,7 +1678,6 @@ button{cursor:pointer}
 
     <div class="header-actions">
 
-      <!-- Chat header View Profile button -->
       <button
           type="button"
           id="viewFriendProfileBtn"
@@ -2145,16 +2154,48 @@ function gramiteDecorateAvatar(element,userId,isOnline){
   element.classList.toggle('has-active-status',hasActiveStatus);
 }
 
-/* VERIFIED BADGE HELPER */
+/* ============================================================
+   VERIFIED BADGE HELPER  (BLUE TICK)
+   Handles all common API shapes: is_verified, verified, verified_status
+   ============================================================ */
+
+function isUserVerified(user){
+  if(!user)return false;
+
+  const candidates = [
+    user.is_verified,
+    user.verified,
+    user.isVerified,
+    user.verified_status,
+    user.verified_account
+  ];
+
+  return candidates.some(value => {
+    if(value===true)return true;
+    if(value===1)return true;
+    if(typeof value==='string'){
+      const v=value.trim().toLowerCase();
+      return v==='1' || v==='true' || v==='yes';
+    }
+    return false;
+  });
+}
+
+function createVerifiedBadge(){
+  const badge=document.createElement('i');
+  badge.className='fas fa-circle-check verified-badge';
+  badge.title='Verified account';
+  badge.setAttribute('aria-label','Verified account');
+  return badge;
+}
 
 function addVerifiedBadge(container,user){
-  const isVerified=Number(user.is_verified)===1 || user.verified===true || user.verified===1;
-  if(isVerified){
-    const badge=document.createElement('i');
-    badge.className='fas fa-circle-check verified-badge';
-    badge.title='Verified account';
-    container.appendChild(badge);
-  }
+  if(!isUserVerified(user))return;
+
+  /* Avoid duplicating the badge */
+  if(container.querySelector('.verified-badge'))return;
+
+  container.appendChild(createVerifiedBadge());
 }
 
 /* CURRENT USER */
@@ -2176,7 +2217,6 @@ async function loadConversations(){
 
   conversations=Array.isArray(data.conversations)
     ?data.conversations:[];
-
   updateUnreadCount();
 
   if(!isSearchingUsers)renderFriends();
@@ -2462,7 +2502,11 @@ async function openChat(user){
 
   setAvatar(profilePopoverAvatar,name,user.profile_picture);
 
-  profilePopoverName.textContent=name;
+  /* Profile popover name with verified badge */
+  profilePopoverName.replaceChildren();
+  profilePopoverName.appendChild(document.createTextNode(name));
+  addVerifiedBadge(profilePopoverName,user);
+
   profilePopoverUsername.textContent='@'+(user.username||'user');
 
   profilePopover.hidden=true;
