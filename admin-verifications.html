@@ -1,0 +1,592 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gramite | Verification Administration</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #101010;
+    color: #fff;
+    font-family: Inter, Arial, sans-serif;
+}
+
+header {
+    background: #181818;
+    border-bottom: 1px solid #303030;
+    padding: 20px;
+}
+
+.header-inner {
+    max-width: 1050px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo {
+    color: #ff2424;
+    font-size: 24px;
+    font-weight: 900;
+}
+
+.subtitle {
+    color: #aaa;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+main {
+    max-width: 1050px;
+    margin: auto;
+    padding: 25px 15px;
+}
+
+h1 {
+    font-size: 25px;
+}
+
+.muted {
+    color: #999;
+    font-size: 13px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 22px 0;
+}
+
+.stat {
+    background: #1b1b1b;
+    padding: 17px;
+    border: 1px solid #303030;
+    border-radius: 12px;
+}
+
+.stat strong {
+    display: block;
+    font-size: 25px;
+    margin-top: 8px;
+}
+
+.filters {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+select, textarea, button {
+    font: inherit;
+}
+
+select, textarea {
+    background: #202020;
+    color: white;
+    border: 1px solid #444;
+    border-radius: 8px;
+    padding: 11px;
+}
+
+select {
+    min-width: 180px;
+}
+
+button {
+    border: 0;
+    border-radius: 8px;
+    padding: 11px 16px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.refresh {
+    background: #303030;
+    color: white;
+}
+
+.application {
+    background: #1b1b1b;
+    border: 1px solid #333;
+    border-radius: 13px;
+    padding: 18px;
+    margin-bottom: 15px;
+}
+
+.application-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.application h3 {
+    margin: 0 0 7px;
+}
+
+.reference {
+    color: #ff5555;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.status {
+    display: inline-block;
+    border-radius: 20px;
+    padding: 6px 10px;
+    background: #333;
+    font-size: 11px;
+    font-weight: bold;
+    height: fit-content;
+}
+
+.status.pending_review {
+    background: #594319;
+    color: #ffd77b;
+}
+
+.status.approved {
+    background: #164a2a;
+    color: #7cff9c;
+}
+
+.status.rejected {
+    background: #512020;
+    color: #ff9999;
+}
+
+.details {
+    margin-top: 18px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+
+.detail {
+    overflow-wrap: anywhere;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.detail label {
+    display: block;
+    color: #999;
+    font-size: 11px;
+    margin-bottom: 3px;
+}
+
+.detail a {
+    color: #ff7777;
+}
+
+.full {
+    grid-column: 1 / -1;
+}
+
+.review {
+    border-top: 1px solid #333;
+    margin-top: 18px;
+    padding-top: 15px;
+}
+
+.review textarea {
+    width: 100%;
+    min-height: 85px;
+    resize: vertical;
+    margin: 10px 0;
+}
+
+.approve {
+    background: #188a46;
+    color: white;
+}
+
+.reject {
+    background: #a52b2b;
+    color: white;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.message {
+    background: #202020;
+    border: 1px solid #333;
+    border-radius: 9px;
+    padding: 15px;
+    color: #bbb;
+    margin: 15px 0;
+}
+
+@media(max-width:600px) {
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .details {
+        grid-template-columns: 1fr;
+    }
+
+    .full {
+        grid-column: auto;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="header-inner">
+        <div>
+            <div class="logo">GRAMITE</div>
+            <div class="subtitle">Verification Administration</div>
+        </div>
+        <button class="refresh" onclick="loadApplications()">
+            Refresh
+        </button>
+    </div>
+</header>
+
+<main>
+
+<h1>Verification Applications</h1>
+<p class="muted">
+    Review, approve and reject official Gramite verification applications.
+</p>
+
+<div class="stats">
+    <div class="stat">
+        <span class="muted">Total displayed</span>
+        <strong id="totalCount">0</strong>
+    </div>
+
+    <div class="stat">
+        <span class="muted">Awaiting review</span>
+        <strong id="pendingCount">0</strong>
+    </div>
+
+    <div class="stat">
+        <span class="muted">Approved</span>
+        <strong id="approvedCount">0</strong>
+    </div>
+</div>
+
+<div class="filters">
+    <select id="statusFilter" onchange="loadApplications()">
+        <option value="all">All applications</option>
+        <option value="pending_review">Awaiting review</option>
+        <option value="awaiting_payment">Awaiting payment</option>
+        <option value="approved">Approved</option>
+        <option value="rejected">Rejected</option>
+        <option value="cancelled">Cancelled</option>
+    </select>
+
+    <button class="refresh" onclick="loadApplications()">
+        Load applications
+    </button>
+</div>
+
+<div id="message" class="message">
+    Loading applications...
+</div>
+
+<div id="applications"></div>
+
+</main>
+
+<script>
+const API_BASE = 'https://api.gramite.online/auth/';
+
+const listEndpoint =
+    API_BASE + 'admin-verification-applications.php';
+
+const reviewEndpoint =
+    API_BASE + 'admin-review-verification.php';
+
+let applications = [];
+
+function escapeHTML(value) {
+    return String(value ?? '').replace(/[&<>"']/g, char => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+    })[char]);
+}
+
+function safeLink(value) {
+    try {
+        const url = new URL(value);
+
+        if (!['http:', 'https:'].includes(url.protocol)) {
+            return '';
+        }
+
+        return url.href;
+    } catch {
+        return '';
+    }
+}
+
+function linkHTML(value) {
+    const url = safeLink(value);
+
+    if (!url) {
+        return escapeHTML(value || 'Not provided');
+    }
+
+    return '<a href="' + escapeHTML(url) +
+        '" target="_blank" rel="noopener noreferrer">' +
+        escapeHTML(value) + '</a>';
+}
+
+function categoryName(category) {
+    const categories = {
+        public_figure: 'Public Figure',
+        business_organisation: 'Business & Organisation',
+        creator_innovator: 'Creator & Innovator'
+    };
+
+    return categories[category] || category;
+}
+
+function setMessage(message) {
+    document.getElementById('message').textContent = message;
+}
+
+async function loadApplications() {
+    const container = document.getElementById('applications');
+
+    container.innerHTML = '';
+    setMessage('Loading applications...');
+
+    const status = document.getElementById('statusFilter').value;
+
+    try {
+        const response = await fetch(
+            listEndpoint + '?status=' + encodeURIComponent(status),
+            {
+                method: 'GET',
+                credentials: 'include',
+                headers: {
+                    'Accept': 'application/json'
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || data.status !== 'success') {
+            throw new Error(data.message || 'Unable to load applications.');
+        }
+
+        applications = data.applications || [];
+
+        document.getElementById('totalCount').textContent =
+            applications.length;
+
+        document.getElementById('pendingCount').textContent =
+            applications.filter(a => a.status === 'pending_review').length;
+
+        document.getElementById('approvedCount').textContent =
+            applications.filter(a => a.status === 'approved').length;
+
+        if (applications.length === 0) {
+            setMessage('No applications found for this filter.');
+            return;
+        }
+
+        setMessage('Applications loaded successfully.');
+
+        container.innerHTML = applications.map(app => {
+            const pending = app.status === 'pending_review';
+
+            return `
+            <section class="application">
+
+                <div class="application-top">
+                    <div>
+                        <h3>${escapeHTML(app.organisation_name || app.applicant_name)}</h3>
+                        <div class="reference">
+                            ${escapeHTML(app.application_reference)}
+                        </div>
+                    </div>
+
+                    <span class="status ${escapeHTML(app.status)}">
+                        ${escapeHTML(app.status.replaceAll('_', ' ').toUpperCase())}
+                    </span>
+                </div>
+
+                <div class="details">
+
+                    <div class="detail">
+                        <label>Gramite username</label>
+                        @${escapeHTML(app.username)}
+                    </div>
+
+                    <div class="detail">
+                        <label>Account ID</label>
+                        ${escapeHTML(app.user_id)}
+                    </div>
+
+                    <div class="detail">
+                        <label>Category</label>
+                        ${escapeHTML(categoryName(app.category))}
+                    </div>
+
+                    <div class="detail">
+                        <label>Applicant name</label>
+                        ${escapeHTML(app.applicant_name)}
+                    </div>
+
+                    <div class="detail">
+                        <label>Organisation</label>
+                        ${escapeHTML(app.organisation_name || 'Not provided')}
+                    </div>
+
+                    <div class="detail">
+                        <label>Official website</label>
+                        ${linkHTML(app.website)}
+                    </div>
+
+                    <div class="detail">
+                        <label>Application fee</label>
+                        ${escapeHTML(app.currency)} ${escapeHTML(app.application_fee)}
+                    </div>
+
+                    <div class="detail">
+                        <label>Submitted</label>
+                        ${escapeHTML(app.created_at)}
+                    </div>
+
+                    <div class="detail full">
+                        <label>Other social media links</label>
+                        ${escapeHTML(app.social_links || 'Not provided')}
+                    </div>
+
+                    <div class="detail full">
+                        <label>Application motivation</label>
+                        ${escapeHTML(app.reason)}
+                    </div>
+
+                    <div class="detail full">
+                        <label>Supporting evidence</label>
+                        ${escapeHTML(app.evidence || 'Not provided')}
+                    </div>
+
+                    ${app.review_notes ? `
+                    <div class="detail full">
+                        <label>Previous review notes</label>
+                        ${escapeHTML(app.review_notes)}
+                    </div>` : ''}
+
+                </div>
+
+                ${pending ? `
+                <div class="review">
+                    <label>Administrator review notes</label>
+
+                    <textarea
+                        id="notes-${Number(app.id)}"
+                        maxlength="5000"
+                        placeholder="Enter review notes. A rejection requires a reason."
+                    ></textarea>
+
+                    <div class="actions">
+                        <button class="approve"
+                            onclick="reviewApplication(${Number(app.id)}, 'approved')">
+                            Approve application
+                        </button>
+
+                        <button class="reject"
+                            onclick="reviewApplication(${Number(app.id)}, 'rejected')">
+                            Reject application
+                        </button>
+                    </div>
+                </div>` : ''}
+
+            </section>
+            `;
+        }).join('');
+
+    } catch (error) {
+        applications = [];
+        setMessage(error.message);
+    }
+}
+
+async function reviewApplication(id, decision) {
+    const app = applications.find(item => Number(item.id) === Number(id));
+
+    if (!app) {
+        alert('Application not found.');
+        return;
+    }
+
+    const notesElement = document.getElementById('notes-' + id);
+    const notes = notesElement ? notesElement.value.trim() : '';
+
+    if (decision === 'rejected' && !notes) {
+        alert('Please provide a reason for rejection.');
+        return;
+    }
+
+    const confirmation = decision === 'approved'
+        ? 'Are you sure you want to approve this verification application?'
+        : 'Are you sure you want to reject this verification application?';
+
+    if (!confirm(confirmation)) {
+        return;
+    }
+
+    try {
+        const response = await fetch(reviewEndpoint, {
+            method: 'POST',
+            credentials: 'include',
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+            },
+            body: JSON.stringify({
+                application_id: id,
+                decision: decision,
+                review_notes: notes
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || data.status !== 'success') {
+            throw new Error(data.message || 'Review failed.');
+        }
+
+        alert(data.message);
+
+        await loadApplications();
+
+    } catch (error) {
+        alert(error.message);
+    }
+}
+
+loadApplications();
+</script>
+
+</body>
+</html>
