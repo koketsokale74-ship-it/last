@@ -10,329 +10,402 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+    --red:#ff1a1a;
+    --dark:#0c0c10;
+    --card:#16161e;
+    --border:#2a2a36;
+    --text:#f0f0f8;
+    --muted:#9494a3;
+    --green:#00cc66;
 }
 
-:root {
-    --red: #ff1a1a;
-    --dark: #0c0c10;
-    --card: #16161e;
-    --border: #2a2a36;
-    --text: #f0f0f8;
-    --muted: #9494a3;
-    --green: #00cc66;
+body{
+    font-family:Inter,sans-serif;
+    background:var(--dark);
+    color:var(--text);
+    min-height:100vh;
+    padding-bottom:40px;
 }
 
-body {
-    font-family: Inter, sans-serif;
-    background: var(--dark);
-    color: var(--text);
-    min-height: 100vh;
-    padding-bottom: 40px;
+.header{
+    position:sticky;
+    top:0;
+    z-index:10;
+    background:rgba(7,7,10,.95);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--border);
+    padding:17px 20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
 }
 
-.header {
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    background: rgba(7,7,10,.95);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border);
-    padding: 17px 20px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+.header h2{font-size:19px}
+.header h2 i{color:var(--red);margin-right:8px}
+
+.back-link{
+    color:var(--muted);
+    text-decoration:none;
+    font-size:14px;
 }
 
-.header h2 {
-    font-size: 19px;
+.back-link:hover{color:var(--red)}
+
+.container{
+    max-width:680px;
+    margin:25px auto;
+    padding:0 16px;
 }
 
-.header h2 i {
-    color: var(--red);
-    margin-right: 8px;
+.intro{margin-bottom:22px}
+.intro h1{font-size:26px;margin-bottom:8px}
+
+.intro p{
+    color:var(--muted);
+    font-size:14px;
+    line-height:1.6;
 }
 
-.back-link {
-    color: var(--muted);
-    text-decoration: none;
-    font-size: 14px;
+.form-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:22px;
 }
 
-.back-link:hover {
-    color: var(--red);
+.field{margin-bottom:20px}
+
+.field label{
+    display:block;
+    font-size:13px;
+    font-weight:700;
+    margin-bottom:9px;
 }
 
-.container {
-    max-width: 680px;
-    margin: 25px auto;
-    padding: 0 16px;
-}
-
-.intro {
-    margin-bottom: 22px;
-}
-
-.intro h1 {
-    font-size: 26px;
-    margin-bottom: 8px;
-}
-
-.intro p {
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 1.6;
-}
-
-.form-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    padding: 22px;
-}
-
-.field {
-    margin-bottom: 20px;
-}
-
-.field label {
-    display: block;
-    font-size: 13px;
-    font-weight: 700;
-    margin-bottom: 9px;
-}
-
-.required {
-    color: var(--red);
-}
+.required{color:var(--red)}
 
 .field input,
 .field textarea,
-.field select {
-    width: 100%;
-    padding: 13px 14px;
-    background: #0c0c10;
-    color: var(--text);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    font-family: inherit;
-    font-size: 14px;
-    outline: none;
+.field select{
+    width:100%;
+    padding:13px 14px;
+    background:#0c0c10;
+    color:var(--text);
+    border:1px solid var(--border);
+    border-radius:10px;
+    font-family:inherit;
+    font-size:14px;
+    outline:none;
 }
 
 .field input:focus,
 .field textarea:focus,
-.field select:focus {
-    border-color: var(--red);
-    box-shadow: 0 0 0 3px rgba(255,26,26,.12);
+.field select:focus{
+    border-color:var(--red);
+    box-shadow:0 0 0 3px rgba(255,26,26,.12);
 }
 
-.field textarea {
-    resize: vertical;
-    min-height: 120px;
-    line-height: 1.6;
+.field textarea{
+    resize:vertical;
+    min-height:120px;
+    line-height:1.6;
 }
 
-.field select {
-    appearance: auto;
-}
+.field select{appearance:auto}
 
 .field input::placeholder,
-.field textarea::placeholder {
-    color: #696977;
+.field textarea::placeholder{color:#696977}
+
+.field small{
+    display:block;
+    color:var(--muted);
+    font-size:11px;
+    margin-top:7px;
+    line-height:1.5;
 }
 
-.field small {
-    display: block;
-    color: var(--muted);
-    font-size: 11px;
-    margin-top: 7px;
-    line-height: 1.5;
+.two-columns{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
 }
 
-.two-columns {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
+/* BUSINESS ACCOUNT */
+
+.business-box{
+    background:#101016;
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:16px;
+    margin-bottom:22px;
 }
+
+.business-box h3{
+    font-size:15px;
+    margin-bottom:7px;
+}
+
+.business-description{
+    color:var(--muted);
+    font-size:12px;
+    line-height:1.6;
+    margin-bottom:14px;
+}
+
+.business-select{
+    width:100%;
+    padding:13px;
+    background:#0c0c10;
+    color:white;
+    border:1px solid var(--border);
+    border-radius:10px;
+    font-family:inherit;
+    font-size:14px;
+}
+
+.business-status{
+    display:none;
+    align-items:center;
+    gap:12px;
+    margin-top:14px;
+    padding:12px;
+    background:#191922;
+    border:1px solid var(--border);
+    border-radius:12px;
+}
+
+.business-status.show{display:flex}
+
+.business-logo{
+    width:48px;
+    height:48px;
+    flex-shrink:0;
+    border-radius:50%;
+    object-fit:cover;
+    background:#292933;
+    border:1px solid var(--border);
+}
+
+.business-info{min-width:0}
+
+.business-name{
+    font-size:14px;
+    font-weight:800;
+    overflow-wrap:anywhere;
+}
+
+.business-username{
+    font-size:11px;
+    color:var(--muted);
+    margin-top:4px;
+}
+
+.verified-label{
+    display:inline-flex;
+    align-items:center;
+    gap:4px;
+    color:#55aaff;
+    font-size:10px;
+    font-weight:700;
+    margin-top:5px;
+}
+
+.business-warning{
+    display:none;
+    padding:12px;
+    margin-top:12px;
+    border-radius:10px;
+    background:rgba(255,26,26,.09);
+    border:1px solid rgba(255,26,26,.25);
+    color:#ff9292;
+    font-size:12px;
+    line-height:1.6;
+}
+
+.business-warning.show{display:block}
+
+.business-link{
+    display:none;
+    color:#ff7777;
+    font-size:12px;
+    text-decoration:none;
+    margin-top:10px;
+}
+
+.business-link.show{display:inline-block}
 
 /* IMAGE UPLOAD */
 
-.upload-area {
-    border: 2px dashed #444451;
-    border-radius: 14px;
-    padding: 27px 15px;
-    text-align: center;
-    cursor: pointer;
-    background: #101016;
-    transition: .2s;
+.upload-area{
+    border:2px dashed #444451;
+    border-radius:14px;
+    padding:27px 15px;
+    text-align:center;
+    cursor:pointer;
+    background:#101016;
+    transition:.2s;
 }
 
-.upload-area:hover {
-    border-color: var(--red);
-    background: rgba(255,26,26,.04);
+.upload-area:hover{
+    border-color:var(--red);
+    background:rgba(255,26,26,.04);
 }
 
-.upload-area i {
-    font-size: 32px;
-    color: var(--red);
-    margin-bottom: 12px;
+.upload-area i{
+    font-size:32px;
+    color:var(--red);
+    margin-bottom:12px;
 }
 
-.upload-area h3 {
-    font-size: 14px;
-    margin-bottom: 6px;
+.upload-area h3{font-size:14px;margin-bottom:6px}
+
+.upload-area p{
+    color:var(--muted);
+    font-size:12px;
+    margin-top:4px;
 }
 
-.upload-area p {
-    color: var(--muted);
-    font-size: 12px;
+.upload-area input{display:none}
+
+.image-count{
+    color:var(--muted);
+    font-size:12px;
+    margin-top:12px;
 }
 
-.upload-area input {
-    display: none;
+.image-preview{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
+    margin-top:14px;
 }
 
-.image-count {
-    color: var(--muted);
-    font-size: 12px;
-    margin-top: 12px;
+.preview-item{
+    position:relative;
+    aspect-ratio:1;
+    border-radius:12px;
+    overflow:hidden;
+    border:1px solid var(--border);
+    background:#08080c;
 }
 
-.image-preview {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-    margin-top: 14px;
+.preview-item img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
 }
 
-.preview-item {
-    position: relative;
-    aspect-ratio: 1;
-    border-radius: 10px;
-    overflow: hidden;
-    border: 1px solid var(--border);
+.preview-number{
+    position:absolute;
+    bottom:7px;
+    left:7px;
+    background:rgba(0,0,0,.85);
+    color:white;
+    padding:5px 8px;
+    border-radius:5px;
+    font-size:10px;
 }
 
-.preview-item img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.preview-number {
-    position: absolute;
-    bottom: 5px;
-    left: 5px;
-    background: rgba(0,0,0,.8);
-    color: white;
-    padding: 3px 7px;
-    border-radius: 5px;
-    font-size: 10px;
+.remove-image{
+    position:absolute;
+    top:7px;
+    right:7px;
+    width:30px;
+    height:30px;
+    border:0;
+    border-radius:50%;
+    background:rgba(0,0,0,.85);
+    color:white;
+    cursor:pointer;
 }
 
 /* LIMIT INFORMATION */
 
-.limit-box {
-    background: rgba(255,26,26,.08);
-    border: 1px solid rgba(255,26,26,.25);
-    border-radius: 12px;
-    padding: 13px;
-    margin-bottom: 20px;
-    display: flex;
-    gap: 12px;
-    align-items: flex-start;
+.limit-box{
+    background:rgba(255,26,26,.08);
+    border:1px solid rgba(255,26,26,.25);
+    border-radius:12px;
+    padding:13px;
+    margin-bottom:20px;
+    display:flex;
+    gap:12px;
+    align-items:flex-start;
 }
 
-.limit-box i {
-    color: var(--red);
-    margin-top: 2px;
+.limit-box i{color:var(--red);margin-top:2px}
+
+.limit-box p{
+    color:#c5c5d0;
+    font-size:12px;
+    line-height:1.6;
 }
 
-.limit-box p {
-    color: #c5c5d0;
-    font-size: 12px;
-    line-height: 1.6;
+.submit-btn{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:10px;
+    background:var(--red);
+    color:white;
+    font-family:inherit;
+    font-weight:800;
+    font-size:15px;
+    cursor:pointer;
+    transition:.2s;
 }
 
-.submit-btn {
-    width: 100%;
-    padding: 15px;
-    border: none;
-    border-radius: 10px;
-    background: var(--red);
-    color: white;
-    font-family: inherit;
-    font-weight: 800;
-    font-size: 15px;
-    cursor: pointer;
-    transition: .2s;
+.submit-btn:hover{background:#e60000}
+
+.submit-btn:disabled{
+    opacity:.5;
+    cursor:not-allowed;
 }
 
-.submit-btn:hover {
-    background: #e60000;
+.message{
+    display:none;
+    padding:13px;
+    border-radius:10px;
+    margin-bottom:18px;
+    font-size:13px;
+    line-height:1.6;
 }
 
-.submit-btn:disabled {
-    opacity: .6;
-    cursor: not-allowed;
+.message.error{
+    display:block;
+    color:#ff7777;
+    background:rgba(255,26,26,.1);
+    border:1px solid rgba(255,26,26,.3);
 }
 
-.message {
-    display: none;
-    padding: 13px;
-    border-radius: 10px;
-    margin-bottom: 18px;
-    font-size: 13px;
-    line-height: 1.6;
+.message.success{
+    display:block;
+    color:#5ce6a0;
+    background:rgba(0,204,102,.1);
+    border:1px solid rgba(0,204,102,.3);
 }
 
-.message.error {
-    display: block;
-    color: #ff7777;
-    background: rgba(255,26,26,.1);
-    border: 1px solid rgba(255,26,26,.3);
+.success-link{
+    display:none;
+    text-align:center;
+    margin-top:15px;
+    padding:13px;
+    border-radius:10px;
+    background:#22222c;
+    color:white;
+    text-decoration:none;
+    font-weight:700;
+    font-size:14px;
 }
 
-.message.success {
-    display: block;
-    color: #5ce6a0;
-    background: rgba(0,204,102,.1);
-    border: 1px solid rgba(0,204,102,.3);
-}
+.success-link.show{display:block}
 
-.success-link {
-    display: none;
-    text-align: center;
-    margin-top: 15px;
-    padding: 13px;
-    border-radius: 10px;
-    background: #22222c;
-    color: white;
-    text-decoration: none;
-    font-weight: 700;
-    font-size: 14px;
-}
-
-.success-link.show {
-    display: block;
-}
-
-@media(max-width:480px) {
-    .container {
-        margin-top: 18px;
-    }
-
-    .form-card {
-        padding: 17px;
-    }
-
-    .intro h1 {
-        font-size: 23px;
-    }
+@media(max-width:480px){
+    .container{margin-top:18px}
+    .form-card{padding:17px}
+    .intro h1{font-size:23px}
 }
 </style>
 </head>
@@ -358,6 +431,46 @@ body {
         <div id="formMessage" class="message" role="alert"></div>
 
         <form id="productForm" enctype="multipart/form-data">
+
+            <div class="business-box">
+
+                <h3><i class="fas fa-building" style="color:#ff1a1a"></i> Selling business</h3>
+
+                <p class="business-description">
+                    Products on Gramite Marketplace must be published
+                    through your active business account.
+                </p>
+
+                <select id="businessId" class="business-select" required disabled>
+                    <option value="">Loading your business account...</option>
+                </select>
+
+                <div class="business-status" id="businessStatus">
+
+                    <img
+                        src="https://api.gramite.online/uploads/default-business.png"
+                        class="business-logo"
+                        id="businessLogo"
+                        alt="Business logo"
+                    >
+
+                    <div class="business-info">
+                        <div class="business-name" id="businessName"></div>
+                        <div class="business-username" id="businessUsername"></div>
+                        <div class="verified-label" id="businessVerified">
+                            <i class="fas fa-check-circle"></i> Verified business
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="business-warning" id="businessWarning"></div>
+
+                <a href="#" class="business-link" id="businessProfileLink">
+                    <i class="fas fa-external-link-alt"></i> View business profile
+                </a>
+
+            </div>
 
             <div class="field">
                 <label for="title">Product name <span class="required">*</span></label>
@@ -459,17 +572,17 @@ body {
             <div class="limit-box">
                 <i class="fas fa-info-circle"></i>
                 <p>
-                    <strong>Seller image allowance</strong><br>
-                    Each seller can upload a maximum of 3 product images
-                    during any rolling 7-day period. This applies to personal
-                    and business sellers. The server checks your allowance
-                    when you submit your product.
+                    <strong>Business image allowance</strong><br>
+                    Each business account can upload a maximum of
+                    3 product images during any rolling 7-day period.
+                    Your allowance is checked by the server when
+                    you publish.
                 </p>
             </div>
 
-            <button type="submit" class="submit-btn" id="submitBtn">
-                <i class="fas fa-plus-circle"></i>
-                Publish Product
+            <button type="submit" class="submit-btn" id="submitBtn" disabled>
+                <i class="fas fa-spinner fa-spin"></i>
+                Loading business account...
             </button>
 
         </form>
@@ -488,6 +601,11 @@ body {
 const ADD_PRODUCT_API =
     'https://api.gramite.online/marketplace/add-product.php';
 
+const MY_BUSINESSES_API =
+    'https://api.gramite.online/marketplace/get-my-businesses.php';
+
+const API_BASE = 'https://api.gramite.online/';
+
 const form = document.getElementById('productForm');
 const imageInput = document.getElementById('images');
 const uploadArea = document.getElementById('uploadArea');
@@ -496,19 +614,185 @@ const imageCount = document.getElementById('imageCount');
 const submitBtn = document.getElementById('submitBtn');
 const messageBox = document.getElementById('formMessage');
 
-let selectedImages = [];
+const businessSelect = document.getElementById('businessId');
+const businessStatus = document.getElementById('businessStatus');
+const businessWarning = document.getElementById('businessWarning');
+const businessProfileLink = document.getElementById('businessProfileLink');
 
-// Display messages
+let selectedImages = [];
+let businesses = [];
+let businessLoaded = false;
+
 function showMessage(message, type) {
     messageBox.className = 'message ' + type;
     messageBox.textContent = message;
+
     messageBox.scrollIntoView({
         behavior: 'smooth',
         block: 'center'
     });
 }
 
-// Select images
+function getImageUrl(path) {
+    if (!path) return '';
+
+    if (/^https?:\/\//i.test(path)) {
+        return path;
+    }
+
+    return API_BASE + path.replace(/^\/+/, '');
+}
+
+function updateSubmitState() {
+    const hasBusiness = Boolean(businessSelect.value);
+
+    submitBtn.disabled =
+        !businessLoaded ||
+        !hasBusiness ||
+        submitBtn.dataset.sending === 'true';
+}
+
+function showBusinessDetails(business) {
+
+    if (!business) {
+        businessStatus.classList.remove('show');
+        businessProfileLink.classList.remove('show');
+        return;
+    }
+
+    document.getElementById('businessName').textContent =
+        business.business_name || 'Business';
+
+    document.getElementById('businessUsername').textContent =
+        business.username ? '@' + business.username : '';
+
+    const logo = document.getElementById('businessLogo');
+
+    logo.src = getImageUrl(business.logo) ||
+        'https://api.gramite.online/uploads/default-business.png';
+
+    logo.onerror = function() {
+        this.onerror = null;
+        this.style.visibility = 'hidden';
+    };
+
+    const verified = document.getElementById('businessVerified');
+
+    verified.style.display =
+        business.is_verified ? 'inline-flex' : 'none';
+
+    businessStatus.classList.add('show');
+
+    if (business.username) {
+        businessProfileLink.href =
+            'businessprofile.html?username=' +
+            encodeURIComponent(business.username);
+
+        businessProfileLink.classList.add('show');
+    } else {
+        businessProfileLink.classList.remove('show');
+    }
+}
+
+async function loadMyBusinesses() {
+
+    businessSelect.disabled = true;
+    submitBtn.disabled = true;
+
+    try {
+
+        const response = await fetch(MY_BUSINESSES_API, {
+            method: 'GET',
+            credentials: 'include',
+            headers: {
+                'Accept': 'application/json'
+            }
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(
+                data.message || 'Unable to load your business account.'
+            );
+        }
+
+        businesses = Array.isArray(data.businesses)
+            ? data.businesses
+            : [];
+
+        businessSelect.innerHTML = '';
+
+        if (businesses.length === 0) {
+
+            businessSelect.innerHTML =
+                '<option value="">No active business account found</option>';
+
+            businessWarning.textContent =
+                'You cannot publish products yet. Create or activate a business profile first. Only an active business account can publish marketplace products.';
+
+            businessWarning.classList.add('show');
+
+            businessLoaded = true;
+            updateSubmitState();
+            return;
+        }
+
+        const placeholder = document.createElement('option');
+        placeholder.value = '';
+        placeholder.textContent = 'Select your business account';
+        businessSelect.appendChild(placeholder);
+
+        businesses.forEach(business => {
+
+            const option = document.createElement('option');
+
+            option.value = String(business.id);
+            option.textContent =
+                business.business_name +
+                (business.username ? ' (@' + business.username + ')' : '');
+
+            businessSelect.appendChild(option);
+        });
+
+        businessSelect.disabled = false;
+
+        businessWarning.classList.remove('show');
+
+        businessLoaded = true;
+
+        businessSelect.value = String(businesses[0].id);
+        showBusinessDetails(businesses[0]);
+
+        updateSubmitState();
+
+    } catch (error) {
+
+        console.error('Business loading error:', error);
+
+        businessSelect.innerHTML =
+            '<option value="">Unable to load business account</option>';
+
+        businessWarning.textContent =
+            error.message + ' Please refresh the page and try again.';
+
+        businessWarning.classList.add('show');
+
+        businessLoaded = false;
+        submitBtn.disabled = true;
+    }
+}
+
+businessSelect.addEventListener('change', function() {
+
+    const business = businesses.find(
+        item => String(item.id) === this.value
+    );
+
+    showBusinessDetails(business || null);
+    updateSubmitState();
+});
+
 uploadArea.addEventListener('click', function() {
     imageInput.click();
 });
@@ -554,7 +838,6 @@ imageInput.addEventListener('change', function() {
     renderImagePreviews();
 });
 
-// Preview selected images
 function renderImagePreviews() {
 
     imagePreview.innerHTML = '';
@@ -577,17 +860,37 @@ function renderImagePreviews() {
         number.className = 'preview-number';
         number.textContent = 'Image ' + (index + 1);
 
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.className = 'remove-image';
+        remove.innerHTML = '<i class="fas fa-times"></i>';
+        remove.setAttribute('aria-label', 'Remove image ' + (index + 1));
+
+        remove.addEventListener('click', function() {
+            URL.revokeObjectURL(url);
+            selectedImages.splice(index, 1);
+            renderImagePreviews();
+        });
+
         item.appendChild(img);
         item.appendChild(number);
+        item.appendChild(remove);
 
         imagePreview.appendChild(item);
     });
 }
 
-// Submit product
 form.addEventListener('submit', async function(event) {
 
     event.preventDefault();
+
+    if (!businessLoaded || !businessSelect.value) {
+        showMessage(
+            'Please select an active business account before publishing.',
+            'error'
+        );
+        return;
+    }
 
     if (selectedImages.length < 1 || selectedImages.length > 3) {
         showMessage(
@@ -612,6 +915,7 @@ form.addEventListener('submit', async function(event) {
 
     const formData = new FormData();
 
+    formData.append('business_id', businessSelect.value);
     formData.append('title', document.getElementById('title').value.trim());
     formData.append('description', document.getElementById('description').value.trim());
     formData.append('category', document.getElementById('category').value);
@@ -623,6 +927,8 @@ form.addEventListener('submit', async function(event) {
     });
 
     submitBtn.disabled = true;
+    submitBtn.dataset.sending = 'true';
+
     submitBtn.innerHTML =
         '<i class="fas fa-spinner fa-spin"></i> Publishing...';
 
@@ -646,18 +952,27 @@ form.addEventListener('submit', async function(event) {
         }
 
         showMessage(
-            'Your product has been published successfully!',
+            'Your product has been published successfully under ' +
+            (data.business_name || 'your business account') + '!',
             'success'
         );
 
-        form.reset();
         selectedImages = [];
         renderImagePreviews();
 
-        document.getElementById('marketplaceLink').classList.add('show');
+        form.reset();
+
+        businessSelect.value = '';
+        showBusinessDetails(null);
+
+        document.getElementById('marketplaceLink')
+            .classList.add('show');
 
         submitBtn.innerHTML =
             '<i class="fas fa-check"></i> Product Published';
+
+        submitBtn.dataset.sending = 'false';
+        updateSubmitState();
 
     } catch (error) {
 
@@ -668,11 +983,15 @@ form.addEventListener('submit', async function(event) {
             'error'
         );
 
-        submitBtn.disabled = false;
+        submitBtn.dataset.sending = 'false';
         submitBtn.innerHTML =
             '<i class="fas fa-plus-circle"></i> Publish Product';
+
+        updateSubmitState();
     }
 });
+
+loadMyBusinesses();
 
 console.log('Gramite Add Product initialized.');
 </script>
