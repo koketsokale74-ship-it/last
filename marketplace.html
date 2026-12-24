@@ -259,9 +259,7 @@ transition:transform .18s ease;
 cursor:zoom-in;
 }
 
-.viewer-image.zoomed{
-cursor:grab;
-}
+.viewer-image.zoomed{cursor:grab}
 
 .viewer-arrow{
 position:absolute;
@@ -312,11 +310,7 @@ align-items:center;
 justify-content:center;
 }
 
-.viewer-hint{
-font-size:11px;
-color:#aaa;
-text-align:center;
-}
+.viewer-hint{font-size:11px;color:#aaa;text-align:center}
 
 .viewer-thumbnails{
 position:absolute;
@@ -342,10 +336,7 @@ cursor:pointer;
 background:#222;
 }
 
-.viewer-thumb.active{
-border-color:var(--primary);
-opacity:1;
-}
+.viewer-thumb.active{border-color:var(--primary);opacity:1}
 
 @media(max-width:600px){
 .viewer-stage{inset:65px 0 120px}
@@ -678,11 +669,28 @@ function renderProducts(products) {
 
         const id = Number(product.id);
         const image = getImageUrl(product.image_url || product.image);
-        const avatar = getImageUrl(product.seller_avatar || product.seller_picture);
         const title = escapeHTML(product.title || 'Untitled product');
-        const seller = escapeHTML(product.seller_name || product.seller_username || 'Gramite Seller');
         const category = escapeHTML(product.category || 'General');
         const stock = Math.max(0,Number(product.stock || 0));
+
+        const hasBusiness =
+            product.has_business_profile === true ||
+            product.has_business_profile === 1 ||
+            product.has_business_profile === '1';
+
+        const displayName = hasBusiness
+            ? escapeHTML(product.business_name || 'Business')
+            : escapeHTML(product.seller_name || product.seller_username || 'Gramite Seller');
+
+        const displayAvatar = getImageUrl(
+            hasBusiness
+                ? product.business_logo
+                : (product.seller_avatar || product.seller_picture)
+        );
+
+        const displayVerified = hasBusiness
+            ? isVerified(product.business_verified)
+            : isVerified(product.seller_verified);
 
         return `
             <div class="product-card" data-product-id="${id}">
@@ -717,9 +725,9 @@ function renderProducts(products) {
                     <div class="product-price">${formatPrice(product.price)}</div>
 
                     <div class="product-seller">
-                        ${avatar ? `<img src="${escapeHTML(avatar)}" alt="" class="seller-avatar" onerror="this.style.display='none'">` : ''}
-                        <span class="seller-name">${seller}</span>
-                        ${isVerified(product.seller_verified) ? '<i class="fas fa-check-circle seller-verified" title="Verified seller"></i>' : ''}
+                        ${displayAvatar ? `<img src="${escapeHTML(displayAvatar)}" alt="" class="seller-avatar" onerror="this.style.display='none'">` : ''}
+                        <span class="seller-name">${displayName}</span>
+                        ${displayVerified ? '<i class="fas fa-check-circle seller-verified" title="Verified account"></i>' : ''}
                     </div>
 
                     <div style="font-size:11px;color:var(--text-muted);margin-bottom:10px">
@@ -940,7 +948,6 @@ function resetViewerZoom() {
 
 function zoomViewer(amount) {
     viewerZoom = Math.min(4,Math.max(1,viewerZoom + amount));
-
     applyViewerZoom();
 }
 
@@ -978,9 +985,7 @@ function viewerTouchEnd(event) {
         event.changedTouches[0].screenY - viewerTouchStartY;
 
     if (viewerZoom > 1) return;
-
     if (Math.abs(differenceX) < 55) return;
-
     if (Math.abs(differenceX) < Math.abs(differenceY)) return;
 
     changeViewerImage(differenceX < 0 ? 1 : -1);
@@ -1000,7 +1005,6 @@ async function viewProduct(productId) {
 
     modal.classList.add('active');
     modal.setAttribute('aria-hidden','false');
-
     document.body.style.overflow = 'hidden';
 
     content.innerHTML = `
@@ -1035,14 +1039,6 @@ async function viewProduct(productId) {
             product.description || 'No description provided by the seller.'
         );
 
-        const sellerName = escapeHTML(
-            product.seller_name || product.seller_username || 'Gramite Seller'
-        );
-
-        const sellerUsername = product.seller_username
-            ? '@' + escapeHTML(product.seller_username)
-            : 'Gramite Seller';
-
         const productImages =
             Array.isArray(product.images) && product.images.length
                 ? product.images
@@ -1050,26 +1046,24 @@ async function viewProduct(productId) {
 
         const gallery = renderGallery(productImages,title);
 
-        const sellerPicture = getImageUrl(
-            product.seller_avatar || product.seller_picture
-        );
-
-        const sellerLink =
-            'profile.html?user_id=' + encodeURIComponent(product.seller_id);
-
         const stock = Math.max(0,Number(product.stock || 0));
         const views = Math.max(0,Number(product.views || 0));
-        const verified = isVerified(product.seller_verified);
 
-        let businessSection = '';
+        const hasBusiness =
+            product.has_business_profile === true ||
+            product.has_business_profile === 1 ||
+            product.has_business_profile === '1';
 
-        if (
-            product.has_business_profile &&
-            product.business_username
-        ) {
+        let sellerSection = '';
+
+        if (hasBusiness && product.business_username) {
 
             const businessName = escapeHTML(
                 product.business_name || 'Business'
+            );
+
+            const businessUsername = escapeHTML(
+                product.business_username
             );
 
             const businessLogo = getImageUrl(product.business_logo);
@@ -1079,24 +1073,28 @@ async function viewProduct(productId) {
                 : 'businessprofile.html?username=' +
                     encodeURIComponent(product.business_username);
 
-            businessSection = `
+            sellerSection = `
                 <h3 class="product-detail-heading">Business information</h3>
 
                 <a class="product-detail-business"
-                    href="${escapeHTML(businessLink)}">
+                   href="${escapeHTML(businessLink)}">
 
-                    <img src="${escapeHTML(
-                        businessLogo ||
-                        'https://placehold.co/100x100/22222c/ffffff?text=Business'
-                    )}"
-                        alt="Business logo"
+                    <img
+                        src="${escapeHTML(
+                            businessLogo ||
+                            'https://placehold.co/100x100/22222c/ffffff?text=Business'
+                        )}"
+                        alt="${businessName} logo"
                         onerror="this.src='https://placehold.co/100x100/22222c/ffffff?text=Business'">
 
                     <div style="min-width:0">
-                        <div class="business-label">Official business seller</div>
+                        <div class="business-label">
+                            Official business seller
+                        </div>
 
                         <div class="product-detail-seller-name">
                             ${businessName}
+
                             ${
                                 isVerified(product.business_verified)
                                 ? '<i class="fas fa-check-circle business-verified" title="Verified business"></i>'
@@ -1105,13 +1103,66 @@ async function viewProduct(productId) {
                         </div>
 
                         <div class="product-detail-seller-subtitle">
-                            @${escapeHTML(product.business_username)}
-                            · View business profile
+                            @${businessUsername} · View business profile
                         </div>
                     </div>
 
                     <i class="fas fa-chevron-right"
-                        style="margin-left:auto;color:#9494a3"></i>
+                       style="margin-left:auto;color:#9494a3"></i>
+                </a>`;
+
+        } else {
+
+            const sellerName = escapeHTML(
+                product.seller_name ||
+                product.seller_username ||
+                'Gramite Seller'
+            );
+
+            const sellerUsername = product.seller_username
+                ? '@' + escapeHTML(product.seller_username)
+                : 'Gramite Seller';
+
+            const sellerPicture = getImageUrl(
+                product.seller_avatar || product.seller_picture
+            );
+
+            const sellerLink =
+                'profile.html?user_id=' +
+                encodeURIComponent(product.seller_id);
+
+            sellerSection = `
+                <h3 class="product-detail-heading">Seller information</h3>
+
+                <a class="product-detail-seller"
+                   href="${escapeHTML(sellerLink)}">
+
+                    <img
+                        src="${escapeHTML(
+                            sellerPicture ||
+                            'https://placehold.co/100x100/22222c/ffffff?text=User'
+                        )}"
+                        alt="Seller profile picture"
+                        onerror="this.src='https://placehold.co/100x100/22222c/ffffff?text=User'">
+
+                    <div style="min-width:0">
+                        <div class="product-detail-seller-name">
+                            ${sellerName}
+
+                            ${
+                                isVerified(product.seller_verified)
+                                ? '<i class="fas fa-check-circle" style="color:#3399ff"></i>'
+                                : ''
+                            }
+                        </div>
+
+                        <div class="product-detail-seller-subtitle">
+                            ${sellerUsername} · View seller profile
+                        </div>
+                    </div>
+
+                    <i class="fas fa-chevron-right"
+                       style="margin-left:auto;color:#9494a3"></i>
                 </a>`;
         }
 
@@ -1134,42 +1185,15 @@ async function viewProduct(productId) {
                 ${views} views
             </div>
 
-            <h3 class="product-detail-heading">Product description</h3>
+            <h3 class="product-detail-heading">
+                Product description
+            </h3>
 
-            <div class="product-detail-description">${description}</div>
+            <div class="product-detail-description">
+                ${description}
+            </div>
 
-            <h3 class="product-detail-heading">Seller information</h3>
-
-            <a class="product-detail-seller" href="${escapeHTML(sellerLink)}">
-
-                <img src="${escapeHTML(
-                    sellerPicture ||
-                    'https://placehold.co/100x100/22222c/ffffff?text=User'
-                )}"
-                    alt="Seller profile picture"
-                    onerror="this.src='https://placehold.co/100x100/22222c/ffffff?text=User'">
-
-                <div style="min-width:0">
-                    <div class="product-detail-seller-name">
-                        ${sellerName}
-
-                        ${
-                            verified
-                            ? '<i class="fas fa-check-circle" style="color:#3399ff" title="Verified seller"></i>'
-                            : ''
-                        }
-                    </div>
-
-                    <div class="product-detail-seller-subtitle">
-                        ${sellerUsername} · View seller profile
-                    </div>
-                </div>
-
-                <i class="fas fa-chevron-right"
-                    style="margin-left:auto;color:#9494a3"></i>
-            </a>
-
-            ${businessSection}
+            ${sellerSection}
         `;
 
     } catch(error) {
@@ -1179,7 +1203,6 @@ async function viewProduct(productId) {
         content.innerHTML = `
             <div class="product-detail-error">
                 <i class="fas fa-exclamation-circle"></i>
-
                 <h3>Unable to load product</h3>
 
                 <p style="margin-top:10px">
@@ -1240,12 +1263,10 @@ document.addEventListener('keydown',function(event) {
     }
 
     if (viewerOpen) {
-
         if (event.key === 'ArrowLeft') changeViewerImage(-1);
         if (event.key === 'ArrowRight') changeViewerImage(1);
         if (event.key === '+' || event.key === '=') zoomViewer(0.5);
         if (event.key === '-') zoomViewer(-0.5);
-
         return;
     }
 
