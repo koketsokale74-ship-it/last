@@ -28,7 +28,8 @@ body{
     margin-bottom:30px;
 }
 .back{
-    width:40px;height:40px;
+    width:40px;
+    height:40px;
     border:1px solid #292929;
     border-radius:12px;
     background:#151515;
@@ -112,8 +113,16 @@ button.submit:disabled{
     font-size:13px;
     line-height:1.5;
 }
-.error{display:block;background:#291010;color:#ff7777}
-.success{display:block;background:#102419;color:#75e49a}
+.error{
+    display:block;
+    background:#291010;
+    color:#ff7777;
+}
+.success{
+    display:block;
+    background:#102419;
+    color:#75e49a;
+}
 .required{color:#ff4444}
 .footer{
     color:#666;
@@ -128,11 +137,12 @@ button.submit:disabled{
 <div class="container">
 
     <div class="header">
-        <button class="back" onclick="history.back()">‹</button>
+        <button class="back" type="button" onclick="history.back()">‹</button>
         <div class="logo">GRAMITE</div>
     </div>
 
     <h1>Create your Business Profile</h1>
+
     <p class="subtitle">
         Give your business a presence on Gramite. Create a dedicated profile
         where customers can discover your business and its products.
@@ -147,13 +157,26 @@ button.submit:disabled{
     <form id="businessForm">
 
         <label>Business name <span class="required">*</span></label>
-        <input type="text" id="business_name" maxlength="150"
-               placeholder="e.g. Gramite Technologies" required>
+        <input
+            type="text"
+            id="business_name"
+            maxlength="150"
+            placeholder="e.g. Gramite Technologies"
+            required
+        >
 
         <label>Business username <span class="required">*</span></label>
-        <input type="text" id="username" maxlength="60"
-               placeholder="e.g. gramitetech" required>
-        <div class="hint">Use 3–60 lowercase letters, numbers or underscores.</div>
+        <input
+            type="text"
+            id="username"
+            maxlength="60"
+            placeholder="e.g. gramitetech"
+            required
+        >
+
+        <div class="hint">
+            Use 3–60 lowercase letters, numbers or underscores.
+        </div>
 
         <label>Business category</label>
         <select id="category">
@@ -174,28 +197,50 @@ button.submit:disabled{
         </select>
 
         <label>Business description</label>
-        <textarea id="description" maxlength="5000"
-                  placeholder="Tell people what your business does..."></textarea>
+        <textarea
+            id="description"
+            maxlength="5000"
+            placeholder="Tell people what your business does..."
+        ></textarea>
 
         <label>Website</label>
-        <input type="text" id="website" maxlength="255"
-               placeholder="https://example.com">
+        <input
+            type="text"
+            id="website"
+            maxlength="255"
+            placeholder="https://example.com"
+        >
 
         <label>Business phone</label>
-        <input type="tel" id="phone" maxlength="30"
-               placeholder="+27 ...">
+        <input
+            type="tel"
+            id="phone"
+            maxlength="30"
+            placeholder="+27 ..."
+        >
 
         <label>Business email</label>
-        <input type="email" id="email" maxlength="150"
-               placeholder="business@example.com">
+        <input
+            type="email"
+            id="email"
+            maxlength="150"
+            placeholder="business@example.com"
+        >
 
         <label>Business location</label>
-        <input type="text" id="location" maxlength="255"
-               placeholder="City, province, country">
+        <input
+            type="text"
+            id="location"
+            maxlength="255"
+            placeholder="City, province, country"
+        >
 
         <label>Business hours</label>
-        <textarea id="business_hours" maxlength="2000"
-                  placeholder="Monday–Friday: 08:00–17:00&#10;Saturday: 09:00–13:00&#10;Sunday: Closed"></textarea>
+        <textarea
+            id="business_hours"
+            maxlength="2000"
+            placeholder="Monday–Friday: 08:00–17:00&#10;Saturday: 09:00–13:00&#10;Sunday: Closed"
+        ></textarea>
 
         <button class="submit" id="submitButton" type="submit">
             Create Business Profile
@@ -214,6 +259,8 @@ button.submit:disabled{
 <script>
 const API_URL = "https://api.gramite.online/business/create-business.php";
 
+const PROFILE_URL = "businessprofile.html";
+
 const form = document.getElementById("businessForm");
 const submitButton = document.getElementById("submitButton");
 const messageBox = document.getElementById("message");
@@ -231,6 +278,7 @@ function showMessage(message, type){
 }
 
 form.addEventListener("submit", async function(event){
+
     event.preventDefault();
 
     const data = {
@@ -251,21 +299,29 @@ form.addEventListener("submit", async function(event){
     }
 
     if(!/^[a-z0-9_]{3,60}$/.test(data.username)){
-        showMessage("Username must contain 3–60 lowercase letters, numbers or underscores.", "error");
+        showMessage(
+            "Username must contain 3–60 lowercase letters, numbers or underscores.",
+            "error"
+        );
         return;
     }
 
     if(data.website && !/^https?:\/\//i.test(data.website)){
-        showMessage("Please enter your website with https:// or http://", "error");
+        showMessage(
+            "Please enter your website with https:// or http://",
+            "error"
+        );
         return;
     }
 
     submitButton.disabled = true;
     submitButton.textContent = "Creating your profile...";
+
     messageBox.className = "message";
     messageBox.textContent = "";
 
     try{
+
         const response = await fetch(API_URL, {
             method: "POST",
             credentials: "include",
@@ -278,22 +334,35 @@ form.addEventListener("submit", async function(event){
         const result = await response.json();
 
         if(!response.ok || result.status !== "success"){
-            throw new Error(result.message || "Unable to create your business profile.");
+            throw new Error(
+                result.message || "Unable to create your business profile."
+            );
         }
 
-        showMessage("Business profile created successfully. Opening your profile...", "success");
+        showMessage(
+            "Business profile created successfully. Opening your profile...",
+            "success"
+        );
 
         setTimeout(function(){
+
             window.location.href =
-                "business-profile.html?username=" +
+                PROFILE_URL + "?username=" +
                 encodeURIComponent(data.username);
+
         }, 1200);
 
     }catch(error){
-        showMessage(error.message || "Something went wrong. Please try again.", "error");
+
+        showMessage(
+            error.message || "Something went wrong. Please try again.",
+            "error"
+        );
+
         submitButton.disabled = false;
         submitButton.textContent = "Create Business Profile";
     }
+
 });
 </script>
 
