@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -214,8 +213,6 @@ background:var(--unread);
 border-left:3px solid var(--primary)
 }
 
-/* PROFILE PICTURES */
-
 .avatar-wrap{
 position:relative;
 flex-shrink:0;
@@ -255,17 +252,11 @@ font-weight:800;
 font-size:17px
 }
 
-/* ORANGE ACTIVE STATUS RING */
-
 .avatar-link.has-status .avatar,
 .avatar-link.has-status .avatar-fallback{
 border:3px solid var(--status);
-box-shadow:
-0 0 0 2px rgba(255,159,10,.15),
-0 0 10px rgba(255,159,10,.35)
+box-shadow:0 0 0 2px rgba(255,159,10,.15),0 0 10px rgba(255,159,10,.35)
 }
-
-/* GREEN ONLINE INDICATOR */
 
 .online-dot{
 position:absolute;
@@ -281,9 +272,7 @@ pointer-events:none;
 box-shadow:0 0 6px rgba(34,197,94,.5)
 }
 
-.notification-card.unread .online-dot{
-border-color:#241316
-}
+.notification-card.unread .online-dot{border-color:#241316}
 
 .notification-content{
 flex:1;
@@ -466,25 +455,10 @@ flex-shrink:0;
 font-size:13px
 }
 
-.icon-like{
-background:rgba(237,73,86,.15);
-color:var(--like)
-}
-
-.icon-comment{
-background:rgba(0,191,255,.15);
-color:var(--comment)
-}
-
-.icon-follow{
-background:rgba(255,26,26,.15);
-color:var(--primary)
-}
-
-.icon-request{
-background:rgba(34,197,94,.15);
-color:#22c55e
-}
+.icon-like{background:rgba(237,73,86,.15);color:var(--like)}
+.icon-comment{background:rgba(0,191,255,.15);color:var(--comment)}
+.icon-follow{background:rgba(255,26,26,.15);color:var(--primary)}
+.icon-request{background:rgba(34,197,94,.15);color:#22c55e}
 
 .friend-request-actions{
 display:flex;
@@ -502,10 +476,7 @@ font-weight:700;
 cursor:pointer
 }
 
-.accept-request{
-background:var(--primary);
-color:white
-}
+.accept-request{background:var(--primary);color:white}
 
 .decline-request{
 background:var(--darker);
@@ -603,7 +574,6 @@ position:relative
 }
 
 .nav-item i{font-size:21px}
-
 .nav-item.active{color:var(--primary)}
 
 .nav-badge{
@@ -640,15 +610,9 @@ text-align:center
 width:39px;
 height:39px
 }
-.online-dot{
-width:12px;
-height:12px
-}
+.online-dot{width:12px;height:12px}
 .notification-text{font-size:12px}
-.notification-icon{
-width:27px;
-height:27px
-}
+.notification-icon{width:27px;height:27px}
 .header-title{font-size:18px}
 }
 </style>
@@ -914,15 +878,6 @@ function isOnline(n){
            Number(n.actor_is_online) === 1;
 }
 
-/*
- * Orange status ring.
- *
- * The API must return actor_has_active_status = 1
- * only when the viewer is allowed to see that user's status.
- *
- * Backend privacy must restrict this to accepted friends
- * and the profile owner.
- */
 function hasActiveStatus(n){
 
     return n.actor_has_active_status === true ||
@@ -1046,8 +1001,17 @@ function renderCard(n){
     const commentContent = escapeHTML(n.comment_content||'');
     const postContent = escapeHTML(n.post_content||'');
 
-    const profileLink = rawUsername
-        ? 'profile.html?username='+encodeURIComponent(rawUsername)
+    /*
+     * IMPORTANT PROFILE NAVIGATION FIX
+     *
+     * Use the sender's actual database user ID.
+     * Do not use username as the profile identifier.
+     */
+
+    const actorId = Number(n.actor_id || 0);
+
+    const profileLink = actorId > 0
+        ? 'profile.html?user_id=' + encodeURIComponent(actorId)
         : 'profile.html';
 
     const postLink = postId
@@ -1280,10 +1244,6 @@ function renderNotifications(){
     verifiedList.classList.toggle('hidden',activeTab!=='verified');
 }
 
-/*
- * Mark all unread notifications as read.
- * This updates the database and the local interface.
- */
 async function markAllAsRead(silent=false){
 
     if(markingAsRead || unreadCount<=0) return;
@@ -1379,11 +1339,6 @@ async function loadNotifications(){
 
         updateCounts();
         renderNotifications();
-
-        // Automatically mark loaded unread notifications as read.
-        if(unreadCount>0){
-            await markAllAsRead(true);
-        }
 
     }catch(error){
 
