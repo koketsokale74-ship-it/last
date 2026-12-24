@@ -34,11 +34,7 @@ padding:24px 16px 60px;
 background-image:radial-gradient(circle at 20% 10%,#241010 0%,transparent 45%);
 }
 
-.app-wrapper{
-width:100%;
-max-width:680px;
-margin:auto;
-}
+.app-wrapper{width:100%;max-width:680px;margin:auto}
 
 .page-heading{
 font-family:'Space Grotesk',sans-serif;
@@ -46,7 +42,6 @@ font-size:1.8rem;
 font-weight:700;
 margin-bottom:18px;
 }
-
 .page-heading span{color:var(--primary)}
 
 .search-header{
@@ -59,17 +54,11 @@ align-items:center;
 gap:13px;
 transition:.2s;
 }
-
 .search-header:focus-within{
 border-color:var(--primary);
 box-shadow:0 0 0 3px rgba(255,26,26,.12);
 }
-
-.search-header i{
-color:var(--muted);
-font-size:1.1rem;
-}
-
+.search-header i{color:var(--muted);font-size:1.1rem}
 .search-input{
 width:100%;
 padding:15px 0;
@@ -79,9 +68,7 @@ background:transparent;
 color:white;
 font-size:1rem;
 }
-
 .search-input::placeholder{color:var(--muted)}
-
 .clear-search{
 border:none;
 background:transparent;
@@ -99,9 +86,7 @@ overflow-x:auto;
 padding:17px 0 8px;
 scrollbar-width:none;
 }
-
 .filter-row::-webkit-scrollbar{display:none}
-
 .filter-btn{
 flex-shrink:0;
 background:var(--card);
@@ -114,16 +99,13 @@ font-weight:600;
 cursor:pointer;
 transition:.2s;
 }
-
-.filter-btn.active,
-.filter-btn:hover{
+.filter-btn.active,.filter-btn:hover{
 background:var(--primary);
 border-color:var(--primary);
 color:white;
 }
 
 /* ALL GRAMITE USERS */
-
 .directory-section{
 margin-top:25px;
 background:linear-gradient(145deg,#191317,#17171c 65%);
@@ -131,7 +113,6 @@ border:1px solid #38252a;
 border-radius:19px;
 padding:17px;
 }
-
 .directory-header{
 display:flex;
 align-items:center;
@@ -139,7 +120,6 @@ justify-content:space-between;
 gap:10px;
 margin-bottom:8px;
 }
-
 .directory-title{
 font-family:'Space Grotesk',sans-serif;
 font-size:1.15rem;
@@ -148,24 +128,18 @@ display:flex;
 align-items:center;
 gap:9px;
 }
-
-.directory-title i{
-color:var(--primary);
-}
-
+.directory-title i{color:var(--primary)}
 .directory-count{
 color:var(--muted);
 font-size:.72rem;
 white-space:nowrap;
 }
-
 .directory-description{
 color:var(--muted);
 font-size:.78rem;
 line-height:1.6;
 margin-bottom:15px;
 }
-
 .directory-search{
 background:#101014;
 border:1px solid var(--border);
@@ -176,15 +150,8 @@ gap:10px;
 padding:0 12px;
 margin-bottom:14px;
 }
-
-.directory-search:focus-within{
-border-color:var(--primary);
-}
-
-.directory-search i{
-color:var(--muted);
-}
-
+.directory-search:focus-within{border-color:var(--primary)}
+.directory-search i{color:var(--muted)}
 .directory-input{
 width:100%;
 min-width:0;
@@ -196,11 +163,7 @@ color:white;
 font-size:.85rem;
 font-family:Inter,sans-serif;
 }
-
-.directory-input::placeholder{
-color:var(--muted);
-}
-
+.directory-input::placeholder{color:var(--muted)}
 .directory-refresh{
 background:transparent;
 border:none;
@@ -209,17 +172,8 @@ padding:8px;
 cursor:pointer;
 font-size:.95rem;
 }
-
-.directory-refresh:hover{
-color:var(--primary);
-}
-
-.directory-list{
-display:flex;
-flex-direction:column;
-gap:10px;
-}
-
+.directory-refresh:hover{color:var(--primary)}
+.directory-list{display:flex;flex-direction:column;gap:10px}
 .directory-card{
 background:#202027;
 border:1px solid var(--border);
@@ -232,29 +186,21 @@ cursor:pointer;
 transition:.2s;
 min-width:0;
 }
-
 .directory-card:hover{
 border-color:#594047;
 background:#25252d;
 }
-
-.directory-info{
-flex:1;
-min-width:0;
-}
-
+.directory-info{flex:1;min-width:0}
 .directory-name{
 font-weight:700;
 font-size:.87rem;
 overflow-wrap:anywhere;
 }
-
 .directory-username{
 color:var(--muted);
 font-size:.74rem;
 margin-top:4px;
 }
-
 .directory-bio{
 color:#b4b4c0;
 font-size:.72rem;
@@ -264,7 +210,6 @@ display:-webkit-box;
 -webkit-line-clamp:2;
 -webkit-box-orient:vertical;
 }
-
 .directory-action{
 display:flex;
 flex-direction:column;
@@ -272,7 +217,6 @@ gap:6px;
 flex-shrink:0;
 align-items:stretch;
 }
-
 .friend-action{
 border:none;
 border-radius:30px;
@@ -283,44 +227,43 @@ cursor:pointer;
 white-space:nowrap;
 transition:.2s;
 }
-
-.friend-action.add{
-background:var(--primary);
-color:white;
-}
-
-.friend-action.add:hover{
-background:#d90000;
-}
-
+.friend-action.add{background:var(--primary);color:white}
+.friend-action.add:hover{background:#d90000}
 .friend-action.requested{
 background:#30252a;
 color:#ff9292;
 border:1px solid #633b42;
 cursor:default;
 }
-
 .friend-action.friends{
 background:#202c25;
 color:#65dc91;
 border:1px solid #315b3f;
 cursor:default;
 }
-
-.friend-action.accept{
-background:#1d9d51;
-color:white;
-}
-
+.friend-action.accept{background:#1d9d51;color:white}
 .friend-action.decline{
 background:#302027;
 color:#ff8585;
 border:1px solid #633b42;
 }
+.friend-action:disabled{opacity:.7;cursor:default}
 
-.friend-action:disabled{
-opacity:.7;
-cursor:default;
+.view-directory-profile{
+background:transparent;
+border:1px solid #686875;
+color:white;
+border-radius:30px;
+padding:8px 11px;
+font-size:.66rem;
+font-weight:700;
+cursor:pointer;
+white-space:nowrap;
+transition:.2s;
+}
+.view-directory-profile:hover{
+background:var(--primary);
+border-color:var(--primary);
 }
 
 .directory-state{
@@ -330,14 +273,12 @@ color:var(--muted);
 font-size:.8rem;
 line-height:1.7;
 }
-
 .directory-state i{
 display:block;
 font-size:1.4rem;
 color:var(--primary);
 margin-bottom:10px;
 }
-
 .directory-footer{
 display:flex;
 align-items:center;
@@ -347,12 +288,7 @@ margin-top:13px;
 padding-top:12px;
 border-top:1px solid var(--border);
 }
-
-.directory-footer-text{
-color:var(--muted);
-font-size:.68rem;
-}
-
+.directory-footer-text{color:var(--muted);font-size:.68rem}
 .directory-footer button{
 background:transparent;
 border:none;
@@ -363,7 +299,6 @@ cursor:pointer;
 }
 
 /* SEARCH HISTORY */
-
 .history-panel{
 margin-top:12px;
 background:var(--card);
@@ -371,7 +306,6 @@ border:1px solid var(--border);
 border-radius:16px;
 overflow:hidden;
 }
-
 .history-header{
 display:flex;
 align-items:center;
@@ -379,17 +313,8 @@ justify-content:space-between;
 padding:14px;
 border-bottom:1px solid var(--border);
 }
-
-.history-title{
-font-weight:700;
-font-size:.88rem;
-}
-
-.history-title i{
-color:var(--muted);
-margin-right:7px;
-}
-
+.history-title{font-weight:700;font-size:.88rem}
+.history-title i{color:var(--muted);margin-right:7px}
 .history-clear{
 border:none;
 background:transparent;
@@ -399,7 +324,6 @@ font-weight:700;
 cursor:pointer;
 padding:6px;
 }
-
 .history-item{
 display:flex;
 align-items:center;
@@ -407,9 +331,7 @@ gap:12px;
 padding:13px 14px;
 border-bottom:1px solid var(--border);
 }
-
 .history-item:last-child{border-bottom:none}
-
 .history-search{
 display:flex;
 align-items:center;
@@ -423,9 +345,7 @@ text-align:left;
 cursor:pointer;
 overflow-wrap:anywhere;
 }
-
 .history-search i{color:var(--muted)}
-
 .history-delete{
 background:transparent;
 border:none;
@@ -433,9 +353,7 @@ color:var(--muted);
 padding:9px;
 cursor:pointer;
 }
-
 .history-delete:hover{color:var(--primary)}
-
 .history-empty{
 padding:18px;
 text-align:center;
@@ -444,9 +362,7 @@ font-size:.8rem;
 }
 
 /* SEARCH RESULTS */
-
 .section{margin-top:28px}
-
 .section-heading{
 display:flex;
 align-items:center;
@@ -456,7 +372,6 @@ font-size:1.15rem;
 font-weight:700;
 margin-bottom:15px;
 }
-
 .section-heading::before{
 content:'';
 width:5px;
@@ -464,20 +379,13 @@ height:23px;
 border-radius:5px;
 background:var(--primary);
 }
-
 .result-count{
 color:var(--muted);
 font-size:.75rem;
 font-weight:500;
 margin-left:auto;
 }
-
-.results-list{
-display:flex;
-flex-direction:column;
-gap:12px;
-}
-
+.results-list{display:flex;flex-direction:column;gap:12px}
 .account-card{
 background:var(--card);
 border:1px solid var(--border);
@@ -489,29 +397,14 @@ gap:13px;
 cursor:pointer;
 transition:.2s;
 }
-
-.account-card:hover{
-background:#202027;
-border-color:#49404a;
-}
-
-.account-info{
-flex:1;
-min-width:0;
-}
-
+.account-card:hover{background:#202027;border-color:#49404a}
+.account-info{flex:1;min-width:0}
 .account-name{
 font-weight:700;
 font-size:.95rem;
 overflow-wrap:anywhere;
 }
-
-.account-username{
-color:var(--muted);
-font-size:.8rem;
-margin-top:3px;
-}
-
+.account-username{color:var(--muted);font-size:.8rem;margin-top:3px}
 .account-bio{
 color:#b4b4c0;
 font-size:.76rem;
@@ -521,19 +414,8 @@ display:-webkit-box;
 -webkit-line-clamp:2;
 -webkit-box-orient:vertical;
 }
-
-.verified{
-color:#3998ff;
-font-size:.78rem;
-margin-left:4px;
-}
-
-.following-label{
-color:#ff8585;
-font-size:.7rem;
-margin-top:4px;
-}
-
+.verified{color:#3998ff;font-size:.78rem;margin-left:4px}
+.following-label{color:#ff8585;font-size:.7rem;margin-top:4px}
 .open-profile{
 background:transparent;
 border:1px solid var(--primary);
@@ -545,7 +427,6 @@ font-weight:700;
 cursor:pointer;
 flex-shrink:0;
 }
-
 .avatar-wrap{
 width:53px;
 height:53px;
@@ -555,15 +436,12 @@ border-radius:50%;
 padding:2px;
 background:transparent;
 }
-
 .avatar-wrap.has-active-status{
 padding:3px;
 background:var(--status);
 box-shadow:0 0 0 2px rgba(255,146,43,.2),0 0 14px rgba(255,146,43,.25);
 }
-
-.account-avatar,
-.mini-avatar{
+.account-avatar,.mini-avatar{
 width:100%;
 height:100%;
 display:block;
@@ -571,7 +449,6 @@ border-radius:50%;
 object-fit:cover;
 background:#292932;
 }
-
 .avatar-fallback{
 display:flex;
 justify-content:center;
@@ -581,7 +458,6 @@ font-weight:700;
 font-size:1rem;
 background:#292932;
 }
-
 .online-indicator{
 position:absolute;
 width:13px;
@@ -594,31 +470,11 @@ border-radius:50%;
 box-shadow:0 0 8px rgba(34,214,107,.5);
 z-index:2;
 }
-
-.directory-card .avatar-wrap{
-width:49px;
-height:49px;
-}
-
-.directory-card .online-indicator{
-border-color:#202027;
-}
-
-.account-card .avatar-wrap{
-width:53px;
-height:53px;
-}
-
-.post-author .avatar-wrap{
-width:38px;
-height:38px;
-}
-
-.post-author .online-indicator{
-width:11px;
-height:11px;
-}
-
+.directory-card .avatar-wrap{width:49px;height:49px}
+.directory-card .online-indicator{border-color:#202027}
+.account-card .avatar-wrap{width:53px;height:53px}
+.post-author .avatar-wrap{width:38px;height:38px}
+.post-author .online-indicator{width:11px;height:11px}
 .post-author{
 display:flex;
 align-items:center;
@@ -626,20 +482,9 @@ gap:10px;
 margin-bottom:13px;
 cursor:pointer;
 }
-
 .post-author-info{min-width:0}
-
-.post-author-name{
-font-weight:700;
-font-size:.85rem;
-}
-
-.post-author-username{
-color:var(--muted);
-font-size:.72rem;
-margin-top:3px;
-}
-
+.post-author-name{font-weight:700;font-size:.85rem}
+.post-author-username{color:var(--muted);font-size:.72rem;margin-top:3px}
 .post-card{
 background:var(--card);
 border:1px solid var(--border);
@@ -648,16 +493,13 @@ padding:16px;
 cursor:pointer;
 transition:.2s;
 }
-
 .post-card:hover{border-color:#49404a}
-
 .post-content{
 font-size:.9rem;
 line-height:1.6;
 white-space:pre-wrap;
 overflow-wrap:anywhere;
 }
-
 .post-media{
 width:100%;
 max-height:350px;
@@ -666,21 +508,9 @@ background:#080808;
 border-radius:12px;
 margin-top:12px;
 }
-
-.post-meta{
-color:var(--muted);
-font-size:.72rem;
-margin-top:12px;
-}
-
-.hashtag-link{
-color:#ff7777;
-font-weight:700;
-cursor:pointer;
-}
-
+.post-meta{color:var(--muted);font-size:.72rem;margin-top:12px}
+.hashtag-link{color:#ff7777;font-weight:700;cursor:pointer}
 .hashtag-link:hover{text-decoration:underline}
-
 .hashtag-card{
 background:var(--card);
 border:1px solid var(--border);
@@ -692,12 +522,7 @@ gap:13px;
 cursor:pointer;
 transition:.2s;
 }
-
-.hashtag-card:hover{
-border-color:var(--primary);
-background:#202027;
-}
-
+.hashtag-card:hover{border-color:var(--primary);background:#202027}
 .hashtag-icon{
 width:43px;
 height:43px;
@@ -709,20 +534,9 @@ background:rgba(255,26,26,.12);
 color:var(--primary);
 font-size:1.2rem;
 }
-
 .hashtag-info{flex:1}
-
-.hashtag-name{
-font-weight:700;
-font-size:.95rem;
-}
-
-.hashtag-count{
-color:var(--muted);
-font-size:.74rem;
-margin-top:4px;
-}
-
+.hashtag-name{font-weight:700;font-size:.95rem}
+.hashtag-count{color:var(--muted);font-size:.74rem;margin-top:4px}
 .state-box{
 background:var(--card);
 border:1px solid var(--border);
@@ -733,14 +547,12 @@ color:var(--muted);
 font-size:.85rem;
 line-height:1.6;
 }
-
 .state-box i{
 display:block;
 font-size:1.8rem;
 color:var(--primary);
 margin-bottom:12px;
 }
-
 .loading-spinner{
 width:27px;
 height:27px;
@@ -750,80 +562,45 @@ border-radius:50%;
 animation:spin .7s linear infinite;
 margin:0 auto 12px;
 }
-
-@keyframes spin{
-to{transform:rotate(360deg)}
-}
-
+@keyframes spin{to{transform:rotate(360deg)}}
 .hidden{display:none!important}
 
 @media(max-width:480px){
 body{padding:18px 12px 50px}
 .page-heading{font-size:1.55rem}
 .account-card{gap:10px}
-.account-card .avatar-wrap{
-width:47px;
-height:47px;
-}
+.account-card .avatar-wrap{width:47px;height:47px}
 .open-profile{padding:7px 10px}
 .directory-section{padding:13px}
 .directory-card{gap:9px;padding:10px}
-.directory-card .avatar-wrap{
-width:43px;
-height:43px;
-}
+.directory-card .avatar-wrap{width:43px;height:43px}
 .friend-action{padding:8px 9px;font-size:.64rem}
+.view-directory-profile{padding:7px 8px;font-size:.61rem}
 }
 </style>
 </head>
 
 <body>
-
 <div class="app-wrapper">
 
 <h1 class="page-heading">Discover <span>Gramite</span></h1>
 
-<!-- MAIN SEARCH -->
-
 <div class="search-header">
 <i class="fas fa-search" id="searchIcon"></i>
-
-<input
-type="search"
-id="searchInput"
-class="search-input"
-placeholder="Search people, posts, videos, hashtags..."
-autocomplete="off"
->
-
-<button
-class="clear-search"
-id="clearSearch"
-aria-label="Clear search"
-type="button"
->
+<input type="search" id="searchInput" class="search-input"
+placeholder="Search people, posts, videos, hashtags..." autocomplete="off">
+<button class="clear-search" id="clearSearch" aria-label="Clear search" type="button">
 <i class="fas fa-times"></i>
 </button>
 </div>
 
-<!-- SEARCH HISTORY -->
-
 <div id="historyPanel" class="history-panel hidden">
-
 <div class="history-header">
-<span class="history-title">
-<i class="fas fa-clock"></i>Recent searches
-</span>
-
-<button id="clearHistory" class="history-clear" type="button">
-Clear all
-</button>
+<span class="history-title"><i class="fas fa-clock"></i>Recent searches</span>
+<button id="clearHistory" class="history-clear" type="button">Clear all</button>
 </div>
-
 <div id="historyResults"></div>
 </div>
-
-<!-- FILTERS -->
 
 <div class="filter-row">
 <button class="filter-btn active" data-type="all">All</button>
@@ -833,21 +610,10 @@ Clear all
 <button class="filter-btn" data-type="hashtags">Hashtags</button>
 </div>
 
-<!-- ALL GRAMITE USERS -->
-
 <section class="directory-section" id="directorySection">
-
 <div class="directory-header">
-
-<div class="directory-title">
-<i class="fas fa-users"></i>
-All Gramite Users
-</div>
-
-<span class="directory-count" id="directoryCount">
-Loading...
-</span>
-
+<div class="directory-title"><i class="fas fa-users"></i>All Gramite Users</div>
+<span class="directory-count" id="directoryCount">Loading...</span>
 </div>
 
 <p class="directory-description">
@@ -855,53 +621,29 @@ Discover people on Gramite, find new friends and connect with creators.
 </p>
 
 <div class="directory-search">
-
 <i class="fas fa-search"></i>
-
-<input
-type="search"
-id="directoryInput"
-class="directory-input"
-placeholder="Find people by name or username..."
-autocomplete="off"
->
-
-<button
-type="button"
-class="directory-refresh"
-id="directoryRefresh"
-aria-label="Refresh users"
-title="Refresh users"
->
+<input type="search" id="directoryInput" class="directory-input"
+placeholder="Find people by name or username..." autocomplete="off">
+<button type="button" class="directory-refresh" id="directoryRefresh"
+aria-label="Refresh users" title="Refresh users">
 <i class="fas fa-rotate"></i>
 </button>
-
 </div>
 
 <div class="directory-list" id="directoryResults">
-
 <div class="directory-state">
 <div class="loading-spinner"></div>
 Loading Gramite users...
 </div>
-
 </div>
 
 <div class="directory-footer">
-
-<span class="directory-footer-text">
-Connect with the Gramite community.
-</span>
-
+<span class="directory-footer-text">Connect with the Gramite community.</span>
 <button type="button" id="directorySeeAll">
 See all users <i class="fas fa-arrow-right"></i>
 </button>
-
 </div>
-
 </section>
-
-<!-- SEARCH STATUS -->
 
 <div id="searchStatus" class="state-box" style="margin-top:20px;">
 <i class="fas fa-compass"></i>
@@ -909,38 +651,23 @@ See all users <i class="fas fa-arrow-right"></i>
 <p>Search for Gramite creators, posts, videos and hashtags.</p>
 </div>
 
-<!-- SEARCH RESULTS -->
-
 <div id="resultsArea" class="hidden">
-
 <section class="section" id="peopleSection">
-<div class="section-heading">
-People <span class="result-count" id="peopleCount"></span>
-</div>
+<div class="section-heading">People <span class="result-count" id="peopleCount"></span></div>
 <div class="results-list" id="peopleResults"></div>
 </section>
-
 <section class="section" id="postsSection">
-<div class="section-heading">
-Posts <span class="result-count" id="postsCount"></span>
-</div>
+<div class="section-heading">Posts <span class="result-count" id="postsCount"></span></div>
 <div class="results-list" id="postsResults"></div>
 </section>
-
 <section class="section" id="videosSection">
-<div class="section-heading">
-Videos <span class="result-count" id="videosCount"></span>
-</div>
+<div class="section-heading">Videos <span class="result-count" id="videosCount"></span></div>
 <div class="results-list" id="videosResults"></div>
 </section>
-
 <section class="section" id="hashtagsSection">
-<div class="section-heading">
-Hashtags <span class="result-count" id="hashtagsCount"></span>
-</div>
+<div class="section-heading">Hashtags <span class="result-count" id="hashtagsCount"></span></div>
 <div class="results-list" id="hashtagsResults"></div>
 </section>
-
 </div>
 
 </div>
@@ -949,1963 +676,890 @@ Hashtags <span class="result-count" id="hashtagsCount"></span>
 (function(){
 'use strict';
 
-/* API CONFIGURATION */
+const API_URL='https://api.gramite.online/auth/search.php';
+const HISTORY_API='https://api.gramite.online/auth/search-history.php';
+const FRIEND_ACTION_API='https://api.gramite.online/friends/friend-actions.php';
+const MEDIA_BASE_URL='https://gramite.online';
 
-const API_URL = 'https://api.gramite.online/auth/search.php';
+const searchInput=document.getElementById('searchInput');
+const clearSearch=document.getElementById('clearSearch');
+const searchStatus=document.getElementById('searchStatus');
+const resultsArea=document.getElementById('resultsArea');
+const historyPanel=document.getElementById('historyPanel');
+const historyResults=document.getElementById('historyResults');
+const clearHistoryButton=document.getElementById('clearHistory');
+const directoryInput=document.getElementById('directoryInput');
+const directoryResults=document.getElementById('directoryResults');
+const directoryCount=document.getElementById('directoryCount');
+const directoryRefresh=document.getElementById('directoryRefresh');
+const directorySeeAll=document.getElementById('directorySeeAll');
 
-const HISTORY_API =
-'https://api.gramite.online/auth/search-history.php';
+let activeType='all';
+let debounceTimer=null;
+let currentController=null;
+let requestNumber=0;
+let directoryTimer=null;
+let directoryController=null;
+let directoryRequestNumber=0;
 
-const FRIEND_ACTION_API =
-'https://api.gramite.online/friends/friend-actions.php';
-
-const MEDIA_BASE_URL = 'https://gramite.online';
-
-/* ELEMENTS */
-
-const searchInput = document.getElementById('searchInput');
-const clearSearch = document.getElementById('clearSearch');
-const searchStatus = document.getElementById('searchStatus');
-const resultsArea = document.getElementById('resultsArea');
-
-const historyPanel = document.getElementById('historyPanel');
-const historyResults = document.getElementById('historyResults');
-const clearHistoryButton = document.getElementById('clearHistory');
-
-const directoryInput = document.getElementById('directoryInput');
-const directoryResults = document.getElementById('directoryResults');
-const directoryCount = document.getElementById('directoryCount');
-const directoryRefresh = document.getElementById('directoryRefresh');
-const directorySeeAll = document.getElementById('directorySeeAll');
-
-let activeType = 'all';
-
-let debounceTimer = null;
-let currentController = null;
-let requestNumber = 0;
-
-let directoryTimer = null;
-let directoryController = null;
-let directoryRequestNumber = 0;
-
-const sections = {
-    people: {
-        section: document.getElementById('peopleSection'),
-        results: document.getElementById('peopleResults'),
-        count: document.getElementById('peopleCount')
-    },
-    posts: {
-        section: document.getElementById('postsSection'),
-        results: document.getElementById('postsResults'),
-        count: document.getElementById('postsCount')
-    },
-    videos: {
-        section: document.getElementById('videosSection'),
-        results: document.getElementById('videosResults'),
-        count: document.getElementById('videosCount')
-    },
-    hashtags: {
-        section: document.getElementById('hashtagsSection'),
-        results: document.getElementById('hashtagsResults'),
-        count: document.getElementById('hashtagsCount')
-    }
+const sections={
+people:{section:document.getElementById('peopleSection'),results:document.getElementById('peopleResults'),count:document.getElementById('peopleCount')},
+posts:{section:document.getElementById('postsSection'),results:document.getElementById('postsResults'),count:document.getElementById('postsCount')},
+videos:{section:document.getElementById('videosSection'),results:document.getElementById('videosResults'),count:document.getElementById('videosCount')},
+hashtags:{section:document.getElementById('hashtagsSection'),results:document.getElementById('hashtagsResults'),count:document.getElementById('hashtagsCount')}
 };
 
-/* GENERAL HELPERS */
-
-function makeElement(tag, className, text){
-
-    const element = document.createElement(tag);
-
-    if(className){
-        element.className = className;
-    }
-
-    if(text !== undefined){
-        element.textContent = text;
-    }
-
-    return element;
+function makeElement(tag,className,text){
+const element=document.createElement(tag);
+if(className)element.className=className;
+if(text!==undefined)element.textContent=text;
+return element;
 }
 
-function setStatus(icon, title, message){
-
-    searchStatus.replaceChildren();
-
-    searchStatus.append(
-        makeElement('i', icon),
-        makeElement('strong', '', title),
-        makeElement('p', '', message)
-    );
-
-    searchStatus.classList.remove('hidden');
-    resultsArea.classList.add('hidden');
+function setStatus(icon,title,message){
+searchStatus.replaceChildren();
+searchStatus.append(makeElement('i',icon),makeElement('strong','',title),makeElement('p','',message));
+searchStatus.classList.remove('hidden');
+resultsArea.classList.add('hidden');
 }
 
 function showLoading(){
-
-    searchStatus.replaceChildren();
-
-    searchStatus.append(
-        makeElement('div', 'loading-spinner'),
-        makeElement('p', '', 'Searching Gramite...')
-    );
-
-    searchStatus.classList.remove('hidden');
-    resultsArea.classList.add('hidden');
+searchStatus.replaceChildren();
+searchStatus.append(makeElement('div','loading-spinner'),makeElement('p','','Searching Gramite...'));
+searchStatus.classList.remove('hidden');
+resultsArea.classList.add('hidden');
 }
 
 function getInitials(name){
-
-    return String(name || '?')
-        .trim()
-        .split(/\s+/)
-        .slice(0, 2)
-        .map(part => part.charAt(0))
-        .join('')
-        .toUpperCase();
+return String(name||'?').trim().split(/\s+/).slice(0,2).map(part=>part.charAt(0)).join('').toUpperCase();
 }
 
-/* MEDIA URLS */
-
+/* PROFILE IMAGE URL HANDLING */
 function getMediaURL(path){
+if(!path)return '';
+try{
+let value=String(path).trim();
+if(!value)return '';
 
-    if(!path) return '';
+if(value.startsWith('//'))value='https:'+value;
 
-    try{
+const url=new URL(value,MEDIA_BASE_URL);
 
-        const value = String(path).trim();
+if(url.protocol!=='https:'&&url.protocol!=='http:')return '';
 
-        const url = new URL(value, MEDIA_BASE_URL);
-
-        if(
-            url.protocol !== 'https:' &&
-            url.protocol !== 'http:'
-        ){
-            return '';
-        }
-
-        return url.href;
-
-    }catch(error){
-
-        console.error('Invalid media URL:', error);
-
-        return '';
-    }
+return url.href;
+}catch(error){
+console.error('Invalid media URL:',error);
+return '';
 }
-
-/* PROFILE NAVIGATION */
+}
 
 function openProfile(userId){
-
-    if(!userId) return;
-
-    window.location.href =
-        'profile.html?user_id=' + encodeURIComponent(userId);
+if(!userId)return;
+window.location.href='profile.html?user_id='+encodeURIComponent(userId);
 }
 
-/* FILTERS */
-
 function updateFilters(){
-
-    document.querySelectorAll('.filter-btn').forEach(button => {
-
-        button.classList.toggle(
-            'active',
-            button.dataset.type === activeType
-        );
-
-    });
+document.querySelectorAll('.filter-btn').forEach(button=>{
+button.classList.toggle('active',button.dataset.type===activeType);
+});
 }
 
 /* AVATARS AND PRESENCE */
+function makeAvatar(url,name,className,user){
+user=user||{};
 
-function makeAvatar(url, name, className, user){
+const wrapper=makeElement('div','avatar-wrap');
+const hasActiveStatus=Number(user.has_active_status)===1;
+const isOnline=Number(user.is_online)===1;
 
-    user = user || {};
+if(hasActiveStatus)wrapper.classList.add('has-active-status');
 
-    const wrapper = makeElement('div', 'avatar-wrap');
+const imageURL=getMediaURL(url);
+let avatar;
 
-    const hasActiveStatus =
-        Number(user.has_active_status) === 1;
+if(imageURL){
+avatar=makeElement('img',className);
+avatar.src=imageURL;
+avatar.alt=(name||'User')+' profile picture';
+avatar.loading='lazy';
+avatar.decoding='async';
 
-    const isOnline =
-        Number(user.is_online) === 1;
-
-    if(hasActiveStatus){
-
-        wrapper.classList.add('has-active-status');
-
-    }
-
-    const imageURL = getMediaURL(url);
-
-    let avatar;
-
-    if(imageURL){
-
-        avatar = makeElement('img', className);
-
-        avatar.src = imageURL;
-        avatar.alt = name || 'Profile picture';
-        avatar.loading = 'lazy';
-
-        avatar.addEventListener('error', function(){
-
-            const fallback = makeElement(
-                'div',
-                className + ' avatar-fallback',
-                getInitials(name)
-            );
-
-            avatar.replaceWith(fallback);
-
-        });
-
-    }else{
-
-        avatar = makeElement(
-            'div',
-            className + ' avatar-fallback',
-            getInitials(name)
-        );
-
-    }
-
-    wrapper.appendChild(avatar);
-
-    if(isOnline){
-
-        const onlineDot = makeElement(
-            'span',
-            'online-indicator'
-        );
-
-        onlineDot.title = 'Online';
-
-        wrapper.appendChild(onlineDot);
-
-    }
-
-    return wrapper;
+avatar.addEventListener('error',function(){
+const fallback=makeElement('div',className+' avatar-fallback',getInitials(name));
+fallback.setAttribute('aria-label','Default profile picture');
+avatar.replaceWith(fallback);
+},{once:true});
+}else{
+avatar=makeElement('div',className+' avatar-fallback',getInitials(name));
+avatar.setAttribute('aria-label','Default profile picture');
 }
 
-/* ==========================================
-   ALL GRAMITE USERS DIRECTORY
-========================================== */
+wrapper.appendChild(avatar);
 
-/* DIRECTORY LOADING STATE */
+if(isOnline){
+const onlineDot=makeElement('span','online-indicator');
+onlineDot.title='Online';
+onlineDot.setAttribute('aria-label','Online');
+wrapper.appendChild(onlineDot);
+}
 
+return wrapper;
+}
+
+/* DIRECTORY */
 function showDirectoryLoading(){
-
-    directoryResults.replaceChildren();
-
-    directoryResults.appendChild(
-        makeElement(
-            'div',
-            'directory-state',
-            'Loading Gramite users...'
-        )
-    );
-
-    const spinner = makeElement('div', 'loading-spinner');
-
-    directoryResults.firstChild.prepend(spinner);
-
-    directoryCount.textContent = 'Loading...';
+directoryResults.replaceChildren();
+const state=makeElement('div','directory-state','Loading Gramite users...');
+state.prepend(makeElement('div','loading-spinner'));
+directoryResults.appendChild(state);
+directoryCount.textContent='Loading...';
 }
 
-/* FRIENDSHIP BUTTONS */
-
-function makeFriendButton(label, className, disabled){
-
-    const button = makeElement(
-        'button',
-        'friend-action ' + className,
-        label
-    );
-
-    button.type = 'button';
-    button.disabled = Boolean(disabled);
-
-    return button;
+function makeFriendButton(label,className,disabled){
+const button=makeElement('button','friend-action '+className,label);
+button.type='button';
+button.disabled=Boolean(disabled);
+return button;
 }
 
-/* FRIEND ACTION API */
+async function performFriendAction(action,userId){
+if(!userId)return null;
 
-async function performFriendAction(action, userId){
+try{
+const response=await fetch(FRIEND_ACTION_API,{
+method:'POST',
+credentials:'include',
+headers:{'Content-Type':'application/json','Accept':'application/json'},
+body:JSON.stringify({action:action,user_id:userId})
+});
 
-    if(!userId) return null;
+const data=await response.json();
 
-    try{
-
-        const response = await fetch(FRIEND_ACTION_API, {
-
-            method: 'POST',
-
-            credentials: 'include',
-
-            headers: {
-                'Content-Type': 'application/json',
-                'Accept': 'application/json'
-            },
-
-            body: JSON.stringify({
-
-                action: action,
-
-                user_id: userId
-
-            })
-
-        });
-
-        const data = await response.json();
-
-        if(response.status === 401){
-
-            alert('Please log in to use Gramite friendships.');
-
-            return null;
-        }
-
-        if(!response.ok || data.status !== 'success'){
-
-            throw new Error(
-                data.message || 'Friend action failed.'
-            );
-
-        }
-
-        return data;
-
-    }catch(error){
-
-        console.error('Friend action error:', error);
-
-        alert(
-            error.message ||
-            'Unable to complete this action. Please try again.'
-        );
-
-        return null;
-    }
+if(response.status===401){
+alert('Please log in to use Gramite friendships.');
+return null;
 }
 
-/* SEND FRIEND REQUEST */
-
-async function sendFriendRequest(userId, button){
-
-    button.disabled = true;
-    button.textContent = 'Sending...';
-
-    const data = await performFriendAction(
-        'send_request',
-        userId
-    );
-
-    if(!data){
-
-        button.disabled = false;
-        button.textContent = 'Add Friend';
-
-        return;
-    }
-
-    await loadDirectory();
-
+if(!response.ok||data.status!=='success'){
+throw new Error(data.message||'Friend action failed.');
 }
 
-/* ACCEPT FRIEND REQUEST */
-
-async function acceptFriendRequest(userId, button){
-
-    button.disabled = true;
-    button.textContent = 'Accepting...';
-
-    const data = await performFriendAction(
-        'accept_request',
-        userId
-    );
-
-    if(!data){
-
-        button.disabled = false;
-        button.textContent = 'Accept';
-
-        return;
-    }
-
-    await loadDirectory();
+return data;
+}catch(error){
+console.error('Friend action error:',error);
+alert(error.message||'Unable to complete this action. Please try again.');
+return null;
+}
 }
 
-/* DECLINE FRIEND REQUEST */
+async function sendFriendRequest(userId,button){
+button.disabled=true;
+button.textContent='Sending...';
 
-async function declineFriendRequest(userId, button){
+const data=await performFriendAction('send_request',userId);
 
-    if(!confirm('Decline this friend request?')){
-        return;
-    }
-
-    button.disabled = true;
-    button.textContent = 'Declining...';
-
-    const data = await performFriendAction(
-        'decline_request',
-        userId
-    );
-
-    if(!data){
-
-        button.disabled = false;
-        button.textContent = 'Decline';
-
-        return;
-    }
-
-    await loadDirectory();
+if(!data){
+button.disabled=false;
+button.textContent='Be My Friend';
+return;
 }
 
-/* FRIENDSHIP BUTTON RENDERING */
+button.textContent='Request Sent';
+button.className='friend-action requested';
+button.disabled=true;
+
+/* Reload server state so the pending request is authoritative. */
+await loadDirectory();
+}
+
+async function acceptFriendRequest(userId,button){
+button.disabled=true;
+button.textContent='Accepting...';
+
+const data=await performFriendAction('accept_request',userId);
+
+if(!data){
+button.disabled=false;
+button.textContent='Accept';
+return;
+}
+
+await loadDirectory();
+}
+
+async function declineFriendRequest(userId,button){
+if(!confirm('Reject this friend request?'))return;
+
+button.disabled=true;
+button.textContent='Rejecting...';
+
+const data=await performFriendAction('decline_request',userId);
+
+if(!data){
+button.disabled=false;
+button.textContent='Reject';
+return;
+}
+
+await loadDirectory();
+}
 
 function createFriendshipActions(user){
+const container=makeElement('div','directory-action');
+const userId=user.id;
+const status=String(user.friendship_status||'none');
 
-    const container = makeElement(
-        'div',
-        'directory-action'
-    );
+if(status==='friends'){
+container.appendChild(makeFriendButton('Friends','friends',true));
+}else if(status==='sent'){
+container.appendChild(makeFriendButton('Request Sent','requested',true));
+}else if(status==='received'){
+const accept=makeFriendButton('Accept','accept',false);
+const reject=makeFriendButton('Reject','decline',false);
 
-    const userId = user.id;
+accept.addEventListener('click',event=>{
+event.stopPropagation();
+acceptFriendRequest(userId,accept);
+});
 
-    const status = String(
-        user.friendship_status || 'none'
-    );
+reject.addEventListener('click',event=>{
+event.stopPropagation();
+declineFriendRequest(userId,reject);
+});
 
-    if(status === 'friends'){
+container.append(accept,reject);
+}else{
+const button=makeFriendButton('Be My Friend','add',false);
 
-        const button = makeFriendButton(
-            'Friends',
-            'friends',
-            true
-        );
+button.addEventListener('click',event=>{
+event.stopPropagation();
+sendFriendRequest(userId,button);
+});
 
-        container.appendChild(button);
-
-    }else if(status === 'sent'){
-
-        const button = makeFriendButton(
-            'Requested',
-            'requested',
-            true
-        );
-
-        container.appendChild(button);
-
-    }else if(status === 'received'){
-
-        const accept = makeFriendButton(
-            'Accept',
-            'accept',
-            false
-        );
-
-        const decline = makeFriendButton(
-            'Decline',
-            'decline',
-            false
-        );
-
-        accept.addEventListener('click', event => {
-
-            event.stopPropagation();
-
-            acceptFriendRequest(userId, accept);
-
-        });
-
-        decline.addEventListener('click', event => {
-
-            event.stopPropagation();
-
-            declineFriendRequest(userId, decline);
-
-        });
-
-        container.append(accept, decline);
-
-    }else{
-
-        const button = makeFriendButton(
-            'Add Friend',
-            'add',
-            false
-        );
-
-        button.addEventListener('click', event => {
-
-            event.stopPropagation();
-
-            sendFriendRequest(userId, button);
-
-        });
-
-        container.appendChild(button);
-
-    }
-
-    return container;
+container.appendChild(button);
 }
 
-/* DIRECTORY USER CARD */
+return container;
+}
 
 function renderDirectoryUser(user){
+const card=makeElement('div','directory-card');
+const displayName=user.full_name||user.username||'Gramite user';
 
-    const card = makeElement(
-        'div',
-        'directory-card'
-    );
+/* Actual profile picture returned by search.php */
+const avatar=makeAvatar(
+user.profile_picture,
+displayName,
+'account-avatar',
+user
+);
 
-    const displayName =
-        user.full_name ||
-        user.username ||
-        'Gramite user';
+const info=makeElement('div','directory-info');
+const name=makeElement('div','directory-name');
+name.textContent=displayName;
 
-    const avatar = makeAvatar(
-        user.profile_picture,
-        displayName,
-        'account-avatar',
-        user
-    );
-
-    const info = makeElement(
-        'div',
-        'directory-info'
-    );
-
-    const name = makeElement(
-        'div',
-        'directory-name'
-    );
-
-    name.textContent = displayName;
-
-    if(Number(user.is_verified) === 1){
-
-        name.appendChild(
-            makeElement(
-                'i',
-                'fas fa-circle-check verified'
-            )
-        );
-
-    }
-
-    const username = makeElement(
-        'div',
-        'directory-username',
-        '@' + (user.username || '')
-    );
-
-    info.append(name, username);
-
-    if(user.bio){
-
-        info.appendChild(
-            makeElement(
-                'div',
-                'directory-bio',
-                user.bio
-            )
-        );
-
-    }
-
-    const actions = createFriendshipActions(user);
-
-    card.append(
-        avatar,
-        info,
-        actions
-    );
-
-    card.addEventListener('click', () => {
-
-        openProfile(user.id);
-
-    });
-
-    return card;
+if(Number(user.is_verified)===1){
+name.appendChild(makeElement('i','fas fa-circle-check verified'));
 }
 
-/* RENDER DIRECTORY */
+const username=makeElement('div','directory-username','@'+(user.username||''));
+info.append(name,username);
+
+if(user.bio){
+info.appendChild(makeElement('div','directory-bio',user.bio));
+}
+
+const actions=createFriendshipActions(user);
+
+const viewProfile=makeElement('button','view-directory-profile','View Profile');
+viewProfile.type='button';
+viewProfile.addEventListener('click',event=>{
+event.stopPropagation();
+openProfile(user.id);
+});
+
+card.append(avatar,info,actions,viewProfile);
+
+card.addEventListener('click',()=>{
+openProfile(user.id);
+});
+
+return card;
+}
 
 function renderDirectory(users){
+directoryResults.replaceChildren();
+directoryCount.textContent=users.length+' users';
 
-    directoryResults.replaceChildren();
-
-    directoryCount.textContent =
-        users.length + ' users';
-
-    if(!users.length){
-
-        directoryResults.appendChild(
-            makeElement(
-                'div',
-                'directory-state',
-                'No Gramite users found. Try another name or username.'
-            )
-        );
-
-        const icon = makeElement(
-            'i',
-            'fas fa-user-slash'
-        );
-
-        directoryResults.firstChild.prepend(icon);
-
-        return;
-    }
-
-    users.forEach(user => {
-
-        directoryResults.appendChild(
-            renderDirectoryUser(user)
-        );
-
-    });
-
+if(!users.length){
+const state=makeElement('div','directory-state','No Gramite users found. Try another name or username.');
+state.prepend(makeElement('i','fas fa-user-slash'));
+directoryResults.appendChild(state);
+return;
 }
 
-/* LOAD ALL GRAMITE USERS */
+users.forEach(user=>{
+directoryResults.appendChild(renderDirectoryUser(user));
+});
+}
 
 async function loadDirectory(){
+if(directoryController)directoryController.abort();
 
-    if(directoryController){
+directoryController=new AbortController();
+const thisRequest=++directoryRequestNumber;
+const query=directoryInput.value.trim();
 
-        directoryController.abort();
+showDirectoryLoading();
 
-    }
+try{
+const url=new URL(API_URL);
+url.searchParams.set('directory','1');
+url.searchParams.set('type','people');
 
-    directoryController = new AbortController();
+if(query.length>=2)url.searchParams.set('q',query);
 
-    const thisRequest = ++directoryRequestNumber;
+const response=await fetch(url.toString(),{
+method:'GET',
+credentials:'include',
+headers:{'Accept':'application/json'},
+signal:directoryController.signal
+});
 
-    const query = directoryInput.value.trim();
+const data=await response.json();
 
-    showDirectoryLoading();
+if(thisRequest!==directoryRequestNumber)return;
 
-    try{
-
-        const url = new URL(API_URL);
-
-        url.searchParams.set('directory', '1');
-        url.searchParams.set('type', 'people');
-
-        if(query.length >= 2){
-
-            url.searchParams.set('q', query);
-
-        }
-
-        const response = await fetch(url.toString(), {
-
-            method: 'GET',
-
-            credentials: 'include',
-
-            headers: {
-                'Accept': 'application/json'
-            },
-
-            signal: directoryController.signal
-
-        });
-
-        const data = await response.json();
-
-        if(thisRequest !== directoryRequestNumber){
-
-            return;
-        }
-
-        if(response.status === 401){
-
-            directoryResults.replaceChildren();
-
-            directoryCount.textContent = '';
-
-            const state = makeElement(
-                'div',
-                'directory-state',
-                'Please log in to discover Gramite users.'
-            );
-
-            state.prepend(
-                makeElement('i', 'fas fa-lock')
-            );
-
-            directoryResults.appendChild(state);
-
-            return;
-        }
-
-        if(!response.ok || data.status !== 'success'){
-
-            throw new Error(
-                data.message || 'Unable to load users.'
-            );
-
-        }
-
-        const users =
-            data.results &&
-            Array.isArray(data.results.people)
-                ? data.results.people
-                : [];
-
-        renderDirectory(users);
-
-    }catch(error){
-
-        if(error.name === 'AbortError'){
-
-            return;
-        }
-
-        if(thisRequest !== directoryRequestNumber){
-
-            return;
-        }
-
-        console.error('Directory error:', error);
-
-        directoryResults.replaceChildren();
-
-        const state = makeElement(
-            'div',
-            'directory-state',
-            'Unable to load Gramite users. Please check your connection and try again.'
-        );
-
-        state.prepend(
-            makeElement(
-                'i',
-                'fas fa-triangle-exclamation'
-            )
-        );
-
-        directoryResults.appendChild(state);
-
-        directoryCount.textContent = 'Unavailable';
-
-    }
-
+if(response.status===401){
+directoryResults.replaceChildren();
+directoryCount.textContent='';
+const state=makeElement('div','directory-state','Please log in to discover Gramite users.');
+state.prepend(makeElement('i','fas fa-lock'));
+directoryResults.appendChild(state);
+return;
 }
 
-/* DIRECTORY SEARCH */
+if(!response.ok||data.status!=='success'){
+throw new Error(data.message||'Unable to load users.');
+}
 
-directoryInput.addEventListener('input', function(){
+const users=data.results&&Array.isArray(data.results.people)?data.results.people:[];
+renderDirectory(users);
 
-    clearTimeout(directoryTimer);
+}catch(error){
+if(error.name==='AbortError')return;
+if(thisRequest!==directoryRequestNumber)return;
 
-    directoryTimer = setTimeout(() => {
+console.error('Directory error:',error);
+directoryResults.replaceChildren();
 
-        loadDirectory();
+const state=makeElement('div','directory-state','Unable to load Gramite users. Please check your connection and try again.');
+state.prepend(makeElement('i','fas fa-triangle-exclamation'));
+directoryResults.appendChild(state);
+directoryCount.textContent='Unavailable';
+}
+}
 
-    }, 350);
-
+directoryInput.addEventListener('input',function(){
+clearTimeout(directoryTimer);
+directoryTimer=setTimeout(loadDirectory,350);
 });
 
-/* REFRESH DIRECTORY */
-
-directoryRefresh.addEventListener('click', function(){
-
-    directoryInput.value = '';
-
-    loadDirectory();
-
+directoryRefresh.addEventListener('click',function(){
+directoryInput.value='';
+loadDirectory();
 });
 
-/* SEE ALL USERS */
-
-directorySeeAll.addEventListener('click', function(){
-
-    directoryInput.value = '';
-
-    loadDirectory();
-
-    document.getElementById('directorySection')
-        .scrollIntoView({
-            behavior: 'smooth',
-            block: 'start'
-        });
-
+directorySeeAll.addEventListener('click',function(){
+directoryInput.value='';
+loadDirectory();
+document.getElementById('directorySection').scrollIntoView({behavior:'smooth',block:'start'});
 });
 
-/* ==========================================
-   SEARCH HISTORY
-========================================== */
-
+/* SEARCH HISTORY */
 async function loadSearchHistory(){
+try{
+const response=await fetch(HISTORY_API,{
+method:'GET',
+credentials:'include',
+headers:{'Accept':'application/json'}
+});
 
-    try{
+const data=await response.json();
 
-        const response = await fetch(HISTORY_API, {
+if(!response.ok||data.status!=='success'){
+throw new Error(data.message||'History unavailable');
+}
 
-            method: 'GET',
-
-            credentials: 'include',
-
-            headers: {
-                'Accept': 'application/json'
-            }
-
-        });
-
-        const data = await response.json();
-
-        if(!response.ok || data.status !== 'success'){
-
-            throw new Error(
-                data.message || 'History unavailable'
-            );
-
-        }
-
-        renderSearchHistory(data.history || []);
-
-    }catch(error){
-
-        console.error('Search history error:', error);
-
-    }
-
+renderSearchHistory(data.history||[]);
+}catch(error){
+console.error('Search history error:',error);
+}
 }
 
 function renderSearchHistory(history){
+historyResults.replaceChildren();
 
-    historyResults.replaceChildren();
-
-    if(!history.length){
-
-        historyResults.appendChild(
-            makeElement(
-                'div',
-                'history-empty',
-                'No recent searches yet.'
-            )
-        );
-
-        historyPanel.classList.remove('hidden');
-
-        return;
-    }
-
-    history.forEach(item => {
-
-        const row = makeElement(
-            'div',
-            'history-item'
-        );
-
-        const searchButton = makeElement(
-            'button',
-            'history-search'
-        );
-
-        searchButton.type = 'button';
-
-        const icon = makeElement(
-            'i',
-            'fas fa-history'
-        );
-
-        const label = makeElement(
-            'span',
-            '',
-            item.search_query
-        );
-
-        searchButton.append(icon, label);
-
-        searchButton.addEventListener('click', () => {
-
-            searchInput.value = item.search_query;
-
-            activeType = item.search_type || 'all';
-
-            updateFilters();
-
-            historyPanel.classList.add('hidden');
-
-            performSearch(false);
-
-        });
-
-        const deleteButton = makeElement(
-            'button',
-            'history-delete'
-        );
-
-        deleteButton.type = 'button';
-
-        deleteButton.setAttribute(
-            'aria-label',
-            'Delete search'
-        );
-
-        deleteButton.innerHTML =
-            '<i class="fas fa-times"></i>';
-
-        deleteButton.addEventListener('click', async () => {
-
-            await deleteSearchHistory(item.id);
-
-        });
-
-        row.append(
-            searchButton,
-            deleteButton
-        );
-
-        historyResults.appendChild(row);
-
-    });
-
-    historyPanel.classList.remove('hidden');
-
+if(!history.length){
+historyResults.appendChild(makeElement('div','history-empty','No recent searches yet.'));
+historyPanel.classList.remove('hidden');
+return;
 }
 
-async function saveSearchHistory(query, type){
+history.forEach(item=>{
+const row=makeElement('div','history-item');
+const searchButton=makeElement('button','history-search');
+searchButton.type='button';
 
-    try{
+const icon=makeElement('i','fas fa-history');
+const label=makeElement('span','',item.search_query);
+searchButton.append(icon,label);
 
-        const response = await fetch(HISTORY_API, {
+searchButton.addEventListener('click',()=>{
+searchInput.value=item.search_query;
+activeType=item.search_type||'all';
+updateFilters();
+historyPanel.classList.add('hidden');
+performSearch(false);
+});
 
-            method: 'POST',
+const deleteButton=makeElement('button','history-delete');
+deleteButton.type='button';
+deleteButton.setAttribute('aria-label','Delete search');
+deleteButton.innerHTML='<i class="fas fa-times"></i>';
 
-            credentials: 'include',
+deleteButton.addEventListener('click',async()=>{
+await deleteSearchHistory(item.id);
+});
 
-            headers: {
-                'Content-Type': 'application/json',
-                'Accept': 'application/json'
-            },
+row.append(searchButton,deleteButton);
+historyResults.appendChild(row);
+});
 
-            body: JSON.stringify({
+historyPanel.classList.remove('hidden');
+}
 
-                action: 'save',
+async function saveSearchHistory(query,type){
+try{
+const response=await fetch(HISTORY_API,{
+method:'POST',
+credentials:'include',
+headers:{'Content-Type':'application/json','Accept':'application/json'},
+body:JSON.stringify({action:'save',query:query,type:type})
+});
 
-                query: query,
+const data=await response.json();
 
-                type: type
-
-            })
-
-        });
-
-        const data = await response.json();
-
-        if(!response.ok || data.status !== 'success'){
-
-            throw new Error(
-                data.message || 'Could not save search'
-            );
-
-        }
-
-    }catch(error){
-
-        console.error('Could not save search:', error);
-
-    }
-
+if(!response.ok||data.status!=='success'){
+throw new Error(data.message||'Could not save search');
+}
+}catch(error){
+console.error('Could not save search:',error);
+}
 }
 
 async function deleteSearchHistory(id){
+try{
+const response=await fetch(HISTORY_API,{
+method:'POST',
+credentials:'include',
+headers:{'Content-Type':'application/json'},
+body:JSON.stringify({action:'delete',id:id})
+});
 
-    try{
+const data=await response.json();
 
-        const response = await fetch(HISTORY_API, {
+if(!response.ok||data.status!=='success'){
+throw new Error(data.message||'Could not delete search');
+}
 
-            method: 'POST',
-
-            credentials: 'include',
-
-            headers: {
-                'Content-Type': 'application/json'
-            },
-
-            body: JSON.stringify({
-
-                action: 'delete',
-
-                id: id
-
-            })
-
-        });
-
-        const data = await response.json();
-
-        if(!response.ok || data.status !== 'success'){
-
-            throw new Error(
-                data.message || 'Could not delete search'
-            );
-
-        }
-
-        await loadSearchHistory();
-
-    }catch(error){
-
-        console.error('History deletion error:', error);
-
-        alert(
-            'Unable to delete this search. Please try again.'
-        );
-
-    }
-
+await loadSearchHistory();
+}catch(error){
+console.error('History deletion error:',error);
+alert('Unable to delete this search. Please try again.');
+}
 }
 
 async function clearAllSearchHistory(){
+if(!confirm('Delete all your recent searches?'))return;
 
-    if(!confirm('Delete all your recent searches?')){
+try{
+const response=await fetch(HISTORY_API,{
+method:'POST',
+credentials:'include',
+headers:{'Content-Type':'application/json'},
+body:JSON.stringify({action:'clear'})
+});
 
-        return;
-    }
+const data=await response.json();
 
-    try{
-
-        const response = await fetch(HISTORY_API, {
-
-            method: 'POST',
-
-            credentials: 'include',
-
-            headers: {
-                'Content-Type': 'application/json'
-            },
-
-            body: JSON.stringify({
-
-                action: 'clear'
-
-            })
-
-        });
-
-        const data = await response.json();
-
-        if(!response.ok || data.status !== 'success'){
-
-            throw new Error(
-                data.message || 'Could not clear history'
-            );
-
-        }
-
-        await loadSearchHistory();
-
-    }catch(error){
-
-        console.error('Clear history error:', error);
-
-        alert('Unable to clear search history.');
-
-    }
-
+if(!response.ok||data.status!=='success'){
+throw new Error(data.message||'Could not clear history');
 }
 
-/* ==========================================
-   HASHTAG CAPTIONS
-========================================== */
+await loadSearchHistory();
+}catch(error){
+console.error('Clear history error:',error);
+alert('Unable to clear search history.');
+}
+}
 
+/* HASHTAG CAPTIONS */
 function renderCaption(content){
+const container=makeElement('div','post-content');
+const text=String(content||'');
+const hashtagRegex=/#([\p{L}\p{N}_]+)/gu;
+let lastIndex=0;
+let match;
 
-    const container = makeElement(
-        'div',
-        'post-content'
-    );
-
-    const text = String(content || '');
-
-    const hashtagRegex = /#([\p{L}\p{N}_]+)/gu;
-
-    let lastIndex = 0;
-    let match;
-
-    while((match = hashtagRegex.exec(text)) !== null){
-
-        if(match.index > lastIndex){
-
-            container.appendChild(
-                document.createTextNode(
-                    text.slice(lastIndex, match.index)
-                )
-            );
-
-        }
-
-        const selectedTag = match[0];
-
-        const hashtag = makeElement(
-            'span',
-            'hashtag-link',
-            selectedTag
-        );
-
-        hashtag.setAttribute('role', 'button');
-        hashtag.setAttribute('tabindex', '0');
-
-        hashtag.setAttribute(
-            'aria-label',
-            'Search ' + selectedTag
-        );
-
-        function searchThisHashtag(event){
-
-            event.stopPropagation();
-
-            searchInput.value = selectedTag;
-
-            activeType = 'all';
-
-            updateFilters();
-
-            historyPanel.classList.add('hidden');
-
-            performSearch(true);
-
-        }
-
-        hashtag.addEventListener(
-            'click',
-            searchThisHashtag
-        );
-
-        hashtag.addEventListener('keydown', event => {
-
-            if(
-                event.key === 'Enter' ||
-                event.key === ' '
-            ){
-
-                event.preventDefault();
-
-                searchThisHashtag(event);
-
-            }
-
-        });
-
-        container.appendChild(hashtag);
-
-        lastIndex = match.index + selectedTag.length;
-
-    }
-
-    if(lastIndex < text.length){
-
-        container.appendChild(
-            document.createTextNode(
-                text.slice(lastIndex)
-            )
-        );
-
-    }
-
-    return container;
-
+while((match=hashtagRegex.exec(text))!==null){
+if(match.index>lastIndex){
+container.appendChild(document.createTextNode(text.slice(lastIndex,match.index)));
 }
 
-/* ==========================================
-   PEOPLE RESULTS
-========================================== */
+const selectedTag=match[0];
+const hashtag=makeElement('span','hashtag-link',selectedTag);
+hashtag.setAttribute('role','button');
+hashtag.setAttribute('tabindex','0');
+hashtag.setAttribute('aria-label','Search '+selectedTag);
 
+function searchThisHashtag(event){
+event.stopPropagation();
+searchInput.value=selectedTag;
+activeType='all';
+updateFilters();
+historyPanel.classList.add('hidden');
+performSearch(true);
+}
+
+hashtag.addEventListener('click',searchThisHashtag);
+hashtag.addEventListener('keydown',event=>{
+if(event.key==='Enter'||event.key===' '){
+event.preventDefault();
+searchThisHashtag(event);
+}
+});
+
+container.appendChild(hashtag);
+lastIndex=match.index+selectedTag.length;
+}
+
+if(lastIndex<text.length){
+container.appendChild(document.createTextNode(text.slice(lastIndex)));
+}
+
+return container;
+}
+
+/* PEOPLE RESULTS */
 function renderPeople(people){
+const container=sections.people.results;
+container.replaceChildren();
+sections.people.count.textContent=people.length+' found';
 
-    const container = sections.people.results;
+people.forEach(user=>{
+const card=makeElement('div','account-card');
+const displayName=user.full_name||user.username||'Gramite user';
 
-    container.replaceChildren();
+const avatar=makeAvatar(user.profile_picture,displayName,'account-avatar',user);
+const info=makeElement('div','account-info');
+const name=makeElement('div','account-name');
+name.textContent=displayName;
 
-    sections.people.count.textContent =
-        people.length + ' found';
-
-    people.forEach(user => {
-
-        const card = makeElement(
-            'div',
-            'account-card'
-        );
-
-        const displayName =
-            user.full_name ||
-            user.username ||
-            'Gramite user';
-
-        const avatar = makeAvatar(
-            user.profile_picture,
-            displayName,
-            'account-avatar',
-            user
-        );
-
-        const info = makeElement(
-            'div',
-            'account-info'
-        );
-
-        const name = makeElement(
-            'div',
-            'account-name'
-        );
-
-        name.textContent = displayName;
-
-        if(Number(user.is_verified) === 1){
-
-            name.appendChild(
-                makeElement(
-                    'i',
-                    'fas fa-circle-check verified'
-                )
-            );
-
-        }
-
-        const username = makeElement(
-            'div',
-            'account-username',
-            '@' + (user.username || '')
-        );
-
-        info.append(name, username);
-
-        if(user.bio){
-
-            info.appendChild(
-                makeElement(
-                    'div',
-                    'account-bio',
-                    user.bio
-                )
-            );
-
-        }
-
-        if(Number(user.is_following) === 1){
-
-            info.appendChild(
-                makeElement(
-                    'div',
-                    'following-label',
-                    'Following'
-                )
-            );
-
-        }
-
-        const button = makeElement(
-            'button',
-            'open-profile',
-            'View'
-        );
-
-        button.type = 'button';
-
-        button.addEventListener('click', event => {
-
-            event.stopPropagation();
-
-            openProfile(user.id);
-
-        });
-
-        card.addEventListener('click', () => {
-
-            openProfile(user.id);
-
-        });
-
-        card.append(
-            avatar,
-            info,
-            button
-        );
-
-        container.appendChild(card);
-
-    });
-
+if(Number(user.is_verified)===1){
+name.appendChild(makeElement('i','fas fa-circle-check verified'));
 }
 
-/* ==========================================
-   POSTS AND VIDEOS
-========================================== */
+const username=makeElement('div','account-username','@'+(user.username||''));
+info.append(name,username);
 
-function renderPosts(posts, container, isVideo){
-
-    container.replaceChildren();
-
-    posts.forEach(post => {
-
-        const card = makeElement(
-            'article',
-            'post-card'
-        );
-
-        const author = makeElement(
-            'div',
-            'post-author'
-        );
-
-        const authorNameText =
-            post.full_name ||
-            post.username ||
-            'Gramite user';
-
-        const avatar = makeAvatar(
-            post.profile_picture,
-            authorNameText,
-            'mini-avatar',
-            post
-        );
-
-        const authorInfo = makeElement(
-            'div',
-            'post-author-info'
-        );
-
-        const authorName = makeElement(
-            'div',
-            'post-author-name',
-            authorNameText
-        );
-
-        if(Number(post.is_verified) === 1){
-
-            authorName.appendChild(
-                makeElement(
-                    'i',
-                    'fas fa-circle-check verified'
-                )
-            );
-
-        }
-
-        const authorUsername = makeElement(
-            'div',
-            'post-author-username',
-            '@' + (post.username || '')
-        );
-
-        authorInfo.append(
-            authorName,
-            authorUsername
-        );
-
-        author.append(
-            avatar,
-            authorInfo
-        );
-
-        author.addEventListener('click', event => {
-
-            event.stopPropagation();
-
-            openProfile(post.user_id);
-
-        });
-
-        card.appendChild(author);
-
-        if(post.content){
-
-            card.appendChild(
-                renderCaption(post.content)
-            );
-
-        }
-
-        if(post.media_url){
-
-            const mediaURL = getMediaURL(
-                post.media_url
-            );
-
-            const isVideoMedia =
-                isVideo ||
-                String(post.media_type).toLowerCase() === 'video';
-
-            if(mediaURL && isVideoMedia){
-
-                const video = makeElement(
-                    'video',
-                    'post-media'
-                );
-
-                video.src = mediaURL;
-                video.controls = true;
-                video.preload = 'metadata';
-                video.playsInline = true;
-
-                video.addEventListener('click', event => {
-
-                    event.stopPropagation();
-
-                });
-
-                card.appendChild(video);
-
-            }else if(mediaURL){
-
-                const image = makeElement(
-                    'img',
-                    'post-media'
-                );
-
-                image.src = mediaURL;
-                image.alt = 'Post media';
-                image.loading = 'lazy';
-
-                image.addEventListener('error', () => {
-
-                    image.classList.add('hidden');
-
-                });
-
-                image.addEventListener('click', event => {
-
-                    event.stopPropagation();
-
-                });
-
-                card.appendChild(image);
-
-            }
-
-        }
-
-        if(post.created_at){
-
-            card.appendChild(
-                makeElement(
-                    'div',
-                    'post-meta',
-                    post.created_at
-                )
-            );
-
-        }
-
-        card.addEventListener('click', () => {
-
-            openProfile(post.user_id);
-
-        });
-
-        container.appendChild(card);
-
-    });
-
+if(user.bio){
+info.appendChild(makeElement('div','account-bio',user.bio));
 }
 
-/* ==========================================
-   HASHTAG RESULTS
-========================================== */
+if(Number(user.is_following)===1){
+info.appendChild(makeElement('div','following-label','Following'));
+}
 
+const button=makeElement('button','open-profile','View');
+button.type='button';
+button.addEventListener('click',event=>{
+event.stopPropagation();
+openProfile(user.id);
+});
+
+card.addEventListener('click',()=>openProfile(user.id));
+card.append(avatar,info,button);
+container.appendChild(card);
+});
+}
+
+/* POSTS AND VIDEOS */
+function renderPosts(posts,container,isVideo){
+container.replaceChildren();
+
+posts.forEach(post=>{
+const card=makeElement('article','post-card');
+const author=makeElement('div','post-author');
+const authorNameText=post.full_name||post.username||'Gramite user';
+
+const avatar=makeAvatar(post.profile_picture,authorNameText,'mini-avatar',post);
+const authorInfo=makeElement('div','post-author-info');
+const authorName=makeElement('div','post-author-name',authorNameText);
+
+if(Number(post.is_verified)===1){
+authorName.appendChild(makeElement('i','fas fa-circle-check verified'));
+}
+
+const authorUsername=makeElement('div','post-author-username','@'+(post.username||''));
+authorInfo.append(authorName,authorUsername);
+author.append(avatar,authorInfo);
+
+author.addEventListener('click',event=>{
+event.stopPropagation();
+openProfile(post.user_id);
+});
+
+card.appendChild(author);
+
+if(post.content){
+card.appendChild(renderCaption(post.content));
+}
+
+if(post.media_url){
+const mediaURL=getMediaURL(post.media_url);
+const isVideoMedia=isVideo||String(post.media_type).toLowerCase()==='video';
+
+if(mediaURL&&isVideoMedia){
+const video=makeElement('video','post-media');
+video.src=mediaURL;
+video.controls=true;
+video.preload='metadata';
+video.playsInline=true;
+video.addEventListener('click',event=>event.stopPropagation());
+card.appendChild(video);
+}else if(mediaURL){
+const image=makeElement('img','post-media');
+image.src=mediaURL;
+image.alt='Post media';
+image.loading='lazy';
+image.addEventListener('error',()=>image.classList.add('hidden'));
+image.addEventListener('click',event=>event.stopPropagation());
+card.appendChild(image);
+}
+}
+
+if(post.created_at){
+card.appendChild(makeElement('div','post-meta',post.created_at));
+}
+
+card.addEventListener('click',()=>openProfile(post.user_id));
+container.appendChild(card);
+});
+}
+
+/* HASHTAG RESULTS */
 function renderHashtags(hashtags){
+const container=sections.hashtags.results;
+container.replaceChildren();
+sections.hashtags.count.textContent=hashtags.length+' found';
 
-    const container = sections.hashtags.results;
-
-    container.replaceChildren();
-
-    sections.hashtags.count.textContent =
-        hashtags.length + ' found';
-
-    if(!hashtags.length){
-
-        container.appendChild(
-            makeElement(
-                'div',
-                'state-box',
-                'No matching hashtags found.'
-            )
-        );
-
-        return;
-    }
-
-    hashtags.forEach(item => {
-
-        const card = makeElement(
-            'div',
-            'hashtag-card'
-        );
-
-        const icon = makeElement(
-            'div',
-            'hashtag-icon'
-        );
-
-        icon.appendChild(
-            makeElement(
-                'i',
-                'fas fa-hashtag'
-            )
-        );
-
-        const info = makeElement(
-            'div',
-            'hashtag-info'
-        );
-
-        const tag = String(item.tag || '');
-
-        const name = makeElement(
-            'div',
-            'hashtag-name',
-            tag
-        );
-
-        const count = makeElement(
-            'div',
-            'hashtag-count',
-            Number(item.posts_count) + ' matching posts'
-        );
-
-        info.append(name, count);
-
-        card.append(icon, info);
-
-        card.setAttribute('role', 'button');
-        card.setAttribute('tabindex', '0');
-
-        card.setAttribute(
-            'aria-label',
-            'Open ' + tag
-        );
-
-        function openHashtag(event){
-
-            event.stopPropagation();
-
-            if(!tag) return;
-
-            searchInput.value = tag;
-
-            activeType = 'all';
-
-            updateFilters();
-
-            historyPanel.classList.add('hidden');
-
-            performSearch(true);
-
-        }
-
-        card.addEventListener('click', openHashtag);
-
-        card.addEventListener('keydown', event => {
-
-            if(
-                event.key === 'Enter' ||
-                event.key === ' '
-            ){
-
-                event.preventDefault();
-
-                openHashtag(event);
-
-            }
-
-        });
-
-        container.appendChild(card);
-
-    });
-
+if(!hashtags.length){
+container.appendChild(makeElement('div','state-box','No matching hashtags found.'));
+return;
 }
 
-/* ==========================================
-   DISPLAY SEARCH RESULTS
-========================================== */
+hashtags.forEach(item=>{
+const card=makeElement('div','hashtag-card');
+const icon=makeElement('div','hashtag-icon');
+icon.appendChild(makeElement('i','fas fa-hashtag'));
 
+const info=makeElement('div','hashtag-info');
+const tag=String(item.tag||'');
+const name=makeElement('div','hashtag-name',tag);
+const count=makeElement('div','hashtag-count',Number(item.posts_count)+' matching posts');
+info.append(name,count);
+card.append(icon,info);
+card.setAttribute('role','button');
+card.setAttribute('tabindex','0');
+card.setAttribute('aria-label','Open '+tag);
+
+function openHashtag(event){
+event.stopPropagation();
+if(!tag)return;
+searchInput.value=tag;
+activeType='all';
+updateFilters();
+historyPanel.classList.add('hidden');
+performSearch(true);
+}
+
+card.addEventListener('click',openHashtag);
+card.addEventListener('keydown',event=>{
+if(event.key==='Enter'||event.key===' '){
+event.preventDefault();
+openHashtag(event);
+}
+});
+
+container.appendChild(card);
+});
+}
+
+/* DISPLAY SEARCH RESULTS */
 function renderResults(data){
+const results=data.results||{};
+const people=results.people||[];
+const posts=results.posts||[];
+const videos=results.videos||[];
+const hashtags=results.hashtags||[];
 
-    const results = data.results || {};
+renderPeople(people);
+renderPosts(posts,sections.posts.results,false);
+renderPosts(videos,sections.videos.results,true);
+renderHashtags(hashtags);
 
-    const people = results.people || [];
-    const posts = results.posts || [];
-    const videos = results.videos || [];
-    const hashtags = results.hashtags || [];
+sections.posts.count.textContent=posts.length+' found';
+sections.videos.count.textContent=videos.length+' found';
 
-    renderPeople(people);
+sections.people.section.classList.toggle('hidden',activeType!=='all'&&activeType!=='people');
+sections.posts.section.classList.toggle('hidden',activeType!=='all'&&activeType!=='posts');
+sections.videos.section.classList.toggle('hidden',activeType!=='all'&&activeType!=='videos');
+sections.hashtags.section.classList.toggle('hidden',activeType!=='all'&&activeType!=='hashtags');
 
-    renderPosts(
-        posts,
-        sections.posts.results,
-        false
-    );
+const visibleResults=
+(activeType==='all'&&(people.length+posts.length+videos.length+hashtags.length>0))||
+(activeType==='people'&&people.length>0)||
+(activeType==='posts'&&posts.length>0)||
+(activeType==='videos'&&videos.length>0)||
+(activeType==='hashtags'&&hashtags.length>0);
 
-    renderPosts(
-        videos,
-        sections.videos.results,
-        true
-    );
-
-    renderHashtags(hashtags);
-
-    sections.posts.count.textContent =
-        posts.length + ' found';
-
-    sections.videos.count.textContent =
-        videos.length + ' found';
-
-    sections.people.section.classList.toggle(
-        'hidden',
-        activeType !== 'all' &&
-        activeType !== 'people'
-    );
-
-    sections.posts.section.classList.toggle(
-        'hidden',
-        activeType !== 'all' &&
-        activeType !== 'posts'
-    );
-
-    sections.videos.section.classList.toggle(
-        'hidden',
-        activeType !== 'all' &&
-        activeType !== 'videos'
-    );
-
-    sections.hashtags.section.classList.toggle(
-        'hidden',
-        activeType !== 'all' &&
-        activeType !== 'hashtags'
-    );
-
-    const visibleResults =
-
-        (activeType === 'all' &&
-            (
-                people.length +
-                posts.length +
-                videos.length +
-                hashtags.length > 0
-            )
-        ) ||
-
-        (activeType === 'people' && people.length > 0) ||
-
-        (activeType === 'posts' && posts.length > 0) ||
-
-        (activeType === 'videos' && videos.length > 0) ||
-
-        (activeType === 'hashtags' && hashtags.length > 0);
-
-    if(!visibleResults){
-
-        setStatus(
-            'fas fa-search',
-            'No results found',
-            'Try another search term. New creators and posts appear here when they match your search.'
-        );
-
-        return;
-    }
-
-    searchStatus.classList.add('hidden');
-
-    resultsArea.classList.remove('hidden');
-
+if(!visibleResults){
+setStatus('fas fa-search','No results found','Try another search term. New creators and posts appear here when they match your search.');
+return;
 }
 
-/* ==========================================
-   MAIN SEARCH
-========================================== */
+searchStatus.classList.add('hidden');
+resultsArea.classList.remove('hidden');
+}
 
+/* MAIN SEARCH */
 async function performSearch(saveToHistory){
+const query=searchInput.value.trim();
+clearSearch.style.display=query?'block':'none';
 
-    const query = searchInput.value.trim();
+if(query.length<2){
+if(currentController)currentController.abort();
+requestNumber++;
 
-    clearSearch.style.display =
-        query ? 'block' : 'none';
-
-    if(query.length < 2){
-
-        if(currentController){
-
-            currentController.abort();
-
-        }
-
-        requestNumber++;
-
-        if(query.length === 0){
-
-            setStatus(
-                'fas fa-compass',
-                'Discover something new',
-                'Search for Gramite creators, posts, videos and hashtags.'
-            );
-
-        }else{
-
-            setStatus(
-                'fas fa-keyboard',
-                'Keep typing',
-                'Enter at least 2 characters to search Gramite.'
-            );
-
-        }
-
-        return;
-    }
-
-    if(currentController){
-
-        currentController.abort();
-
-    }
-
-    currentController = new AbortController();
-
-    const thisRequest = ++requestNumber;
-
-    showLoading();
-
-    historyPanel.classList.add('hidden');
-
-    try{
-
-        const url = new URL(API_URL);
-
-        url.searchParams.set('q', query);
-
-        url.searchParams.set('type', activeType);
-
-        const response = await fetch(url.toString(), {
-
-            method: 'GET',
-
-            credentials: 'include',
-
-            headers: {
-                'Accept': 'application/json'
-            },
-
-            signal: currentController.signal
-
-        });
-
-        const data = await response.json();
-
-        if(thisRequest !== requestNumber){
-
-            return;
-        }
-
-        if(response.status === 401){
-
-            setStatus(
-                'fas fa-lock',
-                'Login required',
-                'Please log in to your Gramite account before searching.'
-            );
-
-            return;
-        }
-
-        if(!response.ok || data.status !== 'success'){
-
-            throw new Error(
-                data.message || 'Search failed.'
-            );
-
-        }
-
-        renderResults(data);
-
-        if(
-            saveToHistory &&
-            searchInput.value.trim().length >= 2
-        ){
-
-            await saveSearchHistory(
-                searchInput.value.trim(),
-                activeType
-            );
-
-            if(thisRequest === requestNumber){
-
-                await loadSearchHistory();
-
-            }
-
-        }
-
-    }catch(error){
-
-        if(error.name === 'AbortError'){
-
-            return;
-        }
-
-        console.error(
-            'Gramite search error:',
-            error
-        );
-
-        if(thisRequest !== requestNumber){
-
-            return;
-        }
-
-        setStatus(
-            'fas fa-triangle-exclamation',
-            'Search unavailable',
-            'We could not connect to Gramite Search. Check your connection and try again.'
-        );
-
-    }
-
+if(query.length===0){
+setStatus('fas fa-compass','Discover something new','Search for Gramite creators, posts, videos and hashtags.');
+}else{
+setStatus('fas fa-keyboard','Keep typing','Enter at least 2 characters to search Gramite.');
+}
+return;
 }
 
-/* ==========================================
-   EVENT LISTENERS
-========================================== */
+if(currentController)currentController.abort();
+currentController=new AbortController();
+const thisRequest=++requestNumber;
 
-/* LIVE SEARCH */
+showLoading();
+historyPanel.classList.add('hidden');
 
-searchInput.addEventListener('input', function(){
+try{
+const url=new URL(API_URL);
+url.searchParams.set('q',query);
+url.searchParams.set('type',activeType);
 
-    clearTimeout(debounceTimer);
-
-    historyPanel.classList.add('hidden');
-
-    debounceTimer = setTimeout(() => {
-
-        performSearch(false);
-
-    }, 350);
-
+const response=await fetch(url.toString(),{
+method:'GET',
+credentials:'include',
+headers:{'Accept':'application/json'},
+signal:currentController.signal
 });
 
-/* SHOW HISTORY WHEN EMPTY */
+const data=await response.json();
+if(thisRequest!==requestNumber)return;
 
-searchInput.addEventListener('focus', function(){
+if(response.status===401){
+setStatus('fas fa-lock','Login required','Please log in to your Gramite account before searching.');
+return;
+}
 
-    if(!searchInput.value.trim()){
+if(!response.ok||data.status!=='success'){
+throw new Error(data.message||'Search failed.');
+}
 
-        loadSearchHistory();
+renderResults(data);
 
-    }
+if(saveToHistory&&searchInput.value.trim().length>=2){
+await saveSearchHistory(searchInput.value.trim(),activeType);
+if(thisRequest===requestNumber)await loadSearchHistory();
+}
 
+}catch(error){
+if(error.name==='AbortError')return;
+console.error('Gramite search error:',error);
+if(thisRequest!==requestNumber)return;
+setStatus('fas fa-triangle-exclamation','Search unavailable','We could not connect to Gramite Search. Check your connection and try again.');
+}
+}
+
+/* EVENT LISTENERS */
+searchInput.addEventListener('input',function(){
+clearTimeout(debounceTimer);
+historyPanel.classList.add('hidden');
+debounceTimer=setTimeout(()=>performSearch(false),350);
 });
 
-/* KEYBOARD CONTROLS */
-
-searchInput.addEventListener('keydown', function(event){
-
-    if(event.key === 'Enter'){
-
-        event.preventDefault();
-
-        clearTimeout(debounceTimer);
-
-        performSearch(true);
-
-    }
-
-    if(event.key === 'Escape'){
-
-        searchInput.value = '';
-
-        historyPanel.classList.add('hidden');
-
-        performSearch(false);
-
-    }
-
+searchInput.addEventListener('focus',function(){
+if(!searchInput.value.trim())loadSearchHistory();
 });
 
-/* CLEAR SEARCH */
+searchInput.addEventListener('keydown',function(event){
+if(event.key==='Enter'){
+event.preventDefault();
+clearTimeout(debounceTimer);
+performSearch(true);
+}
 
-clearSearch.addEventListener('click', function(){
-
-    searchInput.value = '';
-
-    clearSearch.style.display = 'none';
-
-    if(currentController){
-
-        currentController.abort();
-
-    }
-
-    requestNumber++;
-
-    searchInput.focus();
-
-    setStatus(
-        'fas fa-compass',
-        'Discover something new',
-        'Search for Gramite creators, posts, videos and hashtags.'
-    );
-
-    loadSearchHistory();
-
+if(event.key==='Escape'){
+searchInput.value='';
+historyPanel.classList.add('hidden');
+performSearch(false);
+}
 });
 
-/* CLEAR HISTORY */
+clearSearch.addEventListener('click',function(){
+searchInput.value='';
+clearSearch.style.display='none';
 
-clearHistoryButton.addEventListener(
-    'click',
-    clearAllSearchHistory
-);
+if(currentController)currentController.abort();
+requestNumber++;
+searchInput.focus();
 
-/* FILTER BUTTONS */
-
-document.querySelectorAll('.filter-btn').forEach(button => {
-
-    button.addEventListener('click', function(){
-
-        activeType = this.dataset.type;
-
-        updateFilters();
-
-        if(searchInput.value.trim().length >= 2){
-
-            performSearch(true);
-
-        }
-
-    });
-
+setStatus('fas fa-compass','Discover something new','Search for Gramite creators, posts, videos and hashtags.');
+loadSearchHistory();
 });
 
-/* SEARCH ICON */
+clearHistoryButton.addEventListener('click',clearAllSearchHistory);
 
-document.getElementById('searchIcon').addEventListener(
-    'click',
-    () => searchInput.focus()
-);
+document.querySelectorAll('.filter-btn').forEach(button=>{
+button.addEventListener('click',function(){
+activeType=this.dataset.type;
+updateFilters();
+if(searchInput.value.trim().length>=2)performSearch(true);
+});
+});
 
-/* ==========================================
-   INITIALIZE GRAMITE SEARCH
-========================================== */
+document.getElementById('searchIcon').addEventListener('click',()=>searchInput.focus());
 
-/* Automatically load the user directory. */
-
+/* INITIALIZE */
 loadDirectory();
 
 })();
 </script>
-
 </body>
 </html>
