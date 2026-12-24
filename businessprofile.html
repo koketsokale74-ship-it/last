@@ -1,1083 +1,1052 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Business Profile - Gramite</title>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary: #ff0050;
-            --primary-dark: #e60046;
-            --dark: #121212;
-            --darker: #0a0a0a;
-            --light: #f8f8f8;
-            --gray: #808080;
-            --dark-gray: #2e2e2e;
-            --card-bg: #1a1a1a;
-            --card-border: #333333;
-            --business: #ff0000;
-            --business-dark: #ff0000;
-        }
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: 'Poppins', sans-serif;
-            background-color: var(--dark);
-            color: var(--light);
-            overflow-x: hidden;
-        }
-        
-        /* Scrollbar styling */
-        ::-webkit-scrollbar {
-            width: 6px;
-        }
-        
-        ::-webkit-scrollbar-track {
-            background: var(--darker);
-        }
-        
-        ::-webkit-scrollbar-thumb {
-            background: var(--business);
-            border-radius: 3px;
-        }
-        
-        /* Header */
-        .header {
-            position: sticky;
-            top: 0;
-            background: var(--darker);
-            padding: 15px 20px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            border-bottom: 1px solid var(--dark-gray);
-            z-index: 100;
-        }
-        
-        .header-title {
-            font-size: 20px;
-            font-weight: 700;
-        }
-        
-        .header-actions {
-            display: flex;
-            gap: 15px;
-        }
-        
-        .header-action-btn {
-            background: transparent;
-            border: none;
-            color: var(--light);
-            font-size: 18px;
-            cursor: pointer;
-            transition: color 0.3s ease;
-        }
-        
-        .header-action-btn:hover {
-            color: var(--business);
-        }
-        
-        /* Main container */
-        .profile-container {
-            max-width: 600px;
-            margin: 0 auto;
-            padding-bottom: 80px;
-        }
-        
-        /* Business header section */
-        .business-header {
-            position: relative;
-            padding: 20px;
-            text-align: center;
-        }
-        
-        .business-background {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 200px;
-            background: linear-gradient(135deg, var(--business), var(--darker));
-            z-index: -1;
-            border-radius: 0 0 20px 20px;
-        }
-        
-        /* Profile picture */
-        .profile-pic-container {
-            position: relative;
-            width: 140px;
-            height: 140px;
-            margin: 0 auto 15px;
-        }
-        
-        .profile-pic {
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            border: 4px solid var(--light);
-            object-fit: cover;
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
-        }
-        
-        .verified-badge {
-            position: absolute;
-            bottom: 5px;
-            right: 5px;
-            width: 28px;
-            height: 28px;
-            background: var(--business);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border: 2px solid var(--light);
-        }
-        
-        .verified-badge i {
-            color: var(--light);
-            font-size: 14px;
-        }
-        
-        /* Business info */
-        .business-info {
-            margin-bottom: 20px;
-        }
-        
-        .business-name {
-            font-size: 26px;
-            font-weight: 700;
-            margin-bottom: 5px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-        }
-        
-        .business-handle {
-            color: var(--gray);
-            font-size: 16px;
-            margin-bottom: 10px;
-        }
-        
-        .business-bio {
-            font-size: 15px;
-            margin-bottom: 15px;
-            padding: 0 20px;
-            line-height: 1.5;
-        }
-        
-        .business-category {
-            display: inline-block;
-            padding: 5px 12px;
-            background: rgba(74, 108, 247, 0.2);
-            color: var(--business);
-            border-radius: 15px;
-            font-size: 13px;
-            font-weight: 600;
-            margin-bottom: 15px;
-        }
-        
-        /* Business stats */
-        .business-stats {
-            display: flex;
-            justify-content: center;
-            gap: 25px;
-            margin-bottom: 20px;
-            flex-wrap: wrap;
-        }
-        
-        .stat {
-            text-align: center;
-            cursor: pointer;
-            transition: transform 0.3s ease;
-            min-width: 70px;
-        }
-        
-        .stat:hover {
-            transform: translateY(-3px);
-        }
-        
-        .stat-value {
-            font-size: 20px;
-            font-weight: 700;
-        }
-        
-        .stat-label {
-            font-size: 13px;
-            color: var(--gray);
-        }
-        
-        /* Action buttons */
-        .action-buttons {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            margin-bottom: 25px;
-            flex-wrap: wrap;
-        }
-        
-        .btn {
-            padding: 10px 20px;
-            border-radius: 20px;
-            font-weight: 600;
-            font-size: 15px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            white-space: nowrap;
-        }
-        
-        .btn-primary {
-            background: var(--business);
-            color: var(--light);
-            border: none;
-        }
-        
-        .btn-primary:hover {
-            background: var(--business-dark);
-            transform: translateY(-2px);
-        }
-        
-        .btn-outline {
-            background: transparent;
-            color: var(--light);
-            border: 1px solid var(--gray);
-        }
-        
-        .btn-outline:hover {
-            background: rgba(255, 255, 255, 0.1);
-        }
-        
-        .btn-contact {
-            background: var(--primary);
-            color: var(--light);
-            border: none;
-        }
-        
-        .btn-contact:hover {
-            background: var(--primary-dark);
-            transform: translateY(-2px);
-        }
-        
-        /* Business highlights */
-        .business-highlights {
-            padding: 0 15px 20px;
-        }
-        
-        .highlights-title {
-            font-size: 18px;
-            font-weight: 600;
-            margin-bottom: 15px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        
-        .highlights-scroll {
-            display: flex;
-            gap: 15px;
-            overflow-x: auto;
-            padding: 5px 0 15px;
-            scrollbar-width: none;
-        }
-        
-        .highlights-scroll::-webkit-scrollbar {
-            display: none;
-        }
-        
-        .highlight-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 8px;
-            min-width: 70px;
-        }
-        
-        .highlight-circle {
-            width: 70px;
-            height: 70px;
-            border-radius: 50%;
-            background: linear-gradient(45deg, var(--business), var(--primary));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 24px;
-            position: relative;
-        }
-        
-        .highlight-image {
-            width: 62px;
-            height: 62px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 2px solid var(--dark);
-        }
-        
-        .highlight-name {
-            font-size: 12px;
-            text-align: center;
-            max-width: 70px;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-        
-        /* Business info cards */
-        .info-cards {
-            padding: 0 15px;
-            margin-bottom: 25px;
-        }
-        
-        .info-card {
-            background: var(--card-bg);
-            border-radius: 12px;
-            padding: 15px;
-            margin-bottom: 15px;
-            border: 1px solid var(--card-border);
-        }
-        
-        .info-card-title {
-            font-size: 16px;
-            font-weight: 600;
-            margin-bottom: 10px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        
-        .info-card-content {
-            font-size: 14px;
-            color: var(--gray);
-            line-height: 1.5;
-        }
-        
-        .info-list {
-            list-style: none;
-        }
-        
-        .info-list-item {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 8px 0;
-            border-bottom: 1px solid var(--dark-gray);
-        }
-        
-        .info-list-item:last-child {
-            border-bottom: none;
-        }
-        
-        .info-list-item i {
-            color: var(--business);
-            width: 20px;
-        }
-        
-        /* Tabs */
-        .tabs {
-            display: flex;
-            border-bottom: 1px solid var(--dark-gray);
-            margin-bottom: 20px;
-            overflow-x: auto;
-            scrollbar-width: none;
-        }
-        
-        .tabs::-webkit-scrollbar {
-            display: none;
-        }
-        
-        .tab {
-            flex: 1;
-            text-align: center;
-            padding: 15px 10px;
-            font-weight: 600;
-            cursor: pointer;
-            position: relative;
-            color: var(--gray);
-            transition: color 0.3s ease;
-            min-width: 100px;
-        }
-        
-        .tab.active {
-            color: var(--business);
-        }
-        
-        .tab.active::after {
-            content: '';
-            position: absolute;
-            bottom: -1px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 40%;
-            height: 3px;
-            background: var(--business);
-            border-radius: 3px 3px 0 0;
-        }
-        
-        /* Content sections */
-        .content-section {
-            display: none;
-        }
-        
-        .content-section.active {
-            display: block;
-        }
-        
-        /* Posts grid */
-        .content-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 2px;
-        }
-        
-        .grid-item {
-            aspect-ratio: 1/1;
-            position: relative;
-            overflow: hidden;
-            border-radius: 2px;
-        }
-        
-        .grid-item img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.3s ease;
-        }
-        
-        .grid-item:hover img {
-            transform: scale(1.05);
-        }
-        
-        .grid-item .overlay {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            padding: 8px;
-            background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-        
-        .grid-item .overlay i {
-            color: var(--light);
-            font-size: 12px;
-        }
-        
-        .grid-item .overlay span {
-            color: var(--light);
-            font-size: 12px;
-            font-weight: 500;
-        }
-        
-        /* Products grid */
-        .products-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 15px;
-            padding: 15px;
-        }
-        
-        .product-card {
-            background: var(--card-bg);
-            border-radius: 12px;
-            overflow: hidden;
-            border: 1px solid var(--card-border);
-        }
-        
-        .product-image {
-            width: 100%;
-            aspect-ratio: 1/1;
-            object-fit: cover;
-        }
-        
-        .product-info {
-            padding: 12px;
-        }
-        
-        .product-name {
-            font-size: 14px;
-            font-weight: 600;
-            margin-bottom: 5px;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-        }
-        
-        .product-price {
-            font-size: 15px;
-            font-weight: 700;
-            color: var(--business);
-            margin-bottom: 8px;
-        }
-        
-        .product-action {
-            width: 100%;
-            padding: 8px;
-            background: var(--business);
-            color: white;
-            border: none;
-            border-radius: 6px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background 0.3s ease;
-        }
-        
-        .product-action:hover {
-            background: var(--business-dark);
-        }
-        
-        /* Reviews section */
-        .reviews-container {
-            padding: 15px;
-        }
-        
-        .review-card {
-            background: var(--card-bg);
-            border-radius: 12px;
-            padding: 15px;
-            margin-bottom: 15px;
-            border: 1px solid var(--card-border);
-        }
-        
-        .review-header {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 10px;
-        }
-        
-        .reviewer-avatar {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            object-fit: cover;
-        }
-        
-        .reviewer-info {
-            flex: 1;
-        }
-        
-        .reviewer-name {
-            font-weight: 600;
-            font-size: 15px;
-        }
-        
-        .review-time {
-            font-size: 12px;
-            color: var(--gray);
-        }
-        
-        .review-rating {
-            color: var(--business);
-            font-weight: 600;
-        }
-        
-        .review-text {
-            font-size: 14px;
-            line-height: 1.5;
-            margin-bottom: 10px;
-        }
-        
-        .review-images {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 5px;
-            margin-bottom: 10px;
-        }
-        
-        .review-image {
-            width: 100%;
-            aspect-ratio: 1/1;
-            object-fit: cover;
-            border-radius: 5px;
-        }
-        
-        /* Bottom navigation */
-        .bottom-nav {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: var(--darker);
-            display: flex;
-            justify-content: space-around;
-            padding: 15px 0;
-            border-top: 1px solid var(--dark-gray);
-            z-index: 100;
-        }
-        
-        .nav-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            color: var(--gray);
-            text-decoration: none;
-            font-size: 10px;
-            gap: 5px;
-        }
-        
-        .nav-item i {
-            font-size: 22px;
-        }
-        
-        .nav-item.active {
-            color: var(--business);
-        }
-        
-        /* Responsive adjustments */
-        @media (max-width: 768px) {
-            .products-grid {
-                grid-template-columns: 1fr;
-            }
-            
-            .content-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-        
-        @media (max-width: 480px) {
-            .profile-pic-container {
-                width: 120px;
-                height: 120px;
-            }
-            
-            .business-name {
-                font-size: 22px;
-            }
-            
-            .business-handle {
-                font-size: 14px;
-            }
-            
-            .btn {
-                padding: 8px 15px;
-                font-size: 14px;
-            }
-            
-            .stat-value {
-                font-size: 18px;
-            }
-            
-            .highlight-circle {
-                width: 60px;
-                height: 60px;
-            }
-            
-            .highlight-image {
-                width: 52px;
-                height: 52px;
-            }
-            
-            .content-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Business Profile | Gramite</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+:root {
+    --red: #ff1a1a;
+    --bg: #080808;
+    --card: #151515;
+    --border: #292929;
+    --text: #ffffff;
+    --muted: #999999;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, sans-serif;
+    overflow-x: hidden;
+}
+
+button, input, textarea, select {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.header {
+    height: 60px;
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #050505;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+}
+
+.header-title {
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.header-actions {
+    display: flex;
+    gap: 18px;
+}
+
+.header-actions button {
+    border: none;
+    background: transparent;
+    color: white;
+    font-size: 18px;
+}
+
+.profile-container {
+    max-width: 640px;
+    margin: auto;
+    padding-bottom: 90px;
+}
+
+.cover {
+    height: 190px;
+    position: relative;
+    background: linear-gradient(135deg, #650000, #171717, #080808);
+    background-position: center;
+    background-size: cover;
+    border-radius: 0 0 15px 15px;
+}
+
+.cover-edit {
+    position: absolute;
+    right: 15px;
+    bottom: 12px;
+    background: #000b;
+    color: white;
+    border: 1px solid #555;
+    border-radius: 20px;
+    padding: 8px 12px;
+    display: none;
+}
+
+.business-header {
+    padding: 0 18px;
+    text-align: center;
+}
+
+.logo-wrap {
+    width: 125px;
+    height: 125px;
+    margin: -62px auto 15px;
+    position: relative;
+    z-index: 2;
+}
+
+.business-logo {
+    width: 125px;
+    height: 125px;
+    border-radius: 50%;
+    border: 4px solid var(--bg);
+    object-fit: cover;
+    background: #222;
+}
+
+.verified {
+    position: absolute;
+    right: 3px;
+    bottom: 8px;
+    width: 27px;
+    height: 27px;
+    border-radius: 50%;
+    background: #168cff;
+    border: 3px solid var(--bg);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+}
+
+.business-name {
+    font-size: 25px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+
+.business-handle {
+    color: var(--muted);
+    margin-top: 6px;
+    font-size: 14px;
+}
+
+.business-bio {
+    max-width: 450px;
+    margin: 12px auto;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #ddd;
+    white-space: pre-wrap;
+}
+
+.category {
+    display: inline-block;
+    padding: 6px 13px;
+    background: #ff1a1a20;
+    color: var(--red);
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 35px;
+    flex-wrap: wrap;
+    margin: 25px 0;
+}
+
+.stat {
+    text-align: center;
+}
+
+.stat-value {
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.stat-label {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+.actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.btn {
+    padding: 10px 17px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    border: 1px solid var(--border);
+    background: #202020;
+    color: white;
+}
+
+.btn-red {
+    background: var(--red);
+    border-color: var(--red);
+}
+
+.btn:hover {
+    opacity: .85;
+}
+
+.owner-actions {
+    display: none;
+    justify-content: center;
+    gap: 9px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.info-card {
+    margin: 15px;
+    padding: 17px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+}
+
+.card-title {
+    font-size: 15px;
+    font-weight: 800;
+    margin-bottom: 13px;
+}
+
+.info-item {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 10px 0;
+    color: #ccc;
+    font-size: 13px;
+    border-bottom: 1px solid var(--border);
+    overflow-wrap: anywhere;
+}
+
+.info-item:last-child {
+    border-bottom: none;
+}
+
+.info-item i {
+    width: 18px;
+    color: var(--red);
+}
+
+.info-item a {
+    color: #ddd;
+    text-decoration: none;
+}
+
+.tabs {
+    display: flex;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--border);
+    margin-top: 20px;
+    scrollbar-width: none;
+}
+
+.tabs::-webkit-scrollbar {
+    display: none;
+}
+
+.tab {
+    flex: 1;
+    min-width: 90px;
+    padding: 16px 8px;
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.tab.active {
+    color: var(--red);
+    border-bottom: 3px solid var(--red);
+}
+
+.section {
+    display: none;
+    padding: 16px;
+}
+
+.section.active {
+    display: block;
+}
+
+.empty {
+    padding: 45px 15px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.empty i {
+    display: block;
+    font-size: 32px;
+    margin-bottom: 12px;
+    color: #555;
+}
+
+.about-text {
+    color: #bbb;
+    font-size: 14px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+}
+
+.owner-panel {
+    display: none;
+    margin: 15px;
+    padding: 17px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+}
+
+.owner-panel h3 {
+    margin-bottom: 15px;
+    font-size: 16px;
+}
+
+.field {
+    margin-bottom: 13px;
+}
+
+.field label {
+    display: block;
+    color: #aaa;
+    font-size: 12px;
+    margin-bottom: 6px;
+}
+
+.field input,
+.field textarea {
+    width: 100%;
+    background: #090909;
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 12px;
+    color: white;
+    outline: none;
+    font-size: 13px;
+}
+
+.field textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.field input:focus,
+.field textarea:focus {
+    border-color: var(--red);
+}
+
+.status-message {
+    margin: 12px 0;
+    font-size: 13px;
+    color: #ddd;
+    line-height: 1.5;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 65px;
+    background: #050505;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 20;
+}
+
+.nav-item {
+    color: #888;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    font-size: 10px;
+}
+
+.nav-item i {
+    font-size: 19px;
+}
+
+.nav-item.active {
+    color: var(--red);
+}
+
+.loading {
+    padding: 100px 20px;
+    text-align: center;
+    color: var(--muted);
+}
+
+.loading i {
+    color: var(--red);
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+@media(max-width:480px) {
+    .stats {
+        gap: 22px;
+    }
+
+    .business-name {
+        font-size: 22px;
+    }
+
+    .cover {
+        height: 160px;
+    }
+}
+</style>
 </head>
+
 <body>
-    <!-- Header -->
-    <div class="header">
-        <div class="header-title">Business Profile</div>
-        <div class="header-actions">
-            <button class="header-action-btn">
-                <i class="fas fa-search"></i>
-            </button>
-            <button class="header-action-btn">
-                <i class="fas fa-ellipsis-h"></i>
+
+<header class="header">
+    <div class="header-title">Business Profile</div>
+
+    <div class="header-actions">
+        <button onclick="searchBusiness()" aria-label="Search">
+            <i class="fas fa-search"></i>
+        </button>
+
+        <button onclick="toggleOwnerPanel()" aria-label="Options">
+            <i class="fas fa-ellipsis-vertical"></i>
+        </button>
+    </div>
+</header>
+
+<main class="profile-container">
+
+    <div id="loading" class="loading">
+        <i class="fas fa-spinner fa-spin"></i>
+        <p>Loading business profile...</p>
+    </div>
+
+    <div id="profile" class="hidden">
+
+        <div class="cover" id="cover">
+            <button class="cover-edit" id="coverEdit"
+                    onclick="document.getElementById('coverInput').click()">
+                <i class="fas fa-camera"></i> Change cover
             </button>
         </div>
-    </div>
-    
-    <div class="profile-container">
-        <!-- Business header section -->
+
         <div class="business-header">
-            <div class="business-background"></div>
-            
-            <!-- Profile picture with verified badge -->
-            <div class="profile-pic-container">
-                <img src="https://images.unsplash.com/photo-1563014959-7aaa83350992?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Business Profile" class="profile-pic">
-                <div class="verified-badge">
+
+            <div class="logo-wrap">
+                <img id="logo" class="business-logo" src=""
+                     alt="Business logo">
+
+                <div class="verified" id="verified">
                     <i class="fas fa-check"></i>
                 </div>
             </div>
-            
-            <!-- Business information -->
-            <div class="business-info">
-                <h1 class="business-name">
-                    TechGadgets 
-                    <i class="fas fa-check-circle" style="color: var(--business);"></i>
-                </h1>
-                <p class="business-handle">@techgadgets</p>
-                <p class="business-bio">Innovative tech products for everyday life. Making technology accessible to everyone. 📱💻⌚</p>
-                <div class="business-category">Electronics & Gadgets</div>
-            </div>
-            
-            <!-- Business stats -->
-            <div class="business-stats">
+
+            <h1 class="business-name">
+                <span id="businessName"></span>
+            </h1>
+
+            <p class="business-handle" id="businessHandle"></p>
+
+            <p class="business-bio" id="businessBio"></p>
+
+            <span class="category" id="businessCategory"></span>
+
+            <div class="stats">
                 <div class="stat">
-                    <div class="stat-value">328</div>
+                    <div class="stat-value" id="postsCount">—</div>
                     <div class="stat-label">Posts</div>
                 </div>
+
                 <div class="stat">
-                    <div class="stat-value">45.2K</div>
+                    <div class="stat-value" id="followersCount">—</div>
                     <div class="stat-label">Followers</div>
                 </div>
+
                 <div class="stat">
-                    <div class="stat-value">245</div>
+                    <div class="stat-value" id="followingCount">—</div>
                     <div class="stat-label">Following</div>
                 </div>
+
                 <div class="stat">
-                    <div class="stat-value">1.2K</div>
+                    <div class="stat-value" id="productsCount">—</div>
                     <div class="stat-label">Products</div>
                 </div>
             </div>
-            
-            <!-- Action buttons -->
-            <div class="action-buttons">
-                <button class="btn btn-primary">
+
+            <div class="actions" id="publicActions">
+                <button class="btn btn-red" onclick="openShop()">
                     <i class="fas fa-store"></i> Shop
                 </button>
-                <button class="btn btn-outline">
-                    <i class="fas fa-bell"></i> Follow
+
+                <button class="btn" onclick="followBusiness()">
+                    <i class="fas fa-user-plus"></i> Follow
                 </button>
-                <button class="btn btn-contact">
+
+                <button class="btn" onclick="contactBusiness()">
                     <i class="fas fa-envelope"></i> Contact
                 </button>
             </div>
-        </div>
-        
-        <!-- Business info cards -->
-        <div class="info-cards">
-            <div class="info-card">
-                <div class="info-card-title">
-                    <i class="fas fa-info-circle"></i>
-                    <span>Business Information</span>
-                </div>
-                <ul class="info-list">
-                    <li class="info-list-item">
-                        <i class="fas fa-globe"></i>
-                        <span>techgadgets.com</span>
-                    </li>
-                    <li class="info-list-item">
-                        <i class="fas fa-phone"></i>
-                        <span>+1 (555) 123-4567</span>
-                    </li>
-                    <li class="info-list-item">
-                        <i class="fas fa-envelope"></i>
-                        <span>contact@techgadgets.com</span>
-                    </li>
-                    <li class="info-list-item">
-                        <i class="fas fa-map-marker-alt"></i>
-                        <span>123 Tech Street, San Francisco, CA</span>
-                    </li>
-                    <li class="info-list-item">
-                        <i class="fas fa-clock"></i>
-                        <span>Open today ⋅ 9:00 AM - 6:00 PM</span>
-                    </li>
-                </ul>
+
+            <div class="owner-actions" id="ownerActions">
+                <button class="btn btn-red" onclick="toggleOwnerPanel()">
+                    <i class="fas fa-pen"></i> Edit profile
+                </button>
+
+                <button class="btn" onclick="document.getElementById('logoInput').click()">
+                    <i class="fas fa-camera"></i> Change logo
+                </button>
             </div>
+
         </div>
-        
-        <!-- Business highlights -->
-        <div class="business-highlights">
-            <div class="highlights-title">
-                <span>Featured</span>
-                <i class="fas fa-chevron-right" style="font-size: 12px;"></i>
+
+        <div class="info-card">
+            <div class="card-title">
+                <i class="fas fa-building"></i> Business Information
             </div>
-            <div class="highlights-scroll">
-                <div class="highlight-item">
-                    <div class="highlight-circle">
-                        <img src="https://images.unsplash.com/photo-1556656793-08538906a9f8?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="New Arrivals" class="highlight-image">
-                    </div>
-                    <span class="highlight-name">New Arrivals</span>
-                </div>
-                <div class="highlight-item">
-                    <div class="highlight-circle">
-                        <img src="https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Best Sellers" class="highlight-image">
-                    </div>
-                    <span class="highlight-name">Best Sellers</span>
-                </div>
-                <div class="highlight-item">
-                    <div class="highlight-circle">
-                        <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Sale" class="highlight-image">
-                    </div>
-                    <span class="highlight-name">Sale</span>
-                </div>
-                <div class="highlight-item">
-                    <div class="highlight-circle">
-                        <img src="https://images.unsplash.com/photo-1468436139062-f60a71c5c892?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Reviews" class="highlight-image">
-                    </div>
-                    <span class="highlight-name">Reviews</span>
-                </div>
-                <div class="highlight-item">
-                    <div class="highlight-circle">
-                        <img src="https://images.unsplash.com/photo-1516387938699-a93567ec168e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Behind Scenes" class="highlight-image">
-                    </div>
-                    <span class="highlight-name">Behind Scenes</span>
-                </div>
-            </div>
+
+            <div id="businessDetails"></div>
         </div>
-        
-        <!-- Tabs navigation -->
+
+        <div class="owner-panel" id="ownerPanel">
+
+            <h3>Edit Business Profile</h3>
+
+            <form id="editForm">
+
+                <div class="field">
+                    <label>Business name</label>
+                    <input id="editName" maxlength="150" required>
+                </div>
+
+                <div class="field">
+                    <label>Business username</label>
+                    <input id="editUsername" maxlength="60" required>
+                </div>
+
+                <div class="field">
+                    <label>Description</label>
+                    <textarea id="editDescription"></textarea>
+                </div>
+
+                <div class="field">
+                    <label>Category</label>
+                    <input id="editCategory" maxlength="100">
+                </div>
+
+                <div class="field">
+                    <label>Website</label>
+                    <input id="editWebsite" maxlength="255">
+                </div>
+
+                <div class="field">
+                    <label>Phone</label>
+                    <input id="editPhone" maxlength="30">
+                </div>
+
+                <div class="field">
+                    <label>Email</label>
+                    <input id="editEmail" type="email" maxlength="150">
+                </div>
+
+                <div class="field">
+                    <label>Location</label>
+                    <input id="editLocation" maxlength="255">
+                </div>
+
+                <div class="field">
+                    <label>Business hours</label>
+                    <textarea id="editHours"></textarea>
+                </div>
+
+                <button class="btn btn-red" type="submit">
+                    Save changes
+                </button>
+
+                <button class="btn" type="button" onclick="toggleOwnerPanel()">
+                    Cancel
+                </button>
+
+                <p class="status-message" id="editMessage"></p>
+
+            </form>
+
+            <hr style="border-color:#333;margin:20px 0;">
+
+            <h3>Danger Zone</h3>
+
+            <button class="btn" style="border-color:#ff1a1a;color:#ff5555"
+                    onclick="deleteBusiness()">
+                <i class="fas fa-trash"></i> Delete business profile
+            </button>
+
+        </div>
+
         <div class="tabs">
-            <div class="tab active" data-tab="posts">
+            <button class="tab active" data-tab="posts">
                 <i class="fas fa-th-large"></i> Posts
-            </div>
-            <div class="tab" data-tab="products">
+            </button>
+
+            <button class="tab" data-tab="products">
                 <i class="fas fa-shopping-bag"></i> Products
-            </div>
-            <div class="tab" data-tab="reviews">
+            </button>
+
+            <button class="tab" data-tab="reviews">
                 <i class="fas fa-star"></i> Reviews
-            </div>
-            <div class="tab" data-tab="about">
+            </button>
+
+            <button class="tab" data-tab="about">
                 <i class="fas fa-info-circle"></i> About
-            </div>
+            </button>
         </div>
-        
-        <!-- Posts Section -->
-        <div class="content-section active" id="posts-section">
-            <div class="content-grid">
-                <div class="grid-item">
-                    <img src="https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Product Post">
-                    <div class="overlay">
-                        <i class="fas fa-heart"></i>
-                        <span>245</span>
-                    </div>
-                </div>
-                <div class="grid-item">
-                    <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Product Post">
-                    <div class="overlay">
-                        <i class="fas fa-heart"></i>
-                        <span>189</span>
-                    </div>
-                </div>
-                <div class="grid-item">
-                    <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Product Post">
-                    <div class="overlay">
-                        <i class="fas fa-heart"></i>
-                        <span>312</span>
-                    </div>
-                </div>
-                <div class="grid-item">
-                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Product Post">
-                    <div class="overlay">
-                        <i class="fas fa-heart"></i>
-                        <span>421</span>
-                    </div>
-                </div>
-                <div class="grid-item">
-                    <img src="https://images.unsplash.com/photo-1541807084-5c52b6b3adef?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Product Post">
-                    <div class="overlay">
-                        <i class="fas fa-heart"></i>
-                        <span>156</span>
-                    </div>
-                </div>
-                <div class="grid-item">
-                    <img src="https://images.unsplash.com/photo-1572536147248-ac59a8abfa4b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Product Post">
-                    <div class="overlay">
-                        <i class="fas fa-heart"></i>
-                        <span>278</span>
-                    </div>
-                </div>
+
+        <section class="section active" id="posts-section">
+            <div class="empty">
+                <i class="fas fa-images"></i>
+                Business posts will appear here.
             </div>
-        </div>
-        
-        <!-- Products Section -->
-        <div class="content-section" id="products-section">
-            <div class="products-grid">
-                <div class="product-card">
-                    <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Wireless Earbuds" class="product-image">
-                    <div class="product-info">
-                        <div class="product-name">Premium Wireless Earbuds - Noise Cancelling</div>
-                        <div class="product-price">$129.99</div>
-                        <button class="product-action">Add to Cart</button>
-                    </div>
-                </div>
-                <div class="product-card">
-                    <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Smart Watch" class="product-image">
-                    <div class="product-info">
-                        <div class="product-name">Smart Watch Pro Series 5 - Black</div>
-                        <div class="product-price">$199.99</div>
-                        <button class="product-action">Add to Cart</button>
-                    </div>
-                </div>
-                <div class="product-card">
-                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Headphones" class="product-image">
-                    <div class="product-info">
-                        <div class="product-name">Over-Ear Wireless Headphones - Silver</div>
-                        <div class="product-price">$159.99</div>
-                        <button class="product-action">Add to Cart</button>
-                    </div>
-                </div>
-                <div class="product-card">
-                    <img src="https://images.unsplash.com/photo-1541807084-5c52b6b3adef?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Phone Case" class="product-image">
-                    <div class="product-info">
-                        <div class="product-name">Premium Protective Phone Case - Various Models</div>
-                        <div class="product-price">$39.99</div>
-                        <button class="product-action">Add to Cart</button>
-                    </div>
-                </div>
+        </section>
+
+        <section class="section" id="products-section">
+            <div class="empty">
+                <i class="fas fa-store"></i>
+                Business products will appear here.
             </div>
-        </div>
-        
-        <!-- Reviews Section -->
-        <div class="content-section" id="reviews-section">
-            <div class="reviews-container">
-                <div class="review-card">
-                    <div class="review-header">
-                        <img src="https://randomuser.me/api/portraits/women/43.jpg" alt="Reviewer" class="reviewer-avatar">
-                        <div class="reviewer-info">
-                            <div class="reviewer-name">Sarah Johnson</div>
-                            <div class="review-time">2 days ago</div>
-                        </div>
-                        <div class="review-rating">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                        </div>
-                    </div>
-                    <p class="review-text">The wireless earbuds are amazing! The sound quality is exceptional and the battery life lasts all day. Would definitely recommend!</p>
-                    <div class="review-images">
-                        <img src="https://images.unsplash.com/photo-1572536147248-ac59a8abfa4b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Review" class="review-image">
-                        <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Review" class="review-image">
-                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Review" class="review-image">
-                    </div>
-                </div>
-                
-                <div class="review-card">
-                    <div class="review-header">
-                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Reviewer" class="reviewer-avatar">
-                        <div class="reviewer-info">
-                            <div class="reviewer-name">Michael Chen</div>
-                            <div class="review-time">1 week ago</div>
-                        </div>
-                        <div class="review-rating">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star-half-alt"></i>
-                        </div>
-                    </div>
-                    <p class="review-text">Great smartwatch with lots of features. The heart rate monitor is accurate and the battery lasts for about 4 days with normal use.</p>
-                </div>
+        </section>
+
+        <section class="section" id="reviews-section">
+            <div class="empty">
+                <i class="fas fa-star"></i>
+                Customer reviews will appear here.
             </div>
-        </div>
-        
-        <!-- About Section -->
-        <div class="content-section" id="about-section">
-            <div class="info-cards">
-                <div class="info-card">
-                    <div class="info-card-title">
-                        <i class="fas fa-building"></i>
-                        <span>About TechGadgets</span>
-                    </div>
-                    <div class="info-card-content">
-                        <p>Founded in 2015, TechGadgets is dedicated to bringing the latest technology innovations to consumers at affordable prices. We believe that everyone should have access to quality tech products that enhance daily life.</p>
-                        <p>Our team of experts tests every product to ensure quality and performance. We stand behind all our products with a 30-day money-back guarantee and 1-year warranty.</p>
-                    </div>
-                </div>
-                
-                <div class="info-card">
-                    <div class="info-card-title">
-                        <i class="fas fa-truck"></i>
-                        <span>Shipping & Returns</span>
-                    </div>
-                    <div class="info-card-content">
-                        <p>We offer free shipping on all orders over $50. Most orders are processed within 24 hours and delivered within 3-5 business days.</p>
-                        <p>Not satisfied with your purchase? Return it within 30 days for a full refund. No questions asked.</p>
-                    </div>
-                </div>
+        </section>
+
+        <section class="section" id="about-section">
+            <div class="info-card">
+                <div class="card-title">About this business</div>
+                <div class="about-text" id="aboutDescription"></div>
             </div>
-        </div>
+        </section>
+
     </div>
-    
-    <!-- Bottom navigation -->
-    <div class="bottom-nav">
-        <a href="Home.html" class="nav-item">
-            <i class="fas fa-home"></i>
-            <span>Home</span>
-        </a>
-        <a href="searching .html" class="nav-item">
-            <i class="fas fa-search"></i>
-            <span>Discover</span>
-        </a>
-        <a href="" class="nav-item">
-            <i class="fas fa-plus-square"></i>
-            <span>Create</span>
-        
-       
-    </div>
-    
-    <script>
-        // Tab switching functionality
-        document.querySelectorAll('.tab').forEach(tab => {
-            tab.addEventListener('click', () => {
-                // Remove active class from all tabs
-                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-                // Add active class to clicked tab
-                tab.classList.add('active');
-                
-                // Hide all content sections
-                document.querySelectorAll('.content-section').forEach(section => {
-                    section.classList.remove('active');
-                });
-                
-                // Show the corresponding content section
-                const tabName = tab.getAttribute('data-tab');
-                document.getElementById(`${tabName}-section`).classList.add('active');
-            });
-        });
-        
-        // Follow button functionality
-        document.querySelector('.btn-outline').addEventListener('click', function() {
-            if (this.textContent.includes('Follow')) {
-                this.innerHTML = '<i class="fas fa-check"></i> Following';
-            } else {
-                this.innerHTML = '<i class="fas fa-bell"></i> Follow';
+
+</main>
+
+<input type="file" id="logoInput" accept="image/jpeg,image/png,image/webp" hidden>
+<input type="file" id="coverInput" accept="image/jpeg,image/png,image/webp" hidden>
+
+<nav class="bottom-nav">
+    <a href="Home.html" class="nav-item">
+        <i class="fas fa-home"></i>
+        <span>Home</span>
+    </a>
+
+    <a href="searching.html" class="nav-item">
+        <i class="fas fa-search"></i>
+        <span>Discover</span>
+    </a>
+
+    <a href="marketplace.html" class="nav-item active">
+        <i class="fas fa-store"></i>
+        <span>Marketplace</span>
+    </a>
+
+    <a href="profile.html" class="nav-item">
+        <i class="fas fa-user"></i>
+        <span>Profile</span>
+    </a>
+</nav>
+
+<script>
+const API = 'https://api.gramite.online/business/';
+
+let business = null;
+let isOwner = false;
+
+const params = new URLSearchParams(window.location.search);
+const requestedUsername = params.get('username');
+const requestedId = params.get('id');
+
+const defaultLogo = 'data:image/svg+xml,' +
+    encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><rect width="100%" height="100%" fill="#222"/><text x="50%" y="55%" font-size="70" text-anchor="middle" fill="#ff1a1a">G</text></svg>');
+
+async function apiRequest(url, options = {}) {
+    const response = await fetch(url, {
+        credentials: 'include',
+        ...options
+    });
+
+    let result;
+
+    try {
+        result = await response.json();
+    } catch {
+        throw new Error('The server returned an invalid response.');
+    }
+
+    if (!response.ok || result.status !== 'success') {
+        throw new Error(result.message || 'Request failed.');
+    }
+
+    return result;
+}
+
+async function loadBusiness() {
+    try {
+        let result;
+
+        if (requestedUsername || requestedId) {
+            const query = requestedUsername
+                ? '?username=' + encodeURIComponent(requestedUsername)
+                : '?id=' + encodeURIComponent(requestedId);
+
+            result = await apiRequest(API + 'get-business.php' + query);
+
+            business = result.data;
+
+            // Determine ownership using the authenticated endpoint.
+            try {
+                const ownResult = await apiRequest(API + 'my-business.php');
+
+                if (ownResult.data &&
+                    Number(ownResult.data.id) === Number(business.id)) {
+                    isOwner = true;
+                }
+            } catch {
+                isOwner = false;
             }
+
+        } else {
+            result = await apiRequest(API + 'my-business.php');
+            business = result.data;
+            isOwner = true;
+        }
+
+        if (!business) {
+            throw new Error('Business profile not found.');
+        }
+
+        renderBusiness();
+
+    } catch (error) {
+        document.getElementById('loading').innerHTML =
+            '<i class="fas fa-circle-exclamation"></i>' +
+            '<p>' + escapeHTML(error.message) + '</p>' +
+            '<p style="margin-top:15px">Check the business username or log in to your account.</p>';
+    }
+}
+
+function renderBusiness() {
+    document.getElementById('loading').classList.add('hidden');
+    document.getElementById('profile').classList.remove('hidden');
+
+    document.getElementById('businessName').textContent =
+        business.business_name || 'Business';
+
+    document.getElementById('businessHandle').textContent =
+        '@' + (business.username || '');
+
+    document.getElementById('businessBio').textContent =
+        business.description || '';
+
+    document.getElementById('businessCategory').textContent =
+        business.category || 'Business';
+
+    document.getElementById('aboutDescription').textContent =
+        business.description || 'No business description available.';
+
+    document.getElementById('logo').src =
+        business.logo || defaultLogo;
+
+    if (business.cover_image) {
+        document.getElementById('cover').style.backgroundImage =
+            'url("' + safeImageURL(business.cover_image) + '")';
+    }
+
+    if (business.is_verified === true ||
+        business.is_verified === 1 ||
+        business.is_verified === '1') {
+        document.getElementById('verified').style.display = 'flex';
+    }
+
+    document.getElementById('businessDetails').innerHTML = `
+        ${detailRow('globe', business.website, business.website ? safeWebsite(business.website) : '')}
+        ${detailRow('phone', business.phone)}
+        ${detailRow('envelope', business.email)}
+        ${detailRow('location-dot', business.location)}
+        ${detailRow('clock', business.business_hours)}
+    `;
+
+    if (isOwner) {
+        document.getElementById('ownerActions').style.display = 'flex';
+        document.getElementById('coverEdit').style.display = 'block';
+        document.getElementById('publicActions').style.display = 'none';
+
+        document.getElementById('editName').value = business.business_name || '';
+        document.getElementById('editUsername').value = business.username || '';
+        document.getElementById('editDescription').value = business.description || '';
+        document.getElementById('editCategory').value = business.category || '';
+        document.getElementById('editWebsite').value = business.website || '';
+        document.getElementById('editPhone').value = business.phone || '';
+        document.getElementById('editEmail').value = business.email || '';
+        document.getElementById('editLocation').value = business.location || '';
+        document.getElementById('editHours').value = business.business_hours || '';
+    }
+}
+
+function detailRow(icon, value, href = '') {
+    if (!value) return '';
+
+    const content = href
+        ? `<a href="${escapeHTML(href)}" target="_blank" rel="noopener">${escapeHTML(value)}</a>`
+        : `<span>${escapeHTML(value)}</span>`;
+
+    return `
+        <div class="info-item">
+            <i class="fas fa-${icon}"></i>
+            ${content}
+        </div>
+    `;
+}
+
+function escapeHTML(value) {
+    return String(value ?? '').replace(/[&<>"']/g, char => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+    })[char]);
+}
+
+function safeImageURL(value) {
+    try {
+        const url = new URL(value, window.location.href);
+        return ['https:', 'http:'].includes(url.protocol) ? url.href : '';
+    } catch {
+        return '';
+    }
+}
+
+function safeWebsite(value) {
+    let url = String(value || '').trim();
+
+    if (!/^https?:\/\//i.test(url)) {
+        url = 'https://' + url;
+    }
+
+    try {
+        const parsed = new URL(url);
+
+        if (!['http:', 'https:'].includes(parsed.protocol)) return '';
+
+        return parsed.href;
+    } catch {
+        return '';
+    }
+}
+
+function toggleOwnerPanel() {
+    if (!isOwner) return;
+
+    const panel = document.getElementById('ownerPanel');
+
+    panel.style.display =
+        panel.style.display === 'block' ? 'none' : 'block';
+
+    if (panel.style.display === 'block') {
+        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+}
+
+document.getElementById('editForm').addEventListener('submit', async function(event) {
+    event.preventDefault();
+
+    const message = document.getElementById('editMessage');
+    message.textContent = 'Saving changes...';
+
+    const data = {
+        business_name: document.getElementById('editName').value.trim(),
+        username: document.getElementById('editUsername').value.trim(),
+        description: document.getElementById('editDescription').value.trim(),
+        category: document.getElementById('editCategory').value.trim(),
+        website: document.getElementById('editWebsite').value.trim(),
+        phone: document.getElementById('editPhone').value.trim(),
+        email: document.getElementById('editEmail').value.trim(),
+        location: document.getElementById('editLocation').value.trim(),
+        business_hours: document.getElementById('editHours').value.trim()
+    };
+
+    try {
+        await apiRequest(API + 'update-business.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
         });
-        
-        // Shop button functionality
-        document.querySelector('.btn-primary').addEventListener('click', function() {
-            alert('Redirecting to TechGadgets store...');
+
+        message.textContent = 'Business profile updated successfully.';
+
+        await loadBusiness();
+
+    } catch (error) {
+        message.textContent = error.message;
+    }
+});
+
+async function uploadBusinessImage(file, type) {
+    if (!file) return;
+
+    if (file.size > 5 * 1024 * 1024) {
+        alert('Image must not exceed 5 MB.');
+        return;
+    }
+
+    const formData = new FormData();
+    formData.append('image', file);
+    formData.append('type', type);
+
+    try {
+        await apiRequest(API + 'upload-business-media.php', {
+            method: 'POST',
+            body: formData
         });
-        
-        // Contact button functionality
-        document.querySelector('.btn-contact').addEventListener('click', function() {
-            alert('Opening contact options...');
+
+        alert(type === 'logo' ? 'Business logo updated.' : 'Business cover updated.');
+
+        await loadBusiness();
+
+    } catch (error) {
+        alert(error.message);
+    }
+}
+
+document.getElementById('logoInput').addEventListener('change', function() {
+    uploadBusinessImage(this.files[0], 'logo');
+    this.value = '';
+});
+
+document.getElementById('coverInput').addEventListener('change', function() {
+    uploadBusinessImage(this.files[0], 'cover');
+    this.value = '';
+});
+
+async function deleteBusiness() {
+    if (!isOwner) return;
+
+    const confirmed = confirm(
+        'Are you sure you want to permanently delete your business profile? This will not delete your Gramite account.'
+    );
+
+    if (!confirmed) return;
+
+    const secondConfirmation = confirm('Confirm deletion of your business profile.');
+
+    if (!secondConfirmation) return;
+
+    try {
+        await apiRequest(API + 'delete-business.php', {
+            method: 'POST'
         });
-        
-        // Add to cart functionality
-        document.querySelectorAll('.product-action').forEach(button => {
-            button.addEventListener('click', function() {
-                const productName = this.parentElement.querySelector('.product-name').textContent;
-                alert(`Added ${productName} to cart!`);
-            });
-        });
-        
-        // Header search functionality
-        document.querySelector('.header-action-btn:first-child').addEventListener('click', function() {
-            alert('Search functionality would go here!');
-        });
-        
-        // Header menu functionality
-        document.querySelector('.header-action-btn:last-child').addEventListener('click', function() {
-            alert('Business profile options would appear here!');
-        });
-    </script>
+
+        alert('Business profile deleted.');
+
+        window.location.href = 'profile.html';
+
+    } catch (error) {
+        alert(error.message);
+    }
+}
+
+function openShop() {
+    window.location.href = 'marketplace.html?business=' +
+        encodeURIComponent(business.username);
+}
+
+function contactBusiness() {
+    if (!business.email && !business.phone) {
+        alert('This business has not added contact information yet.');
+        return;
+    }
+
+    if (business.email) {
+        window.location.href = 'mailto:' + encodeURIComponent(business.email);
+    } else {
+        window.location.href = 'tel:' + encodeURIComponent(business.phone);
+    }
+}
+
+function followBusiness() {
+    alert('Business follow functionality will be connected when its API is ready.');
+}
+
+function searchBusiness() {
+    window.location.href = 'searching.html';
+}
+
+document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(item =>
+            item.classList.remove('active')
+        );
+
+        document.querySelectorAll('.section').forEach(section =>
+            section.classList.remove('active')
+        );
+
+        tab.classList.add('active');
+
+        document.getElementById(
+            tab.dataset.tab + '-section'
+        ).classList.add('active');
+    });
+});
+
+loadBusiness();
+</script>
+
 </body>
 </html>
