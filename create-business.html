@@ -6,363 +6,223 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Create Business | Gramite</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
 <style>
-*{box-sizing:border-box}
+:root {
+    --red:#ff1a1a;
+    --bg:#080808;
+    --card:#151515;
+    --border:#292929;
+    --muted:#999;
+}
+*{box-sizing:border-box;margin:0;padding:0}
 body{
-    margin:0;
-    background:#080808;
-    color:#fff;
-    font-family:Inter,sans-serif;
-}
-.container{
-    width:100%;
-    max-width:650px;
-    margin:auto;
-    padding:25px 18px 50px;
-}
-.header{
-    display:flex;
-    align-items:center;
-    gap:14px;
-    margin-bottom:30px;
-}
-.back{
-    width:40px;
-    height:40px;
-    border:1px solid #292929;
-    border-radius:12px;
-    background:#151515;
+    background:var(--bg);
     color:white;
-    font-size:20px;
-    cursor:pointer;
+    font-family:Inter,sans-serif;
+    padding:20px 14px 50px;
 }
-.logo{
-    font-size:23px;
-    font-weight:800;
-    color:#ff1a1a;
+.container{max-width:600px;margin:auto}
+.header{margin:15px 0 25px}
+.header h1{font-size:25px;font-weight:800}
+.header p{color:var(--muted);font-size:13px;margin-top:8px;line-height:1.6}
+.form-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:20px;
 }
-h1{font-size:27px;margin:0 0 10px}
-.subtitle{
-    color:#999;
-    font-size:14px;
-    line-height:1.6;
-    margin-bottom:28px;
-}
-.notice{
-    background:#171010;
-    border:1px solid #492020;
-    padding:14px;
-    border-radius:12px;
-    color:#e6baba;
-    font-size:12px;
-    line-height:1.6;
-    margin-bottom:24px;
-}
+.field{margin-bottom:17px}
 label{
     display:block;
-    font-size:13px;
-    font-weight:600;
-    margin:19px 0 8px;
+    color:#ccc;
+    font-size:12px;
+    font-weight:700;
+    margin-bottom:7px;
 }
-input,textarea,select{
+input,textarea{
+    width:100%;
+    padding:13px;
+    background:#090909;
+    border:1px solid #333;
+    border-radius:8px;
+    color:white;
+    font:13px Inter,sans-serif;
+    outline:none;
+}
+input:focus,textarea:focus{border-color:var(--red)}
+textarea{min-height:100px;resize:vertical}
+.hint{font-size:11px;color:#888;margin-top:6px}
+button{
     width:100%;
     padding:14px;
-    background:#141414;
-    color:white;
-    border:1px solid #303030;
-    border-radius:10px;
-    outline:none;
-    font-family:inherit;
-    font-size:14px;
-}
-input:focus,textarea:focus,select:focus{
-    border-color:#ff1a1a;
-}
-textarea{
-    min-height:105px;
-    resize:vertical;
-}
-select option{background:#141414}
-.hint{
-    color:#777;
-    font-size:11px;
-    margin-top:6px;
-}
-button.submit{
-    width:100%;
-    margin-top:27px;
-    padding:16px;
     border:0;
-    border-radius:11px;
-    background:#ff1a1a;
+    border-radius:9px;
+    background:var(--red);
     color:white;
-    font-size:15px;
-    font-weight:700;
+    font-weight:800;
+    font-size:14px;
     cursor:pointer;
 }
-button.submit:disabled{
-    opacity:.6;
-    cursor:not-allowed;
-}
-.message{
-    display:none;
-    margin-top:17px;
-    padding:13px;
-    border-radius:10px;
+button:disabled{opacity:.6;cursor:not-allowed}
+.message{font-size:13px;line-height:1.6;margin-top:15px}
+.error{color:#ff6868}
+.success{color:#53d98b}
+.back{
+    display:inline-block;
+    margin-bottom:20px;
+    color:#aaa;
+    text-decoration:none;
     font-size:13px;
-    line-height:1.5;
-}
-.error{
-    display:block;
-    background:#291010;
-    color:#ff7777;
-}
-.success{
-    display:block;
-    background:#102419;
-    color:#75e49a;
-}
-.required{color:#ff4444}
-.footer{
-    color:#666;
-    font-size:11px;
-    text-align:center;
-    margin-top:25px;
 }
 </style>
 </head>
-
 <body>
-<div class="container">
 
-    <div class="header">
-        <button class="back" type="button" onclick="history.back()">‹</button>
-        <div class="logo">GRAMITE</div>
+<main class="container">
+
+<a href="marketplace.html" class="back">← Back to Marketplace</a>
+
+<header class="header">
+    <h1>Create your business</h1>
+    <p>Register your business on Gramite and start publishing products through your business profile.</p>
+</header>
+
+<div class="form-card">
+<form id="businessForm">
+
+    <div class="field">
+        <label for="business_name">Business name *</label>
+        <input id="business_name" maxlength="150" required placeholder="Enter your business name">
     </div>
 
-    <h1>Create your Business Profile</h1>
-
-    <p class="subtitle">
-        Give your business a presence on Gramite. Create a dedicated profile
-        where customers can discover your business and its products.
-    </p>
-
-    <div class="notice">
-        Your business profile is separate from your personal Gramite profile.
-        Creating a profile does not automatically grant business verification.
-        Verification is subject to Gramite's review process.
+    <div class="field">
+        <label for="username">Business username *</label>
+        <input id="username" maxlength="60" required placeholder="e.g. gramite_store">
+        <p class="hint">Lowercase letters, numbers and underscores only.</p>
     </div>
 
-    <form id="businessForm">
-
-        <label>Business name <span class="required">*</span></label>
-        <input
-            type="text"
-            id="business_name"
-            maxlength="150"
-            placeholder="e.g. Gramite Technologies"
-            required
-        >
-
-        <label>Business username <span class="required">*</span></label>
-        <input
-            type="text"
-            id="username"
-            maxlength="60"
-            placeholder="e.g. gramitetech"
-            required
-        >
-
-        <div class="hint">
-            Use 3–60 lowercase letters, numbers or underscores.
-        </div>
-
-        <label>Business category</label>
-        <select id="category">
-            <option value="">Select a category</option>
-            <option>Technology</option>
-            <option>Electronics</option>
-            <option>Fashion</option>
-            <option>Food and Beverage</option>
-            <option>Education</option>
-            <option>Health and Beauty</option>
-            <option>Automotive</option>
-            <option>Entertainment</option>
-            <option>Retail</option>
-            <option>Professional Services</option>
-            <option>Manufacturing</option>
-            <option>Agriculture</option>
-            <option>Other</option>
-        </select>
-
-        <label>Business description</label>
-        <textarea
-            id="description"
-            maxlength="5000"
-            placeholder="Tell people what your business does..."
-        ></textarea>
-
-        <label>Website</label>
-        <input
-            type="text"
-            id="website"
-            maxlength="255"
-            placeholder="https://example.com"
-        >
-
-        <label>Business phone</label>
-        <input
-            type="tel"
-            id="phone"
-            maxlength="30"
-            placeholder="+27 ..."
-        >
-
-        <label>Business email</label>
-        <input
-            type="email"
-            id="email"
-            maxlength="150"
-            placeholder="business@example.com"
-        >
-
-        <label>Business location</label>
-        <input
-            type="text"
-            id="location"
-            maxlength="255"
-            placeholder="City, province, country"
-        >
-
-        <label>Business hours</label>
-        <textarea
-            id="business_hours"
-            maxlength="2000"
-            placeholder="Monday–Friday: 08:00–17:00&#10;Saturday: 09:00–13:00&#10;Sunday: Closed"
-        ></textarea>
-
-        <button class="submit" id="submitButton" type="submit">
-            Create Business Profile
-        </button>
-
-        <div id="message" class="message" role="status"></div>
-
-    </form>
-
-    <div class="footer">
-        Powered by Gramite · Let Gramite be born.
+    <div class="field">
+        <label for="description">Business description</label>
+        <textarea id="description" maxlength="5000" placeholder="Tell customers about your business"></textarea>
     </div>
 
+    <div class="field">
+        <label for="category">Business category</label>
+        <input id="category" maxlength="100" placeholder="e.g. Technology, Fashion, Electronics">
+    </div>
+
+    <div class="field">
+        <label for="website">Website</label>
+        <input id="website" maxlength="255" type="url" placeholder="https://example.com">
+    </div>
+
+    <div class="field">
+        <label for="phone">Business phone</label>
+        <input id="phone" maxlength="30" type="tel" placeholder="Phone number">
+    </div>
+
+    <div class="field">
+        <label for="email">Business email</label>
+        <input id="email" maxlength="150" type="email" placeholder="business@example.com">
+    </div>
+
+    <div class="field">
+        <label for="location">Business location</label>
+        <input id="location" maxlength="255" placeholder="City, province">
+    </div>
+
+    <div class="field">
+        <label for="business_hours">Business hours</label>
+        <textarea id="business_hours" placeholder="e.g. Monday–Friday: 08:00–17:00"></textarea>
+    </div>
+
+    <button type="submit" id="submitButton">Create Business Profile</button>
+
+    <p id="message" class="message" role="status"></p>
+
+</form>
 </div>
+</main>
 
 <script>
-const API_URL = "https://api.gramite.online/business/create-business.php";
+const CREATE_API =
+    'https://api.gramite.online/business/create-business.php';
 
-const PROFILE_URL = "businessprofile.html";
+const form = document.getElementById('businessForm');
+const button = document.getElementById('submitButton');
+const message = document.getElementById('message');
 
-const form = document.getElementById("businessForm");
-const submitButton = document.getElementById("submitButton");
-const messageBox = document.getElementById("message");
-const usernameInput = document.getElementById("username");
-
-usernameInput.addEventListener("input", function(){
-    this.value = this.value
-        .toLowerCase()
-        .replace(/[^a-z0-9_]/g, "");
-});
-
-function showMessage(message, type){
-    messageBox.className = "message " + type;
-    messageBox.textContent = message;
-}
-
-form.addEventListener("submit", async function(event){
-
+form.addEventListener('submit', async function(event) {
     event.preventDefault();
 
     const data = {
-        business_name: document.getElementById("business_name").value.trim(),
-        username: usernameInput.value.trim(),
-        category: document.getElementById("category").value,
-        description: document.getElementById("description").value.trim(),
-        website: document.getElementById("website").value.trim(),
-        phone: document.getElementById("phone").value.trim(),
-        email: document.getElementById("email").value.trim(),
-        location: document.getElementById("location").value.trim(),
-        business_hours: document.getElementById("business_hours").value.trim()
+        business_name: document.getElementById('business_name').value.trim(),
+        username: document.getElementById('username').value.trim().toLowerCase(),
+        description: document.getElementById('description').value.trim(),
+        category: document.getElementById('category').value.trim(),
+        website: document.getElementById('website').value.trim(),
+        phone: document.getElementById('phone').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        location: document.getElementById('location').value.trim(),
+        business_hours: document.getElementById('business_hours').value.trim()
     };
 
-    if(data.business_name.length < 2){
-        showMessage("Please enter a valid business name.", "error");
+    if (!data.business_name || !data.username) {
+        message.className = 'message error';
+        message.textContent = 'Business name and username are required.';
         return;
     }
 
-    if(!/^[a-z0-9_]{3,60}$/.test(data.username)){
-        showMessage(
-            "Username must contain 3–60 lowercase letters, numbers or underscores.",
-            "error"
-        );
+    if (!/^[a-z0-9_]{3,60}$/.test(data.username)) {
+        message.className = 'message error';
+        message.textContent = 'Username must contain 3–60 lowercase letters, numbers or underscores.';
         return;
     }
 
-    if(data.website && !/^https?:\/\//i.test(data.website)){
-        showMessage(
-            "Please enter your website with https:// or http://",
-            "error"
-        );
-        return;
-    }
+    button.disabled = true;
+    button.textContent = 'Creating business...';
+    message.className = 'message';
+    message.textContent = 'Please wait...';
 
-    submitButton.disabled = true;
-    submitButton.textContent = "Creating your profile...";
-
-    messageBox.className = "message";
-    messageBox.textContent = "";
-
-    try{
-
-        const response = await fetch(API_URL, {
-            method: "POST",
-            credentials: "include",
+    try {
+        const response = await fetch(CREATE_API, {
+            method: 'POST',
+            credentials: 'include',
             headers: {
-                "Content-Type": "application/json"
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
             },
             body: JSON.stringify(data)
         });
 
         const result = await response.json();
 
-        if(!response.ok || result.status !== "success"){
-            throw new Error(
-                result.message || "Unable to create your business profile."
-            );
+        if (!response.ok || result.status !== 'success') {
+            throw new Error(result.message || 'Could not create business profile.');
         }
 
-        showMessage(
-            "Business profile created successfully. Opening your profile...",
-            "success"
-        );
+        if (!result.business || !result.business.id) {
+            throw new Error('Business was created, but the server did not return its ID.');
+        }
 
-        setTimeout(function(){
+        message.className = 'message success';
+        message.textContent = 'Business created successfully! Opening your profile...';
 
+        button.textContent = 'Created successfully';
+
+        setTimeout(() => {
             window.location.href =
-                PROFILE_URL + "?username=" +
-                encodeURIComponent(data.username);
+                'businessprofile.html?id=' +
+                encodeURIComponent(result.business.id);
+        }, 1000);
 
-        }, 1200);
+    } catch (error) {
+        message.className = 'message error';
+        message.textContent = error.message;
 
-    }catch(error){
-
-        showMessage(
-            error.message || "Something went wrong. Please try again.",
-            "error"
-        );
-
-        submitButton.disabled = false;
-        submitButton.textContent = "Create Business Profile";
+        button.disabled = false;
+        button.textContent = 'Create Business Profile';
     }
-
 });
 </script>
 
