@@ -1,1252 +1,1132 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Events · Gramite</title>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary: #ff0000;
-            --primary-dark: #ff0000;
-            --dark: #121212;
-            --darker: #0a0a0a;
-            --light: #f8f8f8;
-            --gray: #808080;
-            --dark-gray: #2e2e2e;
-            --card-bg: #1a1a1a;
-            --card-border: #333333;
-            --success: #00ff88;
-            --danger: #ff0044;
-            --font-family: 'Poppins', sans-serif;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: var(--font-family);
-            background-color: var(--dark);
-            color: var(--light);
-            min-height: 100vh;
-            display: flex;
-        }
-
-        /* Scrollbar styling */
-        ::-webkit-scrollbar {
-            width: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: var(--darker);
-        }
-        ::-webkit-scrollbar-thumb {
-            background: var(--primary);
-            border-radius: 3px;
-        }
-
-        /* ===== SIDEBAR ===== */
-        .sidebar {
-            width: 72px;
-            background: var(--darker);
-            height: 100vh;
-            position: fixed;
-            left: 0;
-            top: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 20px 0;
-            border-right: 1px solid var(--dark-gray);
-            z-index: 100;
-            overflow-y: auto;
-        }
-
-        .sidebar .logo {
-            font-size: 22px;
-            font-weight: 700;
-            color: var(--primary);
-            margin-bottom: 30px;
-            letter-spacing: -0.5px;
-        }
-
-        .sidebar .nav-items {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            flex: 1;
-        }
-
-        .sidebar .nav-item {
-            width: 44px;
-            height: 44px;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--gray);
-            transition: all 0.3s ease;
-            cursor: pointer;
-            position: relative;
-        }
-
-        .sidebar .nav-item:hover {
-            background: rgba(255, 255, 255, 0.05);
-            color: var(--light);
-        }
-
-        .sidebar .nav-item.active {
-            background: var(--primary);
-            color: white;
-        }
-
-        .sidebar .nav-item i {
-            font-size: 20px;
-        }
-
-        .sidebar .nav-item .badge {
-            position: absolute;
-            top: -4px;
-            right: -4px;
-            background: var(--primary);
-            color: white;
-            font-size: 9px;
-            padding: 2px 6px;
-            border-radius: 10px;
-            font-weight: 600;
-            min-width: 18px;
-            text-align: center;
-        }
-
-        .sidebar .bottom-nav {
-            margin-top: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        /* ===== MAIN CONTENT ===== */
-        .main-container {
-            margin-left: 72px;
-            flex: 1;
-            padding: 30px 40px;
-            max-width: calc(100% - 72px);
-            overflow-y: auto;
-            height: 100vh;
-        }
-
-        .page-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 30px;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
-
-        .page-header h1 {
-            font-size: 28px;
-            font-weight: 700;
-        }
-
-        .page-header .subtitle {
-            color: var(--gray);
-            font-size: 14px;
-        }
-
-        .create-btn {
-            padding: 10px 24px;
-            background: var(--primary);
-            color: white;
-            border: none;
-            border-radius: 10px;
-            font-family: var(--font-family);
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .create-btn:hover {
-            background: var(--primary-dark);
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(255, 0, 80, 0.3);
-        }
-
-        /* ===== EVENT TABS ===== */
-        .tabs-container {
-            display: flex;
-            gap: 4px;
-            margin-bottom: 25px;
-            border-bottom: 1px solid var(--dark-gray);
-            padding-bottom: 0;
-            overflow-x: auto;
-        }
-
-        .tab-btn {
-            padding: 10px 24px;
-            background: transparent;
-            border: none;
-            color: var(--gray);
-            font-family: var(--font-family);
-            font-weight: 500;
-            font-size: 14px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            position: relative;
-            white-space: nowrap;
-        }
-
-        .tab-btn:hover {
-            color: var(--light);
-        }
-
-        .tab-btn.active {
-            color: var(--primary);
-        }
-
-        .tab-btn.active::after {
-            content: '';
-            position: absolute;
-            bottom: -1px;
-            left: 0;
-            right: 0;
-            height: 3px;
-            background: var(--primary);
-            border-radius: 3px 3px 0 0;
-        }
-
-        .tab-btn .count {
-            background: var(--dark-gray);
-            padding: 2px 8px;
-            border-radius: 12px;
-            font-size: 11px;
-            margin-left: 6px;
-        }
-
-        .tab-btn.active .count {
-            background: rgba(255, 0, 80, 0.2);
-            color: var(--primary);
-        }
-
-        /* ===== SEARCH ===== */
-        .search-bar {
-            margin-bottom: 25px;
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-
-        .search-bar input {
-            flex: 1;
-            min-width: 200px;
-            padding: 12px 18px;
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 10px;
-            color: var(--light);
-            font-family: var(--font-family);
-            font-size: 14px;
-            outline: none;
-            transition: border-color 0.3s;
-        }
-
-        .search-bar input:focus {
-            border-color: var(--primary);
-        }
-
-        .search-bar input::placeholder {
-            color: var(--gray);
-        }
-
-        .search-bar .filter-select {
-            padding: 12px 18px;
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 10px;
-            color: var(--light);
-            font-family: var(--font-family);
-            font-size: 14px;
-            outline: none;
-            cursor: pointer;
-            transition: border-color 0.3s;
-        }
-
-        .search-bar .filter-select:focus {
-            border-color: var(--primary);
-        }
-
-        .search-bar .filter-select option {
-            background: var(--darker);
-        }
-
-        /* ===== EVENTS GRID ===== */
-        .events-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 24px;
-        }
-
-        .event-card {
-            background: var(--card-bg);
-            border-radius: 16px;
-            border: 1px solid var(--card-border);
-            overflow: hidden;
-            transition: all 0.3s ease;
-        }
-
-        .event-card:hover {
-            transform: translateY(-4px);
-            border-color: var(--primary);
-            box-shadow: 0 8px 25px rgba(255, 0, 80, 0.1);
-        }
-
-        .event-card .cover {
-            height: 140px;
-            position: relative;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 48px;
-        }
-
-        .event-card .cover .event-type {
-            position: absolute;
-            top: 12px;
-            left: 12px;
-            padding: 4px 12px;
-            border-radius: 12px;
-            font-size: 11px;
-            font-weight: 600;
-            background: rgba(0, 0, 0, 0.7);
-            color: var(--light);
-            backdrop-filter: blur(4px);
-        }
-
-        .event-card .cover .event-date-badge {
-            position: absolute;
-            bottom: 12px;
-            right: 12px;
-            padding: 6px 14px;
-            border-radius: 10px;
-            background: rgba(0, 0, 0, 0.8);
-            backdrop-filter: blur(4px);
-            text-align: center;
-            border: 1px solid var(--primary);
-        }
-
-        .event-card .cover .event-date-badge .day {
-            font-size: 18px;
-            font-weight: 700;
-            color: var(--primary);
-        }
-
-        .event-card .cover .event-date-badge .month {
-            font-size: 10px;
-            text-transform: uppercase;
-            color: var(--gray);
-        }
-
-        .event-card .body {
-            padding: 16px 18px 18px;
-        }
-
-        .event-card .body .event-title {
-            font-size: 17px;
-            font-weight: 600;
-            margin-bottom: 4px;
-        }
-
-        .event-card .body .event-desc {
-            color: var(--gray);
-            font-size: 13px;
-            line-height: 1.5;
-            margin-bottom: 10px;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-        }
-
-        .event-card .body .event-meta {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 12px;
-            font-size: 12px;
-            color: var(--gray);
-        }
-
-        .event-card .body .event-meta span {
-            display: flex;
-            align-items: center;
-            gap: 4px;
-        }
-
-        .event-card .body .event-meta i {
-            color: var(--primary);
-            width: 14px;
-        }
-
-        .event-card .body .event-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            margin-bottom: 14px;
-        }
-
-        .event-card .body .event-tags span {
-            padding: 2px 10px;
-            border-radius: 12px;
-            font-size: 11px;
-            background: rgba(255, 255, 255, 0.05);
-            color: var(--gray);
-        }
-
-        .event-card .body .event-actions {
-            display: flex;
-            gap: 8px;
-            padding-top: 14px;
-            border-top: 1px solid var(--card-border);
-        }
-
-        .event-card .body .event-actions .attend-btn {
-            flex: 1;
-            padding: 8px 16px;
-            border: none;
-            border-radius: 8px;
-            font-family: var(--font-family);
-            font-weight: 600;
-            font-size: 13px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .event-card .body .event-actions .attend-btn.attend {
-            background: var(--primary);
-            color: white;
-        }
-
-        .event-card .body .event-actions .attend-btn.attend:hover {
-            background: var(--primary-dark);
-        }
-
-        .event-card .body .event-actions .attend-btn.attending {
-            background: rgba(0, 255, 136, 0.15);
-            color: var(--success);
-        }
-
-        .event-card .body .event-actions .attend-btn.attending:hover {
-            background: rgba(255, 0, 80, 0.15);
-            color: var(--danger);
-        }
-
-        .event-card .body .event-actions .action-icon {
-            width: 38px;
-            height: 38px;
-            border-radius: 8px;
-            border: 1px solid var(--card-border);
-            background: transparent;
-            color: var(--gray);
-            cursor: pointer;
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .event-card .body .event-actions .action-icon:hover {
-            border-color: var(--primary);
-            color: var(--primary);
-        }
-
-        /* ===== EMPTY STATE ===== */
-        .empty-state {
-            text-align: center;
-            padding: 60px 20px;
-            color: var(--gray);
-            grid-column: 1 / -1;
-        }
-
-        .empty-state i {
-            font-size: 48px;
-            color: var(--dark-gray);
-            margin-bottom: 16px;
-        }
-
-        .empty-state h3 {
-            color: var(--light);
-            margin-bottom: 8px;
-        }
-
-        /* ===== MODAL ===== */
-        .modal-overlay {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0, 0, 0, 0.7);
-            backdrop-filter: blur(8px);
-            z-index: 1000;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-        }
-
-        .modal-overlay.active {
-            display: flex;
-        }
-
-        .modal {
-            background: var(--card-bg);
-            border-radius: 16px;
-            border: 1px solid var(--card-border);
-            max-width: 520px;
-            width: 100%;
-            padding: 30px;
-            max-height: 90vh;
-            overflow-y: auto;
-        }
-
-        .modal .modal-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-        }
-
-        .modal .modal-header h2 {
-            font-size: 22px;
-        }
-
-        .modal .modal-header .close-btn {
-            background: none;
-            border: none;
-            color: var(--gray);
-            font-size: 24px;
-            cursor: pointer;
-            transition: color 0.3s;
-        }
-
-        .modal .modal-header .close-btn:hover {
-            color: var(--light);
-        }
-
-        .modal .form-group {
-            margin-bottom: 16px;
-        }
-
-        .modal .form-group label {
-            display: block;
-            font-weight: 500;
-            font-size: 14px;
-            margin-bottom: 6px;
-        }
-
-        .modal .form-group input,
-        .modal .form-group textarea,
-        .modal .form-group select {
-            width: 100%;
-            padding: 10px 14px;
-            background: var(--darker);
-            border: 1px solid var(--card-border);
-            border-radius: 8px;
-            color: var(--light);
-            font-family: var(--font-family);
-            font-size: 14px;
-            outline: none;
-            transition: border-color 0.3s;
-        }
-
-        .modal .form-group input:focus,
-        .modal .form-group textarea:focus,
-        .modal .form-group select:focus {
-            border-color: var(--primary);
-        }
-
-        .modal .form-group textarea {
-            min-height: 80px;
-            resize: vertical;
-        }
-
-        .modal .form-group select option {
-            background: var(--darker);
-        }
-
-        .modal .form-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-        }
-
-        .modal .submit-btn {
-            width: 100%;
-            padding: 12px;
-            background: var(--primary);
-            color: white;
-            border: none;
-            border-radius: 8px;
-            font-family: var(--font-family);
-            font-weight: 600;
-            font-size: 15px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .modal .submit-btn:hover {
-            background: var(--primary-dark);
-        }
-
-        /* ===== RESPONSIVE ===== */
-        @media (max-width: 1024px) {
-            .main-container {
-                padding: 20px;
-            }
-            .events-grid {
-                grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-            }
-        }
-
-        @media (max-width: 768px) {
-            .sidebar {
-                width: 60px;
-            }
-            .sidebar .logo {
-                font-size: 18px;
-            }
-            .sidebar .nav-item {
-                width: 40px;
-                height: 40px;
-            }
-            .sidebar .nav-item i {
-                font-size: 17px;
-            }
-            .main-container {
-                margin-left: 60px;
-                max-width: calc(100% - 60px);
-                padding: 16px;
-            }
-            .page-header h1 {
-                font-size: 22px;
-            }
-            .events-grid {
-                grid-template-columns: 1fr;
-            }
-            .search-bar {
-                flex-direction: column;
-            }
-            .search-bar input,
-            .search-bar .filter-select {
-                width: 100%;
-            }
-            .tabs-container {
-                gap: 0;
-            }
-            .tab-btn {
-                padding: 8px 16px;
-                font-size: 13px;
-            }
-            .modal .form-row {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .page-header {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-            .create-btn {
-                width: 100%;
-                justify-content: center;
-            }
-            .modal {
-                padding: 20px;
-            }
-            .event-card .cover {
-                height: 100px;
-            }
-        }
-
-        /* Toast notification */
-        .toast {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            background: var(--card-bg);
-            border: 1px solid var(--primary);
-            padding: 16px 24px;
-            border-radius: 12px;
-            box-shadow: 0 8px 30px rgba(0,0,0,0.5);
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            transform: translateY(100px);
-            opacity: 0;
-            transition: all 0.4s ease;
-            z-index: 1001;
-        }
-
-        .toast.show {
-            transform: translateY(0);
-            opacity: 1;
-        }
-
-        .toast i {
-            color: var(--success);
-            font-size: 20px;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Events · Gramite</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--primary:#ff0000;
+--dark:#121212;
+--darker:#0a0a0a;
+--light:#f8f8f8;
+--gray:#808080;
+--dark-gray:#2e2e2e;
+--card-bg:#1a1a1a;
+--card-border:#333;
+--success:#00ff88;
+--danger:#ff0044;
+--font-family:'Poppins',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--font-family);background:var(--dark);color:var(--light);min-height:100vh;display:flex}
+button,input,select,textarea{font-family:inherit}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--darker)}
+::-webkit-scrollbar-thumb{background:var(--primary);border-radius:3px}
+
+.sidebar{
+width:72px;background:var(--darker);height:100vh;position:fixed;
+left:0;top:0;display:flex;flex-direction:column;align-items:center;
+padding:20px 0;border-right:1px solid var(--dark-gray);
+z-index:100;overflow-y:auto
+}
+.sidebar .logo{font-size:22px;font-weight:700;color:var(--primary);margin-bottom:30px}
+.nav-items,.bottom-nav{display:flex;flex-direction:column;gap:8px}
+.nav-items{flex:1}
+.bottom-nav{margin-top:auto}
+.nav-item{
+width:44px;height:44px;border-radius:12px;display:flex;
+align-items:center;justify-content:center;color:var(--gray);
+transition:.3s;cursor:pointer;position:relative
+}
+.nav-item:hover{background:#ffffff0d;color:white}
+.nav-item.active{background:var(--primary);color:white}
+.nav-item i{font-size:20px}
+.nav-item .badge{
+position:absolute;top:-4px;right:-4px;background:var(--primary);
+color:white;font-size:9px;padding:2px 6px;border-radius:10px;
+min-width:18px;text-align:center
+}
+
+.main-container{
+margin-left:72px;flex:1;padding:30px 40px;
+max-width:calc(100% - 72px);overflow-y:auto;height:100vh
+}
+.page-header{
+display:flex;justify-content:space-between;align-items:center;
+margin-bottom:25px;flex-wrap:wrap;gap:15px
+}
+.page-header h1{font-size:28px;font-weight:700}
+.subtitle{color:var(--gray);font-size:14px}
+.create-btn{
+padding:10px 24px;background:var(--primary);color:white;border:0;
+border-radius:10px;font-weight:600;cursor:pointer;display:flex;
+align-items:center;gap:8px;transition:.3s
+}
+.create-btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px #ff00004d}
+
+.upcoming-banner{
+background:linear-gradient(120deg,#310000,#171717 70%);
+border:1px solid #542020;border-radius:16px;padding:22px 24px;
+margin-bottom:25px;display:flex;align-items:center;
+justify-content:space-between;gap:15px;flex-wrap:wrap
+}
+.upcoming-banner h2{font-size:19px;margin-bottom:5px}
+.upcoming-banner p{font-size:13px;color:#aaa}
+.banner-icon{
+width:52px;height:52px;border-radius:14px;background:#ff000022;
+display:flex;align-items:center;justify-content:center;
+color:var(--primary);font-size:24px
+}
+.banner-left{display:flex;align-items:center;gap:15px}
+.banner-stat{text-align:right}
+.banner-stat strong{font-size:26px;color:var(--primary);display:block}
+.banner-stat span{font-size:11px;color:var(--gray)}
+
+.quick-stats{
+display:grid;grid-template-columns:repeat(3,1fr);
+gap:14px;margin-bottom:25px
+}
+.stat-card{
+background:var(--card-bg);border:1px solid var(--card-border);
+border-radius:12px;padding:15px
+}
+.stat-card i{color:var(--primary);font-size:18px;margin-bottom:9px}
+.stat-card strong{display:block;font-size:21px}
+.stat-card span{font-size:11px;color:var(--gray)}
+
+.tabs-container{
+display:flex;gap:4px;margin-bottom:22px;
+border-bottom:1px solid var(--dark-gray);overflow-x:auto
+}
+.tab-btn{
+padding:11px 17px;background:transparent;border:0;
+color:var(--gray);font-weight:500;font-size:13px;
+cursor:pointer;position:relative;white-space:nowrap
+}
+.tab-btn:hover{color:white}
+.tab-btn.active{color:var(--primary)}
+.tab-btn.active:after{
+content:'';position:absolute;bottom:0;left:0;right:0;
+height:3px;background:var(--primary);border-radius:3px
+}
+.count{
+background:var(--dark-gray);padding:2px 7px;
+border-radius:12px;font-size:10px;margin-left:5px
+}
+.tab-btn.active .count{background:#ff000033;color:var(--primary)}
+
+.search-bar{margin-bottom:20px;display:flex;gap:12px;flex-wrap:wrap}
+.search-bar input,.filter-select{
+padding:12px 16px;background:var(--card-bg);
+border:1px solid var(--card-border);border-radius:10px;
+color:white;font-size:13px;outline:none
+}
+.search-bar input{flex:1;min-width:200px}
+.search-bar input:focus,.filter-select:focus{border-color:var(--primary)}
+.search-bar input::placeholder{color:var(--gray)}
+.filter-select option{background:var(--darker)}
+
+.section-heading{
+display:flex;justify-content:space-between;align-items:center;
+margin-bottom:16px;gap:10px
+}
+.section-heading h2{font-size:18px}
+.section-heading span{font-size:12px;color:var(--gray)}
+
+.events-grid{
+display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+gap:22px
+}
+.event-card{
+background:var(--card-bg);border-radius:16px;
+border:1px solid var(--card-border);overflow:hidden;transition:.3s
+}
+.event-card:hover{
+transform:translateY(-4px);border-color:var(--primary);
+box-shadow:0 8px 25px #ff00001a
+}
+.cover{
+height:145px;position:relative;display:flex;
+align-items:center;justify-content:center;overflow:hidden
+}
+.cover-emoji{font-size:53px}
+.event-type{
+position:absolute;top:12px;left:12px;padding:4px 10px;
+border-radius:12px;font-size:10px;font-weight:600;
+background:#000b;color:white
+}
+.event-date-badge{
+position:absolute;bottom:12px;right:12px;padding:6px 13px;
+border-radius:10px;background:#000d;text-align:center;
+border:1px solid var(--primary)
+}
+.event-date-badge .day{font-size:19px;font-weight:700;color:var(--primary)}
+.event-date-badge .month{font-size:10px;text-transform:uppercase;color:#aaa}
+.countdown{
+position:absolute;bottom:12px;left:12px;padding:5px 9px;
+border-radius:7px;background:#000c;color:white;font-size:10px
+}
+.countdown.today{color:var(--success)}
+.countdown.past{color:#aaa}
+
+.event-body{padding:16px 18px 18px}
+.event-title{font-size:16px;font-weight:600;margin-bottom:5px}
+.event-desc{
+color:var(--gray);font-size:12px;line-height:1.6;
+margin-bottom:12px;display:-webkit-box;-webkit-line-clamp:2;
+-webkit-box-orient:vertical;overflow:hidden
+}
+.event-meta{
+display:flex;flex-wrap:wrap;gap:12px;margin-bottom:12px;
+font-size:11px;color:var(--gray)
+}
+.event-meta span{display:flex;align-items:center;gap:5px}
+.event-meta i{color:var(--primary)}
+.event-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:13px}
+.event-tags span{
+padding:3px 9px;border-radius:12px;font-size:10px;
+background:#ffffff0d;color:var(--gray)
+}
+.event-actions{
+display:flex;gap:8px;padding-top:13px;
+border-top:1px solid var(--card-border)
+}
+.attend-btn{
+flex:1;padding:9px;border:0;border-radius:8px;
+font-weight:600;font-size:12px;cursor:pointer
+}
+.attend{background:var(--primary);color:white}
+.attending{background:#00ff881a;color:var(--success)}
+.attending:hover{background:#ff004422;color:var(--danger)}
+.action-icon{
+width:38px;height:38px;border-radius:8px;
+border:1px solid var(--card-border);background:transparent;
+color:var(--gray);cursor:pointer
+}
+.action-icon:hover{border-color:var(--primary);color:var(--primary)}
+
+.empty-state{
+text-align:center;padding:55px 20px;color:var(--gray);
+grid-column:1/-1;background:var(--card-bg);
+border:1px solid var(--card-border);border-radius:15px
+}
+.empty-state i{font-size:42px;color:var(--dark-gray);margin-bottom:15px}
+.empty-state h3{color:white;margin-bottom:7px;font-size:17px}
+.empty-state p{font-size:12px}
+
+.modal-overlay{
+display:none;position:fixed;inset:0;background:#000b;
+backdrop-filter:blur(8px);z-index:1000;
+align-items:center;justify-content:center;padding:20px
+}
+.modal-overlay.active{display:flex}
+.modal{
+background:var(--card-bg);border-radius:16px;
+border:1px solid var(--card-border);max-width:520px;
+width:100%;padding:27px;max-height:90vh;overflow-y:auto
+}
+.modal-header{
+display:flex;justify-content:space-between;
+align-items:center;margin-bottom:20px
+}
+.modal-header h2{font-size:21px}
+.close-btn{background:none;border:0;color:var(--gray);font-size:25px;cursor:pointer}
+.form-group{margin-bottom:15px}
+.form-group label{display:block;font-size:13px;font-weight:500;margin-bottom:6px}
+.form-group input,.form-group textarea,.form-group select{
+width:100%;padding:11px 13px;background:var(--darker);
+border:1px solid var(--card-border);border-radius:8px;
+color:white;font-size:13px;outline:none
+}
+.form-group input:focus,.form-group textarea:focus,
+.form-group select:focus{border-color:var(--primary)}
+.form-group textarea{min-height:85px;resize:vertical}
+.form-group select option{background:var(--darker)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.submit-btn{
+width:100%;padding:12px;background:var(--primary);
+color:white;border:0;border-radius:8px;font-weight:600;
+font-size:14px;cursor:pointer
+}
+.submit-btn:hover{background:#d90000}
+
+.details-content{line-height:1.7;font-size:13px;color:#bbb}
+.details-content h3{color:white;font-size:20px;margin-bottom:10px}
+.details-content p{margin-bottom:10px}
+.details-content strong{color:white}
+.details-actions{display:flex;gap:10px;margin-top:18px}
+
+.toast{
+position:fixed;bottom:25px;right:25px;background:var(--card-bg);
+border:1px solid var(--primary);padding:14px 20px;
+border-radius:12px;display:flex;align-items:center;gap:10px;
+transform:translateY(100px);opacity:0;transition:.4s;z-index:1100;
+box-shadow:0 8px 30px #0008;font-size:13px
+}
+.toast.show{transform:translateY(0);opacity:1}
+.toast i{color:var(--success)}
+
+@media(max-width:1024px){
+.main-container{padding:20px}
+.events-grid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+}
+@media(max-width:768px){
+.sidebar{width:60px}
+.sidebar .logo{font-size:18px}
+.nav-item{width:40px;height:40px}
+.nav-item i{font-size:17px}
+.main-container{margin-left:60px;max-width:calc(100% - 60px);padding:16px}
+.page-header h1{font-size:23px}
+.events-grid{grid-template-columns:1fr}
+.search-bar{flex-direction:column}
+.search-bar input,.filter-select{width:100%}
+.tab-btn{padding:10px 13px;font-size:12px}
+.form-row{grid-template-columns:1fr}
+.quick-stats{gap:8px}
+.stat-card{padding:12px}
+}
+@media(max-width:480px){
+.page-header{flex-direction:column;align-items:flex-start}
+.create-btn{width:100%;justify-content:center}
+.modal{padding:20px}
+.cover{height:120px}
+.upcoming-banner{padding:16px}
+.banner-stat strong{font-size:21px}
+.toast{left:15px;right:15px;bottom:15px}
+}
+</style>
 </head>
+
 <body>
 
-    <!-- ===== SIDEBAR ===== -->
-    <div class="sidebar">
-        <div class="logo">G</div>
-        <div class="nav-items">
-            <div class="nav-item" onclick="window.location.href='Home.html'">
-                <i class="fas fa-home"></i>
-            </div>
-            <div class="nav-item" onclick="window.location.href='chating.html'">
-                <i class="fas fa-comment-dots"></i>
-                <span class="badge">12</span>
-            </div>
-            <div class="nav-item" onclick="window.location.href='groups.html'">
-                <i class="fas fa-users"></i>
-                <span class="badge">8</span>
-            </div>
-            <div class="nav-item active" onclick="window.location.href='events.html'">
-                <i class="fas fa-calendar-alt"></i>
-                <span class="badge">5</span>
-            </div>
-            <div class="nav-item" onclick="window.location.href='notification.html'">
-                <i class="fas fa-bell"></i>
-                <span class="badge">3</span>
-            </div>
-        </div>
-        <div class="bottom-nav">
-            <div class="nav-item" onclick="window.location.href='settings.html'">
-                <i class="fas fa-cog"></i>
-            </div>
-            <div class="nav-item" onclick="window.location.href='menu.html'">
-                <i class="fas fa-bars"></i>
-            </div>
-        </div>
-    </div>
+<div class="sidebar">
+<div class="logo">G</div>
+<div class="nav-items">
+<div class="nav-item" onclick="location.href='Home.html'"><i class="fas fa-home"></i></div>
+<div class="nav-item" onclick="location.href='chating.html'"><i class="fas fa-comment-dots"></i><span class="badge">12</span></div>
+<div class="nav-item" onclick="location.href='groups.html'"><i class="fas fa-users"></i><span class="badge">8</span></div>
+<div class="nav-item active" onclick="location.href='events.html'"><i class="fas fa-calendar-alt"></i></div>
+<div class="nav-item" onclick="location.href='notification.html'"><i class="fas fa-bell"></i><span class="badge">3</span></div>
+</div>
+<div class="bottom-nav">
+<div class="nav-item" onclick="location.href='settings.html'"><i class="fas fa-cog"></i></div>
+<div class="nav-item" onclick="location.href='menu.html'"><i class="fas fa-bars"></i></div>
+</div>
+</div>
 
-    <!-- ===== MAIN CONTENT ===== -->
-    <div class="main-container">
-        <div class="page-header">
-            <div>
-                <h1>Events</h1>
-                <div class="subtitle">Discover and join events happening near you</div>
-            </div>
-            <button class="create-btn" onclick="openCreateModal()">
-                <i class="fas fa-plus"></i> Create Event
-            </button>
-        </div>
+<main class="main-container">
 
-        <!-- Tabs -->
-        <div class="tabs-container" id="tabsContainer">
-            <button class="tab-btn active" data-tab="all" onclick="switchTab('all')">
-                <i class="fas fa-globe"></i> All Events <span class="count">8</span>
-            </button>
-            <button class="tab-btn" data-tab="attending" onclick="switchTab('attending')">
-                <i class="fas fa-check-circle"></i> Attending <span class="count">3</span>
-            </button>
-            <button class="tab-btn" data-tab="hosting" onclick="switchTab('hosting')">
-                <i class="fas fa-star"></i> Hosting <span class="count">1</span>
-            </button>
-            <button class="tab-btn" data-tab="saved" onclick="switchTab('saved')">
-                <i class="fas fa-bookmark"></i> Saved <span class="count">2</span>
-            </button>
-        </div>
+<div class="page-header">
+<div>
+<h1>Upcoming Events</h1>
+<div class="subtitle">Discover, attend and host events with Gramite.</div>
+</div>
+<button class="create-btn" onclick="openCreateModal()">
+<i class="fas fa-plus"></i> Create Event
+</button>
+</div>
 
-        <!-- Search -->
-        <div class="search-bar">
-            <input type="text" placeholder="Search events by name, location, or category..." id="searchInput" oninput="searchEvents()">
-            <select class="filter-select" id="filterSelect" onchange="filterEvents()">
-                <option value="all">All Categories</option>
-                <option value="music">🎵 Music</option>
-                <option value="tech">💻 Tech</option>
-                <option value="sports">⚽ Sports</option>
-                <option value="art">🎨 Art & Design</option>
-                <option value="business">💼 Business</option>
-                <option value="networking">🤝 Networking</option>
-                <option value="food">🍽️ Food & Drink</option>
-                <option value="festival">🎉 Festival</option>
-            </select>
-        </div>
+<div class="upcoming-banner">
+<div class="banner-left">
+<div class="banner-icon"><i class="fas fa-calendar-check"></i></div>
+<div>
+<h2>Your next event awaits!</h2>
+<p>Explore upcoming experiences and connect with people.</p>
+</div>
+</div>
+<div class="banner-stat">
+<strong id="upcomingTotal">0</strong>
+<span>UPCOMING EVENTS</span>
+</div>
+</div>
 
-        <!-- Events Grid -->
-        <div class="events-grid" id="eventsGrid">
-            <!-- Events rendered by JavaScript -->
-        </div>
-    </div>
+<div class="quick-stats">
+<div class="stat-card">
+<i class="fas fa-calendar-day"></i>
+<strong id="todayTotal">0</strong>
+<span>Happening Today</span>
+</div>
+<div class="stat-card">
+<i class="fas fa-user-check"></i>
+<strong id="attendingTotal">0</strong>
+<span>You're Attending</span>
+</div>
+<div class="stat-card">
+<i class="fas fa-calendar-times"></i>
+<strong id="pastTotal">0</strong>
+<span>Past Events</span>
+</div>
+</div>
 
-    <!-- ===== CREATE EVENT MODAL ===== -->
-    <div class="modal-overlay" id="createModal">
-        <div class="modal">
-            <div class="modal-header">
-                <h2>Create New Event</h2>
-                <button class="close-btn" onclick="closeCreateModal()">&times;</button>
-            </div>
-            <div class="form-group">
-                <label>Event Name</label>
-                <input type="text" id="eventName" placeholder="Enter event name..." maxlength="60">
-            </div>
-            <div class="form-group">
-                <label>Description</label>
-                <textarea id="eventDesc" placeholder="Tell people about your event..."></textarea>
-            </div>
-            <div class="form-row">
-                <div class="form-group">
-                    <label>Date</label>
-                    <input type="date" id="eventDate">
-                </div>
-                <div class="form-group">
-                    <label>Time</label>
-                    <input type="time" id="eventTime">
-                </div>
-            </div>
-            <div class="form-group">
-                <label>Location</label>
-                <input type="text" id="eventLocation" placeholder="Enter location or venue...">
-            </div>
-            <div class="form-group">
-                <label>Category</label>
-                <select id="eventCategory">
-                    <option value="music">🎵 Music</option>
-                    <option value="tech">💻 Tech</option>
-                    <option value="sports">⚽ Sports</option>
-                    <option value="art">🎨 Art & Design</option>
-                    <option value="business">💼 Business</option>
-                    <option value="networking">🤝 Networking</option>
-                    <option value="food">🍽️ Food & Drink</option>
-                    <option value="festival">🎉 Festival</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <label>Event Type</label>
-                <select id="eventType">
-                    <option value="public">🌍 Public</option>
-                    <option value="private">🔒 Private (Invite Only)</option>
-                    <option value="virtual">💻 Virtual</option>
-                </select>
-            </div>
-            <button class="submit-btn" onclick="createEvent()">
-                <i class="fas fa-plus"></i> Create Event
-            </button>
-        </div>
-    </div>
+<div class="tabs-container">
+<button class="tab-btn active" data-tab="upcoming" onclick="switchTab('upcoming')">
+<i class="fas fa-calendar-alt"></i> Upcoming <span class="count" id="count-upcoming">0</span>
+</button>
+<button class="tab-btn" data-tab="today" onclick="switchTab('today')">
+<i class="fas fa-sun"></i> Today <span class="count" id="count-today">0</span>
+</button>
+<button class="tab-btn" data-tab="all" onclick="switchTab('all')">
+<i class="fas fa-globe"></i> All Events <span class="count" id="count-all">0</span>
+</button>
+<button class="tab-btn" data-tab="attending" onclick="switchTab('attending')">
+<i class="fas fa-check-circle"></i> Attending <span class="count" id="count-attending">0</span>
+</button>
+<button class="tab-btn" data-tab="hosting" onclick="switchTab('hosting')">
+<i class="fas fa-star"></i> Hosting <span class="count" id="count-hosting">0</span>
+</button>
+<button class="tab-btn" data-tab="saved" onclick="switchTab('saved')">
+<i class="fas fa-bookmark"></i> Saved <span class="count" id="count-saved">0</span>
+</button>
+<button class="tab-btn" data-tab="past" onclick="switchTab('past')">
+<i class="fas fa-history"></i> Past <span class="count" id="count-past">0</span>
+</button>
+</div>
 
-    <!-- Toast -->
-    <div class="toast" id="toast">
-        <i class="fas fa-check-circle"></i>
-        <span id="toastMessage">Action completed successfully!</span>
-    </div>
+<div class="search-bar">
+<input type="text" id="searchInput" placeholder="Search events by name, location or category..." oninput="searchEvents()">
+<select class="filter-select" id="filterSelect" onchange="filterEvents()">
+<option value="all">All Categories</option>
+<option value="music">🎵 Music</option>
+<option value="tech">💻 Tech</option>
+<option value="sports">⚽ Sports</option>
+<option value="art">🎨 Art & Design</option>
+<option value="business">💼 Business</option>
+<option value="networking">🤝 Networking</option>
+<option value="food">🍽️ Food & Drink</option>
+<option value="festival">🎉 Festival</option>
+</select>
+</div>
 
-    <script>
-        // ===== EVENT DATA =====
-        const eventsData = [
-            {
-                id: 1,
-                name: "Music Festival 2026",
-                description: "Three days of incredible music, food, and art. Featuring top artists from around the world.",
-                date: "2026-08-15",
-                time: "14:00",
-                location: "Central Park, NYC",
-                category: "music",
-                type: "public",
-                attendees: 2345,
-                attending: true,
-                hosting: false,
-                saved: false,
-                color: "#ff0050",
-                emoji: "🎵"
-            },
-            {
-                id: 2,
-                name: "Tech Conference 2026",
-                description: "Annual tech conference bringing together innovators, developers, and industry leaders.",
-                date: "2026-09-10",
-                time: "09:00",
-                location: "Convention Center, SF",
-                category: "tech",
-                type: "public",
-                attendees: 1234,
-                attending: false,
-                hosting: false,
-                saved: true,
-                color: "#00aaff",
-                emoji: "💻"
-            },
-            {
-                id: 3,
-                name: "Art Gallery Opening",
-                description: "Exclusive gallery opening featuring emerging artists from around the world.",
-                date: "2026-07-25",
-                time: "19:00",
-                location: "Modern Art Museum, NYC",
-                category: "art",
-                type: "private",
-                attendees: 456,
-                attending: false,
-                hosting: false,
-                saved: false,
-                color: "#ff44aa",
-                emoji: "🎨"
-            },
-            {
-                id: 4,
-                name: "Startup Pitch Night",
-                description: "Watch 10 startups pitch their ideas to investors. Networking and drinks included.",
-                date: "2026-08-05",
-                time: "18:30",
-                location: "Innovation Hub, Austin",
-                category: "business",
-                type: "public",
-                attendees: 789,
-                attending: true,
-                hosting: false,
-                saved: false,
-                color: "#ffaa00",
-                emoji: "💼"
-            },
-            {
-                id: 5,
-                name: "International Food Festival",
-                description: "Taste cuisines from 20+ countries. Live cooking demonstrations and cultural performances.",
-                date: "2026-09-20",
-                time: "11:00",
-                location: "Waterfront Park, Miami",
-                category: "food",
-                type: "public",
-                attendees: 5678,
-                attending: false,
-                hosting: false,
-                saved: true,
-                color: "#33cc99",
-                emoji: "🍽️"
-            },
-            {
-                id: 6,
-                name: "Digital Marketing Summit",
-                description: "Learn from industry experts about the latest trends in digital marketing and social media.",
-                date: "2026-08-22",
-                time: "10:00",
-                location: "Online (Virtual)",
-                category: "networking",
-                type: "virtual",
-                attendees: 234,
-                attending: false,
-                hosting: true,
-                saved: false,
-                color: "#aa66ff",
-                emoji: "🤝"
-            },
-            {
-                id: 7,
-                name: "Basketball Tournament",
-                description: "Annual 3v3 basketball tournament. Open to all skill levels. Prizes for winners!",
-                date: "2026-07-30",
-                time: "08:00",
-                location: "Sports Complex, Chicago",
-                category: "sports",
-                type: "public",
-                attendees: 890,
-                attending: false,
-                hosting: false,
-                saved: false,
-                color: "#00ff88",
-                emoji: "⚽"
-            },
-            {
-                id: 8,
-                name: "Electronic Music Festival",
-                description: "Night of electronic music with top DJs. Light show and visual effects.",
-                date: "2026-08-28",
-                time: "21:00",
-                location: "Warehouse District, LA",
-                category: "music",
-                type: "private",
-                attendees: 1500,
-                attending: false,
-                hosting: false,
-                saved: false,
-                color: "#ff6633",
-                emoji: "🎶"
-            }
-        ];
+<div class="section-heading">
+<h2 id="sectionTitle">Upcoming Events</h2>
+<span id="resultsCount">0 events</span>
+</div>
 
-        let currentTab = 'all';
-        let currentFilter = 'all';
-        let searchQuery = '';
-        let nextId = 9;
+<div class="events-grid" id="eventsGrid"></div>
 
-        // ===== RENDER EVENTS =====
-        function renderEvents() {
-            const grid = document.getElementById('eventsGrid');
-            let filtered = eventsData;
+</main>
 
-            // Tab filter
-            if (currentTab === 'attending') {
-                filtered = filtered.filter(e => e.attending === true);
-            } else if (currentTab === 'hosting') {
-                filtered = filtered.filter(e => e.hosting === true);
-            } else if (currentTab === 'saved') {
-                filtered = filtered.filter(e => e.saved === true);
-            }
+<!-- CREATE EVENT MODAL -->
+<div class="modal-overlay" id="createModal">
+<div class="modal">
+<div class="modal-header">
+<h2>Create New Event</h2>
+<button class="close-btn" onclick="closeCreateModal()">&times;</button>
+</div>
 
-            // Category filter
-            if (currentFilter !== 'all') {
-                filtered = filtered.filter(e => e.category === currentFilter);
-            }
+<div class="form-group">
+<label>Event Name *</label>
+<input type="text" id="eventName" placeholder="Enter event name..." maxlength="60">
+</div>
 
-            // Search filter
-            if (searchQuery) {
-                const query = searchQuery.toLowerCase();
-                filtered = filtered.filter(e => 
-                    e.name.toLowerCase().includes(query) || 
-                    e.description.toLowerCase().includes(query) ||
-                    e.location.toLowerCase().includes(query)
-                );
-            }
+<div class="form-group">
+<label>Description</label>
+<textarea id="eventDesc" placeholder="Tell people about your event..." maxlength="1000"></textarea>
+</div>
 
-            if (filtered.length === 0) {
-                grid.innerHTML = `
-                    <div class="empty-state">
-                        <i class="fas fa-calendar-times"></i>
-                        <h3>No events found</h3>
-                        <p>Try adjusting your filters or search terms</p>
-                    </div>
-                `;
-                return;
-            }
+<div class="form-row">
+<div class="form-group">
+<label>Date *</label>
+<input type="date" id="eventDate">
+</div>
+<div class="form-group">
+<label>Time *</label>
+<input type="time" id="eventTime" value="18:00">
+</div>
+</div>
 
-            grid.innerHTML = filtered.map(event => `
-                <div class="event-card" data-id="${event.id}">
-                    <div class="cover" style="background: linear-gradient(135deg, ${event.color}44, ${event.color});">
-                        <span style="font-size:48px;">${event.emoji}</span>
-                        <span class="event-type">${event.type === 'public' ? '🌍 Public' : event.type === 'private' ? '🔒 Private' : '💻 Virtual'}</span>
-                        <div class="event-date-badge">
-                            <div class="day">${formatDay(event.date)}</div>
-                            <div class="month">${formatMonth(event.date)}</div>
-                        </div>
-                    </div>
-                    <div class="body">
-                        <div class="event-title">${event.name}</div>
-                        <div class="event-desc">${event.description}</div>
-                        <div class="event-meta">
-                            <span><i class="fas fa-map-pin"></i> ${event.location}</span>
-                            <span><i class="fas fa-clock"></i> ${formatTime(event.time)}</span>
-                            <span><i class="fas fa-user"></i> ${formatNumber(event.attendees)}</span>
-                        </div>
-                        <div class="event-tags">
-                            <span>#${event.category}</span>
-                            <span>${event.type}</span>
-                        </div>
-                        <div class="event-actions">
-                            ${event.attending ? 
-                                `<button class="attend-btn attending" onclick="cancelAttendance(${event.id})"><i class="fas fa-check"></i> Attending</button>` :
-                                `<button class="attend-btn attend" onclick="attendEvent(${event.id})"><i class="fas fa-plus"></i> Attend</button>`
-                            }
-                            <button class="action-icon" onclick="toggleSave(${event.id})">
-                                <i class="fas ${event.saved ? 'fa-bookmark' : 'fa-bookmark'}" style="color:${event.saved ? 'var(--primary)' : 'var(--gray)'}"></i>
-                            </button>
-                            <button class="action-icon" onclick="viewEvent(${event.id})"><i class="fas fa-arrow-right"></i></button>
-                        </div>
-                    </div>
-                </div>
-            `).join('');
-        }
+<div class="form-group">
+<label>Location</label>
+<input type="text" id="eventLocation" placeholder="Enter venue or online location...">
+</div>
 
-        // ===== HELPER FUNCTIONS =====
-        function formatDay(date) {
-            const d = new Date(date);
-            return d.getDate();
-        }
+<div class="form-group">
+<label>Category</label>
+<select id="eventCategory">
+<option value="music">🎵 Music</option>
+<option value="tech">💻 Tech</option>
+<option value="sports">⚽ Sports</option>
+<option value="art">🎨 Art & Design</option>
+<option value="business">💼 Business</option>
+<option value="networking">🤝 Networking</option>
+<option value="food">🍽️ Food & Drink</option>
+<option value="festival">🎉 Festival</option>
+</select>
+</div>
 
-        function formatMonth(date) {
-            const d = new Date(date);
-            const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-            return months[d.getMonth()];
-        }
+<div class="form-group">
+<label>Event Type</label>
+<select id="eventType">
+<option value="public">🌍 Public</option>
+<option value="private">🔒 Private (Invite Only)</option>
+<option value="virtual">💻 Virtual</option>
+</select>
+</div>
 
-        function formatTime(time) {
-            const [h, m] = time.split(':');
-            const hour = parseInt(h);
-            const ampm = hour >= 12 ? 'PM' : 'AM';
-            const hour12 = hour % 12 || 12;
-            return `${hour12}:${m} ${ampm}`;
-        }
+<button class="submit-btn" onclick="createEvent()">
+<i class="fas fa-plus"></i> Create Event
+</button>
+</div>
+</div>
 
-        function formatNumber(num) {
-            if (num >= 1000) {
-                return (num / 1000).toFixed(1) + 'K';
-            }
-            return num.toString();
-        }
+<!-- EVENT DETAILS MODAL -->
+<div class="modal-overlay" id="detailsModal">
+<div class="modal">
+<div class="modal-header">
+<h2>Event Details</h2>
+<button class="close-btn" onclick="closeDetails()">&times;</button>
+</div>
+<div id="detailsContent" class="details-content"></div>
+</div>
+</div>
 
-        // ===== TAB SWITCHING =====
-        function switchTab(tab) {
-            currentTab = tab;
-            document.querySelectorAll('.tab-btn').forEach(btn => {
-                btn.classList.toggle('active', btn.dataset.tab === tab);
-            });
-            renderEvents();
-        }
+<div class="toast" id="toast">
+<i class="fas fa-check-circle"></i>
+<span id="toastMessage"></span>
+</div>
 
-        // ===== SEARCH =====
-        function searchEvents() {
-            searchQuery = document.getElementById('searchInput').value;
-            renderEvents();
-        }
+<script>
+// ==========================================
+// GRAMITE UPCOMING EVENTS
+// JavaScript testing version - no API
+// ==========================================
 
-        function filterEvents() {
-            currentFilter = document.getElementById('filterSelect').value;
-            renderEvents();
-        }
+const STORAGE_KEY = 'gramite_events_test_v2';
 
-        // ===== EVENT ACTIONS =====
-        function attendEvent(id) {
-            const event = eventsData.find(e => e.id === id);
-            if (event) {
-                event.attending = true;
-                event.attendees++;
-                showToast(`✅ You're attending "${event.name}"!`);
-                renderEvents();
-            }
-        }
+const defaultEvents = [
+{
+id:1,
+name:"Gramite Innovation Expo 2027",
+description:"Showcase inventions, scientific projects, technology and innovative ideas from creators and students.",
+date:"2027-01-25",time:"10:00",location:"Ga-Rankuwa, Pretoria",
+category:"tech",type:"public",attendees:234,
+attending:true,hosting:false,saved:false,color:"#00aaff",emoji:"💡"
+},
+{
+id:2,
+name:"Future Technology Conference",
+description:"A gathering of developers, innovators and technology enthusiasts exploring the future of technology.",
+date:"2027-02-15",time:"09:00",location:"Johannesburg, South Africa",
+category:"tech",type:"public",attendees:120,
+attending:false,hosting:false,saved:true,color:"#00aaff",emoji:"💻"
+},
+{
+id:3,
+name:"Creative Arts Festival",
+description:"Celebrate art, photography, creativity and design with talented creators.",
+date:"2027-01-10",time:"14:00",location:"Pretoria, South Africa",
+category:"art",type:"public",attendees:456,
+attending:false,hosting:false,saved:false,color:"#ff44aa",emoji:"🎨"
+},
+{
+id:4,
+name:"Young Entrepreneurs Summit",
+description:"Meet young entrepreneurs, share ideas and discover business opportunities.",
+date:"2027-03-05",time:"11:00",location:"Cape Town, South Africa",
+category:"business",type:"public",attendees:89,
+attending:true,hosting:false,saved:false,color:"#ffaa00",emoji:"💼"
+},
+{
+id:5,
+name:"International Music Festival",
+description:"A celebration of music, culture, performances and entertainment.",
+date:"2027-04-18",time:"16:00",location:"Durban, South Africa",
+category:"music",type:"public",attendees:567,
+attending:false,hosting:false,saved:true,color:"#ff0050",emoji:"🎵"
+},
+{
+id:6,
+name:"Digital Creators Meetup",
+description:"Connect with digital creators, content producers and social media innovators.",
+date:"2027-01-08",time:"12:00",location:"Online (Virtual)",
+category:"networking",type:"virtual",attendees:234,
+attending:false,hosting:true,saved:false,color:"#aa66ff",emoji:"🤝"
+},
+{
+id:7,
+name:"Community Sports Tournament",
+description:"A friendly sports tournament open to everyone. Meet people and compete.",
+date:"2027-05-20",time:"08:00",location:"Pretoria, South Africa",
+category:"sports",type:"public",attendees:90,
+attending:false,hosting:false,saved:false,color:"#00ff88",emoji:"⚽"
+},
+{
+id:8,
+name:"Food and Culture Festival",
+description:"Explore different cuisines, cultural performances and traditional food.",
+date:"2027-06-12",time:"11:00",location:"Bloemfontein, South Africa",
+category:"food",type:"public",attendees:350,
+attending:false,hosting:false,saved:false,color:"#33cc99",emoji:"🍽️"
+}
+];
 
-        function cancelAttendance(id) {
-            const event = eventsData.find(e => e.id === id);
-            if (event && confirm(`Cancel attendance for "${event.name}"?`)) {
-                event.attending = false;
-                event.attendees--;
-                showToast(`❌ You've canceled attendance for "${event.name}"`);
-                renderEvents();
-            }
-        }
+let eventsData = loadEvents();
+let currentTab = 'upcoming';
+let currentFilter = 'all';
+let searchQuery = '';
+let nextId = Math.max(0,...eventsData.map(e=>Number(e.id)||0))+1;
+let toastTimer;
 
-        function toggleSave(id) {
-            const event = eventsData.find(e => e.id === id);
-            if (event) {
-                event.saved = !event.saved;
-                showToast(event.saved ? `⭐ Saved "${event.name}"` : `Removed "${event.name}" from saved`);
-                renderEvents();
-            }
-        }
+// ==========================================
+// DATE HELPERS
+// ==========================================
 
-        function viewEvent(id) {
-            const event = eventsData.find(e => e.id === id);
-            if (event) {
-                showToast(`📅 Viewing "${event.name}" - ${event.date} at ${event.location}`);
-            }
-        }
+function localDateString(date=new Date()){
+const y=date.getFullYear();
+const m=String(date.getMonth()+1).padStart(2,'0');
+const d=String(date.getDate()).padStart(2,'0');
+return `${y}-${m}-${d}`;
+}
 
-        // ===== CREATE EVENT =====
-        function openCreateModal() {
-            document.getElementById('createModal').classList.add('active');
-            // Set default date to today
-            const today = new Date().toISOString().split('T')[0];
-            document.getElementById('eventDate').value = today;
-            document.getElementById('eventTime').value = '18:00';
-        }
+function getEventDate(event){
+return new Date(`${event.date}T${event.time || '23:59'}:00`);
+}
 
-        function closeCreateModal() {
-            document.getElementById('createModal').classList.remove('active');
-            document.getElementById('eventName').value = '';
-            document.getElementById('eventDesc').value = '';
-            document.getElementById('eventLocation').value = '';
-        }
+function getEventStatus(event){
+const today=localDateString();
+if(event.date<today)return 'past';
+if(event.date===today)return 'today';
+return 'upcoming';
+}
 
-        function createEvent() {
-            const name = document.getElementById('eventName').value.trim();
-            const desc = document.getElementById('eventDesc').value.trim();
-            const date = document.getElementById('eventDate').value;
-            const time = document.getElementById('eventTime').value;
-            const location = document.getElementById('eventLocation').value.trim();
-            const category = document.getElementById('eventCategory').value;
-            const type = document.getElementById('eventType').value;
+function getDaysRemaining(event){
+const today=new Date();
+today.setHours(0,0,0,0);
+const target=new Date(event.date+'T00:00:00');
+return Math.round((target-today)/86400000);
+}
 
-            if (!name) {
-                showToast('⚠️ Please enter an event name');
-                return;
-            }
+function countdownText(event){
+const days=getDaysRemaining(event);
 
-            if (!date) {
-                showToast('⚠️ Please select a date');
-                return;
-            }
+if(days<0)return 'Event ended';
+if(days===0)return 'Happening today';
+if(days===1)return 'Tomorrow';
+if(days<=7)return `${days} days left`;
+return `${days} days to go`;
+}
 
-            const newEvent = {
-                id: nextId++,
-                name: name,
-                description: desc || 'No description provided',
-                date: date,
-                time: time || '12:00',
-                location: location || 'TBD',
-                category: category,
-                type: type,
-                attendees: 1,
-                attending: true,
-                hosting: type === 'private' ? true : false,
-                saved: false,
-                color: ['#ff0050', '#00aaff', '#ff44aa', '#ffaa00', '#33cc99', '#aa66ff', '#00ff88', '#ff6633'][nextId % 8],
-                emoji: ['🎵', '💻', '🎨', '💼', '🍽️', '🤝', '⚽', '🎶'][nextId % 8]
-            };
+function formatDay(date){
+return new Date(date+'T00:00:00').getDate();
+}
 
-            eventsData.unshift(newEvent);
-            closeCreateModal();
-            renderEvents();
-            showToast(`🎉 "${name}" created successfully!`);
-        }
+function formatMonth(date){
+return new Date(date+'T00:00:00').toLocaleDateString('en',{month:'short'});
+}
 
-        // ===== MODAL CLOSE ON OVERLAY CLICK =====
-        document.getElementById('createModal').addEventListener('click', function(e) {
-            if (e.target === this) {
-                closeCreateModal();
-            }
-        });
+function formatFullDate(date){
+return new Date(date+'T00:00:00').toLocaleDateString('en-ZA',{
+weekday:'long',day:'numeric',month:'long',year:'numeric'
+});
+}
 
-        // ===== TOAST =====
-        function showToast(message) {
-            const toast = document.getElementById('toast');
-            const toastMessage = document.getElementById('toastMessage');
-            toastMessage.textContent = message;
-            toast.classList.add('show');
-            setTimeout(() => {
-                toast.classList.remove('show');
-            }, 3000);
-        }
+function formatTime(time){
+const [h,m]=time.split(':');
+const hour=Number(h);
+return `${hour%12||12}:${m} ${hour>=12?'PM':'AM'}`;
+}
 
-        // ===== INIT =====
-        renderEvents();
+function formatNumber(num){
+return Number(num)>=1000?(Number(num)/1000).toFixed(1)+'K':String(num);
+}
 
-        // ===== KEYBOARD SHORTCUTS =====
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape') {
-                closeCreateModal();
-            }
-            if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
-                e.preventDefault();
-                document.getElementById('searchInput').focus();
-            }
-            if ((e.ctrlKey || e.metaKey) && e.key === 'n') {
-                e.preventDefault();
-                openCreateModal();
-            }
-        });
-    </script>
+// ==========================================
+// LOCAL STORAGE
+// ==========================================
 
+function loadEvents(){
+try{
+const saved=localStorage.getItem(STORAGE_KEY);
+if(saved){
+const parsed=JSON.parse(saved);
+if(Array.isArray(parsed))return parsed;
+}
+}catch(error){
+console.error('Could not load events:',error);
+}
+return defaultEvents.map(e=>({...e}));
+}
+
+function saveEvents(){
+try{
+localStorage.setItem(STORAGE_KEY,JSON.stringify(eventsData));
+}catch(error){
+showToast('Unable to save events in this browser.');
+}
+}
+
+// ==========================================
+// COUNTS AND STATISTICS
+// ==========================================
+
+function updateCounts(){
+const upcoming=eventsData.filter(e=>getEventStatus(e)==='upcoming');
+const today=eventsData.filter(e=>getEventStatus(e)==='today');
+const past=eventsData.filter(e=>getEventStatus(e)==='past');
+const attending=eventsData.filter(e=>e.attending);
+const hosting=eventsData.filter(e=>e.hosting);
+const saved=eventsData.filter(e=>e.saved);
+
+document.getElementById('upcomingTotal').textContent=upcoming.length;
+document.getElementById('todayTotal').textContent=today.length;
+document.getElementById('attendingTotal').textContent=attending.length;
+document.getElementById('pastTotal').textContent=past.length;
+
+document.getElementById('count-upcoming').textContent=upcoming.length;
+document.getElementById('count-today').textContent=today.length;
+document.getElementById('count-all').textContent=eventsData.length;
+document.getElementById('count-attending').textContent=attending.length;
+document.getElementById('count-hosting').textContent=hosting.length;
+document.getElementById('count-saved').textContent=saved.length;
+document.getElementById('count-past').textContent=past.length;
+}
+
+// ==========================================
+// RENDER EVENTS
+// ==========================================
+
+function renderEvents(){
+updateCounts();
+
+let filtered=[...eventsData];
+
+switch(currentTab){
+case 'upcoming':
+filtered=filtered.filter(e=>getEventStatus(e)==='upcoming');
+break;
+case 'today':
+filtered=filtered.filter(e=>getEventStatus(e)==='today');
+break;
+case 'attending':
+filtered=filtered.filter(e=>e.attending);
+break;
+case 'hosting':
+filtered=filtered.filter(e=>e.hosting);
+break;
+case 'saved':
+filtered=filtered.filter(e=>e.saved);
+break;
+case 'past':
+filtered=filtered.filter(e=>getEventStatus(e)==='past');
+break;
+}
+
+if(currentFilter!=='all'){
+filtered=filtered.filter(e=>e.category===currentFilter);
+}
+
+if(searchQuery){
+const q=searchQuery.toLowerCase();
+filtered=filtered.filter(e=>
+e.name.toLowerCase().includes(q)||
+e.description.toLowerCase().includes(q)||
+e.location.toLowerCase().includes(q)||
+e.category.toLowerCase().includes(q)
+);
+}
+
+// Sort upcoming events by nearest date.
+// Past events appear with most recent first.
+if(currentTab==='past'){
+filtered.sort((a,b)=>getEventDate(b)-getEventDate(a));
+}else{
+filtered.sort((a,b)=>getEventDate(a)-getEventDate(b));
+}
+
+const titles={
+upcoming:'Upcoming Events',
+today:'Happening Today',
+all:'All Events',
+attending:'Events You Are Attending',
+hosting:'Events You Are Hosting',
+saved:'Saved Events',
+past:'Past Events'
+};
+
+document.getElementById('sectionTitle').textContent=titles[currentTab];
+document.getElementById('resultsCount').textContent=
+`${filtered.length} event${filtered.length===1?'':'s'}`;
+
+const grid=document.getElementById('eventsGrid');
+
+if(!filtered.length){
+const messages={
+upcoming:['fa-calendar-plus','No upcoming events','There are no upcoming events matching your search.'],
+today:['fa-sun','Nothing happening today','Check back later for events happening today.'],
+all:['fa-calendar-times','No events found','Try changing your search or filters.'],
+attending:['fa-user-check','Not attending any events','Explore upcoming events and join one.'],
+hosting:['fa-star','No hosted events','Events you host will appear here.'],
+saved:['fa-bookmark','No saved events','Bookmark events to find them here later.'],
+past:['fa-history','No past events','Your completed events will appear here.']
+};
+const msg=messages[currentTab];
+
+grid.innerHTML=`
+<div class="empty-state">
+<i class="fas ${msg[0]}"></i>
+<h3>${msg[1]}</h3>
+<p>${msg[2]}</p>
+</div>`;
+return;
+}
+
+grid.innerHTML=filtered.map(event=>{
+const status=getEventStatus(event);
+const isPast=status==='past';
+const isToday=status==='today';
+
+const countdownClass=isPast?'past':isToday?'today':'';
+
+return `
+<div class="event-card">
+<div class="cover" style="background:linear-gradient(135deg,${event.color}44,${event.color});">
+<span class="cover-emoji">${escapeHTML(event.emoji)}</span>
+
+<span class="event-type">
+${event.type==='public'?'🌍 Public':event.type==='private'?'🔒 Private':'💻 Virtual'}
+</span>
+
+<div class="countdown ${countdownClass}">
+<i class="fas fa-clock"></i> ${countdownText(event)}
+</div>
+
+<div class="event-date-badge">
+<div class="day">${formatDay(event.date)}</div>
+<div class="month">${formatMonth(event.date)}</div>
+</div>
+</div>
+
+<div class="event-body">
+<div class="event-title">${escapeHTML(event.name)}</div>
+<div class="event-desc">${escapeHTML(event.description)}</div>
+
+<div class="event-meta">
+<span><i class="fas fa-map-marker-alt"></i>${escapeHTML(event.location)}</span>
+<span><i class="fas fa-clock"></i>${formatTime(event.time)}</span>
+<span><i class="fas fa-user"></i>${formatNumber(event.attendees)}</span>
+</div>
+
+<div class="event-tags">
+<span>#${escapeHTML(event.category)}</span>
+<span>${escapeHTML(event.type)}</span>
+${event.hosting?'<span>Hosting</span>':''}
+</div>
+
+<div class="event-actions">
+${isPast?
+`<button class="attend-btn" disabled style="background:#333;color:#888;cursor:not-allowed">
+<i class="fas fa-flag-checkered"></i> Completed
+</button>`:
+event.attending?
+`<button class="attend-btn attending" onclick="cancelAttendance(${event.id})">
+<i class="fas fa-check"></i> Attending
+</button>`:
+`<button class="attend-btn attend" onclick="attendEvent(${event.id})">
+<i class="fas fa-plus"></i> Attend
+</button>`
+}
+
+<button class="action-icon" onclick="toggleSave(${event.id})" title="Save event">
+<i class="fas fa-bookmark" style="color:${event.saved?'var(--primary)':'var(--gray)'}"></i>
+</button>
+
+<button class="action-icon" onclick="viewEvent(${event.id})" title="View details">
+<i class="fas fa-arrow-right"></i>
+</button>
+</div>
+</div>
+</div>`;
+}).join('');
+}
+
+// ==========================================
+// SAFE HTML OUTPUT
+// ==========================================
+
+function escapeHTML(value){
+return String(value??'').replace(/[&<>"']/g,char=>({
+'&':'&amp;',
+'<':'&lt;',
+'>':'&gt;',
+'"':'&quot;',
+"'":'&#039;'
+}[char]));
+}
+
+// ==========================================
+// TABS, SEARCH AND FILTERS
+// ==========================================
+
+function switchTab(tab){
+currentTab=tab;
+
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+btn.classList.toggle('active',btn.dataset.tab===tab);
+});
+
+renderEvents();
+}
+
+function searchEvents(){
+searchQuery=document.getElementById('searchInput').value.trim();
+renderEvents();
+}
+
+function filterEvents(){
+currentFilter=document.getElementById('filterSelect').value;
+renderEvents();
+}
+
+// ==========================================
+// ATTENDANCE
+// ==========================================
+
+function attendEvent(id){
+const event=eventsData.find(e=>e.id===id);
+if(!event||getEventStatus(event)==='past')return;
+
+if(event.attending){
+showToast('You are already attending this event.');
+return;
+}
+
+event.attending=true;
+event.attendees=Math.max(0,Number(event.attendees)||0)+1;
+
+saveEvents();
+renderEvents();
+showToast(`You're attending "${event.name}"!`);
+}
+
+function cancelAttendance(id){
+const event=eventsData.find(e=>e.id===id);
+if(!event)return;
+
+if(!confirm(`Cancel your attendance for "${event.name}"?`))return;
+
+event.attending=false;
+event.attendees=Math.max(0,(Number(event.attendees)||0)-1);
+
+saveEvents();
+renderEvents();
+showToast('Your attendance has been cancelled.');
+}
+
+// ==========================================
+// SAVE EVENTS
+// ==========================================
+
+function toggleSave(id){
+const event=eventsData.find(e=>e.id===id);
+if(!event)return;
+
+event.saved=!event.saved;
+
+saveEvents();
+renderEvents();
+
+showToast(event.saved?
+`"${event.name}" added to saved events.`:
+`"${event.name}" removed from saved events.`);
+}
+
+// ==========================================
+// EVENT DETAILS
+// ==========================================
+
+function viewEvent(id){
+const event=eventsData.find(e=>e.id===id);
+if(!event)return;
+
+const status=getEventStatus(event);
+
+document.getElementById('detailsContent').innerHTML=`
+<h3>${escapeHTML(event.emoji)} ${escapeHTML(event.name)}</h3>
+
+<p>${escapeHTML(event.description)}</p>
+
+<p><strong>Date:</strong> ${formatFullDate(event.date)}</p>
+<p><strong>Time:</strong> ${formatTime(event.time)}</p>
+<p><strong>Location:</strong> ${escapeHTML(event.location)}</p>
+<p><strong>Category:</strong> ${escapeHTML(event.category)}</p>
+<p><strong>Event type:</strong> ${escapeHTML(event.type)}</p>
+<p><strong>Attendees:</strong> ${formatNumber(event.attendees)}</p>
+<p><strong>Status:</strong> ${status==='past'?'Completed':status==='today'?'Happening Today':countdownText(event)}</p>
+<p><strong>Organiser:</strong> ${event.hosting?'You':'Gramite event organiser'}</p>
+`;
+
+document.getElementById('detailsModal').classList.add('active');
+}
+
+function closeDetails(){
+document.getElementById('detailsModal').classList.remove('active');
+}
+
+// ==========================================
+// CREATE EVENT
+// ==========================================
+
+function openCreateModal(){
+const today=localDateString();
+
+document.getElementById('eventDate').min=today;
+document.getElementById('eventDate').value=today;
+document.getElementById('eventTime').value='18:00';
+
+document.getElementById('createModal').classList.add('active');
+}
+
+function closeCreateModal(){
+document.getElementById('createModal').classList.remove('active');
+
+document.getElementById('eventName').value='';
+document.getElementById('eventDesc').value='';
+document.getElementById('eventLocation').value='';
+}
+
+function createEvent(){
+const name=document.getElementById('eventName').value.trim();
+const description=document.getElementById('eventDesc').value.trim();
+const date=document.getElementById('eventDate').value;
+const time=document.getElementById('eventTime').value;
+const location=document.getElementById('eventLocation').value.trim();
+const category=document.getElementById('eventCategory').value;
+const type=document.getElementById('eventType').value;
+
+if(!name){
+showToast('Please enter an event name.');
+return;
+}
+
+if(!date){
+showToast('Please select an event date.');
+return;
+}
+
+if(date<localDateString()){
+showToast('You cannot create an event in the past.');
+return;
+}
+
+if(!time){
+showToast('Please select an event time.');
+return;
+}
+
+const colors=[
+'#ff0050','#00aaff','#ff44aa','#ffaa00',
+'#33cc99','#aa66ff','#00ff88','#ff6633'
+];
+
+const emojis=['🎵','💻','🎨','💼','🍽️','🤝','⚽','🎉'];
+
+const index=nextId%colors.length;
+
+const newEvent={
+id:nextId++,
+name,
+description:description||'No description provided.',
+date,
+time,
+location:location||'Location to be announced',
+category,
+type,
+attendees:1,
+attending:true,
+hosting:true,
+saved:false,
+color:colors[index],
+emoji:emojis[index]
+};
+
+eventsData.push(newEvent);
+
+saveEvents();
+closeCreateModal();
+
+// Automatically show the new event.
+currentTab=getEventStatus(newEvent);
+if(currentTab==='today')currentTab='today';
+
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+btn.classList.toggle('active',btn.dataset.tab===currentTab);
+});
+
+document.getElementById('searchInput').value='';
+document.getElementById('filterSelect').value='all';
+searchQuery='';
+currentFilter='all';
+
+renderEvents();
+showToast(`"${name}" created successfully!`);
+}
+
+// ==========================================
+// TOAST NOTIFICATIONS
+// ==========================================
+
+function showToast(message){
+const toast=document.getElementById('toast');
+
+document.getElementById('toastMessage').textContent=message;
+toast.classList.add('show');
+
+clearTimeout(toastTimer);
+toastTimer=setTimeout(()=>{
+toast.classList.remove('show');
+},3000);
+}
+
+// ==========================================
+// MODAL AND KEYBOARD EVENTS
+// ==========================================
+
+document.getElementById('createModal').addEventListener('click',function(e){
+if(e.target===this)closeCreateModal();
+});
+
+document.getElementById('detailsModal').addEventListener('click',function(e){
+if(e.target===this)closeDetails();
+});
+
+document.addEventListener('keydown',function(e){
+if(e.key==='Escape'){
+closeCreateModal();
+closeDetails();
+}
+
+if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){
+e.preventDefault();
+document.getElementById('searchInput').focus();
+}
+
+if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='n'){
+e.preventDefault();
+openCreateModal();
+}
+});
+
+// ==========================================
+// AUTOMATIC DATE REFRESH
+// ==========================================
+
+// Refresh event categories when the date changes.
+setInterval(()=>{
+renderEvents();
+},60000);
+
+// ==========================================
+// INITIALIZE
+// ==========================================
+
+renderEvents();
+
+</script>
 </body>
 </html>
