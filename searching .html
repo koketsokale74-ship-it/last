@@ -12,555 +12,214 @@
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-
 :root{
---primary:#ff1a1a;
---bg:#0b0b0e;
---card:#17171c;
---surface:#202027;
---border:#2b2b35;
---text:#f0f0f5;
---muted:#9999a8;
---online:#22d66b;
---status:#ff922b;
+--primary:#ff1a1a;--bg:#0b0b0e;--card:#17171c;--surface:#202027;
+--border:#2b2b35;--text:#f0f0f5;--muted:#9999a8;
+--online:#22d66b;--status:#ff922b
 }
-
 body{
-font-family:Inter,sans-serif;
-background:var(--bg);
-color:var(--text);
-min-height:100vh;
-padding:24px 16px 60px;
-background-image:radial-gradient(circle at 20% 10%,#241010 0%,transparent 45%);
+font-family:Inter,sans-serif;background:var(--bg);color:var(--text);
+min-height:100vh;padding:24px 16px 60px;
+background-image:radial-gradient(circle at 20% 10%,#241010 0%,transparent 45%)
 }
-
 .app-wrapper{width:100%;max-width:680px;margin:auto}
-
-.page-heading{
-font-family:'Space Grotesk',sans-serif;
-font-size:1.8rem;
-font-weight:700;
-margin-bottom:18px;
-}
+.page-heading{font-family:'Space Grotesk',sans-serif;font-size:1.8rem;font-weight:700;margin-bottom:18px}
 .page-heading span{color:var(--primary)}
-
 .search-header{
-background:var(--card);
-border:1px solid var(--border);
-border-radius:18px;
-padding:5px 18px;
-display:flex;
-align-items:center;
-gap:13px;
-transition:.2s;
+background:var(--card);border:1px solid var(--border);border-radius:18px;
+padding:5px 18px;display:flex;align-items:center;gap:13px;transition:.2s
 }
-.search-header:focus-within{
-border-color:var(--primary);
-box-shadow:0 0 0 3px rgba(255,26,26,.12);
-}
+.search-header:focus-within{border-color:var(--primary);box-shadow:0 0 0 3px rgba(255,26,26,.12)}
 .search-header i{color:var(--muted);font-size:1.1rem}
 .search-input{
-width:100%;
-padding:15px 0;
-border:none;
-outline:none;
-background:transparent;
-color:white;
-font-size:1rem;
+width:100%;padding:15px 0;border:none;outline:none;background:transparent;
+color:white;font-size:1rem
 }
 .search-input::placeholder{color:var(--muted)}
 .clear-search{
-border:none;
-background:transparent;
-color:var(--muted);
-font-size:1.1rem;
-cursor:pointer;
-display:none;
-padding:8px;
+border:none;background:transparent;color:var(--muted);font-size:1.1rem;
+cursor:pointer;display:none;padding:8px
 }
-
-.filter-row{
-display:flex;
-gap:9px;
-overflow-x:auto;
-padding:17px 0 8px;
-scrollbar-width:none;
-}
+.filter-row{display:flex;gap:9px;overflow-x:auto;padding:17px 0 8px;scrollbar-width:none}
 .filter-row::-webkit-scrollbar{display:none}
 .filter-btn{
-flex-shrink:0;
-background:var(--card);
-border:1px solid var(--border);
-color:var(--muted);
-padding:9px 16px;
-border-radius:30px;
-font-size:.8rem;
-font-weight:600;
-cursor:pointer;
-transition:.2s;
+flex-shrink:0;background:var(--card);border:1px solid var(--border);
+color:var(--muted);padding:9px 16px;border-radius:30px;font-size:.8rem;
+font-weight:600;cursor:pointer;transition:.2s
 }
-.filter-btn.active,.filter-btn:hover{
-background:var(--primary);
-border-color:var(--primary);
-color:white;
-}
+.filter-btn.active,.filter-btn:hover{background:var(--primary);border-color:var(--primary);color:white}
 
-/* ALL GRAMITE USERS */
+/* DIRECTORY */
 .directory-section{
-margin-top:25px;
-background:linear-gradient(145deg,#191317,#17171c 65%);
-border:1px solid #38252a;
-border-radius:19px;
-padding:17px;
+margin-top:25px;background:linear-gradient(145deg,#191317,#17171c 65%);
+border:1px solid #38252a;border-radius:19px;padding:17px
 }
-.directory-header{
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:10px;
-margin-bottom:8px;
-}
+.directory-header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
 .directory-title{
-font-family:'Space Grotesk',sans-serif;
-font-size:1.15rem;
-font-weight:700;
-display:flex;
-align-items:center;
-gap:9px;
+font-family:'Space Grotesk',sans-serif;font-size:1.15rem;font-weight:700;
+display:flex;align-items:center;gap:9px
 }
 .directory-title i{color:var(--primary)}
-.directory-count{
-color:var(--muted);
-font-size:.72rem;
-white-space:nowrap;
-}
-.directory-description{
-color:var(--muted);
-font-size:.78rem;
-line-height:1.6;
-margin-bottom:15px;
-}
+.directory-count{color:var(--muted);font-size:.72rem;white-space:nowrap}
+.directory-description{color:var(--muted);font-size:.78rem;line-height:1.6;margin-bottom:15px}
 .directory-search{
-background:#101014;
-border:1px solid var(--border);
-border-radius:12px;
-display:flex;
-align-items:center;
-gap:10px;
-padding:0 12px;
-margin-bottom:14px;
+background:#101014;border:1px solid var(--border);border-radius:12px;
+display:flex;align-items:center;gap:10px;padding:0 12px;margin-bottom:14px
 }
 .directory-search:focus-within{border-color:var(--primary)}
 .directory-search i{color:var(--muted)}
 .directory-input{
-width:100%;
-min-width:0;
-background:transparent;
-border:none;
-outline:none;
-padding:12px 0;
-color:white;
-font-size:.85rem;
-font-family:Inter,sans-serif;
+width:100%;min-width:0;background:transparent;border:none;outline:none;
+padding:12px 0;color:white;font-size:.85rem;font-family:Inter,sans-serif
 }
 .directory-input::placeholder{color:var(--muted)}
-.directory-refresh{
-background:transparent;
-border:none;
-color:var(--muted);
-padding:8px;
-cursor:pointer;
-font-size:.95rem;
-}
+.directory-refresh{background:transparent;border:none;color:var(--muted);padding:8px;cursor:pointer;font-size:.95rem}
 .directory-refresh:hover{color:var(--primary)}
 .directory-list{display:flex;flex-direction:column;gap:10px}
 .directory-card{
-background:#202027;
-border:1px solid var(--border);
-border-radius:14px;
-padding:12px;
-display:flex;
-align-items:center;
-gap:11px;
-cursor:pointer;
-transition:.2s;
-min-width:0;
+background:#202027;border:1px solid var(--border);border-radius:14px;
+padding:12px;display:flex;align-items:center;gap:11px;cursor:pointer;
+transition:.2s;min-width:0
 }
-.directory-card:hover{
-border-color:#594047;
-background:#25252d;
-}
+.directory-card:hover{border-color:#594047;background:#25252d}
 .directory-info{flex:1;min-width:0}
-.directory-name{
-font-weight:700;
-font-size:.87rem;
-overflow-wrap:anywhere;
-}
-.directory-username{
-color:var(--muted);
-font-size:.74rem;
-margin-top:4px;
-}
+.directory-name{font-weight:700;font-size:.87rem;overflow-wrap:anywhere}
+.directory-username{color:var(--muted);font-size:.74rem;margin-top:4px}
 .directory-bio{
-color:#b4b4c0;
-font-size:.72rem;
-margin-top:5px;
-overflow:hidden;
-display:-webkit-box;
--webkit-line-clamp:2;
--webkit-box-orient:vertical;
+color:#b4b4c0;font-size:.72rem;margin-top:5px;overflow:hidden;
+display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical
 }
-.directory-action{
-display:flex;
-flex-direction:column;
-gap:6px;
-flex-shrink:0;
-align-items:stretch;
-}
+.directory-action{display:flex;flex-direction:column;gap:6px;flex-shrink:0;align-items:stretch}
 .friend-action{
-border:none;
-border-radius:30px;
-padding:9px 12px;
-font-size:.68rem;
-font-weight:700;
-cursor:pointer;
-white-space:nowrap;
-transition:.2s;
+border:none;border-radius:30px;padding:9px 12px;font-size:.68rem;
+font-weight:700;cursor:pointer;white-space:nowrap;transition:.2s
 }
 .friend-action.add{background:var(--primary);color:white}
 .friend-action.add:hover{background:#d90000}
-.friend-action.requested{
-background:#30252a;
-color:#ff9292;
-border:1px solid #633b42;
-cursor:default;
-}
-.friend-action.friends{
-background:#202c25;
-color:#65dc91;
-border:1px solid #315b3f;
-cursor:default;
-}
+.friend-action.requested{background:#30252a;color:#ff9292;border:1px solid #633b42;cursor:default}
+.friend-action.friends{background:#202c25;color:#65dc91;border:1px solid #315b3f;cursor:default}
 .friend-action.accept{background:#1d9d51;color:white}
-.friend-action.decline{
-background:#302027;
-color:#ff8585;
-border:1px solid #633b42;
-}
+.friend-action.decline{background:#302027;color:#ff8585;border:1px solid #633b42}
+.friend-action.view-profile{background:#292932;color:white;border:1px solid #484852}
+.friend-action.view-profile:hover{background:var(--primary);border-color:var(--primary)}
 .friend-action:disabled{opacity:.7;cursor:default}
-
-.view-directory-profile{
-background:transparent;
-border:1px solid #686875;
-color:white;
-border-radius:30px;
-padding:8px 11px;
-font-size:.66rem;
-font-weight:700;
-cursor:pointer;
-white-space:nowrap;
-transition:.2s;
-}
-.view-directory-profile:hover{
-background:var(--primary);
-border-color:var(--primary);
-}
-
-.directory-state{
-text-align:center;
-padding:22px 12px;
-color:var(--muted);
-font-size:.8rem;
-line-height:1.7;
-}
-.directory-state i{
-display:block;
-font-size:1.4rem;
-color:var(--primary);
-margin-bottom:10px;
-}
+.directory-state{text-align:center;padding:22px 12px;color:var(--muted);font-size:.8rem;line-height:1.7}
+.directory-state i{display:block;font-size:1.4rem;color:var(--primary);margin-bottom:10px}
 .directory-footer{
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:10px;
-margin-top:13px;
-padding-top:12px;
-border-top:1px solid var(--border);
+display:flex;align-items:center;justify-content:space-between;gap:10px;
+margin-top:13px;padding-top:12px;border-top:1px solid var(--border)
 }
 .directory-footer-text{color:var(--muted);font-size:.68rem}
-.directory-footer button{
-background:transparent;
-border:none;
-color:#ff7777;
-font-weight:700;
-font-size:.75rem;
-cursor:pointer;
-}
+.directory-footer button{background:transparent;border:none;color:#ff7777;font-weight:700;font-size:.75rem;cursor:pointer}
 
 /* SEARCH HISTORY */
-.history-panel{
-margin-top:12px;
-background:var(--card);
-border:1px solid var(--border);
-border-radius:16px;
-overflow:hidden;
-}
-.history-header{
-display:flex;
-align-items:center;
-justify-content:space-between;
-padding:14px;
-border-bottom:1px solid var(--border);
-}
+.history-panel{margin-top:12px;background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden}
+.history-header{display:flex;align-items:center;justify-content:space-between;padding:14px;border-bottom:1px solid var(--border)}
 .history-title{font-weight:700;font-size:.88rem}
 .history-title i{color:var(--muted);margin-right:7px}
-.history-clear{
-border:none;
-background:transparent;
-color:#ff7777;
-font-size:.75rem;
-font-weight:700;
-cursor:pointer;
-padding:6px;
-}
-.history-item{
-display:flex;
-align-items:center;
-gap:12px;
-padding:13px 14px;
-border-bottom:1px solid var(--border);
-}
+.history-clear{border:none;background:transparent;color:#ff7777;font-size:.75rem;font-weight:700;cursor:pointer;padding:6px}
+.history-item{display:flex;align-items:center;gap:12px;padding:13px 14px;border-bottom:1px solid var(--border)}
 .history-item:last-child{border-bottom:none}
 .history-search{
-display:flex;
-align-items:center;
-gap:12px;
-flex:1;
-min-width:0;
-background:transparent;
-border:none;
-color:var(--text);
-text-align:left;
-cursor:pointer;
-overflow-wrap:anywhere;
+display:flex;align-items:center;gap:12px;flex:1;min-width:0;
+background:transparent;border:none;color:var(--text);text-align:left;
+cursor:pointer;overflow-wrap:anywhere
 }
 .history-search i{color:var(--muted)}
-.history-delete{
-background:transparent;
-border:none;
-color:var(--muted);
-padding:9px;
-cursor:pointer;
-}
+.history-delete{background:transparent;border:none;color:var(--muted);padding:9px;cursor:pointer}
 .history-delete:hover{color:var(--primary)}
-.history-empty{
-padding:18px;
-text-align:center;
-color:var(--muted);
-font-size:.8rem;
-}
+.history-empty{padding:18px;text-align:center;color:var(--muted);font-size:.8rem}
 
 /* SEARCH RESULTS */
 .section{margin-top:28px}
 .section-heading{
-display:flex;
-align-items:center;
-gap:10px;
-font-family:'Space Grotesk',sans-serif;
-font-size:1.15rem;
-font-weight:700;
-margin-bottom:15px;
+display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;
+font-size:1.15rem;font-weight:700;margin-bottom:15px
 }
-.section-heading::before{
-content:'';
-width:5px;
-height:23px;
-border-radius:5px;
-background:var(--primary);
-}
-.result-count{
-color:var(--muted);
-font-size:.75rem;
-font-weight:500;
-margin-left:auto;
-}
+.section-heading::before{content:'';width:5px;height:23px;border-radius:5px;background:var(--primary)}
+.result-count{color:var(--muted);font-size:.75rem;font-weight:500;margin-left:auto}
 .results-list{display:flex;flex-direction:column;gap:12px}
 .account-card{
-background:var(--card);
-border:1px solid var(--border);
-border-radius:16px;
-padding:13px;
-display:flex;
-align-items:center;
-gap:13px;
-cursor:pointer;
-transition:.2s;
+background:var(--card);border:1px solid var(--border);border-radius:16px;
+padding:13px;display:flex;align-items:center;gap:13px;cursor:pointer;transition:.2s
 }
 .account-card:hover{background:#202027;border-color:#49404a}
 .account-info{flex:1;min-width:0}
-.account-name{
-font-weight:700;
-font-size:.95rem;
-overflow-wrap:anywhere;
-}
+.account-name{font-weight:700;font-size:.95rem;overflow-wrap:anywhere}
 .account-username{color:var(--muted);font-size:.8rem;margin-top:3px}
 .account-bio{
-color:#b4b4c0;
-font-size:.76rem;
-margin-top:5px;
-overflow:hidden;
-display:-webkit-box;
--webkit-line-clamp:2;
--webkit-box-orient:vertical;
+color:#b4b4c0;font-size:.76rem;margin-top:5px;overflow:hidden;
+display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical
 }
 .verified{color:#3998ff;font-size:.78rem;margin-left:4px}
 .following-label{color:#ff8585;font-size:.7rem;margin-top:4px}
 .open-profile{
-background:transparent;
-border:1px solid var(--primary);
-color:white;
-border-radius:30px;
-padding:8px 13px;
-font-size:.72rem;
-font-weight:700;
-cursor:pointer;
-flex-shrink:0;
+background:transparent;border:1px solid var(--primary);color:white;
+border-radius:30px;padding:8px 13px;font-size:.72rem;font-weight:700;
+cursor:pointer;flex-shrink:0
 }
 .avatar-wrap{
-width:53px;
-height:53px;
-position:relative;
-flex-shrink:0;
-border-radius:50%;
-padding:2px;
-background:transparent;
+width:53px;height:53px;position:relative;flex-shrink:0;border-radius:50%;
+padding:2px;background:transparent
 }
 .avatar-wrap.has-active-status{
-padding:3px;
-background:var(--status);
-box-shadow:0 0 0 2px rgba(255,146,43,.2),0 0 14px rgba(255,146,43,.25);
+padding:3px;background:var(--status);
+box-shadow:0 0 0 2px rgba(255,146,43,.2),0 0 14px rgba(255,146,43,.25)
 }
 .account-avatar,.mini-avatar{
-width:100%;
-height:100%;
-display:block;
-border-radius:50%;
-object-fit:cover;
-background:#292932;
+width:100%;height:100%;display:block;border-radius:50%;object-fit:cover;background:#292932
 }
 .avatar-fallback{
-display:flex;
-justify-content:center;
-align-items:center;
-color:white;
-font-weight:700;
-font-size:1rem;
-background:#292932;
+display:flex;justify-content:center;align-items:center;color:white;
+font-weight:700;font-size:1rem;background:#292932
 }
 .online-indicator{
-position:absolute;
-width:13px;
-height:13px;
-right:-1px;
-bottom:-1px;
-background:var(--online);
-border:2px solid var(--card);
-border-radius:50%;
-box-shadow:0 0 8px rgba(34,214,107,.5);
-z-index:2;
+position:absolute;width:13px;height:13px;right:-1px;bottom:-1px;
+background:var(--online);border:2px solid var(--card);border-radius:50%;
+box-shadow:0 0 8px rgba(34,214,107,.5);z-index:2
 }
 .directory-card .avatar-wrap{width:49px;height:49px}
 .directory-card .online-indicator{border-color:#202027}
 .account-card .avatar-wrap{width:53px;height:53px}
 .post-author .avatar-wrap{width:38px;height:38px}
 .post-author .online-indicator{width:11px;height:11px}
-.post-author{
-display:flex;
-align-items:center;
-gap:10px;
-margin-bottom:13px;
-cursor:pointer;
-}
+.post-author{display:flex;align-items:center;gap:10px;margin-bottom:13px;cursor:pointer}
 .post-author-info{min-width:0}
 .post-author-name{font-weight:700;font-size:.85rem}
 .post-author-username{color:var(--muted);font-size:.72rem;margin-top:3px}
 .post-card{
-background:var(--card);
-border:1px solid var(--border);
-border-radius:16px;
-padding:16px;
-cursor:pointer;
-transition:.2s;
+background:var(--card);border:1px solid var(--border);border-radius:16px;
+padding:16px;cursor:pointer;transition:.2s
 }
 .post-card:hover{border-color:#49404a}
-.post-content{
-font-size:.9rem;
-line-height:1.6;
-white-space:pre-wrap;
-overflow-wrap:anywhere;
-}
+.post-content{font-size:.9rem;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
 .post-media{
-width:100%;
-max-height:350px;
-object-fit:contain;
-background:#080808;
-border-radius:12px;
-margin-top:12px;
+width:100%;max-height:350px;object-fit:contain;background:#080808;
+border-radius:12px;margin-top:12px
 }
 .post-meta{color:var(--muted);font-size:.72rem;margin-top:12px}
 .hashtag-link{color:#ff7777;font-weight:700;cursor:pointer}
 .hashtag-link:hover{text-decoration:underline}
 .hashtag-card{
-background:var(--card);
-border:1px solid var(--border);
-border-radius:14px;
-padding:15px;
-display:flex;
-align-items:center;
-gap:13px;
-cursor:pointer;
-transition:.2s;
+background:var(--card);border:1px solid var(--border);border-radius:14px;
+padding:15px;display:flex;align-items:center;gap:13px;cursor:pointer;transition:.2s
 }
 .hashtag-card:hover{border-color:var(--primary);background:#202027}
 .hashtag-icon{
-width:43px;
-height:43px;
-border-radius:13px;
-display:flex;
-align-items:center;
-justify-content:center;
-background:rgba(255,26,26,.12);
-color:var(--primary);
-font-size:1.2rem;
+width:43px;height:43px;border-radius:13px;display:flex;align-items:center;
+justify-content:center;background:rgba(255,26,26,.12);color:var(--primary);font-size:1.2rem
 }
 .hashtag-info{flex:1}
 .hashtag-name{font-weight:700;font-size:.95rem}
 .hashtag-count{color:var(--muted);font-size:.74rem;margin-top:4px}
 .state-box{
-background:var(--card);
-border:1px solid var(--border);
-border-radius:16px;
-padding:30px 18px;
-text-align:center;
-color:var(--muted);
-font-size:.85rem;
-line-height:1.6;
+background:var(--card);border:1px solid var(--border);border-radius:16px;
+padding:30px 18px;text-align:center;color:var(--muted);font-size:.85rem;line-height:1.6
 }
-.state-box i{
-display:block;
-font-size:1.8rem;
-color:var(--primary);
-margin-bottom:12px;
-}
+.state-box i{display:block;font-size:1.8rem;color:var(--primary);margin-bottom:12px}
 .loading-spinner{
-width:27px;
-height:27px;
-border:3px solid #333;
-border-top-color:var(--primary);
-border-radius:50%;
-animation:spin .7s linear infinite;
-margin:0 auto 12px;
+width:27px;height:27px;border:3px solid #333;border-top-color:var(--primary);
+border-radius:50%;animation:spin .7s linear infinite;margin:0 auto 12px
 }
 @keyframes spin{to{transform:rotate(360deg)}}
 .hidden{display:none!important}
@@ -575,7 +234,6 @@ body{padding:18px 12px 50px}
 .directory-card{gap:9px;padding:10px}
 .directory-card .avatar-wrap{width:43px;height:43px}
 .friend-action{padding:8px 9px;font-size:.64rem}
-.view-directory-profile{padding:7px 8px;font-size:.61rem}
 }
 </style>
 </head>
@@ -639,9 +297,7 @@ Loading Gramite users...
 
 <div class="directory-footer">
 <span class="directory-footer-text">Connect with the Gramite community.</span>
-<button type="button" id="directorySeeAll">
-See all users <i class="fas fa-arrow-right"></i>
-</button>
+<button type="button" id="directorySeeAll">See all users <i class="fas fa-arrow-right"></i></button>
 </div>
 </section>
 
@@ -669,46 +325,64 @@ See all users <i class="fas fa-arrow-right"></i>
 <div class="results-list" id="hashtagsResults"></div>
 </section>
 </div>
-
 </div>
 
 <script>
 (function(){
 'use strict';
 
-const API_URL='https://api.gramite.online/auth/search.php';
-const HISTORY_API='https://api.gramite.online/auth/search-history.php';
-const FRIEND_ACTION_API='https://api.gramite.online/friends/friend-actions.php';
-const MEDIA_BASE_URL='https://gramite.online';
+/* API CONFIGURATION */
+const API_URL = 'https://api.gramite.online/auth/search.php';
+const HISTORY_API = 'https://api.gramite.online/auth/search-history.php';
+const FRIEND_ACTION_API = 'https://api.gramite.online/friends/friend-actions.php';
+const MEDIA_BASE_URL = 'https://gramite.online';
 
-const searchInput=document.getElementById('searchInput');
-const clearSearch=document.getElementById('clearSearch');
-const searchStatus=document.getElementById('searchStatus');
-const resultsArea=document.getElementById('resultsArea');
-const historyPanel=document.getElementById('historyPanel');
-const historyResults=document.getElementById('historyResults');
-const clearHistoryButton=document.getElementById('clearHistory');
-const directoryInput=document.getElementById('directoryInput');
-const directoryResults=document.getElementById('directoryResults');
-const directoryCount=document.getElementById('directoryCount');
-const directoryRefresh=document.getElementById('directoryRefresh');
-const directorySeeAll=document.getElementById('directorySeeAll');
+/* ELEMENTS */
+const searchInput = document.getElementById('searchInput');
+const clearSearch = document.getElementById('clearSearch');
+const searchStatus = document.getElementById('searchStatus');
+const resultsArea = document.getElementById('resultsArea');
+const historyPanel = document.getElementById('historyPanel');
+const historyResults = document.getElementById('historyResults');
+const clearHistoryButton = document.getElementById('clearHistory');
+const directoryInput = document.getElementById('directoryInput');
+const directoryResults = document.getElementById('directoryResults');
+const directoryCount = document.getElementById('directoryCount');
+const directoryRefresh = document.getElementById('directoryRefresh');
+const directorySeeAll = document.getElementById('directorySeeAll');
 
-let activeType='all';
-let debounceTimer=null;
-let currentController=null;
-let requestNumber=0;
-let directoryTimer=null;
-let directoryController=null;
-let directoryRequestNumber=0;
+let activeType = 'all';
+let debounceTimer = null;
+let currentController = null;
+let requestNumber = 0;
+let directoryTimer = null;
+let directoryController = null;
+let directoryRequestNumber = 0;
 
-const sections={
-people:{section:document.getElementById('peopleSection'),results:document.getElementById('peopleResults'),count:document.getElementById('peopleCount')},
-posts:{section:document.getElementById('postsSection'),results:document.getElementById('postsResults'),count:document.getElementById('postsCount')},
-videos:{section:document.getElementById('videosSection'),results:document.getElementById('videosResults'),count:document.getElementById('videosCount')},
-hashtags:{section:document.getElementById('hashtagsSection'),results:document.getElementById('hashtagsResults'),count:document.getElementById('hashtagsCount')}
+const sections = {
+people:{
+section:document.getElementById('peopleSection'),
+results:document.getElementById('peopleResults'),
+count:document.getElementById('peopleCount')
+},
+posts:{
+section:document.getElementById('postsSection'),
+results:document.getElementById('postsResults'),
+count:document.getElementById('postsCount')
+},
+videos:{
+section:document.getElementById('videosSection'),
+results:document.getElementById('videosResults'),
+count:document.getElementById('videosCount')
+},
+hashtags:{
+section:document.getElementById('hashtagsSection'),
+results:document.getElementById('hashtagsResults'),
+count:document.getElementById('hashtagsCount')
+}
 };
 
+/* GENERAL HELPERS */
 function makeElement(tag,className,text){
 const element=document.createElement(tag);
 if(className)element.className=className;
@@ -718,47 +392,97 @@ return element;
 
 function setStatus(icon,title,message){
 searchStatus.replaceChildren();
-searchStatus.append(makeElement('i',icon),makeElement('strong','',title),makeElement('p','',message));
+searchStatus.append(
+makeElement('i',icon),
+makeElement('strong','',title),
+makeElement('p','',message)
+);
 searchStatus.classList.remove('hidden');
 resultsArea.classList.add('hidden');
 }
 
 function showLoading(){
 searchStatus.replaceChildren();
-searchStatus.append(makeElement('div','loading-spinner'),makeElement('p','','Searching Gramite...'));
+searchStatus.append(
+makeElement('div','loading-spinner'),
+makeElement('p','','Searching Gramite...')
+);
 searchStatus.classList.remove('hidden');
 resultsArea.classList.add('hidden');
 }
 
 function getInitials(name){
-return String(name||'?').trim().split(/\s+/).slice(0,2).map(part=>part.charAt(0)).join('').toUpperCase();
+return String(name||'?').trim().split(/\s+/).slice(0,2)
+.map(part=>part.charAt(0)).join('').toUpperCase();
 }
 
-/* PROFILE IMAGE URL HANDLING */
+/*
+PROFILE IMAGE URL HANDLING
+
+Supports:
+- /uploads/profile-pictures/example.png
+- uploads/profile-pictures/example.png
+- public_html/uploads/profile-pictures/example.png
+- https://gramite.online/uploads/profile-pictures/example.png
+
+Profile pictures are served from the main Gramite website.
+*/
 function getMediaURL(path){
 if(!path)return '';
+
 try{
-let value=String(path).trim();
+let value=String(path).trim().replace(/\\/g,'/');
+
 if(!value)return '';
 
-if(value.startsWith('//'))value='https:'+value;
+/* Remove server filesystem folder prefixes if stored in the database. */
+value=value.replace(/^.*?public_html\/uploads\//i,'/uploads/');
+value=value.replace(/^public_html\//i,'');
+
+/* Convert relative uploads paths into website paths. */
+if(/^uploads\//i.test(value)){
+value='/'+value;
+}
+
+/* Keep absolute URLs, but correct API-hosted upload URLs. */
+if(/^https?:\/\//i.test(value)){
+const url=new URL(value);
+
+if(
+(url.hostname==='api.gramite.online' ||
+ url.hostname==='www.api.gramite.online') &&
+url.pathname.toLowerCase().includes('/uploads/')
+){
+url.hostname='gramite.online';
+}
+
+if(url.protocol!=='https:' && url.protocol!=='http:')return '';
+
+return url.href;
+}
+
+/* Do not allow unsupported URL schemes. */
+if(value.startsWith('//'))return 'https:'+value;
 
 const url=new URL(value,MEDIA_BASE_URL);
 
-if(url.protocol!=='https:'&&url.protocol!=='http:')return '';
+if(url.protocol!=='https:' && url.protocol!=='http:')return '';
 
 return url.href;
+
 }catch(error){
-console.error('Invalid media URL:',error);
+console.error('Invalid media URL:',path,error);
 return '';
 }
 }
 
+/* PROFILE NAVIGATION */
 function openProfile(userId){
 if(!userId)return;
 window.location.href='profile.html?user_id='+encodeURIComponent(userId);
 }
 
+/* FILTERS */
 function updateFilters(){
 document.querySelectorAll('.filter-btn').forEach(button=>{
 button.classList.toggle('active',button.dataset.type===activeType);
@@ -773,7 +497,9 @@ const wrapper=makeElement('div','avatar-wrap');
 const hasActiveStatus=Number(user.has_active_status)===1;
 const isOnline=Number(user.is_online)===1;
 
-if(hasActiveStatus)wrapper.classList.add('has-active-status');
+if(hasActiveStatus){
+wrapper.classList.add('has-active-status');
+}
 
 const imageURL=getMediaURL(url);
 let avatar;
@@ -784,15 +510,22 @@ avatar.src=imageURL;
 avatar.alt=(name||'User')+' profile picture';
 avatar.loading='lazy';
 avatar.decoding='async';
+avatar.referrerPolicy='no-referrer';
 
 avatar.addEventListener('error',function(){
-const fallback=makeElement('div',className+' avatar-fallback',getInitials(name));
-fallback.setAttribute('aria-label','Default profile picture');
+const fallback=makeElement(
+'div',
+className+' avatar-fallback',
+getInitials(name)
+);
 avatar.replaceWith(fallback);
-},{once:true});
+});
 }else{
-avatar=makeElement('div',className+' avatar-fallback',getInitials(name));
-avatar.setAttribute('aria-label','Default profile picture');
+avatar=makeElement(
+'div',
+className+' avatar-fallback',
+getInitials(name)
+);
 }
 
 wrapper.appendChild(avatar);
@@ -800,14 +533,13 @@ wrapper.appendChild(avatar);
 if(isOnline){
 const onlineDot=makeElement('span','online-indicator');
 onlineDot.title='Online';
-onlineDot.setAttribute('aria-label','Online');
 wrapper.appendChild(onlineDot);
 }
 
 return wrapper;
 }
 
-/* DIRECTORY */
+/* DIRECTORY LOADING STATE */
 function showDirectoryLoading(){
 directoryResults.replaceChildren();
 const state=makeElement('div','directory-state','Loading Gramite users...');
@@ -816,6 +548,7 @@ directoryResults.appendChild(state);
 directoryCount.textContent='Loading...';
 }
 
+/* FRIENDSHIP BUTTON */
 function makeFriendButton(label,className,disabled){
 const button=makeElement('button','friend-action '+className,label);
 button.type='button';
@@ -823,6 +556,7 @@ button.disabled=Boolean(disabled);
 return button;
 }
 
+/* FRIEND ACTION API */
 async function performFriendAction(action,userId){
 if(!userId)return null;
 
@@ -830,8 +564,14 @@ try{
 const response=await fetch(FRIEND_ACTION_API,{
 method:'POST',
 credentials:'include',
-headers:{'Content-Type':'application/json','Accept':'application/json'},
-body:JSON.stringify({action:action,user_id:userId})
+headers:{
+'Content-Type':'application/json',
+'Accept':'application/json'
+},
+body:JSON.stringify({
+action:action,
+user_id:userId
+})
 });
 
 const data=await response.json();
@@ -841,11 +581,12 @@ alert('Please log in to use Gramite friendships.');
 return null;
 }
 
-if(!response.ok||data.status!=='success'){
+if(!response.ok || data.status!=='success'){
 throw new Error(data.message||'Friend action failed.');
 }
 
 return data;
+
 }catch(error){
 console.error('Friend action error:',error);
 alert(error.message||'Unable to complete this action. Please try again.');
@@ -853,6 +594,7 @@ return null;
 }
 }
 
+/* SEND FRIEND REQUEST */
 async function sendFriendRequest(userId,button){
 button.disabled=true;
 button.textContent='Sending...';
@@ -865,14 +607,11 @@ button.textContent='Be My Friend';
 return;
 }
 
-button.textContent='Request Sent';
-button.className='friend-action requested';
-button.disabled=true;
-
-/* Reload server state so the pending request is authoritative. */
+/* Reload so the pending request is displayed as Request Sent. */
 await loadDirectory();
 }
 
+/* ACCEPT FRIEND REQUEST */
 async function acceptFriendRequest(userId,button){
 button.disabled=true;
 button.textContent='Accepting...';
@@ -888,6 +627,7 @@ return;
 await loadDirectory();
 }
 
+/* REJECT FRIEND REQUEST */
 async function declineFriendRequest(userId,button){
 if(!confirm('Reject this friend request?'))return;
 
@@ -905,15 +645,22 @@ return;
 await loadDirectory();
 }
 
+/* FRIENDSHIP BUTTONS */
 function createFriendshipActions(user){
 const container=makeElement('div','directory-action');
 const userId=user.id;
 const status=String(user.friendship_status||'none');
 
 if(status==='friends'){
-container.appendChild(makeFriendButton('Friends','friends',true));
+container.appendChild(
+makeFriendButton('Friends','friends',true)
+);
+
 }else if(status==='sent'){
-container.appendChild(makeFriendButton('Request Sent','requested',true));
+container.appendChild(
+makeFriendButton('Request Sent','requested',true)
+);
+
 }else if(status==='received'){
 const accept=makeFriendButton('Accept','accept',false);
 const reject=makeFriendButton('Reject','decline',false);
@@ -929,6 +676,7 @@ declineFriendRequest(userId,reject);
 });
 
 container.append(accept,reject);
+
 }else{
 const button=makeFriendButton('Be My Friend','add',false);
 
@@ -940,14 +688,25 @@ sendFriendRequest(userId,button);
 container.appendChild(button);
 }
 
+/* Separate View Profile button for every directory user. */
+const viewButton=makeFriendButton('View Profile','view-profile',false);
+
+viewButton.addEventListener('click',event=>{
+event.stopPropagation();
+openProfile(userId);
+});
+
+container.appendChild(viewButton);
+
 return container;
 }
 
+/* DIRECTORY USER CARD */
 function renderDirectoryUser(user){
 const card=makeElement('div','directory-card');
+
 const displayName=user.full_name||user.username||'Gramite user';
 
-/* Actual profile picture returned by search.php */
 const avatar=makeAvatar(
 user.profile_picture,
 displayName,
@@ -963,7 +722,12 @@ if(Number(user.is_verified)===1){
 name.appendChild(makeElement('i','fas fa-circle-check verified'));
 }
 
-const username=makeElement('div','directory-username','@'+(user.username||''));
+const username=makeElement(
+'div',
+'directory-username',
+'@'+(user.username||'')
+);
+
 info.append(name,username);
 
 if(user.bio){
@@ -972,14 +736,7 @@ info.appendChild(makeElement('div','directory-bio',user.bio));
 
 const actions=createFriendshipActions(user);
 
-const viewProfile=makeElement('button','view-directory-profile','View Profile');
-viewProfile.type='button';
-viewProfile.addEventListener('click',event=>{
-event.stopPropagation();
-openProfile(user.id);
-});
-
-card.append(avatar,info,actions,viewProfile);
+card.append(avatar,info,actions);
 
 card.addEventListener('click',()=>{
 openProfile(user.id);
@@ -988,12 +745,17 @@ openProfile(user.id);
 return card;
 }
 
+/* RENDER DIRECTORY */
 function renderDirectory(users){
 directoryResults.replaceChildren();
 directoryCount.textContent=users.length+' users';
 
 if(!users.length){
-const state=makeElement('div','directory-state','No Gramite users found. Try another name or username.');
+const state=makeElement(
+'div',
+'directory-state',
+'No Gramite users found. Try another name or username.'
+);
 state.prepend(makeElement('i','fas fa-user-slash'));
 directoryResults.appendChild(state);
 return;
@@ -1004,6 +766,7 @@ directoryResults.appendChild(renderDirectoryUser(user));
 });
 }
 
+/* LOAD ALL GRAMITE USERS */
 async function loadDirectory(){
 if(directoryController)directoryController.abort();
 
@@ -1018,7 +781,9 @@ const url=new URL(API_URL);
 url.searchParams.set('directory','1');
 url.searchParams.set('type','people');
 
-if(query.length>=2)url.searchParams.set('q',query);
+if(query.length>=2){
+url.searchParams.set('q',query);
+}
 
 const response=await fetch(url.toString(),{
 method:'GET',
@@ -1034,17 +799,23 @@ if(thisRequest!==directoryRequestNumber)return;
 if(response.status===401){
 directoryResults.replaceChildren();
 directoryCount.textContent='';
-const state=makeElement('div','directory-state','Please log in to discover Gramite users.');
+const state=makeElement(
+'div',
+'directory-state',
+'Please log in to discover Gramite users.'
+);
 state.prepend(makeElement('i','fas fa-lock'));
 directoryResults.appendChild(state);
 return;
 }
 
-if(!response.ok||data.status!=='success'){
+if(!response.ok || data.status!=='success'){
 throw new Error(data.message||'Unable to load users.');
 }
 
-const users=data.results&&Array.isArray(data.results.people)?data.results.people:[];
+const users=data.results&&Array.isArray(data.results.people)
+?data.results.people:[];
+
 renderDirectory(users);
 
 }catch(error){
@@ -1054,27 +825,37 @@ if(thisRequest!==directoryRequestNumber)return;
 console.error('Directory error:',error);
 directoryResults.replaceChildren();
 
-const state=makeElement('div','directory-state','Unable to load Gramite users. Please check your connection and try again.');
+const state=makeElement(
+'div',
+'directory-state',
+'Unable to load Gramite users. Please check your connection and try again.'
+);
 state.prepend(makeElement('i','fas fa-triangle-exclamation'));
 directoryResults.appendChild(state);
 directoryCount.textContent='Unavailable';
 }
 }
 
+/* DIRECTORY SEARCH */
 directoryInput.addEventListener('input',function(){
 clearTimeout(directoryTimer);
 directoryTimer=setTimeout(loadDirectory,350);
 });
 
+/* REFRESH DIRECTORY */
 directoryRefresh.addEventListener('click',function(){
 directoryInput.value='';
 loadDirectory();
 });
 
+/* SEE ALL USERS */
 directorySeeAll.addEventListener('click',function(){
 directoryInput.value='';
 loadDirectory();
-document.getElementById('directorySection').scrollIntoView({behavior:'smooth',block:'start'});
+document.getElementById('directorySection').scrollIntoView({
+behavior:'smooth',
+block:'start'
+});
 });
 
 /* SEARCH HISTORY */
@@ -1088,11 +869,12 @@ headers:{'Accept':'application/json'}
 
 const data=await response.json();
 
-if(!response.ok||data.status!=='success'){
+if(!response.ok || data.status!=='success'){
 throw new Error(data.message||'History unavailable');
 }
 
 renderSearchHistory(data.history||[]);
+
 }catch(error){
 console.error('Search history error:',error);
 }
@@ -1102,7 +884,9 @@ function renderSearchHistory(history){
 historyResults.replaceChildren();
 
 if(!history.length){
-historyResults.appendChild(makeElement('div','history-empty','No recent searches yet.'));
+historyResults.appendChild(
+makeElement('div','history-empty','No recent searches yet.')
+);
 historyPanel.classList.remove('hidden');
 return;
 }
@@ -1145,13 +929,20 @@ try{
 const response=await fetch(HISTORY_API,{
 method:'POST',
 credentials:'include',
-headers:{'Content-Type':'application/json','Accept':'application/json'},
-body:JSON.stringify({action:'save',query:query,type:type})
+headers:{
+'Content-Type':'application/json',
+'Accept':'application/json'
+},
+body:JSON.stringify({
+action:'save',
+query:query,
+type:type
+})
 });
 
 const data=await response.json();
 
-if(!response.ok||data.status!=='success'){
+if(!response.ok || data.status!=='success'){
 throw new Error(data.message||'Could not save search');
 }
 }catch(error){
@@ -1165,16 +956,20 @@ const response=await fetch(HISTORY_API,{
 method:'POST',
 credentials:'include',
 headers:{'Content-Type':'application/json'},
-body:JSON.stringify({action:'delete',id:id})
+body:JSON.stringify({
+action:'delete',
+id:id
+})
 });
 
 const data=await response.json();
 
-if(!response.ok||data.status!=='success'){
+if(!response.ok || data.status!=='success'){
 throw new Error(data.message||'Could not delete search');
 }
 
 await loadSearchHistory();
+
 }catch(error){
 console.error('History deletion error:',error);
 alert('Unable to delete this search. Please try again.');
@@ -1194,11 +989,12 @@ body:JSON.stringify({action:'clear'})
 
 const data=await response.json();
 
-if(!response.ok||data.status!=='success'){
+if(!response.ok || data.status!=='success'){
 throw new Error(data.message||'Could not clear history');
 }
 
 await loadSearchHistory();
+
 }catch(error){
 console.error('Clear history error:',error);
 alert('Unable to clear search history.');
@@ -1210,12 +1006,15 @@ function renderCaption(content){
 const container=makeElement('div','post-content');
 const text=String(content||'');
 const hashtagRegex=/#([\p{L}\p{N}_]+)/gu;
+
 let lastIndex=0;
 let match;
 
 while((match=hashtagRegex.exec(text))!==null){
 if(match.index>lastIndex){
-container.appendChild(document.createTextNode(text.slice(lastIndex,match.index)));
+container.appendChild(
+document.createTextNode(text.slice(lastIndex,match.index))
+);
 }
 
 const selectedTag=match[0];
@@ -1234,6 +1033,7 @@ performSearch(true);
 }
 
 hashtag.addEventListener('click',searchThisHashtag);
+
 hashtag.addEventListener('keydown',event=>{
 if(event.key==='Enter'||event.key===' '){
 event.preventDefault();
@@ -1262,7 +1062,13 @@ people.forEach(user=>{
 const card=makeElement('div','account-card');
 const displayName=user.full_name||user.username||'Gramite user';
 
-const avatar=makeAvatar(user.profile_picture,displayName,'account-avatar',user);
+const avatar=makeAvatar(
+user.profile_picture,
+displayName,
+'account-avatar',
+user
+);
+
 const info=makeElement('div','account-info');
 const name=makeElement('div','account-name');
 name.textContent=displayName;
@@ -1271,7 +1077,12 @@ if(Number(user.is_verified)===1){
 name.appendChild(makeElement('i','fas fa-circle-check verified'));
 }
 
-const username=makeElement('div','account-username','@'+(user.username||''));
+const username=makeElement(
+'div',
+'account-username',
+'@'+(user.username||'')
+);
+
 info.append(name,username);
 
 if(user.bio){
@@ -1282,14 +1093,18 @@ if(Number(user.is_following)===1){
 info.appendChild(makeElement('div','following-label','Following'));
 }
 
-const button=makeElement('button','open-profile','View');
+const button=makeElement('button','open-profile','View Profile');
 button.type='button';
+
 button.addEventListener('click',event=>{
 event.stopPropagation();
 openProfile(user.id);
 });
 
-card.addEventListener('click',()=>openProfile(user.id));
+card.addEventListener('click',()=>{
+openProfile(user.id);
+});
+
 card.append(avatar,info,button);
 container.appendChild(card);
 });
@@ -1302,9 +1117,16 @@ container.replaceChildren();
 posts.forEach(post=>{
 const card=makeElement('article','post-card');
 const author=makeElement('div','post-author');
+
 const authorNameText=post.full_name||post.username||'Gramite user';
 
-const avatar=makeAvatar(post.profile_picture,authorNameText,'mini-avatar',post);
+const avatar=makeAvatar(
+post.profile_picture,
+authorNameText,
+'mini-avatar',
+post
+);
+
 const authorInfo=makeElement('div','post-author-info');
 const authorName=makeElement('div','post-author-name',authorNameText);
 
@@ -1312,7 +1134,12 @@ if(Number(post.is_verified)===1){
 authorName.appendChild(makeElement('i','fas fa-circle-check verified'));
 }
 
-const authorUsername=makeElement('div','post-author-username','@'+(post.username||''));
+const authorUsername=makeElement(
+'div',
+'post-author-username',
+'@'+(post.username||'')
+);
+
 authorInfo.append(authorName,authorUsername);
 author.append(avatar,authorInfo);
 
@@ -1329,7 +1156,8 @@ card.appendChild(renderCaption(post.content));
 
 if(post.media_url){
 const mediaURL=getMediaURL(post.media_url);
-const isVideoMedia=isVideo||String(post.media_type).toLowerCase()==='video';
+const isVideoMedia=isVideo||
+String(post.media_type).toLowerCase()==='video';
 
 if(mediaURL&&isVideoMedia){
 const video=makeElement('video','post-media');
@@ -1339,12 +1167,17 @@ video.preload='metadata';
 video.playsInline=true;
 video.addEventListener('click',event=>event.stopPropagation());
 card.appendChild(video);
+
 }else if(mediaURL){
 const image=makeElement('img','post-media');
 image.src=mediaURL;
 image.alt='Post media';
 image.loading='lazy';
-image.addEventListener('error',()=>image.classList.add('hidden'));
+
+image.addEventListener('error',()=>{
+image.classList.add('hidden');
+});
+
 image.addEventListener('click',event=>event.stopPropagation());
 card.appendChild(image);
 }
@@ -1354,7 +1187,10 @@ if(post.created_at){
 card.appendChild(makeElement('div','post-meta',post.created_at));
 }
 
-card.addEventListener('click',()=>openProfile(post.user_id));
+card.addEventListener('click',()=>{
+openProfile(post.user_id);
+});
+
 container.appendChild(card);
 });
 }
@@ -1378,7 +1214,12 @@ icon.appendChild(makeElement('i','fas fa-hashtag'));
 const info=makeElement('div','hashtag-info');
 const tag=String(item.tag||'');
 const name=makeElement('div','hashtag-name',tag);
-const count=makeElement('div','hashtag-count',Number(item.posts_count)+' matching posts');
+const count=makeElement(
+'div',
+'hashtag-count',
+Number(item.posts_count)+' matching posts'
+);
+
 info.append(name,count);
 card.append(icon,info);
 card.setAttribute('role','button');
@@ -1388,6 +1229,7 @@ card.setAttribute('aria-label','Open '+tag);
 function openHashtag(event){
 event.stopPropagation();
 if(!tag)return;
+
 searchInput.value=tag;
 activeType='all';
 updateFilters();
@@ -1396,6 +1238,7 @@ performSearch(true);
 }
 
 card.addEventListener('click',openHashtag);
+
 card.addEventListener('keydown',event=>{
 if(event.key==='Enter'||event.key===' '){
 event.preventDefault();
@@ -1423,10 +1266,18 @@ renderHashtags(hashtags);
 sections.posts.count.textContent=posts.length+' found';
 sections.videos.count.textContent=videos.length+' found';
 
-sections.people.section.classList.toggle('hidden',activeType!=='all'&&activeType!=='people');
-sections.posts.section.classList.toggle('hidden',activeType!=='all'&&activeType!=='posts');
-sections.videos.section.classList.toggle('hidden',activeType!=='all'&&activeType!=='videos');
-sections.hashtags.section.classList.toggle('hidden',activeType!=='all'&&activeType!=='hashtags');
+sections.people.section.classList.toggle(
+'hidden',activeType!=='all'&&activeType!=='people'
+);
+sections.posts.section.classList.toggle(
+'hidden',activeType!=='all'&&activeType!=='posts'
+);
+sections.videos.section.classList.toggle(
+'hidden',activeType!=='all'&&activeType!=='videos'
+);
+sections.hashtags.section.classList.toggle(
+'hidden',activeType!=='all'&&activeType!=='hashtags'
+);
 
 const visibleResults=
 (activeType==='all'&&(people.length+posts.length+videos.length+hashtags.length>0))||
@@ -1436,7 +1287,11 @@ const visibleResults=
 (activeType==='hashtags'&&hashtags.length>0);
 
 if(!visibleResults){
-setStatus('fas fa-search','No results found','Try another search term. New creators and posts appear here when they match your search.');
+setStatus(
+'fas fa-search',
+'No results found',
+'Try another search term. New creators and posts appear here when they match your search.'
+);
 return;
 }
 
@@ -1447,6 +1302,7 @@ resultsArea.classList.remove('hidden');
 /* MAIN SEARCH */
 async function performSearch(saveToHistory){
 const query=searchInput.value.trim();
+
 clearSearch.style.display=query?'block':'none';
 
 if(query.length<2){
@@ -1454,14 +1310,23 @@ if(currentController)currentController.abort();
 requestNumber++;
 
 if(query.length===0){
-setStatus('fas fa-compass','Discover something new','Search for Gramite creators, posts, videos and hashtags.');
+setStatus(
+'fas fa-compass',
+'Discover something new',
+'Search for Gramite creators, posts, videos and hashtags.'
+);
 }else{
-setStatus('fas fa-keyboard','Keep typing','Enter at least 2 characters to search Gramite.');
+setStatus(
+'fas fa-keyboard',
+'Keep typing',
+'Enter at least 2 characters to search Gramite.'
+);
 }
 return;
 }
 
 if(currentController)currentController.abort();
+
 currentController=new AbortController();
 const thisRequest=++requestNumber;
 
@@ -1481,10 +1346,15 @@ signal:currentController.signal
 });
 
 const data=await response.json();
+
 if(thisRequest!==requestNumber)return;
 
 if(response.status===401){
-setStatus('fas fa-lock','Login required','Please log in to your Gramite account before searching.');
+setStatus(
+'fas fa-lock',
+'Login required',
+'Please log in to your Gramite account before searching.'
+);
 return;
 }
 
@@ -1496,14 +1366,24 @@ renderResults(data);
 
 if(saveToHistory&&searchInput.value.trim().length>=2){
 await saveSearchHistory(searchInput.value.trim(),activeType);
-if(thisRequest===requestNumber)await loadSearchHistory();
+
+if(thisRequest===requestNumber){
+await loadSearchHistory();
+}
 }
 
 }catch(error){
 if(error.name==='AbortError')return;
+
 console.error('Gramite search error:',error);
+
 if(thisRequest!==requestNumber)return;
-setStatus('fas fa-triangle-exclamation','Search unavailable','We could not connect to Gramite Search. Check your connection and try again.');
+
+setStatus(
+'fas fa-triangle-exclamation',
+'Search unavailable',
+'We could not connect to Gramite Search. Check your connection and try again.'
+);
 }
 }
 
@@ -1511,11 +1391,16 @@ setStatus('fas fa-triangle-exclamation','Search unavailable','We could not conne
 searchInput.addEventListener('input',function(){
 clearTimeout(debounceTimer);
 historyPanel.classList.add('hidden');
-debounceTimer=setTimeout(()=>performSearch(false),350);
+
+debounceTimer=setTimeout(()=>{
+performSearch(false);
+},350);
 });
 
 searchInput.addEventListener('focus',function(){
-if(!searchInput.value.trim())loadSearchHistory();
+if(!searchInput.value.trim()){
+loadSearchHistory();
+}
 });
 
 searchInput.addEventListener('keydown',function(event){
@@ -1537,10 +1422,16 @@ searchInput.value='';
 clearSearch.style.display='none';
 
 if(currentController)currentController.abort();
+
 requestNumber++;
 searchInput.focus();
 
-setStatus('fas fa-compass','Discover something new','Search for Gramite creators, posts, videos and hashtags.');
+setStatus(
+'fas fa-compass',
+'Discover something new',
+'Search for Gramite creators, posts, videos and hashtags.'
+);
+
 loadSearchHistory();
 });
 
@@ -1550,11 +1441,17 @@ document.querySelectorAll('.filter-btn').forEach(button=>{
 button.addEventListener('click',function(){
 activeType=this.dataset.type;
 updateFilters();
-if(searchInput.value.trim().length>=2)performSearch(true);
+
+if(searchInput.value.trim().length>=2){
+performSearch(true);
+}
 });
 });
 
-document.getElementById('searchIcon').addEventListener('click',()=>searchInput.focus());
+document.getElementById('searchIcon').addEventListener(
+'click',
+()=>searchInput.focus()
+);
 
 /* INITIALIZE */
 loadDirectory();
