@@ -231,7 +231,7 @@ body {
 }
 
 .faq-item[hidden] {
-    display: none;
+    display: none !important;
 }
 
 .faq-question {
@@ -498,10 +498,7 @@ body {
 
 <body>
 
-<!-- HEADER -->
-
 <header class="top-bar">
-
     <a href="Home.html" class="logo">Gramite</a>
 
     <nav>
@@ -509,13 +506,9 @@ body {
         <a href="Home.html"><i class="fas fa-home"></i> Home</a>
         <a href="help center.html"><i class="fas fa-life-ring"></i> Support</a>
     </nav>
-
 </header>
 
-<!-- HERO -->
-
 <section class="support-hero">
-
     <h1>HELP &amp; <span>SUPPORT</span></h1>
 
     <p>
@@ -525,7 +518,6 @@ body {
     </p>
 
     <div class="search-box">
-
         <input
             type="search"
             id="helpSearch"
@@ -536,16 +528,10 @@ body {
         <button type="button" id="searchButton">
             <i class="fas fa-search"></i> Search
         </button>
-
     </div>
-
 </section>
 
-<!-- MAIN -->
-
 <main class="container">
-
-    <!-- CATEGORIES -->
 
     <h2 class="section-heading">Browse Help Categories</h2>
 
@@ -600,8 +586,6 @@ body {
         </div>
 
     </div>
-
-    <!-- FAQ -->
 
     <section class="faq-section">
 
@@ -1033,8 +1017,6 @@ body {
 
 </main>
 
-<!-- FOOTER -->
-
 <footer class="footer">
     <p>
         © 2026 <span>Gramite</span> ·
@@ -1042,9 +1024,12 @@ body {
     </p>
 </footer>
 
-<!-- JAVASCRIPT -->
-
 <script>
+
+// ========================================
+// GRAMITE HELP CENTRE
+// ========================================
+
 
 // FAQ ACCORDION
 
@@ -1056,91 +1041,374 @@ document.querySelectorAll('.faq-question').forEach(button => {
         const isOpen = item.classList.contains('open');
 
         item.classList.toggle('open');
-        button.setAttribute('aria-expanded', String(!isOpen));
+
+        button.setAttribute(
+            'aria-expanded',
+            String(!isOpen)
+        );
 
     });
 
 });
 
 
-// SEARCH AND CATEGORY FILTERING
+// SEARCH ELEMENTS
 
 const searchInput = document.getElementById('helpSearch');
 const searchButton = document.getElementById('searchButton');
+
 const categoryCards = document.querySelectorAll('.cat-card');
 const faqItems = document.querySelectorAll('.faq-item');
+
 const noResults = document.getElementById('noResults');
 const faqHeading = document.getElementById('faqHeading');
 
 let activeCategory = 'all';
 
+
+// SEARCH ALIASES
+
+const searchAliases = {
+
+    'friend': [
+        'friends',
+        'friendship',
+        'friendships',
+        'request',
+        'requests',
+        'add friend'
+    ],
+
+    'friends': [
+        'friend',
+        'friendship',
+        'friendships',
+        'request'
+    ],
+
+    'friend request': [
+        'friend',
+        'friends',
+        'friendship',
+        'add friend',
+        'send request'
+    ],
+
+    'message': [
+        'messages',
+        'messaging',
+        'chat',
+        'private communication'
+    ],
+
+    'messaging': [
+        'message',
+        'messages',
+        'chat',
+        'friend'
+    ],
+
+    'chat': [
+        'message',
+        'messages',
+        'messaging'
+    ],
+
+    'group': [
+        'groups',
+        'administrator',
+        'admin',
+        'invite',
+        'membership'
+    ],
+
+    'groups': [
+        'group',
+        'administrator',
+        'admin',
+        'invite',
+        'membership'
+    ],
+
+    'admin': [
+        'administrator',
+        'owner',
+        'group'
+    ],
+
+    'profile': [
+        'account',
+        'picture',
+        'username',
+        'biography'
+    ],
+
+    'picture': [
+        'image',
+        'photo',
+        'profile picture',
+        'upload'
+    ],
+
+    'photo': [
+        'picture',
+        'image',
+        'upload'
+    ],
+
+    'video': [
+        'videos',
+        'media',
+        'upload',
+        'post'
+    ],
+
+    'post': [
+        'posts',
+        'sharing',
+        'likes',
+        'comments'
+    ],
+
+    'verification': [
+        'verified',
+        'badge',
+        'application',
+        'price',
+        'cost'
+    ],
+
+    'verified': [
+        'verification',
+        'badge',
+        'application'
+    ],
+
+    'price': [
+        'cost',
+        'fee',
+        'fees',
+        'verification'
+    ],
+
+    'cost': [
+        'price',
+        'fee',
+        'fees',
+        'verification'
+    ],
+
+    'privacy': [
+        'security',
+        'protection',
+        'status',
+        'access'
+    ],
+
+    'security': [
+        'privacy',
+        'password',
+        'account protection'
+    ],
+
+    'password': [
+        'security',
+        'account',
+        'login'
+    ],
+
+    'notification': [
+        'notifications',
+        'likes',
+        'comments',
+        'follows'
+    ],
+
+    'notifications': [
+        'notification',
+        'friend requests',
+        'likes',
+        'comments'
+    ],
+
+    'upload': [
+        'picture',
+        'video',
+        'image',
+        'media'
+    ],
+
+    'loading': [
+        'technical',
+        'error',
+        'problem',
+        'not loading'
+    ],
+
+    'api': [
+        'documentation',
+        'developer',
+        'technical'
+    ]
+
+};
+
+
+// NORMALISE SEARCH TEXT
+
+function normaliseText(value) {
+
+    return value
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9\s]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+
+}
+
+
+// EXPAND SEARCH TERMS
+
+function expandSearchTerms(query) {
+
+    const terms = normaliseText(query)
+        .split(' ')
+        .filter(Boolean);
+
+    const expanded = new Set(terms);
+
+    const fullQuery = normaliseText(query);
+
+    if (searchAliases[fullQuery]) {
+
+        searchAliases[fullQuery].forEach(term => {
+            expanded.add(normaliseText(term));
+        });
+
+    }
+
+    terms.forEach(term => {
+
+        if (searchAliases[term]) {
+
+            searchAliases[term].forEach(alias => {
+                expanded.add(normaliseText(alias));
+            });
+
+        }
+
+    });
+
+    return [...expanded];
+
+}
+
+
+// FAQ FILTERING
+
 function filterFAQs() {
 
-    const query = searchInput.value.trim().toLowerCase();
+    const query = normaliseText(searchInput.value);
+
+    const searchTerms = expandSearchTerms(query);
+
     let visibleCount = 0;
 
     faqItems.forEach(item => {
 
         const category = item.dataset.category;
-        const text = item.textContent.toLowerCase();
+
+        const question = normaliseText(
+            item.querySelector('.faq-question').textContent
+        );
+
+        const answer = normaliseText(
+            item.querySelector('.faq-answer').textContent
+        );
+
+        const searchableText = question + ' ' + answer;
 
         const matchesCategory =
             activeCategory === 'all' ||
             category === activeCategory;
 
         const matchesSearch =
-            query === '' || text.includes(query);
+            query === '' ||
+            searchTerms.some(term =>
+                searchableText.includes(term)
+            );
 
-        const visible = matchesCategory && matchesSearch;
+        const visible =
+            matchesCategory && matchesSearch;
 
         item.hidden = !visible;
 
         if (visible) {
+
             visibleCount++;
+
         } else {
+
             item.classList.remove('open');
 
-            const button = item.querySelector('.faq-question');
-            button.setAttribute('aria-expanded', 'false');
+            item.querySelector('.faq-question')
+                .setAttribute('aria-expanded', 'false');
+
         }
 
     });
 
+
     noResults.style.display =
         visibleCount === 0 ? 'block' : 'none';
 
+
     faqHeading.textContent =
-        query ? 'Search Results' :
-        activeCategory === 'all'
-            ? 'Frequently Asked Questions'
-            : 'Category Help Articles';
+        query
+            ? 'Search Results'
+            : activeCategory === 'all'
+                ? 'Frequently Asked Questions'
+                : 'Category Help Articles';
 
 }
 
 
-// SEARCH EVENTS
+// SEARCH BUTTON
 
 searchButton.addEventListener('click', filterFAQs);
 
+
+// LIVE SEARCH
+
 searchInput.addEventListener('input', filterFAQs);
+
+
+// ENTER KEY
 
 searchInput.addEventListener('keydown', event => {
 
     if (event.key === 'Enter') {
+
         event.preventDefault();
+
         filterFAQs();
+
     }
 
 });
 
 
-// CATEGORY EVENTS
+// CATEGORY FILTERING
 
 categoryCards.forEach(card => {
 
     card.addEventListener('click', () => {
 
-        categoryCards.forEach(c => c.classList.remove('active'));
+        categoryCards.forEach(c => {
+            c.classList.remove('active');
+        });
 
         card.classList.add('active');
 
@@ -1158,8 +1426,8 @@ categoryCards.forEach(card => {
 });
 
 
-// CONTACT FORM PREPARATION
-// No message is sent until the PHP backend is connected.
+// SUPPORT FORM
+// Backend integration is not connected yet.
 
 document.getElementById('supportForm').addEventListener('submit', event => {
 
@@ -1173,6 +1441,11 @@ document.getElementById('supportForm').addEventListener('submit', event => {
     notice.style.color = '#ff8b78';
 
 });
+
+
+// INITIALISE PAGE
+
+filterFAQs();
 
 </script>
 
