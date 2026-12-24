@@ -333,6 +333,15 @@ body {
 
 .product-card:hover .product-image { transform: scale(1.05); }
 
+.product-image-placeholder {
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    font-size: 30px;
+}
+
 .product-badge {
     position: absolute;
     top: 8px;
@@ -481,6 +490,171 @@ body {
     color: var(--text-muted);
 }
 
+/* PRODUCT DETAILS MODAL */
+
+.product-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 5000;
+}
+
+.product-modal.active {
+    display: block;
+}
+
+.product-modal-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,.88);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+}
+
+.product-modal-content {
+    position: relative;
+    background: var(--card-bg);
+    border: 1px solid var(--border-dim);
+    border-radius: 20px;
+    width: 100%;
+    max-width: 540px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 18px;
+}
+
+.product-modal-close {
+    position: sticky;
+    top: 0;
+    margin-left: auto;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: none;
+    background: #292932;
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+    z-index: 5;
+}
+
+.product-detail-image {
+    width: 100%;
+    max-height: 340px;
+    aspect-ratio: 1/1;
+    object-fit: contain;
+    background: #09090d;
+    border-radius: 14px;
+    margin-bottom: 16px;
+}
+
+.product-detail-category {
+    display: inline-block;
+    background: rgba(255,26,26,.13);
+    color: #ff5555;
+    padding: 5px 12px;
+    border-radius: 30px;
+    font-size: 11px;
+    margin-bottom: 10px;
+}
+
+.product-detail-title {
+    font-size: 23px;
+    line-height: 1.35;
+    font-weight: 800;
+    margin-bottom: 10px;
+    overflow-wrap: anywhere;
+}
+
+.product-detail-price {
+    color: var(--primary);
+    font-size: 27px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.product-detail-stock {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+}
+
+.product-detail-stock i { color: var(--success); }
+
+.product-detail-heading {
+    font-size: 15px;
+    font-weight: 700;
+    margin: 18px 0 9px;
+}
+
+.product-detail-description {
+    color: #c5c5d0;
+    font-size: 14px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.product-detail-seller {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    margin-top: 20px;
+    border-radius: 13px;
+    background: #22222c;
+    text-decoration: none;
+    color: white;
+}
+
+.product-detail-seller img {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.product-detail-seller-name {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.product-detail-seller-subtitle {
+    color: var(--text-muted);
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+.product-detail-loading,
+.product-detail-error {
+    padding: 55px 15px;
+    text-align: center;
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+.product-detail-loading i {
+    color: var(--primary);
+    font-size: 26px;
+    margin-bottom: 15px;
+}
+
+.product-detail-error i {
+    color: var(--primary);
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
 /* BOTTOM NAV */
 
 .bottom-nav {
@@ -584,6 +758,8 @@ body {
     .category-btn { font-size: 12px; padding: 6px 14px; }
     .product-info { padding: 10px; }
     .product-name { font-size: 13px; }
+    .product-modal-content { padding: 13px; }
+    .product-detail-title { font-size: 20px; }
 }
 
 @media(max-width:360px) {
@@ -698,6 +874,26 @@ body {
 
 </div>
 
+<!-- PRODUCT DETAILS MODAL -->
+<div class="product-modal" id="productModal" aria-hidden="true">
+    <div class="product-modal-overlay" onclick="closeProductDetails(event)">
+        <div class="product-modal-content" role="dialog" aria-modal="true" aria-label="Product details" onclick="event.stopPropagation()">
+
+            <button class="product-modal-close" onclick="closeProductDetails()" aria-label="Close product details">
+                &times;
+            </button>
+
+            <div id="productDetailContent">
+                <div class="product-detail-loading">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <p>Loading product...</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
 <!-- BOTTOM NAV -->
 <div class="bottom-nav">
     <a href="Home.html" class="nav-item">
@@ -745,6 +941,9 @@ body {
 
 const MARKETPLACE_API =
     'https://api.gramite.online/marketplace/get-products.php';
+
+const PRODUCT_DETAILS_API =
+    'https://api.gramite.online/marketplace/get-product.php';
 
 let currentCategory = 'all';
 let currentSearch = '';
@@ -898,8 +1097,8 @@ function renderProducts(products) {
 
     grid.innerHTML = products.map(product => {
         const id = Number(product.id);
-        const image = getImageUrl(product.image_url);
-        const avatar = getImageUrl(product.seller_avatar);
+        const image = getImageUrl(product.image_url || product.image);
+        const avatar = getImageUrl(product.seller_avatar || product.seller_picture);
 
         const title = escapeHTML(product.title || 'Untitled product');
         const seller = escapeHTML(
@@ -931,7 +1130,7 @@ function renderProducts(products) {
                             </div>
                         `
                         : `
-                            <div class="product-image-placeholder">
+                            <div class="product-image-placeholder" style="display:flex">
                                 <i class="fas fa-image"></i>
                             </div>
                         `
@@ -993,14 +1192,181 @@ function renderProducts(products) {
     }).join('');
 }
 
-// ===== VIEW PRODUCT =====
-function viewProduct(productId) {
-    showMsg(
-        'Product Details',
-        'Product ID: ' + productId +
-        '. Full product details and purchasing will be connected next.'
-    );
+// ===== OPEN PRODUCT DETAILS =====
+async function viewProduct(productId) {
+    const modal = document.getElementById('productModal');
+    const content = document.getElementById('productDetailContent');
+
+    if (!Number.isInteger(Number(productId)) || Number(productId) < 1) {
+        showMsg('Invalid product', 'This product could not be opened.');
+        return;
+    }
+
+    modal.classList.add('active');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+
+    content.innerHTML = `
+        <div class="product-detail-loading">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Loading product details...</p>
+        </div>
+    `;
+
+    try {
+        const response = await fetch(
+            PRODUCT_DETAILS_API + '?id=' + encodeURIComponent(productId),
+            {
+                method: 'GET',
+                headers: {
+                    'Accept': 'application/json'
+                },
+                credentials: 'include'
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success || !data.product) {
+            throw new Error(data.message || 'Unable to retrieve product details.');
+        }
+
+        const product = data.product;
+
+        const image = getImageUrl(product.image);
+        const sellerPicture = getImageUrl(product.seller_picture);
+
+        const title = escapeHTML(product.title || 'Untitled product');
+        const category = escapeHTML(product.category || 'General');
+        const description = escapeHTML(
+            product.description || 'No description provided by the seller.'
+        );
+
+        const sellerName = escapeHTML(
+            product.seller_name ||
+            product.seller_username ||
+            'Gramite Seller'
+        );
+
+        const sellerUsername = product.seller_username
+            ? '@' + escapeHTML(product.seller_username)
+            : 'Gramite Seller';
+
+        const sellerLink =
+            'profile.html?user_id=' + encodeURIComponent(product.seller_id);
+
+        const stock = Math.max(0, Number(product.stock || 0));
+        const views = Math.max(0, Number(product.views || 0));
+
+        const verified = (
+            product.seller_verified === true ||
+            product.seller_verified === 1 ||
+            product.seller_verified === '1'
+        );
+
+        content.innerHTML = `
+            <img
+                class="product-detail-image"
+                src="${escapeHTML(image || 'https://placehold.co/600x600/16161e/ffffff?text=Gramite+Product')}"
+                alt="${title}"
+                onerror="this.src='https://placehold.co/600x600/16161e/ffffff?text=Image+Unavailable'"
+            >
+
+            <div class="product-detail-category">
+                ${category}
+            </div>
+
+            <h2 class="product-detail-title">
+                ${title}
+            </h2>
+
+            <div class="product-detail-price">
+                ${formatPrice(product.price)}
+            </div>
+
+            <div class="product-detail-stock">
+                <i class="fas fa-box"></i>
+                ${stock > 0 ? stock + ' available' : 'Out of stock'}
+                <span>·</span>
+                <i class="fas fa-eye"></i>
+                ${views} views
+            </div>
+
+            <h3 class="product-detail-heading">
+                Product description
+            </h3>
+
+            <div class="product-detail-description">${description}</div>
+
+            <h3 class="product-detail-heading">
+                Seller information
+            </h3>
+
+            <a class="product-detail-seller" href="${escapeHTML(sellerLink)}">
+                <img
+                    src="${escapeHTML(sellerPicture || 'https://placehold.co/100x100/22222c/ffffff?text=User')}"
+                    alt="Seller profile picture"
+                    onerror="this.src='https://placehold.co/100x100/22222c/ffffff?text=User'"
+                >
+
+                <div>
+                    <div class="product-detail-seller-name">
+                        ${sellerName}
+                        ${verified ? '<i class="fas fa-check-circle" style="color:#3399ff"></i>' : ''}
+                    </div>
+
+                    <div class="product-detail-seller-subtitle">
+                        ${sellerUsername} · View seller profile
+                    </div>
+                </div>
+
+                <i class="fas fa-chevron-right" style="margin-left:auto;color:#9494a3"></i>
+            </a>
+        `;
+
+    } catch (error) {
+        console.error('Gramite product details error:', error);
+
+        content.innerHTML = `
+            <div class="product-detail-error">
+                <i class="fas fa-exclamation-circle"></i>
+                <h3>Unable to load product</h3>
+                <p style="margin-top:10px">
+                    ${escapeHTML(error.message || 'Please try again.')}
+                </p>
+
+                <button
+                    class="product-action"
+                    style="margin-top:20px"
+                    onclick="viewProduct(${Number(productId)})"
+                >
+                    Try Again
+                </button>
+            </div>
+        `;
+    }
 }
+
+// ===== CLOSE PRODUCT DETAILS =====
+function closeProductDetails(event) {
+    if (event && event.target !== event.currentTarget) {
+        return;
+    }
+
+    const modal = document.getElementById('productModal');
+
+    modal.classList.remove('active');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+}
+
+// ===== CLOSE MODAL WITH ESCAPE =====
+document.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape') {
+        closeProductDetails();
+        hideMsg();
+    }
+});
 
 // ===== CATEGORY FILTER =====
 document.querySelectorAll('.category-btn').forEach(button => {
