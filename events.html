@@ -31,7 +31,7 @@ body{
     background:var(--dark);
     color:var(--light);
     min-height:100vh;
-    display:flex;
+    padding-bottom:100px;
 }
 
 ::-webkit-scrollbar{
@@ -43,93 +43,33 @@ body{
     border-radius:5px;
 }
 
-/* SIDEBAR */
+/* HEADER */
 
-.sidebar{
-    width:72px;
+.top-header{
+    height:70px;
     background:var(--darker);
-    height:100vh;
-    position:fixed;
-    left:0;
-    top:0;
+    border-bottom:1px solid var(--border);
     display:flex;
-    flex-direction:column;
     align-items:center;
-    padding:20px 0;
-    border-right:1px solid var(--border);
-    z-index:100;
+    justify-content:space-between;
+    padding:0 25px;
 }
 
 .logo{
-    font-size:22px;
+    font-size:25px;
     font-weight:800;
     color:var(--primary);
-    margin-bottom:30px;
-}
-
-.nav-items,
-.bottom-nav{
-    display:flex;
-    flex-direction:column;
-    gap:8px;
-}
-
-.nav-items{
-    flex:1;
-}
-
-.bottom-nav{
-    margin-top:auto;
-}
-
-.nav-item{
-    width:44px;
-    height:44px;
-    border-radius:12px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    color:var(--gray);
-    cursor:pointer;
-    position:relative;
-    transition:.3s;
-}
-
-.nav-item:hover{
-    background:#ffffff10;
-    color:white;
-}
-
-.nav-item.active{
-    background:var(--primary);
-    color:white;
-}
-
-.nav-item i{
-    font-size:19px;
-}
-
-.nav-item .badge{
-    position:absolute;
-    top:-4px;
-    right:-4px;
-    background:var(--primary);
-    color:white;
-    font-size:9px;
-    padding:2px 6px;
-    border-radius:10px;
 }
 
 /* MAIN */
 
 .main-container{
-    margin-left:72px;
-    flex:1;
+    max-width:1250px;
+    margin:auto;
     padding:30px 40px;
-    min-height:100vh;
 }
 
-/* HEADER */
+/* PAGE HEADER */
 
 .page-header{
     display:flex;
@@ -149,8 +89,6 @@ body{
     font-size:13px;
 }
 
-/* COMING SOON LABEL */
-
 .coming-soon-label{
     display:flex;
     align-items:center;
@@ -163,10 +101,7 @@ body{
     font-size:11px;
     font-weight:700;
     letter-spacing:1px;
-}
-
-.coming-soon-label i{
-    font-size:12px;
+    white-space:nowrap;
 }
 
 /* ANNOUNCEMENT */
@@ -263,10 +198,6 @@ body{
     z-index:1;
 }
 
-.coming-soon-badge i{
-    font-size:15px;
-}
-
 .announcement-footer{
     margin-top:35px;
     color:#777;
@@ -343,6 +274,47 @@ body{
     color:var(--primary);
 }
 
+/* FIVE ICON BOTTOM NAVIGATION */
+
+.bottom-navigation{
+    position:fixed;
+    left:0;
+    bottom:0;
+    width:100%;
+    height:75px;
+    background:rgba(10,10,10,.97);
+    border-top:1px solid var(--border);
+    display:flex;
+    align-items:center;
+    justify-content:space-around;
+    padding:0 10px env(safe-area-inset-bottom);
+    z-index:1000;
+}
+
+.bottom-navigation a{
+    flex:1;
+    height:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--gray);
+    font-size:21px;
+    transition:.2s;
+    -webkit-tap-highlight-color:transparent;
+}
+
+.bottom-navigation a:hover{
+    color:white;
+}
+
+.bottom-navigation a.active{
+    color:var(--primary);
+}
+
+.bottom-navigation a:active{
+    transform:scale(.9);
+}
+
 /* RESPONSIVE */
 
 @media(max-width:900px){
@@ -352,25 +324,7 @@ body{
 }
 
 @media(max-width:768px){
-    .sidebar{
-        width:60px;
-    }
-
-    .logo{
-        font-size:18px;
-    }
-
-    .nav-item{
-        width:40px;
-        height:40px;
-    }
-
-    .nav-item i{
-        font-size:17px;
-    }
-
     .main-container{
-        margin-left:60px;
         padding:20px 16px;
     }
 
@@ -412,58 +366,25 @@ body{
         height:80px;
         font-size:34px;
     }
+
+    .bottom-navigation{
+        height:70px;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<!-- GRAMITE SIDEBAR -->
+<!-- HEADER -->
 
-<div class="sidebar">
-
+<header class="top-header">
     <div class="logo">G</div>
-
-    <div class="nav-items">
-
-        <div class="nav-item" onclick="location.href='Home.html'">
-            <i class="fas fa-home"></i>
-        </div>
-
-        <div class="nav-item" onclick="location.href='chating.html'">
-            <i class="fas fa-comment-dots"></i>
-            <span class="badge">12</span>
-        </div>
-
-        <div class="nav-item" onclick="location.href='groups.html'">
-            <i class="fas fa-users"></i>
-            <span class="badge">8</span>
-        </div>
-
-        <div class="nav-item active" onclick="location.href='events.html'">
-            <i class="fas fa-calendar-alt"></i>
-        </div>
-
-        <div class="nav-item" onclick="location.href='notification.html'">
-            <i class="fas fa-bell"></i>
-            <span class="badge">3</span>
-        </div>
-
+    <div class="coming-soon-label">
+        <i class="fas fa-clock"></i>
+        COMING SOON
     </div>
-
-    <div class="bottom-nav">
-
-        <div class="nav-item" onclick="location.href='settings.html'">
-            <i class="fas fa-cog"></i>
-        </div>
-
-        <div class="nav-item" onclick="location.href='menu.html'">
-            <i class="fas fa-bars"></i>
-        </div>
-
-    </div>
-
-</div>
+</header>
 
 <!-- MAIN CONTENT -->
 
@@ -490,7 +411,7 @@ body{
     <section class="announcement">
 
         <div class="calendar-icon">
-            <i class="fas fa-calendar-star"></i>
+            <i class="fas fa-calendar-alt"></i>
         </div>
 
         <h2>
@@ -560,6 +481,32 @@ body{
     </footer>
 
 </main>
+
+<!-- FIVE HORIZONTAL BOTTOM ICONS -->
+
+<nav class="bottom-navigation">
+
+    <a href="Home.html" aria-label="Home">
+        <i class="fas fa-home"></i>
+    </a>
+
+    <a href="chating.html" aria-label="Messages">
+        <i class="fas fa-comment-dots"></i>
+    </a>
+
+    <a href="groups.html" aria-label="Groups">
+        <i class="fas fa-users"></i>
+    </a>
+
+    <a href="events.html" class="active" aria-label="Events">
+        <i class="fas fa-calendar-alt"></i>
+    </a>
+
+    <a href="notification.html" aria-label="Notifications">
+        <i class="fas fa-bell"></i>
+    </a>
+
+</nav>
 
 </body>
 </html>
