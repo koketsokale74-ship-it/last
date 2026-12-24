@@ -11,434 +11,75 @@
 
 <style>
 :root {
-    --red: #ff1a1a;
-    --bg: #080808;
-    --card: #151515;
-    --border: #292929;
-    --text: #ffffff;
-    --muted: #999999;
+    --red:#ff1a1a;
+    --bg:#080808;
+    --card:#151515;
+    --border:#292929;
+    --text:#fff;
+    --muted:#999;
 }
-
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: Inter, sans-serif;
-    overflow-x: hidden;
-}
-
-button, input, textarea, select {
-    font-family: inherit;
-}
-
-button {
-    cursor: pointer;
-}
-
-.header {
-    height: 60px;
-    padding: 0 18px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: #050505;
-    border-bottom: 1px solid var(--border);
-    position: sticky;
-    top: 0;
-    z-index: 20;
-}
-
-.header-title {
-    font-size: 18px;
-    font-weight: 800;
-}
-
-.header-actions {
-    display: flex;
-    gap: 18px;
-}
-
-.header-actions button {
-    border: none;
-    background: transparent;
-    color: white;
-    font-size: 18px;
-}
-
-.profile-container {
-    max-width: 640px;
-    margin: auto;
-    padding-bottom: 90px;
-}
-
-.cover {
-    height: 190px;
-    position: relative;
-    background: linear-gradient(135deg, #650000, #171717, #080808);
-    background-position: center;
-    background-size: cover;
-    border-radius: 0 0 15px 15px;
-}
-
-.cover-edit {
-    position: absolute;
-    right: 15px;
-    bottom: 12px;
-    background: #000b;
-    color: white;
-    border: 1px solid #555;
-    border-radius: 20px;
-    padding: 8px 12px;
-    display: none;
-}
-
-.business-header {
-    padding: 0 18px;
-    text-align: center;
-}
-
-.logo-wrap {
-    width: 125px;
-    height: 125px;
-    margin: -62px auto 15px;
-    position: relative;
-    z-index: 2;
-}
-
-.business-logo {
-    width: 125px;
-    height: 125px;
-    border-radius: 50%;
-    border: 4px solid var(--bg);
-    object-fit: cover;
-    background: #222;
-}
-
-.verified {
-    position: absolute;
-    right: 3px;
-    bottom: 8px;
-    width: 27px;
-    height: 27px;
-    border-radius: 50%;
-    background: #168cff;
-    border: 3px solid var(--bg);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    font-size: 12px;
-}
-
-.business-name {
-    font-size: 25px;
-    font-weight: 800;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    flex-wrap: wrap;
-}
-
-.business-handle {
-    color: var(--muted);
-    margin-top: 6px;
-    font-size: 14px;
-}
-
-.business-bio {
-    max-width: 450px;
-    margin: 12px auto;
-    font-size: 14px;
-    line-height: 1.6;
-    color: #ddd;
-    white-space: pre-wrap;
-}
-
-.category {
-    display: inline-block;
-    padding: 6px 13px;
-    background: #ff1a1a20;
-    color: var(--red);
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: 700;
-}
-
-.stats {
-    display: flex;
-    justify-content: center;
-    gap: 35px;
-    flex-wrap: wrap;
-    margin: 25px 0;
-}
-
-.stat {
-    text-align: center;
-}
-
-.stat-value {
-    font-size: 19px;
-    font-weight: 800;
-}
-
-.stat-label {
-    font-size: 12px;
-    color: var(--muted);
-    margin-top: 4px;
-}
-
-.actions {
-    display: flex;
-    justify-content: center;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-bottom: 25px;
-}
-
-.btn {
-    padding: 10px 17px;
-    border-radius: 9px;
-    font-size: 13px;
-    font-weight: 700;
-    border: 1px solid var(--border);
-    background: #202020;
-    color: white;
-}
-
-.btn-red {
-    background: var(--red);
-    border-color: var(--red);
-}
-
-.btn:hover {
-    opacity: .85;
-}
-
-.owner-actions {
-    display: none;
-    justify-content: center;
-    gap: 9px;
-    flex-wrap: wrap;
-    margin-bottom: 20px;
-}
-
-.info-card {
-    margin: 15px;
-    padding: 17px;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 13px;
-}
-
-.card-title {
-    font-size: 15px;
-    font-weight: 800;
-    margin-bottom: 13px;
-}
-
-.info-item {
-    display: flex;
-    gap: 12px;
-    align-items: center;
-    padding: 10px 0;
-    color: #ccc;
-    font-size: 13px;
-    border-bottom: 1px solid var(--border);
-    overflow-wrap: anywhere;
-}
-
-.info-item:last-child {
-    border-bottom: none;
-}
-
-.info-item i {
-    width: 18px;
-    color: var(--red);
-}
-
-.info-item a {
-    color: #ddd;
-    text-decoration: none;
-}
-
-.tabs {
-    display: flex;
-    overflow-x: auto;
-    border-bottom: 1px solid var(--border);
-    margin-top: 20px;
-    scrollbar-width: none;
-}
-
-.tabs::-webkit-scrollbar {
-    display: none;
-}
-
-.tab {
-    flex: 1;
-    min-width: 90px;
-    padding: 16px 8px;
-    background: transparent;
-    border: none;
-    color: var(--muted);
-    font-size: 13px;
-    font-weight: 700;
-}
-
-.tab.active {
-    color: var(--red);
-    border-bottom: 3px solid var(--red);
-}
-
-.section {
-    display: none;
-    padding: 16px;
-}
-
-.section.active {
-    display: block;
-}
-
-.empty {
-    padding: 45px 15px;
-    text-align: center;
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 1.7;
-}
-
-.empty i {
-    display: block;
-    font-size: 32px;
-    margin-bottom: 12px;
-    color: #555;
-}
-
-.about-text {
-    color: #bbb;
-    font-size: 14px;
-    line-height: 1.8;
-    white-space: pre-wrap;
-}
-
-.owner-panel {
-    display: none;
-    margin: 15px;
-    padding: 17px;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 13px;
-}
-
-.owner-panel h3 {
-    margin-bottom: 15px;
-    font-size: 16px;
-}
-
-.field {
-    margin-bottom: 13px;
-}
-
-.field label {
-    display: block;
-    color: #aaa;
-    font-size: 12px;
-    margin-bottom: 6px;
-}
-
-.field input,
-.field textarea {
-    width: 100%;
-    background: #090909;
-    border: 1px solid #333;
-    border-radius: 8px;
-    padding: 12px;
-    color: white;
-    outline: none;
-    font-size: 13px;
-}
-
-.field textarea {
-    min-height: 90px;
-    resize: vertical;
-}
-
-.field input:focus,
-.field textarea:focus {
-    border-color: var(--red);
-}
-
-.status-message {
-    margin: 12px 0;
-    font-size: 13px;
-    color: #ddd;
-    line-height: 1.5;
-}
-
-.hidden {
-    display: none !important;
-}
-
-.bottom-nav {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 65px;
-    background: #050505;
-    border-top: 1px solid var(--border);
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    z-index: 20;
-}
-
-.nav-item {
-    color: #888;
-    text-decoration: none;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 5px;
-    font-size: 10px;
-}
-
-.nav-item i {
-    font-size: 19px;
-}
-
-.nav-item.active {
-    color: var(--red);
-}
-
-.loading {
-    padding: 100px 20px;
-    text-align: center;
-    color: var(--muted);
-}
-
-.loading i {
-    color: var(--red);
-    font-size: 30px;
-    margin-bottom: 15px;
-}
-
-@media(max-width:480px) {
-    .stats {
-        gap: 22px;
-    }
-
-    .business-name {
-        font-size: 22px;
-    }
-
-    .cover {
-        height: 160px;
-    }
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:Inter,sans-serif;overflow-x:hidden}
+button,input,textarea,select{font-family:inherit}
+button{cursor:pointer}
+.header{height:60px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;background:#050505;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20}
+.header-title{font-size:18px;font-weight:800}
+.header-actions{display:flex;gap:18px}
+.header-actions button{border:none;background:transparent;color:white;font-size:18px}
+.profile-container{max-width:640px;margin:auto;padding-bottom:90px}
+.cover{height:190px;position:relative;background:linear-gradient(135deg,#650000,#171717,#080808);background-position:center;background-size:cover;border-radius:0 0 15px 15px}
+.cover-edit{position:absolute;right:15px;bottom:12px;background:#000b;color:white;border:1px solid #555;border-radius:20px;padding:8px 12px;display:none}
+.business-header{padding:0 18px;text-align:center}
+.logo-wrap{width:125px;height:125px;margin:-62px auto 15px;position:relative;z-index:2}
+.business-logo{width:125px;height:125px;border-radius:50%;border:4px solid var(--bg);object-fit:cover;background:#222}
+.verified{position:absolute;right:3px;bottom:8px;width:27px;height:27px;border-radius:50%;background:#168cff;border:3px solid var(--bg);display:none;align-items:center;justify-content:center;font-size:12px}
+.business-name{font-size:25px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap}
+.business-handle{color:var(--muted);margin-top:6px;font-size:14px}
+.business-bio{max-width:450px;margin:12px auto;font-size:14px;line-height:1.6;color:#ddd;white-space:pre-wrap}
+.category{display:inline-block;padding:6px 13px;background:#ff1a1a20;color:var(--red);border-radius:20px;font-size:12px;font-weight:700}
+.stats{display:flex;justify-content:center;gap:35px;flex-wrap:wrap;margin:25px 0}
+.stat{text-align:center}
+.stat-value{font-size:19px;font-weight:800}
+.stat-label{font-size:12px;color:var(--muted);margin-top:4px}
+.actions,.owner-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:25px}
+.owner-actions{display:none;margin-bottom:20px}
+.btn{padding:10px 17px;border-radius:9px;font-size:13px;font-weight:700;border:1px solid var(--border);background:#202020;color:white}
+.btn-red{background:var(--red);border-color:var(--red)}
+.btn:hover{opacity:.85}
+.info-card{margin:15px;padding:17px;background:var(--card);border:1px solid var(--border);border-radius:13px}
+.card-title{font-size:15px;font-weight:800;margin-bottom:13px}
+.info-item{display:flex;gap:12px;align-items:center;padding:10px 0;color:#ccc;font-size:13px;border-bottom:1px solid var(--border);overflow-wrap:anywhere}
+.info-item:last-child{border-bottom:none}
+.info-item i{width:18px;color:var(--red)}
+.info-item a{color:#ddd;text-decoration:none}
+.tabs{display:flex;overflow-x:auto;border-bottom:1px solid var(--border);margin-top:20px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:1;min-width:90px;padding:16px 8px;background:transparent;border:none;color:var(--muted);font-size:13px;font-weight:700}
+.tab.active{color:var(--red);border-bottom:3px solid var(--red)}
+.section{display:none;padding:16px}
+.section.active{display:block}
+.empty{padding:45px 15px;text-align:center;color:var(--muted);font-size:13px;line-height:1.7}
+.empty i{display:block;font-size:32px;margin-bottom:12px;color:#555}
+.about-text{color:#bbb;font-size:14px;line-height:1.8;white-space:pre-wrap}
+.owner-panel{display:none;margin:15px;padding:17px;background:var(--card);border:1px solid var(--border);border-radius:13px}
+.owner-panel h3{margin-bottom:15px;font-size:16px}
+.field{margin-bottom:13px}
+.field label{display:block;color:#aaa;font-size:12px;margin-bottom:6px}
+.field input,.field textarea{width:100%;background:#090909;border:1px solid #333;border-radius:8px;padding:12px;color:white;outline:none;font-size:13px}
+.field textarea{min-height:90px;resize:vertical}
+.field input:focus,.field textarea:focus{border-color:var(--red)}
+.status-message{margin:12px 0;font-size:13px;color:#ddd;line-height:1.5}
+.hidden{display:none!important}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;height:65px;background:#050505;border-top:1px solid var(--border);display:flex;justify-content:space-around;align-items:center;z-index:20}
+.nav-item{color:#888;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:10px}
+.nav-item i{font-size:19px}
+.nav-item.active{color:var(--red)}
+.loading{padding:100px 20px;text-align:center;color:var(--muted)}
+.loading i{color:var(--red);font-size:30px;margin-bottom:15px}
+@media(max-width:480px){
+.stats{gap:22px}
+.business-name{font-size:22px}
+.cover{height:160px}
 }
 </style>
 </head>
@@ -447,258 +88,127 @@ button {
 
 <header class="header">
     <div class="header-title">Business Profile</div>
-
     <div class="header-actions">
-        <button onclick="searchBusiness()" aria-label="Search">
-            <i class="fas fa-search"></i>
-        </button>
-
-        <button onclick="toggleOwnerPanel()" aria-label="Options">
-            <i class="fas fa-ellipsis-vertical"></i>
-        </button>
+        <button onclick="searchBusiness()" aria-label="Search"><i class="fas fa-search"></i></button>
+        <button onclick="toggleOwnerPanel()" aria-label="Options"><i class="fas fa-ellipsis-vertical"></i></button>
     </div>
 </header>
 
 <main class="profile-container">
 
-    <div id="loading" class="loading">
-        <i class="fas fa-spinner fa-spin"></i>
-        <p>Loading business profile...</p>
+<div id="loading" class="loading">
+    <i class="fas fa-spinner fa-spin"></i>
+    <p>Loading business profile...</p>
+</div>
+
+<div id="profile" class="hidden">
+
+    <div class="cover" id="cover">
+        <button class="cover-edit" id="coverEdit" onclick="document.getElementById('coverInput').click()">
+            <i class="fas fa-camera"></i> Change cover
+        </button>
     </div>
 
-    <div id="profile" class="hidden">
+    <div class="business-header">
 
-        <div class="cover" id="cover">
-            <button class="cover-edit" id="coverEdit"
-                    onclick="document.getElementById('coverInput').click()">
-                <i class="fas fa-camera"></i> Change cover
-            </button>
+        <div class="logo-wrap">
+            <img id="logo" class="business-logo" src="" alt="Business logo">
+            <div class="verified" id="verified"><i class="fas fa-check"></i></div>
         </div>
 
-        <div class="business-header">
+        <h1 class="business-name"><span id="businessName"></span></h1>
+        <p class="business-handle" id="businessHandle"></p>
+        <p class="business-bio" id="businessBio"></p>
+        <span class="category" id="businessCategory"></span>
 
-            <div class="logo-wrap">
-                <img id="logo" class="business-logo" src=""
-                     alt="Business logo">
-
-                <div class="verified" id="verified">
-                    <i class="fas fa-check"></i>
-                </div>
-            </div>
-
-            <h1 class="business-name">
-                <span id="businessName"></span>
-            </h1>
-
-            <p class="business-handle" id="businessHandle"></p>
-
-            <p class="business-bio" id="businessBio"></p>
-
-            <span class="category" id="businessCategory"></span>
-
-            <div class="stats">
-                <div class="stat">
-                    <div class="stat-value" id="postsCount">—</div>
-                    <div class="stat-label">Posts</div>
-                </div>
-
-                <div class="stat">
-                    <div class="stat-value" id="followersCount">—</div>
-                    <div class="stat-label">Followers</div>
-                </div>
-
-                <div class="stat">
-                    <div class="stat-value" id="followingCount">—</div>
-                    <div class="stat-label">Following</div>
-                </div>
-
-                <div class="stat">
-                    <div class="stat-value" id="productsCount">—</div>
-                    <div class="stat-label">Products</div>
-                </div>
-            </div>
-
-            <div class="actions" id="publicActions">
-                <button class="btn btn-red" onclick="openShop()">
-                    <i class="fas fa-store"></i> Shop
-                </button>
-
-                <button class="btn" onclick="followBusiness()">
-                    <i class="fas fa-user-plus"></i> Follow
-                </button>
-
-                <button class="btn" onclick="contactBusiness()">
-                    <i class="fas fa-envelope"></i> Contact
-                </button>
-            </div>
-
-            <div class="owner-actions" id="ownerActions">
-                <button class="btn btn-red" onclick="toggleOwnerPanel()">
-                    <i class="fas fa-pen"></i> Edit profile
-                </button>
-
-                <button class="btn" onclick="document.getElementById('logoInput').click()">
-                    <i class="fas fa-camera"></i> Change logo
-                </button>
-            </div>
-
+        <div class="stats">
+            <div class="stat"><div class="stat-value" id="postsCount">—</div><div class="stat-label">Posts</div></div>
+            <div class="stat"><div class="stat-value" id="followersCount">—</div><div class="stat-label">Followers</div></div>
+            <div class="stat"><div class="stat-value" id="followingCount">—</div><div class="stat-label">Following</div></div>
+            <div class="stat"><div class="stat-value" id="productsCount">—</div><div class="stat-label">Products</div></div>
         </div>
 
+        <div class="actions" id="publicActions">
+            <button class="btn btn-red" onclick="openShop()"><i class="fas fa-store"></i> Shop</button>
+            <button class="btn" onclick="followBusiness()"><i class="fas fa-user-plus"></i> Follow</button>
+            <button class="btn" onclick="contactBusiness()"><i class="fas fa-envelope"></i> Contact</button>
+        </div>
+
+        <div class="owner-actions" id="ownerActions">
+            <button class="btn btn-red" onclick="toggleOwnerPanel()"><i class="fas fa-pen"></i> Edit profile</button>
+            <button class="btn" onclick="document.getElementById('logoInput').click()"><i class="fas fa-camera"></i> Change logo</button>
+        </div>
+
+    </div>
+
+    <div class="info-card">
+        <div class="card-title"><i class="fas fa-building"></i> Business Information</div>
+        <div id="businessDetails"></div>
+    </div>
+
+    <div class="owner-panel" id="ownerPanel">
+        <h3>Edit Business Profile</h3>
+
+        <form id="editForm">
+            <div class="field"><label>Business name</label><input id="editName" maxlength="150" required></div>
+            <div class="field"><label>Business username</label><input id="editUsername" maxlength="60" required></div>
+            <div class="field"><label>Description</label><textarea id="editDescription"></textarea></div>
+            <div class="field"><label>Category</label><input id="editCategory" maxlength="100"></div>
+            <div class="field"><label>Website</label><input id="editWebsite" maxlength="255"></div>
+            <div class="field"><label>Phone</label><input id="editPhone" maxlength="30"></div>
+            <div class="field"><label>Email</label><input id="editEmail" type="email" maxlength="150"></div>
+            <div class="field"><label>Location</label><input id="editLocation" maxlength="255"></div>
+            <div class="field"><label>Business hours</label><textarea id="editHours"></textarea></div>
+
+            <button class="btn btn-red" type="submit">Save changes</button>
+            <button class="btn" type="button" onclick="toggleOwnerPanel()">Cancel</button>
+            <p class="status-message" id="editMessage"></p>
+        </form>
+
+        <hr style="border-color:#333;margin:20px 0;">
+        <h3>Danger Zone</h3>
+        <button class="btn" style="border-color:#ff1a1a;color:#ff5555" onclick="deleteBusiness()">
+            <i class="fas fa-trash"></i> Delete business profile
+        </button>
+    </div>
+
+    <div class="tabs">
+        <button class="tab active" data-tab="posts"><i class="fas fa-th-large"></i> Posts</button>
+        <button class="tab" data-tab="products"><i class="fas fa-shopping-bag"></i> Products</button>
+        <button class="tab" data-tab="reviews"><i class="fas fa-star"></i> Reviews</button>
+        <button class="tab" data-tab="about"><i class="fas fa-info-circle"></i> About</button>
+    </div>
+
+    <section class="section active" id="posts-section">
+        <div class="empty"><i class="fas fa-images"></i>Business posts will appear here.</div>
+    </section>
+
+    <section class="section" id="products-section">
+        <div class="empty"><i class="fas fa-store"></i>Business products will appear here.</div>
+    </section>
+
+    <section class="section" id="reviews-section">
+        <div class="empty"><i class="fas fa-star"></i>Customer reviews will appear here.</div>
+    </section>
+
+    <section class="section" id="about-section">
         <div class="info-card">
-            <div class="card-title">
-                <i class="fas fa-building"></i> Business Information
-            </div>
-
-            <div id="businessDetails"></div>
+            <div class="card-title">About this business</div>
+            <div class="about-text" id="aboutDescription"></div>
         </div>
+    </section>
 
-        <div class="owner-panel" id="ownerPanel">
-
-            <h3>Edit Business Profile</h3>
-
-            <form id="editForm">
-
-                <div class="field">
-                    <label>Business name</label>
-                    <input id="editName" maxlength="150" required>
-                </div>
-
-                <div class="field">
-                    <label>Business username</label>
-                    <input id="editUsername" maxlength="60" required>
-                </div>
-
-                <div class="field">
-                    <label>Description</label>
-                    <textarea id="editDescription"></textarea>
-                </div>
-
-                <div class="field">
-                    <label>Category</label>
-                    <input id="editCategory" maxlength="100">
-                </div>
-
-                <div class="field">
-                    <label>Website</label>
-                    <input id="editWebsite" maxlength="255">
-                </div>
-
-                <div class="field">
-                    <label>Phone</label>
-                    <input id="editPhone" maxlength="30">
-                </div>
-
-                <div class="field">
-                    <label>Email</label>
-                    <input id="editEmail" type="email" maxlength="150">
-                </div>
-
-                <div class="field">
-                    <label>Location</label>
-                    <input id="editLocation" maxlength="255">
-                </div>
-
-                <div class="field">
-                    <label>Business hours</label>
-                    <textarea id="editHours"></textarea>
-                </div>
-
-                <button class="btn btn-red" type="submit">
-                    Save changes
-                </button>
-
-                <button class="btn" type="button" onclick="toggleOwnerPanel()">
-                    Cancel
-                </button>
-
-                <p class="status-message" id="editMessage"></p>
-
-            </form>
-
-            <hr style="border-color:#333;margin:20px 0;">
-
-            <h3>Danger Zone</h3>
-
-            <button class="btn" style="border-color:#ff1a1a;color:#ff5555"
-                    onclick="deleteBusiness()">
-                <i class="fas fa-trash"></i> Delete business profile
-            </button>
-
-        </div>
-
-        <div class="tabs">
-            <button class="tab active" data-tab="posts">
-                <i class="fas fa-th-large"></i> Posts
-            </button>
-
-            <button class="tab" data-tab="products">
-                <i class="fas fa-shopping-bag"></i> Products
-            </button>
-
-            <button class="tab" data-tab="reviews">
-                <i class="fas fa-star"></i> Reviews
-            </button>
-
-            <button class="tab" data-tab="about">
-                <i class="fas fa-info-circle"></i> About
-            </button>
-        </div>
-
-        <section class="section active" id="posts-section">
-            <div class="empty">
-                <i class="fas fa-images"></i>
-                Business posts will appear here.
-            </div>
-        </section>
-
-        <section class="section" id="products-section">
-            <div class="empty">
-                <i class="fas fa-store"></i>
-                Business products will appear here.
-            </div>
-        </section>
-
-        <section class="section" id="reviews-section">
-            <div class="empty">
-                <i class="fas fa-star"></i>
-                Customer reviews will appear here.
-            </div>
-        </section>
-
-        <section class="section" id="about-section">
-            <div class="info-card">
-                <div class="card-title">About this business</div>
-                <div class="about-text" id="aboutDescription"></div>
-            </div>
-        </section>
-
-    </div>
-
+</div>
 </main>
 
 <input type="file" id="logoInput" accept="image/jpeg,image/png,image/webp" hidden>
 <input type="file" id="coverInput" accept="image/jpeg,image/png,image/webp" hidden>
 
 <nav class="bottom-nav">
-    <a href="Home.html" class="nav-item">
-        <i class="fas fa-home"></i>
-        <span>Home</span>
-    </a>
-
-    <a href="searching.html" class="nav-item">
-        <i class="fas fa-search"></i>
-        <span>Discover</span>
-    </a>
-
-    <a href="marketplace.html" class="nav-item active">
-        <i class="fas fa-store"></i>
-        <span>Marketplace</span>
-    </a>
-
-    <a href="profile.html" class="nav-item">
-        <i class="fas fa-user"></i>
-        <span>Profile</span>
-    </a>
+    <a href="Home.html" class="nav-item"><i class="fas fa-home"></i><span>Home</span></a>
+    <a href="searching.html" class="nav-item"><i class="fas fa-search"></i><span>Discover</span></a>
+    <a href="marketplace.html" class="nav-item active"><i class="fas fa-store"></i><span>Marketplace</span></a>
+    <a href="profile.html" class="nav-item"><i class="fas fa-user"></i><span>Profile</span></a>
 </nav>
 
 <script>
@@ -735,6 +245,11 @@ async function apiRequest(url, options = {}) {
     return result;
 }
 
+// Supports the actual API response structures.
+function getBusinessFromResponse(result) {
+    return result.business || result.data || null;
+}
+
 async function loadBusiness() {
     try {
         let result;
@@ -746,28 +261,34 @@ async function loadBusiness() {
 
             result = await apiRequest(API + 'get-business.php' + query);
 
-            business = result.data;
+            business = getBusinessFromResponse(result);
 
-            // Determine ownership using the authenticated endpoint.
+            if (!business) {
+                throw new Error('Business profile not found in API response.');
+            }
+
+            // Check whether the logged-in user owns this business.
             try {
                 const ownResult = await apiRequest(API + 'my-business.php');
+                const ownBusiness = getBusinessFromResponse(ownResult);
 
-                if (ownResult.data &&
-                    Number(ownResult.data.id) === Number(business.id)) {
-                    isOwner = true;
-                }
+                isOwner = !!(
+                    ownBusiness &&
+                    Number(ownBusiness.id) === Number(business.id)
+                );
             } catch {
                 isOwner = false;
             }
 
         } else {
             result = await apiRequest(API + 'my-business.php');
-            business = result.data;
-            isOwner = true;
-        }
+            business = getBusinessFromResponse(result);
 
-        if (!business) {
-            throw new Error('Business profile not found.');
+            if (!business) {
+                throw new Error('You do not have a business profile yet.');
+            }
+
+            isOwner = true;
         }
 
         renderBusiness();
@@ -800,17 +321,21 @@ function renderBusiness() {
         business.description || 'No business description available.';
 
     document.getElementById('logo').src =
-        business.logo || defaultLogo;
+        business.logo ? safeImageURL(business.logo) : defaultLogo;
 
     if (business.cover_image) {
         document.getElementById('cover').style.backgroundImage =
             'url("' + safeImageURL(business.cover_image) + '")';
     }
 
-    if (business.is_verified === true ||
+    if (
+        business.is_verified === true ||
         business.is_verified === 1 ||
-        business.is_verified === '1') {
+        business.is_verified === '1'
+    ) {
         document.getElementById('verified').style.display = 'flex';
+    } else {
+        document.getElementById('verified').style.display = 'none';
     }
 
     document.getElementById('businessDetails').innerHTML = `
@@ -835,6 +360,10 @@ function renderBusiness() {
         document.getElementById('editEmail').value = business.email || '';
         document.getElementById('editLocation').value = business.location || '';
         document.getElementById('editHours').value = business.business_hours || '';
+    } else {
+        document.getElementById('ownerActions').style.display = 'none';
+        document.getElementById('coverEdit').style.display = 'none';
+        document.getElementById('publicActions').style.display = 'flex';
     }
 }
 
@@ -845,12 +374,7 @@ function detailRow(icon, value, href = '') {
         ? `<a href="${escapeHTML(href)}" target="_blank" rel="noopener">${escapeHTML(value)}</a>`
         : `<span>${escapeHTML(value)}</span>`;
 
-    return `
-        <div class="info-item">
-            <i class="fas fa-${icon}"></i>
-            ${content}
-        </div>
-    `;
+    return `<div class="info-item"><i class="fas fa-${icon}"></i>${content}</div>`;
 }
 
 function escapeHTML(value) {
@@ -865,10 +389,11 @@ function escapeHTML(value) {
 
 function safeImageURL(value) {
     try {
-        const url = new URL(value, window.location.href);
-        return ['https:', 'http:'].includes(url.protocol) ? url.href : '';
+        const url = new URL(value, 'https://api.gramite.online');
+
+        return ['https:', 'http:'].includes(url.protocol) ? url.href : defaultLogo;
     } catch {
-        return '';
+        return defaultLogo;
     }
 }
 
@@ -899,7 +424,7 @@ function toggleOwnerPanel() {
         panel.style.display === 'block' ? 'none' : 'block';
 
     if (panel.style.display === 'block') {
-        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        panel.scrollIntoView({behavior:'smooth',block:'start'});
     }
 }
 
@@ -923,14 +448,29 @@ document.getElementById('editForm').addEventListener('submit', async function(ev
 
     try {
         await apiRequest(API + 'update-business.php', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(data)
+            method:'POST',
+            headers:{'Content-Type':'application/json'},
+            body:JSON.stringify(data)
         });
 
         message.textContent = 'Business profile updated successfully.';
 
-        await loadBusiness();
+        // Refresh the current profile from the API.
+        const query = '?id=' + encodeURIComponent(business.id);
+        const result = await apiRequest(API + 'get-business.php' + query);
+
+        business = getBusinessFromResponse(result);
+
+        if (business) {
+            renderBusiness();
+
+            // Keep the updated username in the address bar.
+            history.replaceState(
+                {},
+                '',
+                'businessprofile.html?username=' + encodeURIComponent(business.username)
+            );
+        }
 
     } catch (error) {
         message.textContent = error.message;
@@ -951,13 +491,19 @@ async function uploadBusinessImage(file, type) {
 
     try {
         await apiRequest(API + 'upload-business-media.php', {
-            method: 'POST',
-            body: formData
+            method:'POST',
+            body:formData
         });
 
         alert(type === 'logo' ? 'Business logo updated.' : 'Business cover updated.');
 
-        await loadBusiness();
+        const result = await apiRequest(
+            API + 'get-business.php?id=' + encodeURIComponent(business.id)
+        );
+
+        business = getBusinessFromResponse(result);
+
+        if (business) renderBusiness();
 
     } catch (error) {
         alert(error.message);
@@ -983,17 +529,14 @@ async function deleteBusiness() {
 
     if (!confirmed) return;
 
-    const secondConfirmation = confirm('Confirm deletion of your business profile.');
-
-    if (!secondConfirmation) return;
+    if (!confirm('Confirm deletion of your business profile.')) return;
 
     try {
         await apiRequest(API + 'delete-business.php', {
-            method: 'POST'
+            method:'POST'
         });
 
         alert('Business profile deleted.');
-
         window.location.href = 'profile.html';
 
     } catch (error) {
@@ -1013,9 +556,9 @@ function contactBusiness() {
     }
 
     if (business.email) {
-        window.location.href = 'mailto:' + encodeURIComponent(business.email);
+        window.location.href = 'mailto:' + business.email;
     } else {
-        window.location.href = 'tel:' + encodeURIComponent(business.phone);
+        window.location.href = 'tel:' + business.phone;
     }
 }
 
