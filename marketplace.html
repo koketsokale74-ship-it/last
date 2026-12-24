@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -111,6 +110,38 @@ body {
     max-width: 1000px;
     margin: 0 auto;
     padding: 16px 16px 20px;
+}
+
+/* SELL PRODUCT */
+
+.sell-product-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 20px;
+    background: var(--primary);
+    color: #fff;
+    border-radius: 12px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.sell-product-link:hover {
+    background: #e60000;
+    transform: translateY(-2px);
+}
+
+.sell-product-link i:last-child {
+    margin-left: auto;
+}
+
+.sell-product-link i:first-child {
+    margin-right: auto;
 }
 
 /* SEARCH */
@@ -228,19 +259,6 @@ body {
     border: 1px solid var(--border-dim);
 }
 
-.deal-badge {
-    position: absolute;
-    top: 12px;
-    left: 12px;
-    background: var(--success);
-    color: white;
-    padding: 4px 12px;
-    border-radius: 20px;
-    font-size: 11px;
-    font-weight: 700;
-    z-index: 5;
-}
-
 .deal-image {
     width: 100%;
     aspect-ratio: 16/9;
@@ -253,6 +271,19 @@ body {
     font-size: 15px;
     font-weight: 600;
     margin-bottom: 6px;
+}
+
+.deal-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: var(--success);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    z-index: 5;
 }
 
 .deal-price {
@@ -778,7 +809,7 @@ body {
     </div>
 
     <div class="header-actions">
-        <a href="searching .html" class="header-action-btn">
+        <a href="searching.html" class="header-action-btn">
             <i class="fas fa-search"></i>
         </a>
 
@@ -790,6 +821,13 @@ body {
 </div>
 
 <div class="marketplace-container">
+
+    <!-- SELL PRODUCT -->
+    <a href="add-product.html" class="sell-product-link">
+        <i class="fas fa-plus-circle"></i>
+        Sell a Product
+        <i class="fas fa-arrow-right"></i>
+    </a>
 
     <!-- SEARCH -->
     <div class="search-filter-bar">
@@ -901,7 +939,7 @@ body {
         <span>Home</span>
     </a>
 
-    <a href="searching .html" class="nav-item">
+    <a href="searching.html" class="nav-item">
         <i class="fas fa-search"></i>
         <span>Discover</span>
     </a>
