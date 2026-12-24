@@ -2255,18 +2255,15 @@ function startMessageBadgeUpdates() {
 function setupNotificationClick() {
   const notificationLink = document.getElementById('notificationLink');
 
-  if (!notificationLink) return;
+  if (!notificationLink) {
+    console.error('Notification link not found.');
+    return;
+  }
 
   notificationLink.addEventListener('click', async function(event) {
     event.preventDefault();
 
     const badge = document.getElementById('notificationBadge');
-
-    // Hide the badge immediately.
-    if (badge) {
-      badge.textContent = '';
-      badge.style.display = 'none';
-    }
 
     try {
       const { result } = await fetchJSON(
@@ -2277,17 +2274,23 @@ function setupNotificationClick() {
       );
 
       if (result.success !== true) {
-        throw new Error(result.message || 'Could not mark notifications as read.');
+        throw new Error(result.message || 'Server could not mark notifications as read.');
       }
 
-      console.log('Notifications marked as read:', result.updated_count);
+      // Hide the badge after successful database update.
+      if (badge) {
+        badge.textContent = '';
+        badge.style.display = 'none';
+      }
+
+      console.log('Notifications successfully marked as read:', result);
+
+      window.location.href = 'notification.html';
 
     } catch (error) {
-      console.error('Mark notifications as read error:', error);
+      console.error('Notification update failed:', error);
+      alert('Notifications were not marked as read: ' + error.message);
     }
-
-    // Open notifications even if the marking request fails.
-    window.location.href = 'notification.html';
   });
 }
 
