@@ -1002,10 +1002,22 @@ body.reels-open {
         </svg>
       </a>
 
-      <a class="nav-link notification-link" href="notification.html" aria-label="Notifications">
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <a class="nav-link notification-link"
+         href="notification.html"
+         aria-label="Notifications"
+         id="notificationLink">
+
+        <svg xmlns="http://www.w3.org/2000/svg"
+             fill="none"
+             viewBox="0 0 24 24"
+             stroke-width="1.5"
+             stroke="currentColor"
+             stroke-linecap="round"
+             stroke-linejoin="round">
+
           <path d="M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0M3.124 7.5A8.969 8.969 0 0 1 5.292 3m13.416 0a8.969 8.969 0 0 1 2.168 4.5"/>
         </svg>
+
         <span class="badge" id="notificationBadge" style="display:none;"></span>
       </a>
 
@@ -1171,6 +1183,7 @@ const CONVERSATIONS_URL = API_BASE + '/auth/get-conversations.php';
 const REALTIME_URL = API_BASE + '/realtime/events.php';
 
 const NOTIFICATIONS_URL = API_BASE + '/auth/get-notifications.php';
+const MARK_ALL_NOTIFICATIONS_READ_URL = API_BASE + '/auth/mark-all-notifications-read.php';
 
 const ACTIVE_STATUS_URL = API_BASE + '/status/get-active-statuses.php';
 
@@ -2236,6 +2249,46 @@ function startMessageBadgeUpdates() {
       updateNotificationBadge();
     }
   },5000);
+}
+
+/* ============ NOTIFICATION BELL CLICK ============ */
+function setupNotificationClick() {
+  const notificationLink = document.getElementById('notificationLink');
+
+  if (!notificationLink) return;
+
+  notificationLink.addEventListener('click', async function(event) {
+    event.preventDefault();
+
+    const badge = document.getElementById('notificationBadge');
+
+    // Hide the badge immediately.
+    if (badge) {
+      badge.textContent = '';
+      badge.style.display = 'none';
+    }
+
+    try {
+      const { result } = await fetchJSON(
+        MARK_ALL_NOTIFICATIONS_READ_URL,
+        {
+          method: 'POST'
+        }
+      );
+
+      if (result.success !== true) {
+        throw new Error(result.message || 'Could not mark notifications as read.');
+      }
+
+      console.log('Notifications marked as read:', result.updated_count);
+
+    } catch (error) {
+      console.error('Mark notifications as read error:', error);
+    }
+
+    // Open notifications even if the marking request fails.
+    window.location.href = 'notification.html';
+  });
 }
 
 const COMMENT_REACTIONS = [
@@ -3686,6 +3739,8 @@ document.addEventListener('DOMContentLoaded',async function() {
     }
 
     startMessageBadgeUpdates();
+
+    setupNotificationClick();
 
     startStatusUpdates();
 
