@@ -335,7 +335,13 @@ Loading Gramite users...
 const API_URL = 'https://api.gramite.online/auth/search.php';
 const HISTORY_API = 'https://api.gramite.online/auth/search-history.php';
 const FRIEND_ACTION_API = 'https://api.gramite.online/friends/friend-actions.php';
-const MEDIA_BASE_URL = 'https://gramite.online';
+
+/*
+IMPORTANT:
+Your profile pictures are stored and served from api.gramite.online.
+We confirmed Afuthi's image loads successfully from this domain.
+*/
+const MEDIA_BASE_URL = 'https://api.gramite.online';
 
 /* ELEMENTS */
 const searchInput = document.getElementById('searchInput');
@@ -419,13 +425,11 @@ return String(name||'?').trim().split(/\s+/).slice(0,2)
 /*
 PROFILE IMAGE URL HANDLING
 
-Supports:
-- /uploads/profile-pictures/example.png
-- uploads/profile-pictures/example.png
-- public_html/uploads/profile-pictures/example.png
-- https://gramite.online/uploads/profile-pictures/example.png
+Database image paths currently look like:
+ /uploads/profile-pictures/user_18_example.jpg
 
-Profile pictures are served from the main Gramite website.
+They must be loaded from:
+ https://api.gramite.online/uploads/profile-pictures/user_18_example.jpg
 */
 function getMediaURL(path){
 if(!path)return '';
@@ -435,38 +439,45 @@ let value=String(path).trim().replace(/\\/g,'/');
 
 if(!value)return '';
 
-/* Remove server filesystem folder prefixes if stored in the database. */
+/* Handle paths copied from server filesystem locations. */
 value=value.replace(/^.*?public_html\/uploads\//i,'/uploads/');
 value=value.replace(/^public_html\//i,'');
 
-/* Convert relative uploads paths into website paths. */
+/* Relative uploads paths need a leading slash. */
 if(/^uploads\//i.test(value)){
 value='/'+value;
 }
 
-/* Keep absolute URLs, but correct API-hosted upload URLs. */
+/* Handle absolute URLs. */
 if(/^https?:\/\//i.test(value)){
 const url=new URL(value);
 
-if(
-(url.hostname==='api.gramite.online' ||
- url.hostname==='www.api.gramite.online') &&
-url.pathname.toLowerCase().includes('/uploads/')
-){
-url.hostname='gramite.online';
+if(url.protocol!=='https:' && url.protocol!=='http:'){
+return '';
 }
 
-if(url.protocol!=='https:' && url.protocol!=='http:')return '';
+/* Profile uploads are served from the API domain. */
+if(
+(url.hostname==='gramite.online' ||
+ url.hostname==='www.gramite.online') &&
+url.pathname.toLowerCase().includes('/uploads/')
+){
+url.hostname='api.gramite.online';
+}
 
 return url.href;
 }
 
-/* Do not allow unsupported URL schemes. */
-if(value.startsWith('//'))return 'https:'+value;
+/* Reject unsupported protocols. */
+if(value.startsWith('//')){
+return '';
+}
 
 const url=new URL(value,MEDIA_BASE_URL);
 
-if(url.protocol!=='https:' && url.protocol!=='http:')return '';
+if(url.protocol!=='https:' && url.protocol!=='http:'){
+return '';
+}
 
 return url.href;
 
@@ -607,7 +618,6 @@ button.textContent='Be My Friend';
 return;
 }
 
-/* Reload so the pending request is displayed as Request Sent. */
 await loadDirectory();
 }
 
@@ -688,7 +698,7 @@ sendFriendRequest(userId,button);
 container.appendChild(button);
 }
 
-/* Separate View Profile button for every directory user. */
+/* Separate View Profile button for every user. */
 const viewButton=makeFriendButton('View Profile','view-profile',false);
 
 viewButton.addEventListener('click',event=>{
