@@ -7,19 +7,15 @@
 <title>Watch · Gramite</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
 <style>
 :root {
     --red: #ff1a1a;
     --background: #080808;
-    --surface: #111111;
-    --surface-light: #181818;
+    --surface: #111;
     --border: #252525;
-    --text: #ffffff;
     --muted: #929292;
 }
 
@@ -32,214 +28,106 @@
 body {
     font-family: 'Inter', sans-serif;
     background: var(--background);
-    color: var(--text);
+    color: white;
     min-height: 100vh;
+    padding-bottom: 95px;
 }
 
 a {
-    color: inherit;
     text-decoration: none;
+    color: inherit;
 }
 
-.layout {
-    display: flex;
-    min-height: 100vh;
-}
+/* HEADER */
 
-/* SIDEBAR */
-
-.sidebar {
-    width: 250px;
-    height: 100vh;
-    position: fixed;
-    left: 0;
-    top: 0;
-    background: #0d0d0d;
-    border-right: 1px solid var(--border);
-    padding: 28px 18px;
+header {
+    padding: 25px 22px;
+    border-bottom: 1px solid var(--border);
     display: flex;
-    flex-direction: column;
-    z-index: 10;
+    justify-content: space-between;
+    align-items: center;
 }
 
 .logo {
-    font-size: 27px;
+    font-size: 25px;
     font-weight: 900;
-    letter-spacing: -1.5px;
-    margin: 0 0 38px 10px;
+    letter-spacing: -1px;
 }
 
 .logo span {
     color: var(--red);
 }
 
-.nav {
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-}
-
-.nav a {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    padding: 14px 15px;
-    border-radius: 12px;
-    color: #b8b8b8;
-    font-size: 14px;
-    font-weight: 600;
-    transition: .2s;
-}
-
-.nav a i {
-    width: 21px;
-    font-size: 18px;
-    text-align: center;
-}
-
-.nav a:hover {
-    background: #1b1b1b;
-    color: white;
-}
-
-.nav a.active {
-    background: rgba(255, 26, 26, .12);
-    color: var(--red);
-}
-
-.nav-badge {
-    margin-left: auto;
-    background: var(--red);
-    color: white;
+.coming-label {
+    color: #ff5252;
+    background: rgba(255,26,26,.12);
+    border: 1px solid rgba(255,26,26,.35);
+    padding: 8px 12px;
+    border-radius: 25px;
     font-size: 10px;
     font-weight: 800;
-    padding: 4px 7px;
-    border-radius: 20px;
-}
-
-.sidebar-bottom {
-    margin-top: auto;
-    border-top: 1px solid var(--border);
-    padding-top: 20px;
-}
-
-.sidebar-bottom a {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-    padding: 13px 15px;
-    color: #aaa;
-    font-size: 14px;
-    font-weight: 600;
-    border-radius: 10px;
-}
-
-.sidebar-bottom a:hover {
-    background: #1b1b1b;
-    color: white;
+    letter-spacing: 1px;
 }
 
 /* MAIN */
 
-.main {
-    margin-left: 250px;
-    width: calc(100% - 250px);
-    padding: 38px 45px 60px;
-}
-
-.page-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    margin-bottom: 35px;
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 35px 22px;
 }
 
 .page-title {
-    font-size: 30px;
+    font-size: 29px;
     font-weight: 800;
-    letter-spacing: -1px;
 }
 
 .page-subtitle {
     color: var(--muted);
-    font-size: 14px;
+    font-size: 13px;
     margin-top: 8px;
-}
-
-.coming-label {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: rgba(255, 26, 26, .12);
-    border: 1px solid rgba(255, 26, 26, .35);
-    color: #ff5252;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 1px;
-    padding: 9px 13px;
-    border-radius: 30px;
-    white-space: nowrap;
 }
 
 /* HERO */
 
 .hero {
-    position: relative;
-    overflow: hidden;
-    min-height: 360px;
-    background:
-        radial-gradient(ellipse at 80% 50%, rgba(255, 26, 26, .16), transparent 55%),
-        linear-gradient(135deg, #171717, #0c0c0c 65%);
-    border: 1px solid #292929;
+    margin-top: 30px;
+    min-height: 340px;
+    padding: 45px;
     border-radius: 22px;
+    border: 1px solid #292929;
+    background:
+        radial-gradient(ellipse at 85% 50%, rgba(255,26,26,.17), transparent 55%),
+        linear-gradient(135deg,#191919,#0b0b0b);
     display: flex;
     align-items: center;
-    padding: 55px;
-    margin-bottom: 35px;
-}
-
-.hero::after {
-    content: "";
-    position: absolute;
-    width: 330px;
-    height: 330px;
-    border: 1px solid rgba(255, 26, 26, .12);
-    border-radius: 50%;
-    right: -80px;
-    top: 50%;
-    transform: translateY(-50%);
-    box-shadow:
-        0 0 0 35px rgba(255, 26, 26, .025),
-        0 0 0 70px rgba(255, 26, 26, .02);
+    overflow: hidden;
 }
 
 .hero-content {
-    max-width: 610px;
-    position: relative;
-    z-index: 2;
+    max-width: 620px;
 }
 
 .hero-icon {
     width: 65px;
     height: 65px;
-    border-radius: 19px;
-    background: rgba(255, 26, 26, .13);
-    border: 1px solid rgba(255, 26, 26, .3);
+    border-radius: 18px;
+    background: rgba(255,26,26,.13);
+    border: 1px solid rgba(255,26,26,.3);
     display: flex;
     align-items: center;
     justify-content: center;
     color: var(--red);
     font-size: 26px;
-    margin-bottom: 25px;
+    margin-bottom: 24px;
 }
 
 .hero h2 {
-    font-size: clamp(29px, 4vw, 43px);
+    font-size: clamp(30px,5vw,43px);
     font-weight: 900;
-    letter-spacing: -1.8px;
-    line-height: 1.15;
-    margin-bottom: 17px;
+    letter-spacing: -1.5px;
+    line-height: 1.2;
+    margin-bottom: 16px;
 }
 
 .hero h2 span {
@@ -248,15 +136,14 @@ a {
 
 .hero p {
     color: #aaa;
-    font-size: 15px;
+    font-size: 14px;
     line-height: 1.8;
-    max-width: 540px;
 }
 
-/* PREVIEW SECTION */
+/* FEATURES */
 
 .section-heading {
-    margin-bottom: 20px;
+    margin: 35px 0 18px;
 }
 
 .section-heading h3 {
@@ -266,154 +153,125 @@ a {
 
 .section-heading p {
     color: var(--muted);
-    font-size: 13px;
+    font-size: 12px;
     margin-top: 7px;
 }
 
 .features {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 17px;
+    grid-template-columns: repeat(4,1fr);
+    gap: 15px;
 }
 
 .feature-card {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 24px 20px;
-    min-height: 180px;
-    transition: .2s;
-}
-
-.feature-card:hover {
-    border-color: rgba(255, 26, 26, .5);
-    transform: translateY(-3px);
+    border-radius: 15px;
+    padding: 22px 18px;
+    min-height: 175px;
 }
 
 .feature-icon {
-    width: 43px;
-    height: 43px;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: rgba(255,26,26,.1);
+    color: var(--red);
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 12px;
-    background: rgba(255, 26, 26, .1);
-    color: var(--red);
     font-size: 18px;
-    margin-bottom: 20px;
+    margin-bottom: 17px;
 }
 
 .feature-card h4 {
-    font-size: 14px;
-    font-weight: 800;
+    font-size: 13px;
     margin-bottom: 9px;
 }
 
 .feature-card p {
     color: var(--muted);
-    font-size: 12px;
+    font-size: 11px;
     line-height: 1.7;
 }
 
-/* FOOTER NOTE */
-
 .bottom-note {
-    margin-top: 30px;
-    padding: 20px 22px;
-    background: #101010;
+    margin-top: 25px;
+    padding: 18px;
     border: 1px solid var(--border);
-    border-radius: 14px;
+    background: #101010;
+    border-radius: 13px;
     display: flex;
+    gap: 13px;
     align-items: center;
-    gap: 15px;
 }
 
 .bottom-note i {
     color: var(--red);
-    font-size: 19px;
 }
 
 .bottom-note p {
     color: #aaa;
-    font-size: 13px;
-    line-height: 1.6;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* BOTTOM NAVIGATION */
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 76px;
+    background: rgba(12,12,12,.97);
+    border-top: 1px solid #292929;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 0 10px;
+    z-index: 1000;
+    padding-bottom: env(safe-area-inset-bottom);
+}
+
+.bottom-nav a {
+    flex: 1;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #858585;
+    font-size: 22px;
+    transition: .2s;
+}
+
+.bottom-nav a.active {
+    color: var(--red);
+}
+
+.bottom-nav a:active {
+    transform: scale(.9);
 }
 
 /* RESPONSIVE */
 
-@media (max-width: 1100px) {
+@media(max-width: 800px) {
     .features {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .main {
-        padding: 30px;
-    }
-}
-
-@media (max-width: 700px) {
-    .sidebar {
-        width: 72px;
-        padding: 22px 9px;
-    }
-
-    .logo {
-        font-size: 20px;
-        text-align: center;
-        margin: 0 0 35px;
-    }
-
-    .logo span {
-        display: none;
-    }
-
-    .nav a {
-        justify-content: center;
-        padding: 14px 8px;
-    }
-
-    .nav a span,
-    .nav-badge,
-    .sidebar-bottom a span {
-        display: none;
-    }
-
-    .nav a i {
-        font-size: 19px;
-    }
-
-    .sidebar-bottom a {
-        justify-content: center;
-        padding: 14px 8px;
-    }
-
-    .main {
-        margin-left: 72px;
-        width: calc(100% - 72px);
-        padding: 25px 17px 45px;
-    }
-
-    .page-header {
-        align-items: flex-start;
-        flex-direction: column;
-        margin-bottom: 25px;
-    }
-
-    .page-title {
-        font-size: 25px;
+        grid-template-columns: repeat(2,1fr);
     }
 
     .hero {
         padding: 30px 24px;
-        min-height: 330px;
+    }
+}
+
+@media(max-width: 480px) {
+    header {
+        padding: 20px 16px;
     }
 
-    .hero h2 {
-        font-size: 31px;
-    }
-
-    .hero::after {
-        right: -220px;
+    main {
+        padding: 27px 16px;
     }
 
     .features {
@@ -423,197 +281,129 @@ a {
     .feature-card {
         min-height: auto;
     }
+
+    .hero {
+        min-height: 330px;
+    }
+
+    .hero h2 {
+        font-size: 31px;
+    }
+
+    .bottom-nav {
+        height: 70px;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<div class="layout">
+<header>
+    <div class="logo">GRAM<span>ITE</span></div>
+    <div class="coming-label">
+        <i class="fas fa-clock"></i> COMING SOON
+    </div>
+</header>
 
-    <!-- SIDEBAR -->
-    <aside class="sidebar">
+<main>
 
-        <div class="logo">GRAM<span>ITE</span></div>
+    <h1 class="page-title">Gramite Watch</h1>
+    <p class="page-subtitle">Discover videos, creators and fresh content.</p>
 
-        <nav class="nav">
+    <section class="hero">
+        <div class="hero-content">
 
-            <a href="Home.html">
-                <i class="fas fa-home"></i>
-                <span>Home</span>
-            </a>
-
-            <a href="chating.html">
-                <i class="fas fa-comment-dots"></i>
-                <span>Messages</span>
-            </a>
-
-            <a href="groups.html">
-                <i class="fas fa-users"></i>
-                <span>Groups</span>
-            </a>
-
-            <a href="watch.html" class="active">
-                <i class="fas fa-play-circle"></i>
-                <span>Watch</span>
-            </a>
-
-            <a href="notification.html">
-                <i class="fas fa-bell"></i>
-                <span>Notifications</span>
-            </a>
-
-        </nav>
-
-        <div class="sidebar-bottom">
-
-            <a href="settings.html">
-                <i class="fas fa-cog"></i>
-                <span>Settings</span>
-            </a>
-
-            <a href="menu.html">
-                <i class="fas fa-bars"></i>
-                <span>More</span>
-            </a>
-
-        </div>
-
-    </aside>
-
-    <!-- MAIN CONTENT -->
-    <main class="main">
-
-        <header class="page-header">
-
-            <div>
-                <h1 class="page-title">Gramite Watch</h1>
-                <p class="page-subtitle">
-                    Discover videos, creators and fresh content.
-                </p>
+            <div class="hero-icon">
+                <i class="fas fa-play"></i>
             </div>
 
-            <div class="coming-label">
-                <i class="fas fa-clock"></i>
-                COMING SOON
-            </div>
-
-        </header>
-
-        <!-- HERO -->
-        <section class="hero">
-
-            <div class="hero-content">
-
-                <div class="hero-icon">
-                    <i class="fas fa-play"></i>
-                </div>
-
-                <h2>
-                    Your next favourite video is <span>on its way!</span>
-                </h2>
-
-                <p>
-                    Gramite Watch is coming. Soon you'll be able to discover
-                    exciting videos, share your creativity, follow creators
-                    and explore content from across the Gramite community.
-                    We're preparing something worth watching.
-                </p>
-
-            </div>
-
-        </section>
-
-        <!-- FEATURE PREVIEW -->
-        <section>
-
-            <div class="section-heading">
-                <h3>What's coming to Watch?</h3>
-                <p>A preview of what we're building for the Gramite community.</p>
-            </div>
-
-            <div class="features">
-
-                <article class="feature-card">
-
-                    <div class="feature-icon">
-                        <i class="fas fa-compass"></i>
-                    </div>
-
-                    <h4>Discover Videos</h4>
-
-                    <p>
-                        Explore interesting videos and discover new content
-                        from the Gramite community.
-                    </p>
-
-                </article>
-
-                <article class="feature-card">
-
-                    <div class="feature-icon">
-                        <i class="fas fa-cloud-upload-alt"></i>
-                    </div>
-
-                    <h4>Upload Videos</h4>
-
-                    <p>
-                        Share your creativity, ideas, entertainment and
-                        experiences with other users.
-                    </p>
-
-                </article>
-
-                <article class="feature-card">
-
-                    <div class="feature-icon">
-                        <i class="fas fa-fire"></i>
-                    </div>
-
-                    <h4>Trending Content</h4>
-
-                    <p>
-                        Find popular videos and explore content that
-                        people across Gramite are enjoying.
-                    </p>
-
-                </article>
-
-                <article class="feature-card">
-
-                    <div class="feature-icon">
-                        <i class="fas fa-users"></i>
-                    </div>
-
-                    <h4>Creator Community</h4>
-
-                    <p>
-                        Discover creators, follow their work and connect
-                        with people who share your interests.
-                    </p>
-
-                </article>
-
-            </div>
-
-        </section>
-
-        <div class="bottom-note">
-
-            <i class="fas fa-info-circle"></i>
+            <h2>Your next favourite video is <span>on its way!</span></h2>
 
             <p>
-                <strong>We're working on it.</strong>
-                Watch is currently under development. Video playback,
-                uploads and creator features will become available
-                when the feature officially launches.
+                Gramite Watch is coming. Soon you'll be able to discover
+                exciting videos, share your creativity, follow creators
+                and explore content from across the Gramite community.
+                We're preparing something worth watching.
             </p>
 
         </div>
+    </section>
 
-    </main>
+    <section>
 
-</div>
+        <div class="section-heading">
+            <h3>What's coming to Watch?</h3>
+            <p>A preview of what we're building for the Gramite community.</p>
+        </div>
+
+        <div class="features">
+
+            <article class="feature-card">
+                <div class="feature-icon"><i class="fas fa-compass"></i></div>
+                <h4>Discover Videos</h4>
+                <p>Explore interesting videos and discover new content from the Gramite community.</p>
+            </article>
+
+            <article class="feature-card">
+                <div class="feature-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+                <h4>Upload Videos</h4>
+                <p>Share your creativity, ideas, entertainment and experiences with other users.</p>
+            </article>
+
+            <article class="feature-card">
+                <div class="feature-icon"><i class="fas fa-fire"></i></div>
+                <h4>Trending Content</h4>
+                <p>Find popular videos and explore content people across Gramite are enjoying.</p>
+            </article>
+
+            <article class="feature-card">
+                <div class="feature-icon"><i class="fas fa-users"></i></div>
+                <h4>Creator Community</h4>
+                <p>Discover creators, follow their work and connect with people who share your interests.</p>
+            </article>
+
+        </div>
+
+    </section>
+
+    <div class="bottom-note">
+        <i class="fas fa-info-circle"></i>
+        <p>
+            <strong>We're working on it.</strong>
+            Watch is currently under development. Video playback,
+            uploads and creator features will become available
+            when the feature officially launches.
+        </p>
+    </div>
+
+</main>
+
+<!-- FIVE HORIZONTAL BOTTOM ICONS -->
+
+<nav class="bottom-nav">
+
+    <a href="Home.html" aria-label="Home">
+        <i class="fas fa-home"></i>
+    </a>
+
+    <a href="chating.html" aria-label="Messages">
+        <i class="fas fa-comment-dots"></i>
+    </a>
+
+    <a href="groups.html" aria-label="Groups">
+        <i class="fas fa-users"></i>
+    </a>
+
+    <a href="watch.html" class="active" aria-label="Watch">
+        <i class="fas fa-play-circle"></i>
+    </a>
+
+    <a href="notification.html" aria-label="Notifications">
+        <i class="fas fa-bell"></i>
+    </a>
+
+</nav>
 
 </body>
 </html>
