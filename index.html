@@ -1,12 +1,20 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
-    <title>Gramite · Onboarding</title>
+    <meta name="theme-color" content="#050507" />
+
+    <title>Gramite · Welcome</title>
+
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
     <style>
         * {
             margin: 0;
@@ -17,28 +25,33 @@
         :root {
             --primary: #ff2d55;
             --primary-2: #ff7a45;
-            --primary-glow: rgba(255, 45, 85, 0.45);
+            --primary-glow: rgba(255,45,85,.4);
+
             --bg: #050507;
             --bg-elevated: #0c0c12;
-            --card-bg: rgba(255, 255, 255, 0.035);
-            --border-dim: rgba(255, 255, 255, 0.08);
-            --border-soft: rgba(255, 255, 255, 0.05);
+            --card-bg: rgba(255,255,255,.035);
+
+            --border-dim: rgba(255,255,255,.08);
+            --border-soft: rgba(255,255,255,.05);
+
             --text-main: #f5f4fa;
-            --text-muted: #7d7d92;
-            --text-dim: #4e4e5e;
+            --text-muted: #9292a5;
+            --text-dim: #555568;
+
             --font-display: 'Bricolage Grotesque', sans-serif;
             --font-body: 'Inter', sans-serif;
             --font-mono: 'JetBrains Mono', monospace;
+
             --radius-lg: 30px;
             --radius-md: 20px;
             --radius-sm: 12px;
         }
 
-        html,
-        body {
-            background: var(--bg);
+        html, body {
+            width: 100%;
             height: 100%;
             overflow: hidden;
+            background: var(--bg);
         }
 
         body {
@@ -46,150 +59,103 @@
             color: var(--text-main);
             min-height: 100vh;
             min-height: 100dvh;
-            position: relative;
             display: flex;
-            align-items: center;
             justify-content: center;
+            align-items: center;
+            position: relative;
         }
 
-        /* ===== GRAIN TEXTURE ===== */
-        .grain {
-            position: fixed;
-            inset: 0;
-            z-index: 3;
-            pointer-events: none;
-            opacity: 0.035;
-            mix-blend-mode: overlay;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        button {
+            font-family: inherit;
         }
 
-        /* ===== MESH BACKGROUND ===== */
+        /* BACKGROUND */
+
         .mesh {
             position: fixed;
             inset: 0;
             z-index: 0;
             pointer-events: none;
+
             background:
-                radial-gradient(ellipse 700px 500px at 15% 10%, rgba(255, 45, 85, 0.14) 0%, transparent 60%),
-                radial-gradient(ellipse 600px 600px at 90% 85%, rgba(255, 122, 69, 0.10) 0%, transparent 60%),
-                radial-gradient(ellipse 500px 500px at 50% 100%, rgba(255, 45, 85, 0.06) 0%, transparent 65%);
+                radial-gradient(ellipse 700px 500px at 15% 10%, rgba(255,45,85,.14), transparent 60%),
+                radial-gradient(ellipse 600px 600px at 90% 85%, rgba(255,122,69,.10), transparent 60%),
+                radial-gradient(ellipse 500px 500px at 50% 100%, rgba(255,45,85,.06), transparent 65%);
         }
 
         .mesh::after {
             content: '';
             position: absolute;
             inset: 0;
+
             background-image:
-                linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+                linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+
             background-size: 44px 44px;
-            mask-image: radial-gradient(ellipse 60% 50% at 50% 40%, black 0%, transparent 75%);
+            mask-image: radial-gradient(ellipse 60% 50% at 50% 40%, black, transparent 75%);
         }
 
-        /* ===== AMBIENT PARTICLES ===== */
+        .grain {
+            position: fixed;
+            inset: 0;
+            z-index: 3;
+            pointer-events: none;
+            opacity: .035;
+            mix-blend-mode: overlay;
+
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+
+        /* PARTICLES */
+
         .particles-container {
             position: fixed;
             inset: 0;
+            overflow: hidden;
             z-index: 0;
             pointer-events: none;
-            overflow: hidden;
         }
 
         .particle {
             position: absolute;
+            bottom: -10px;
             width: 3px;
             height: 3px;
-            background: var(--primary);
             border-radius: 50%;
-            opacity: 0;
-            animation: floatParticle 22s infinite;
+            background: var(--primary);
             box-shadow: 0 0 8px var(--primary-glow);
+            animation: floatParticle 22s infinite;
+            opacity: 0;
         }
 
-        .particle:nth-child(1) {
-            left: 8%;
-            animation-delay: 0s;
-            width: 2px;
-            height: 2px;
-        }
-        .particle:nth-child(2) {
-            left: 20%;
-            animation-delay: 2s;
-            width: 4px;
-            height: 4px;
-            opacity: 0.3;
-        }
-        .particle:nth-child(3) {
-            left: 32%;
-            animation-delay: 5s;
-            width: 2px;
-            height: 2px;
-        }
-        .particle:nth-child(4) {
-            left: 46%;
-            animation-delay: 1s;
-            width: 5px;
-            height: 5px;
-            opacity: 0.2;
-        }
-        .particle:nth-child(5) {
-            left: 58%;
-            animation-delay: 3.5s;
-            width: 2px;
-            height: 2px;
-        }
-        .particle:nth-child(6) {
-            left: 68%;
-            animation-delay: 6s;
-            width: 3px;
-            height: 3px;
-            opacity: 0.3;
-        }
-        .particle:nth-child(7) {
-            left: 78%;
-            animation-delay: 2.5s;
-            width: 4px;
-            height: 4px;
-        }
-        .particle:nth-child(8) {
-            left: 88%;
-            animation-delay: 4.5s;
-            width: 2px;
-            height: 2px;
-            opacity: 0.4;
-        }
-        .particle:nth-child(9) {
-            left: 94%;
-            animation-delay: 1.5s;
-            width: 3px;
-            height: 3px;
-        }
-        .particle:nth-child(10) {
-            left: 52%;
-            animation-delay: 4s;
-            width: 5px;
-            height: 5px;
-            opacity: 0.15;
-        }
+        .particle:nth-child(1) { left: 8%; animation-delay: 0s; }
+        .particle:nth-child(2) { left: 20%; animation-delay: 2s; width: 4px; height: 4px; }
+        .particle:nth-child(3) { left: 32%; animation-delay: 5s; }
+        .particle:nth-child(4) { left: 46%; animation-delay: 1s; width: 5px; height: 5px; }
+        .particle:nth-child(5) { left: 58%; animation-delay: 3.5s; }
+        .particle:nth-child(6) { left: 68%; animation-delay: 6s; }
+        .particle:nth-child(7) { left: 78%; animation-delay: 2.5s; width: 4px; height: 4px; }
+        .particle:nth-child(8) { left: 88%; animation-delay: 4.5s; }
+        .particle:nth-child(9) { left: 94%; animation-delay: 1.5s; }
+        .particle:nth-child(10) { left: 52%; animation-delay: 4s; width: 5px; height: 5px; }
 
         @keyframes floatParticle {
             0% {
                 opacity: 0;
-                transform: translateY(100vh) scale(0);
+                transform: translateY(0) scale(0);
             }
-            10% {
-                opacity: 0.8;
-            }
-            90% {
-                opacity: 0.8;
+            10%, 90% {
+                opacity: .7;
             }
             100% {
                 opacity: 0;
-                transform: translateY(-10vh) scale(1);
+                transform: translateY(-110vh) scale(1);
             }
         }
 
-        /* ===== APP WRAPPER — PERFECT FIT ===== */
+        /* APP */
+
         .app-wrapper {
             position: relative;
             z-index: 2;
@@ -197,15 +163,18 @@
             max-width: 480px;
             height: 100vh;
             height: 100dvh;
+
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+
             padding: 28px 20px 22px;
             margin: 0 auto;
             overflow: hidden;
         }
 
-        /* ===== TOP SECTION ===== */
+        /* HEADER */
+
         .top-section {
             display: flex;
             justify-content: space-between;
@@ -217,30 +186,58 @@
         .logo {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 11px;
         }
 
-        .logo-icon {
-            width: 36px;
-            height: 36px;
-            background: linear-gradient(135deg, var(--primary), var(--primary-2));
+        /*
+          ==========================================
+          GRAMITE LOGO LOCATION
+          ==========================================
+
+          Place your logo image here:
+
+          assets/gramite-logo.png
+
+          If your image is in another folder,
+          change the image src below.
+
+          Recommended: transparent PNG or SVG.
+        */
+
+        .logo-image {
+            width: 42px;
+            height: 42px;
+            object-fit: contain;
             border-radius: 11px;
-            display: flex;
+            display: block;
+            filter: drop-shadow(0 0 12px var(--primary-glow));
+        }
+
+        .logo-fallback {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            display: none;
             align-items: center;
             justify-content: center;
+
+            background: linear-gradient(135deg, var(--primary), var(--primary-2));
+
             font-family: var(--font-display);
-            font-size: 18px;
+            font-size: 22px;
             font-weight: 800;
             color: white;
-            box-shadow: 0 0 34px var(--primary-glow);
+
+            box-shadow: 0 0 25px var(--primary-glow);
         }
 
         .logo-text {
             font-family: var(--font-display);
-            font-size: 18px;
-            font-weight: 700;
-            letter-spacing: -0.4px;
+            font-size: 21px;
+            font-weight: 800;
+            letter-spacing: -.7px;
         }
+
         .logo-text span {
             color: var(--primary);
         }
@@ -249,12 +246,13 @@
             font-family: var(--font-mono);
             font-size: 10px;
             font-weight: 500;
-            letter-spacing: 2.5px;
+            letter-spacing: 2px;
             text-transform: uppercase;
             color: var(--text-dim);
         }
 
-        /* ===== SLIDES CONTAINER ===== */
+        /* SLIDES */
+
         .slides-container {
             flex: 1 1 auto;
             display: flex;
@@ -270,68 +268,87 @@
             width: 100%;
             position: relative;
             height: 100%;
-            max-height: 420px;
+            max-height: 440px;
         }
 
         .slide {
             position: absolute;
             inset: 0;
+
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
+
             text-align: center;
-            opacity: 0;
-            transform: translateX(60px) scale(0.95);
-            transition: all 0.85s cubic-bezier(0.22, 1, 0.36, 1);
             padding: 0 6px;
+
+            opacity: 0;
+            visibility: hidden;
+            transform: translateX(60px) scale(.95);
+
+            transition:
+                opacity .65s ease,
+                transform .85s cubic-bezier(.22,1,.36,1),
+                visibility .65s;
         }
 
         .slide.active {
             opacity: 1;
+            visibility: visible;
             transform: translateX(0) scale(1);
         }
+
         .slide.exit {
             opacity: 0;
-            transform: translateX(-60px) scale(0.95);
+            visibility: hidden;
+            transform: translateX(-60px) scale(.95);
         }
 
-        /* ===== ICON STAGE ===== */
+        /* ICON STAGE */
+
         .icon-stage {
             position: relative;
             width: 140px;
             height: 140px;
+
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-bottom: 16px;
+
+            margin-bottom: 18px;
             flex-shrink: 0;
         }
 
         .ghost-numeral {
             position: absolute;
             font-family: var(--font-mono);
-            font-weight: 600;
             font-size: 140px;
+            font-weight: 600;
             line-height: 1;
             color: transparent;
-            -webkit-text-stroke: 1px rgba(255, 45, 85, 0.16);
+            -webkit-text-stroke: 1px rgba(255,45,85,.16);
             user-select: none;
-            transform: translateY(-2px);
         }
 
         .icon-container {
             width: 106px;
             height: 106px;
             border-radius: 50%;
-            background: linear-gradient(160deg, rgba(255, 45, 85, 0.14), rgba(255, 122, 69, 0.05));
+
+            background: linear-gradient(
+                160deg,
+                rgba(255,45,85,.14),
+                rgba(255,122,69,.05)
+            );
+
             display: flex;
             align-items: center;
             justify-content: center;
             position: relative;
-            border: 1px solid rgba(255, 45, 85, 0.14);
+
+            border: 1px solid rgba(255,45,85,.14);
             backdrop-filter: blur(6px);
-            flex-shrink: 0;
         }
 
         .icon-ring {
@@ -339,24 +356,32 @@
             inset: -1px;
             border-radius: 50%;
             padding: 1px;
-            background: conic-gradient(from 0deg, var(--primary), transparent 30%, var(--primary-2), transparent 70%, var(--primary));
+
+            background: conic-gradient(
+                from 0deg,
+                var(--primary),
+                transparent 30%,
+                var(--primary-2),
+                transparent 70%,
+                var(--primary)
+            );
+
             -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
             -webkit-mask-composite: xor;
             mask-composite: exclude;
+
             animation: spinRing 7s linear infinite;
         }
+
         .icon-ring.outer {
             inset: -14px;
-            opacity: 0.45;
+            opacity: .45;
             animation-duration: 12s;
             animation-direction: reverse;
         }
 
         @keyframes spinRing {
-            0% {
-                transform: rotate(0deg);
-            }
-            100% {
+            to {
                 transform: rotate(360deg);
             }
         }
@@ -366,38 +391,42 @@
             background: linear-gradient(135deg, #ffb199, var(--primary));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            background-clip: text;
         }
+
+        /* TEXT */
 
         .slide h2 {
             font-family: var(--font-display);
-            font-size: clamp(22px, 5.5vw, 30px);
-            font-weight: 700;
-            letter-spacing: -0.6px;
-            margin-bottom: 8px;
+            font-size: clamp(23px, 5.5vw, 30px);
+            font-weight: 800;
+            letter-spacing: -.8px;
+            margin-bottom: 10px;
             line-height: 1.2;
         }
+
         .slide h2 .highlight {
             background: linear-gradient(135deg, var(--primary), var(--primary-2));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            background-clip: text;
         }
 
         .slide p {
             color: var(--text-muted);
-            font-size: clamp(13px, 3.2vw, 15.5px);
-            line-height: 1.6;
+            font-size: clamp(13px, 3.2vw, 15px);
+            line-height: 1.7;
             max-width: 340px;
             font-weight: 400;
             margin: 0 auto 10px;
         }
+
         .slide p strong {
             color: var(--text-main);
             font-weight: 600;
         }
 
-        .slide .feature-list {
+        /* FEATURES */
+
+        .feature-list {
             display: flex;
             flex-direction: column;
             gap: 7px;
@@ -407,25 +436,30 @@
             max-width: 280px;
         }
 
-        .slide .feature-list .feature-item {
+        .feature-item {
             display: flex;
             align-items: center;
             gap: 10px;
+
             font-size: clamp(12px, 2.8vw, 13.5px);
             color: var(--text-muted);
-            padding: 7px 12px;
+
+            padding: 9px 12px;
             background: var(--card-bg);
             border: 1px solid var(--border-soft);
             border-radius: var(--radius-sm);
         }
-        .slide .feature-list .feature-item i {
+
+        .feature-item i {
             color: var(--primary);
             font-size: 13px;
             width: 18px;
             text-align: center;
+            flex-shrink: 0;
         }
 
-        /* ===== PROGRESS ===== */
+        /* PROGRESS */
+
         .progress-container {
             display: flex;
             justify-content: center;
@@ -448,20 +482,23 @@
         .progress-seg .fill {
             position: absolute;
             inset: 0;
-            width: 0%;
+            width: 0;
             border-radius: 4px;
             background: linear-gradient(90deg, var(--primary), var(--primary-2));
             box-shadow: 0 0 10px var(--primary-glow);
-            transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: width .5s cubic-bezier(.22,1,.36,1);
         }
+
         .progress-seg.done .fill {
             width: 100%;
         }
+
         .progress-seg.current .fill {
-            width: var(--progress, 0%);
+            width: 100%;
         }
 
-        /* ===== BOTTOM SECTION ===== */
+        /* FOOTER */
+
         .bottom-section {
             display: flex;
             flex-direction: column;
@@ -474,6 +511,7 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 10px;
         }
 
         .step-indicator {
@@ -481,8 +519,9 @@
             font-size: 12px;
             color: var(--text-dim);
             font-weight: 500;
-            letter-spacing: 0.5px;
+            letter-spacing: .5px;
         }
+
         .step-indicator .current {
             color: var(--text-main);
             font-weight: 600;
@@ -492,41 +531,62 @@
             background: linear-gradient(135deg, var(--primary), var(--primary-2));
             border: none;
             color: white;
+
             padding: 14px 28px;
             border-radius: 40px;
-            font-family: var(--font-body);
-            font-size: clamp(14px, 3.2vw, 16px);
-            font-weight: 600;
+
+            font-size: 15px;
+            font-weight: 700;
             cursor: pointer;
-            transition: all 0.3s ease;
+
             display: flex;
             align-items: center;
             gap: 10px;
-            min-width: 130px;
+            min-width: 135px;
             justify-content: center;
+
             box-shadow: 0 4px 30px var(--primary-glow);
+            transition: all .3s ease;
         }
+
         .next-btn:hover {
             transform: translateY(-2px);
             box-shadow: 0 10px 40px var(--primary-glow);
         }
+
         .next-btn:active {
-            transform: scale(0.96);
+            transform: scale(.96);
         }
+
         .next-btn .arrow {
-            transition: transform 0.3s ease;
-            display: flex;
+            transition: transform .3s ease;
         }
+
         .next-btn:hover .arrow {
             transform: translateX(4px);
         }
 
-        /* ===== MESSAGE BOX ===== */
+        .skip-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 12px;
+            cursor: pointer;
+            padding: 10px;
+            transition: color .2s;
+        }
+
+        .skip-btn:hover {
+            color: var(--text-main);
+        }
+
+        /* WELCOME MESSAGE */
+
         .msg-overlay {
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(2, 2, 5, 0.75);
+            background: rgba(2,2,5,.8);
             backdrop-filter: blur(14px);
             z-index: 999;
         }
@@ -536,83 +596,102 @@
             position: fixed;
             top: 50%;
             left: 50%;
-            transform: translate(-50%, -50%);
+            transform: translate(-50%,-50%);
+
             background: var(--bg-elevated);
             border: 1px solid var(--border-dim);
             border-radius: var(--radius-lg);
+
             padding: 30px 24px;
             max-width: 340px;
             width: 90%;
+
             z-index: 1000;
             text-align: center;
-            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.6), 0 0 60px rgba(255, 45, 85, 0.08);
+
+            box-shadow: 0 40px 80px rgba(0,0,0,.6), 0 0 60px rgba(255,45,85,.08);
         }
+
         .msg-box .icon-big {
             background: linear-gradient(135deg, var(--primary), var(--primary-2));
             width: 56px;
             height: 56px;
             border-radius: 18px;
+
             display: flex;
             align-items: center;
             justify-content: center;
+
             font-size: 24px;
             color: white;
             margin: 0 auto 12px;
+
             box-shadow: 0 0 30px var(--primary-glow);
         }
+
         .msg-box h3 {
             font-family: var(--font-display);
-            font-size: 20px;
-            font-weight: 700;
+            font-size: 21px;
+            font-weight: 800;
         }
+
         .msg-box p {
             color: var(--text-muted);
             font-size: 14px;
             margin: 8px 0 18px;
-            line-height: 1.6;
+            line-height: 1.7;
         }
-        .msg-box .btn-close {
+
+        .btn-close {
             background: linear-gradient(135deg, var(--primary), var(--primary-2));
             border: none;
             border-radius: 40px;
-            padding: 12px 40px;
-            font-weight: 600;
+            padding: 13px 40px;
+            font-weight: 700;
             color: white;
             font-size: 15px;
             cursor: pointer;
-            font-family: var(--font-body);
-            transition: 0.25s;
+            transition: .25s;
             box-shadow: 0 4px 24px var(--primary-glow);
         }
-        .msg-box .btn-close:hover {
-            transform: scale(0.97);
+
+        .btn-close:hover {
+            transform: scale(.97);
         }
 
-        /* ===== RESPONSIVE TWEAKS ===== */
+        /* RESPONSIVE */
+
         @media (max-width: 480px) {
             .app-wrapper {
                 padding: 20px 14px 16px;
             }
+
             .icon-stage {
                 width: 120px;
                 height: 120px;
             }
+
             .ghost-numeral {
                 font-size: 110px;
             }
+
             .icon-container {
                 width: 88px;
                 height: 88px;
             }
+
             .icon-ring.outer {
                 inset: -12px;
             }
+
             .slide .icon-container i {
                 font-size: 30px;
             }
-            .slide .feature-list {
-                max-width: 240px;
+
+            .feature-list {
+                max-width: 270px;
             }
+
             .progress-seg {
                 width: 32px;
             }
@@ -622,39 +701,53 @@
             .app-wrapper {
                 padding: 14px 10px 12px;
             }
+
             .icon-stage {
                 width: 100px;
                 height: 100px;
             }
+
             .ghost-numeral {
                 font-size: 90px;
             }
+
             .icon-container {
                 width: 74px;
                 height: 74px;
             }
+
             .icon-ring.outer {
                 inset: -10px;
             }
+
             .slide .icon-container i {
                 font-size: 26px;
             }
+
             .slide h2 {
                 font-size: 19px;
             }
+
             .slide p {
                 font-size: 12px;
-                max-width: 260px;
+                max-width: 270px;
             }
-            .slide .feature-list .feature-item {
+
+            .feature-list {
+                max-width: 245px;
+            }
+
+            .feature-item {
                 font-size: 11px;
-                padding: 5px 10px;
+                padding: 7px 10px;
             }
+
             .next-btn {
                 padding: 11px 18px;
-                min-width: 100px;
+                min-width: 110px;
                 font-size: 13px;
             }
+
             .progress-seg {
                 width: 28px;
                 height: 3px;
@@ -667,41 +760,52 @@
                 height: 100px;
                 margin-bottom: 8px;
             }
+
             .ghost-numeral {
                 font-size: 90px;
             }
+
             .icon-container {
                 width: 76px;
                 height: 76px;
             }
+
             .icon-ring.outer {
                 inset: -10px;
             }
+
             .slide .icon-container i {
                 font-size: 26px;
             }
+
             .slide h2 {
                 font-size: 19px;
                 margin-bottom: 4px;
             }
+
             .slide p {
                 font-size: 12px;
                 margin-bottom: 6px;
             }
-            .slide .feature-list {
+
+            .feature-list {
                 gap: 5px;
                 margin-top: 8px;
             }
-            .slide .feature-list .feature-item {
+
+            .feature-item {
                 font-size: 11px;
-                padding: 5px 10px;
+                padding: 6px 10px;
             }
+
             .slides-wrapper {
-                max-height: 320px;
+                max-height: 350px;
             }
+
             .bottom-section {
                 gap: 6px;
             }
+
             .progress-container {
                 padding: 2px 0 6px;
             }
@@ -709,320 +813,763 @@
 
         @media (max-height: 600px) {
             .slides-wrapper {
-                max-height: 260px;
+                max-height: 280px;
             }
+
             .icon-stage {
                 width: 80px;
                 height: 80px;
                 margin-bottom: 4px;
             }
+
             .ghost-numeral {
                 font-size: 70px;
             }
+
             .icon-container {
                 width: 62px;
                 height: 62px;
             }
+
             .icon-ring.outer {
                 inset: -8px;
             }
+
             .slide .icon-container i {
                 font-size: 20px;
             }
+
             .slide h2 {
                 font-size: 17px;
             }
+
             .slide p {
                 font-size: 11px;
+                line-height: 1.5;
             }
-            .slide .feature-list .feature-item {
+
+            .feature-item {
                 font-size: 10px;
                 padding: 4px 8px;
             }
+
             .next-btn {
                 padding: 8px 16px;
-                min-width: 80px;
+                min-width: 90px;
                 font-size: 12px;
             }
+
             .step-indicator {
                 font-size: 10px;
+            }
+
+            .logo-image {
+                width: 34px;
+                height: 34px;
+            }
+
+            .logo-text {
+                font-size: 18px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
             }
         }
     </style>
 </head>
+
 <body>
 
     <div class="mesh"></div>
+
     <div class="particles-container">
-        <div class="particle"></div><div class="particle"></div><div class="particle"></div>
-        <div class="particle"></div><div class="particle"></div><div class="particle"></div>
-        <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
         <div class="particle"></div>
     </div>
+
     <div class="grain"></div>
 
-    <div class="app-wrapper">
+    <main class="app-wrapper">
 
-        <div class="top-section">
+        <!-- HEADER -->
+
+        <header class="top-section">
+
             <div class="logo">
-                <div class="logo-icon">G</div>
-                <div class="logo-text">Gram<span>ite</span></div>
-            </div>
-            <div class="eyebrow">Onboarding</div>
-        </div>
 
-        <div class="slides-container">
+                <!-- ====================================
+                     PUT YOUR GRAMITE LOGO HERE
+                     ====================================
+
+                     Current logo path:
+                     assets/gramite-logo.png
+
+                     Replace the path if necessary.
+                -->
+
+                <img
+                    src="assets/gramite-logo.png"
+                    alt="Gramite Logo"
+                    class="logo-image"
+                    id="gramiteLogo"
+                />
+
+                <div class="logo-fallback" id="logoFallback">G</div>
+
+                <div class="logo-text">
+                    Gram<span>ite</span>
+                </div>
+
+            </div>
+
+            <div class="eyebrow">Welcome</div>
+
+        </header>
+
+        <!-- ONBOARDING SLIDES -->
+
+        <section class="slides-container">
+
             <div class="slides-wrapper" id="slidesWrapper">
-                <div class="slide active" data-index="0">
+
+                <!-- SLIDE 1 -->
+
+                <article class="slide active" data-index="0">
+
                     <div class="icon-stage">
                         <div class="ghost-numeral">01</div>
+
                         <div class="icon-container">
                             <div class="icon-ring"></div>
                             <div class="icon-ring outer"></div>
-                            <i class="fas fa-compass"></i>
+                            <i class="fas fa-globe"></i>
                         </div>
                     </div>
-                    <h2>Welcome to <span class="highlight">Gramite</span></h2>
-                    <p>The next-generation social platform where <strong>creators</strong> and <strong>communities</strong> come together.</p>
-                    <div class="feature-list">
-                        <div class="feature-item"><i class="fas fa-check-circle"></i> Discover trending content</div>
-                        <div class="feature-item"><i class="fas fa-check-circle"></i> Connect with like-minded people</div>
-                        <div class="feature-item"><i class="fas fa-check-circle"></i> Share your unique story</div>
-                    </div>
-                </div>
 
-                <div class="slide" data-index="1">
+                    <h2>
+                        Welcome to <span class="highlight">Gramite</span>
+                    </h2>
+
+                    <p>
+                        A place where people come together to
+                        <strong>connect, create, discover and share.</strong>
+                        Welcome to your new digital community.
+                    </p>
+
+                    <div class="feature-list">
+
+                        <div class="feature-item">
+                            <i class="fas fa-compass"></i>
+                            Discover new people and ideas
+                        </div>
+
+                        <div class="feature-item">
+                            <i class="fas fa-users"></i>
+                            Build meaningful connections
+                        </div>
+
+                        <div class="feature-item">
+                            <i class="fas fa-lightbulb"></i>
+                            Express yourself freely
+                        </div>
+
+                    </div>
+
+                </article>
+
+                <!-- SLIDE 2 -->
+
+                <article class="slide" data-index="1">
+
                     <div class="icon-stage">
                         <div class="ghost-numeral">02</div>
+
+                        <div class="icon-container">
+                            <div class="icon-ring"></div>
+                            <div class="icon-ring outer"></div>
+                            <i class="fas fa-camera-retro"></i>
+                        </div>
+                    </div>
+
+                    <h2>
+                        Create & <span class="highlight">Share</span>
+                    </h2>
+
+                    <p>
+                        Turn your moments, talents and ideas into
+                        something worth sharing. Let the world
+                        discover what makes you unique.
+                    </p>
+
+                    <div class="feature-list">
+
+                        <div class="feature-item">
+                            <i class="fas fa-image"></i>
+                            Share photos and posts
+                        </div>
+
+                        <div class="feature-item">
+                            <i class="fas fa-video"></i>
+                            Create and watch videos
+                        </div>
+
+                        <div class="feature-item">
+                            <i class="fas fa-heart"></i>
+                            Like, comment and interact
+                        </div>
+
+                    </div>
+
+                </article>
+
+                <!-- SLIDE 3 -->
+
+                <article class="slide" data-index="2">
+
+                    <div class="icon-stage">
+                        <div class="ghost-numeral">03</div>
+
+                        <div class="icon-container">
+                            <div class="icon-ring"></div>
+                            <div class="icon-ring outer"></div>
+                            <i class="fas fa-user-group"></i>
+                        </div>
+                    </div>
+
+                    <h2>
+                        Find Your <span class="highlight">People</span>
+                    </h2>
+
+                    <p>
+                        Connect with people who share your interests.
+                        Build friendships, join groups and
+                        become part of something bigger.
+                    </p>
+
+                    <div class="feature-list">
+
+                        <div class="feature-item">
+                            <i class="fas fa-user-plus"></i>
+                            Find and add friends
+                        </div>
+
+                        <div class="feature-item">
+                            <i class="fas fa-comments"></i>
+                            Chat with accepted friends
+                        </div>
+
+                        <div class="feature-item">
+                            <i class="fas fa-people-group"></i>
+                            Create and join communities
+                        </div>
+
+                    </div>
+
+                </article>
+
+                <!-- SLIDE 4 -->
+
+                <article class="slide" data-index="3">
+
+                    <div class="icon-stage">
+                        <div class="ghost-numeral">04</div>
+
                         <div class="icon-container">
                             <div class="icon-ring"></div>
                             <div class="icon-ring outer"></div>
                             <i class="fas fa-rocket"></i>
                         </div>
                     </div>
-                    <h2>Create &amp; <span class="highlight">Inspire</span></h2>
-                    <p>Share your passions through posts, reels, stories, and live streams. Your <strong>creativity</strong> has no limits.</p>
-                    <div class="feature-list">
-                        <div class="feature-item"><i class="fas fa-check-circle"></i> Rich media creation tools</div>
-                        <div class="feature-item"><i class="fas fa-check-circle"></i> Real-time engagement</div>
-                        <div class="feature-item"><i class="fas fa-check-circle"></i> Built-in analytics</div>
-                    </div>
-                </div>
 
-                <div class="slide" data-index="2">
-                    <div class="icon-stage">
-                        <div class="ghost-numeral">03</div>
-                        <div class="icon-container">
-                            <div class="icon-ring"></div>
-                            <div class="icon-ring outer"></div>
-                            <i class="fas fa-users"></i>
-                        </div>
-                    </div>
-                    <h2>Connect with <span class="highlight">Community</span></h2>
-                    <p>Join millions of creators and fans. Build your <strong>network</strong>, grow your audience, and make meaningful connections.</p>
-                    <div class="feature-list">
-                        <div class="feature-item"><i class="fas fa-check-circle"></i> Smart recommendations</div>
-                        <div class="feature-item"><i class="fas fa-check-circle"></i> Group conversations</div>
-                        <div class="feature-item"><i class="fas fa-check-circle"></i> Private messaging</div>
-                    </div>
-                </div>
+                    <h2>
+                        Your Ideas. Your <span class="highlight">Future.</span>
+                    </h2>
 
-                <div class="slide" data-index="3">
-                    <div class="icon-stage">
-                        <div class="ghost-numeral">04</div>
-                        <div class="icon-container">
-                            <div class="icon-ring"></div>
-                            <div class="icon-ring outer"></div>
-                            <i class="fas fa-shield-halved"></i>
-                        </div>
-                    </div>
-                    <h2>Safe &amp; <span class="highlight">Secure</span></h2>
-                    <p>Your privacy matters. Gramite is built with <strong>industry-leading</strong> security to keep your data safe.</p>
+                    <p>
+                        Gramite is more than sharing content.
+                        It's a space to discover opportunities,
+                        showcase creativity and bring ideas to life.
+                    </p>
+
                     <div class="feature-list">
-                        <div class="feature-item"><i class="fas fa-check-circle"></i> End-to-end encryption</div>
-                        <div class="feature-item"><i class="fas fa-check-circle"></i> Full privacy controls</div>
-                        <div class="feature-item"><i class="fas fa-check-circle"></i> 24/7 community support</div>
+
+                        <div class="feature-item">
+                            <i class="fas fa-flask"></i>
+                            Explore science and innovation
+                        </div>
+
+                        <div class="feature-item">
+                            <i class="fas fa-store"></i>
+                            Discover new opportunities
+                        </div>
+
+                        <div class="feature-item">
+                            <i class="fas fa-star"></i>
+                            Let your creativity shine
+                        </div>
+
                     </div>
-                </div>
+
+                </article>
+
             </div>
-        </div>
+
+        </section>
+
+        <!-- PROGRESS -->
 
         <div class="progress-container" id="progressContainer">
-            <div class="progress-seg" data-index="0"><div class="fill"></div></div>
-            <div class="progress-seg" data-index="1"><div class="fill"></div></div>
-            <div class="progress-seg" data-index="2"><div class="fill"></div></div>
-            <div class="progress-seg" data-index="3"><div class="fill"></div></div>
-        </div>
 
-        <div class="bottom-section">
-            <div class="bottom-row">
-                <div class="step-indicator">
-                    <span class="current" id="currentStep">01</span> / <span id="totalSteps">04</span>
-                </div>
-                <button class="next-btn" id="nextBtn">
-                    <span class="btn-text" id="btnText">Next</span>
-                    <span class="arrow"><i class="fas fa-arrow-right"></i></span>
-                </button>
+            <div class="progress-seg current" data-index="0">
+                <div class="fill"></div>
             </div>
+
+            <div class="progress-seg" data-index="1">
+                <div class="fill"></div>
+            </div>
+
+            <div class="progress-seg" data-index="2">
+                <div class="fill"></div>
+            </div>
+
+            <div class="progress-seg" data-index="3">
+                <div class="fill"></div>
+            </div>
+
         </div>
 
-    </div>
+        <!-- FOOTER -->
 
-    <div class="msg-overlay" id="msgOverlay" onclick="hideMsg()"></div>
+        <footer class="bottom-section">
+
+            <div class="bottom-row">
+
+                <div class="step-indicator">
+                    <span class="current" id="currentStep">01</span>
+                    /
+                    <span id="totalSteps">04</span>
+                </div>
+
+                <button class="skip-btn" id="skipBtn" type="button">
+                    Skip
+                </button>
+
+                <button class="next-btn" id="nextBtn" type="button">
+
+                    <span id="btnText">Next</span>
+
+                    <span class="arrow">
+                        <i class="fas fa-arrow-right"></i>
+                    </span>
+
+                </button>
+
+            </div>
+
+        </footer>
+
+    </main>
+
+    <!-- WELCOME POPUP -->
+
+    <div class="msg-overlay" id="msgOverlay"></div>
+
     <div class="msg-box" id="msgBox">
-        <div class="icon-big"><i class="fas fa-rocket"></i></div>
+
+        <div class="icon-big">
+            <i class="fas fa-rocket"></i>
+        </div>
+
         <h3 id="msgTitle">Welcome to Gramite!</h3>
-        <p id="msgText">You're about to join a community of millions. Let's get started!</p>
-        <button class="btn-close" onclick="handleGetStarted()">Let's go</button>
+
+        <p id="msgText">
+            Your journey starts here. Connect, create, discover
+            and share with the Gramite community.
+        </p>
+
+        <button class="btn-close" id="getStartedBtn" type="button">
+            Let's go
+            <i class="fas fa-arrow-right"></i>
+        </button>
+
     </div>
 
     <script>
-        // ===== HANDLE GET STARTED — NAVIGATE TO LOADING.HTML =====
-        function handleGetStarted() {
-            hideMsg();
-            window.location.href = 'login.html';
-        }
+
+        // ==========================================
+        // LOGO FALLBACK
+        // ==========================================
+
+        const gramiteLogo = document.getElementById('gramiteLogo');
+        const logoFallback = document.getElementById('logoFallback');
+
+        gramiteLogo.addEventListener('error', function () {
+            gramiteLogo.style.display = 'none';
+            logoFallback.style.display = 'flex';
+        });
+
+        // ==========================================
+        // ONBOARDING CONFIGURATION
+        // ==========================================
 
         let currentSlide = 0;
+
         const totalSlides = 4;
+
         let isTransitioning = false;
+        let autoPlayInterval = null;
 
         const slides = document.querySelectorAll('.slide');
         const segs = document.querySelectorAll('.progress-seg');
+
         const nextBtn = document.getElementById('nextBtn');
+        const skipBtn = document.getElementById('skipBtn');
+
         const btnText = document.getElementById('btnText');
+
         const currentStep = document.getElementById('currentStep');
         const totalSteps = document.getElementById('totalSteps');
 
-        function pad(n) { return String(n + 1).padStart(2, '0'); }
+        const slidesWrapper = document.getElementById('slidesWrapper');
+
+        const msgBox = document.getElementById('msgBox');
+        const msgOverlay = document.getElementById('msgOverlay');
+
+        // ==========================================
+        // HELPERS
+        // ==========================================
+
+        function pad(number) {
+            return String(number + 1).padStart(2, '0');
+        }
+
+        // ==========================================
+        // UPDATE SLIDE
+        // ==========================================
 
         function updateSlide(index) {
+
             if (isTransitioning) return;
+
+            if (index < 0 || index >= totalSlides) return;
+
             isTransitioning = true;
 
             slides.forEach((slide, i) => {
+
                 slide.classList.remove('active', 'exit');
+
                 if (i === index) {
                     slide.classList.add('active');
                 } else if (i < index) {
                     slide.classList.add('exit');
                 }
+
             });
 
             segs.forEach((seg, i) => {
+
                 seg.classList.remove('done', 'current');
-                seg.style.removeProperty('--progress');
+
                 if (i < index) {
                     seg.classList.add('done');
-                } else if (i === index) {
-                    seg.classList.add('current');
-                    requestAnimationFrame(() => seg.style.setProperty('--progress', '100%'));
                 }
+
+                if (i === index) {
+                    seg.classList.add('current');
+                }
+
             });
 
             currentStep.textContent = pad(index);
+
             totalSteps.textContent = pad(totalSlides - 1);
 
             if (index === totalSlides - 1) {
+
                 btnText.textContent = 'Get started';
+
+                skipBtn.style.visibility = 'hidden';
+
             } else {
+
                 btnText.textContent = 'Next';
+
+                skipBtn.style.visibility = 'visible';
+
             }
 
             currentSlide = index;
-            setTimeout(() => { isTransitioning = false; }, 850);
+
+            setTimeout(() => {
+                isTransitioning = false;
+            }, 850);
+
         }
+
+        // ==========================================
+        // NEXT SLIDE
+        // ==========================================
 
         function nextSlide() {
+
             if (isTransitioning) return;
+
             if (currentSlide === totalSlides - 1) {
+
                 showMsg(
-                    'Welcome to Gramite',
-                    "You're about to join a community of millions. Let's get started on your journey."
+                    'Welcome to Gramite!',
+                    'Your journey starts here. Connect, create, discover and share with the Gramite community.'
                 );
+
                 return;
+
             }
+
             updateSlide(currentSlide + 1);
+
         }
 
-        function goToSlide(index) {
-            if (isTransitioning || index === currentSlide) return;
-            updateSlide(index);
+        // ==========================================
+        // SKIP ONBOARDING
+        // ==========================================
+
+        function skipOnboarding() {
+
+            stopAutoPlay();
+
+            showMsg(
+                'Welcome to Gramite!',
+                'Ready to explore? Your Gramite journey starts now.'
+            );
+
         }
+
+        // ==========================================
+        // PROGRESS NAVIGATION
+        // ==========================================
 
         segs.forEach((seg, index) => {
-            seg.addEventListener('click', () => goToSlide(index));
+
+            seg.addEventListener('click', () => {
+
+                stopAutoPlay();
+
+                if (index === currentSlide) return;
+
+                updateSlide(index);
+
+            });
+
         });
 
-        nextBtn.addEventListener('click', nextSlide);
+        nextBtn.addEventListener('click', () => {
 
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'ArrowRight' || e.key === ' ') {
-                e.preventDefault();
+            stopAutoPlay();
+
+            nextSlide();
+
+        });
+
+        skipBtn.addEventListener('click', skipOnboarding);
+
+        // ==========================================
+        // KEYBOARD NAVIGATION
+        // ==========================================
+
+        document.addEventListener('keydown', (event) => {
+
+            if (msgBox.style.display === 'block') {
+
+                if (event.key === 'Escape') {
+                    hideMsg();
+                }
+
+                return;
+
+            }
+
+            if (event.key === 'ArrowRight' || event.key === ' ') {
+
+                event.preventDefault();
+
+                stopAutoPlay();
+
                 nextSlide();
+
             }
-            if (e.key === 'ArrowLeft') {
-                e.preventDefault();
-                if (currentSlide > 0) updateSlide(currentSlide - 1);
+
+            if (event.key === 'ArrowLeft') {
+
+                stopAutoPlay();
+
+                if (currentSlide > 0) {
+                    updateSlide(currentSlide - 1);
+                }
+
             }
+
         });
+
+        // ==========================================
+        // TOUCH SWIPE
+        // ==========================================
 
         let touchStartX = 0;
         let touchEndX = 0;
-        const slidesWrapper = document.getElementById('slidesWrapper');
 
-        slidesWrapper.addEventListener('touchstart', (e) => {
-            touchStartX = e.changedTouches[0].screenX;
+        slidesWrapper.addEventListener('touchstart', (event) => {
+
+            touchStartX = event.changedTouches[0].screenX;
+
         }, { passive: true });
 
-        slidesWrapper.addEventListener('touchend', (e) => {
-            touchEndX = e.changedTouches[0].screenX;
-            const diff = touchStartX - touchEndX;
-            if (Math.abs(diff) > 50) {
-                if (diff > 0) {
+        slidesWrapper.addEventListener('touchend', (event) => {
+
+            touchEndX = event.changedTouches[0].screenX;
+
+            const difference = touchStartX - touchEndX;
+
+            if (Math.abs(difference) > 50) {
+
+                stopAutoPlay();
+
+                if (difference > 0) {
+
                     nextSlide();
+
                 } else if (currentSlide > 0) {
+
                     updateSlide(currentSlide - 1);
+
                 }
+
             }
+
         }, { passive: true });
 
-        function showMsg(title, text) {
+        // ==========================================
+        // WELCOME MESSAGE
+        // ==========================================
+
+        function showMsg(title, message) {
+
             document.getElementById('msgTitle').textContent = title;
-            document.getElementById('msgText').textContent = text;
-            document.getElementById('msgBox').style.display = 'block';
-            document.getElementById('msgOverlay').style.display = 'block';
+
+            document.getElementById('msgText').textContent = message;
+
+            msgBox.style.display = 'block';
+
+            msgOverlay.style.display = 'block';
+
         }
 
         function hideMsg() {
-            document.getElementById('msgBox').style.display = 'none';
-            document.getElementById('msgOverlay').style.display = 'none';
+
+            msgBox.style.display = 'none';
+
+            msgOverlay.style.display = 'none';
+
         }
 
-        let autoPlayInterval;
+        msgOverlay.addEventListener('click', hideMsg);
+
+        // ==========================================
+        // GET STARTED
+        // ==========================================
+
+        function handleGetStarted() {
+
+            hideMsg();
+
+            stopAutoPlay();
+
+            window.location.href = 'login.html';
+
+        }
+
+        document.getElementById('getStartedBtn').addEventListener(
+            'click',
+            handleGetStarted
+        );
+
+        // ==========================================
+        // AUTO PLAY
+        // ==========================================
 
         function startAutoPlay() {
+
+            stopAutoPlay();
+
             autoPlayInterval = setInterval(() => {
-                if (!isTransitioning) {
-                    if (currentSlide === totalSlides - 1) {
-                        clearInterval(autoPlayInterval);
-                        return;
-                    }
-                    nextSlide();
+
+                if (isTransitioning) return;
+
+                if (currentSlide === totalSlides - 1) {
+
+                    stopAutoPlay();
+
+                    return;
+
                 }
-            }, 5000);
+
+                updateSlide(currentSlide + 1);
+
+            }, 6000);
+
         }
 
         function stopAutoPlay() {
-            clearInterval(autoPlayInterval);
+
+            if (autoPlayInterval !== null) {
+
+                clearInterval(autoPlayInterval);
+
+                autoPlayInterval = null;
+
+            }
+
         }
 
-        startAutoPlay();
-        document.addEventListener('click', stopAutoPlay);
-        document.addEventListener('touchstart', stopAutoPlay);
-        document.addEventListener('keydown', stopAutoPlay);
+        // Stop autoplay when the user interacts.
+
+        document.addEventListener('click', (event) => {
+
+            if (
+                event.target.closest('.next-btn') ||
+                event.target.closest('.skip-btn') ||
+                event.target.closest('.progress-seg')
+            ) {
+                stopAutoPlay();
+            }
+
+        });
+
+        document.addEventListener('touchstart', stopAutoPlay, { once: true });
+
+        // ==========================================
+        // INITIALIZE
+        // ==========================================
 
         updateSlide(0);
+
+        startAutoPlay();
+
     </script>
 
 </body>
