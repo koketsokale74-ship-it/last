@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#1a1a1a">
 <title>Gramite - Home</title>
 
@@ -328,14 +328,13 @@ a {text-decoration:none;color:inherit}
   height:calc(100% - 4px);
 }
 
-/* Online green dot — sits ON the avatar border, bottom-right */
+/* Online green dot */
 .post-author-avatar .online-indicator {
   position:absolute;
   width:11px;
   height:11px;
-  right:0;
-  bottom:0;
-  transform:translate(15%, 15%);
+  right:-1px;
+  bottom:-1px;
   background:#22d66b;
   border:2px solid #111;
   border-radius:50%;
@@ -388,21 +387,6 @@ a {text-decoration:none;color:inherit}
     box-shadow:
         0 0 0 2px rgba(255, 146, 43, 0.2),
         0 0 14px rgba(255, 146, 43, 0.45);
-}
-
-/* Reels online indicator — matches post avatar positioning */
-.reel-online-indicator {
-  position:absolute;
-  width:11px;
-  height:11px;
-  right:0;
-  bottom:0;
-  transform:translate(15%, 15%);
-  background:#22d66b;
-  border:2px solid #111;
-  border-radius:50%;
-  z-index:3;
-  pointer-events:none;
 }
 
 .post-relationship-actions {
@@ -479,7 +463,10 @@ a {text-decoration:none;color:inherit}
 .action-btn .fa-heart.liked,.like-btn.liked {color:var(--primary)}
 
 .action-btn i,
-.relationship-btn i {
+.relationship-btn i,
+.comment-submit i,
+.reel-comment-form button i,
+.reel-action i {
   pointer-events:none;
 }
 
@@ -555,36 +542,48 @@ a {text-decoration:none;color:inherit}
 .delete-comment-btn:hover {color:#ff9999;text-decoration:underline}
 .delete-comment-btn:disabled {opacity:.5;cursor:not-allowed}
 
-/* ============ COMMENT FORM — KEYBOARD-ONLY SUBMIT (TEXTAREA) ============ */
+/* ============ COMMENT FORM + SEND BUTTON ============ */
 .comment-form {
-  display:flex;align-items:flex-end;gap:8px;
+  display:flex;align-items:center;gap:8px;
 }
-
-.comment-input-wrapper {
-  flex:1;
-  min-width:0;
-  display:flex;
-  align-items:flex-end;
-}
-
 .comment-input {
-  width:100%;
-  background:#171717;
-  border:1px solid #444;
-  border-radius:18px;
-  padding:11px 14px;
-  color:white;
-  font-family:'Montserrat',sans-serif;
-  font-size:12px;
-  outline:none;
-  resize:none;
-  overflow:hidden;
-  line-height:1.4;
-  min-height:44px;
-  max-height:120px;
+  flex:1;min-width:0;background:#171717;border:1px solid #444;
+  border-radius:20px;padding:11px 14px;color:white;
+  font-family:'Montserrat',sans-serif;font-size:12px;outline:none;
   touch-action:manipulation;
 }
-.comment-input:focus { border-color:var(--primary); }
+.comment-input:focus {border-color:var(--primary)}
+
+.comment-submit {
+  width:46px;
+  height:46px;
+  min-width:46px;
+  min-height:46px;
+  border:none;
+  border-radius:50%;
+  background:var(--primary);
+  color:#fff;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+  user-select:none;
+  -webkit-user-select:none;
+  position:relative;
+  z-index:50;
+  transition:background .2s, transform .15s;
+  flex-shrink:0;
+}
+.comment-submit i {
+  pointer-events:none;
+  font-size:15px;
+  line-height:1;
+}
+.comment-submit:hover {background:var(--primary-dark)}
+.comment-submit:active {transform:scale(0.94)}
+.comment-submit:disabled {opacity:.5;cursor:not-allowed;transform:none}
 
 .comments-status {color:#999;font-size:12px;text-align:center;padding:10px}
 
@@ -684,8 +683,6 @@ a {text-decoration:none;color:inherit}
 .reels-viewer {
   position:fixed;inset:0;z-index:9999;
   display:none;background:#000;color:#fff;
-  overscroll-behavior:contain;
-  touch-action:pan-y;   /* pan-y so vertical swipe works on iOS */
 }
 .reels-viewer.open {display:block}
 .reels-header {
@@ -710,37 +707,20 @@ a {text-decoration:none;color:inherit}
   -webkit-tap-highlight-color:transparent;
 }
 .reels-close:hover {background:var(--primary)}
-
-/* --- TikTok-smooth reel feed --- */
 .reels-feed {
-  width:100%;height:100%;
-  overflow-y:auto;
-  overflow-x:hidden;
-  scroll-snap-type:y mandatory;
-  overscroll-behavior-y:contain;
+  width:100%;height:100%;overflow-y:auto;
+  scroll-snap-type:y mandatory;overscroll-behavior:contain;
   scrollbar-width:none;
-  -webkit-overflow-scrolling:touch;
-  touch-action:pan-y;
-  scroll-behavior:smooth;
-  will-change:scroll-position;
-  contain:strict;
 }
 .reels-feed::-webkit-scrollbar {display:none}
 .reel-item {
   position:relative;width:100%;height:100dvh;min-height:100%;
   background:#000;scroll-snap-align:start;scroll-snap-stop:always;
   overflow:hidden;display:flex;align-items:center;justify-content:center;
-  transform:translateZ(0);
-  backface-visibility:hidden;
-  -webkit-backface-visibility:hidden;
-  will-change:transform;
 }
 .reel-video {
   position:absolute;inset:0;width:100%;height:100%;
   object-fit:contain;background:#000;
-  transform:translateZ(0);
-  backface-visibility:hidden;
-  -webkit-backface-visibility:hidden;
 }
 .reel-shade {
   position:absolute;inset:0;pointer-events:none;
@@ -782,7 +762,6 @@ a {text-decoration:none;color:inherit}
 .reel-action:hover {color:var(--primary)}
 .reel-action.liked {color:var(--primary)}
 .reel-action:disabled {opacity:.5;cursor:wait}
-.reel-action i {pointer-events:none}
 
 .reel-play-indicator {
   position:absolute;z-index:4;left:50%;top:50%;
@@ -838,11 +817,7 @@ a {text-decoration:none;color:inherit}
   height:100%;display:flex;align-items:center;justify-content:center;
   text-align:center;padding:30px;color:#ccc;
 }
-body.reels-open {
-  overflow:hidden;
-  overscroll-behavior:none;
-  touch-action:none;
-}
+body.reels-open {overflow:hidden}
 
 .reel-heart-burst {
   position:absolute;
@@ -897,22 +872,42 @@ body.reels-open {
   color:#999;text-align:center;padding:25px 10px;font-size:14px;
 }
 .reel-comment-form {
-  display:flex;align-items:flex-end;gap:10px;padding:12px 15px;
+  display:flex;align-items:center;gap:10px;padding:12px 15px;
   padding-bottom:calc(12px + env(safe-area-inset-bottom));
   border-top:1px solid #303030;background:#151515;flex-shrink:0;
 }
-.reel-comment-form .comment-input-wrapper {
-  flex:1;
-  min-width:0;
+.reel-comment-form input {
+  flex:1;min-width:0;background:#252525;border:1px solid #383838;
+  border-radius:25px;padding:13px 16px;color:white;outline:none;
+  font-size:14px;font-family:'Montserrat',sans-serif;
+  touch-action:manipulation;
 }
-.reel-comment-form .comment-input {
-  background:#252525;
-  border-color:#383838;
-  font-size:14px;
-  border-radius:22px;
-  padding:13px 16px;
-  min-height:48px;
+.reel-comment-form input:focus {border-color:var(--primary)}
+.reel-comment-form button {
+  width:46px;
+  height:46px;
+  min-width:46px;
+  min-height:46px;
+  border:none;
+  border-radius:50%;
+  background:var(--primary);
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+  flex-shrink:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+  user-select:none;
+  -webkit-user-select:none;
+  position:relative;
+  z-index:50;
 }
+.reel-comment-form button i {pointer-events:none}
+.reel-comment-form button:active {transform:scale(0.94)}
+.reel-comment-form button:disabled {opacity:.5;cursor:not-allowed}
 
 @media(max-width:768px) {
   .sidebar {width:54px;padding-top:15px}
@@ -1040,7 +1035,7 @@ body.reels-open {
         <a href="trading.html"><button>Trending</button></a>
         <a href="world.html"><button>World</button></a>
         <a href="thingyoulike.html"><button>You Like</button></a>
-        <a href="Home.html"><button class="red-button">Friends Post</button></a>
+        <a href="friendpost.html"><button class="red-button">Friends Post</button></a>
       </div>
 
       <!-- GRAMITE GROUPS SECTION -->
@@ -1129,11 +1124,10 @@ body.reels-open {
       <p class="reel-comments-loading">Loading comments...</p>
     </div>
     <form class="reel-comment-form" id="reelCommentForm">
-      <div class="comment-input-wrapper">
-        <textarea id="reelCommentInput" class="comment-input"
-                  placeholder="Write a comment..." maxlength="2000"
-                  autocomplete="off" rows="1" required></textarea>
-      </div>
+      <input type="text" id="reelCommentInput" placeholder="Write a comment..." maxlength="2000" autocomplete="off" required>
+      <button type="submit" id="reelCommentSubmit" aria-label="Send comment">
+        <i class="fas fa-paper-plane" aria-hidden="true"></i>
+      </button>
     </form>
   </div>
 </div>
@@ -1637,7 +1631,7 @@ function createReelHTML(post) {
   const ringClass = showOrangeRing ? ' has-active-status' : '';
 
   const onlineDot = post.is_online === true
-    ? '<span class="reel-online-indicator"></span>'
+    ? '<span class="reel-online-indicator" style="position:absolute;width:11px;height:11px;background:#22d66b;border:2px solid #111;border-radius:50%;transform:translate(28px,28px);"></span>'
     : '';
 
   const verifiedBadge = post.is_verified === true
@@ -1767,9 +1761,6 @@ function playVisibleReel(item) {
       console.warn('Video autoplay was blocked:', error);
     });
   }
-
-  // Keep the neighbouring reels preloaded as the user swipes
-  preloadNeighbourVideos();
 }
 
 function startReelObserver() {
@@ -1781,7 +1772,7 @@ function startReelObserver() {
     entries.forEach(entry => {
       const item = entry.target;
 
-      if (entry.isIntersecting && entry.intersectionRatio >= 0.75) {
+      if (entry.isIntersecting && entry.intersectionRatio >= 0.65) {
         playVisibleReel(item);
       } else {
         const video = item.querySelector('.reel-video');
@@ -1790,22 +1781,12 @@ function startReelObserver() {
     });
   },{
     root:reelsFeed,
-    threshold:[0.25,0.75,1]
+    threshold:[0.25,0.65,0.9]
   });
 
   reelsFeed.querySelectorAll('.reel-item').forEach(item => {
     reelsObserver.observe(item);
   });
-}
-
-/* --- Smooth instant scroll (no animated jump) --- */
-function jumpReelIntoPlace(item) {
-  if (!item) return;
-  // Temporarily disable smooth scrolling so the initial positioning
-  // does not animate; afterwards restore smooth snapping.
-  reelsFeed.style.scrollBehavior = 'auto';
-  item.scrollIntoView({behavior:'instant',block:'start'});
-  reelsFeed.style.scrollBehavior = '';
 }
 
 function openGramiteReels(postId) {
@@ -1830,10 +1811,10 @@ function openGramiteReels(postId) {
   );
 
   if (selectedItem) {
-    jumpReelIntoPlace(selectedItem);
+    selectedItem.scrollIntoView({behavior:'instant',block:'start'});
   } else {
     const firstItem = reelsFeed.querySelector('.reel-item');
-    if (firstItem) jumpReelIntoPlace(firstItem);
+    if (firstItem) firstItem.scrollIntoView({behavior:'instant',block:'start'});
   }
 
   startReelObserver();
@@ -1842,26 +1823,6 @@ function openGramiteReels(postId) {
   if (target) playVisibleReel(target);
 
   applyStatusRingsToReels();
-
-  // Preload next video for smoother swiping
-  preloadNeighbourVideos();
-}
-
-/* Preload videos around the current one so swiping is seamless */
-function preloadNeighbourVideos() {
-  const items = Array.from(reelsFeed.querySelectorAll('.reel-item'));
-  const currentIndex = items.findIndex(
-    item => item.dataset.reelPostId === activeReelPostId
-  );
-  if (currentIndex === -1) return;
-
-  [currentIndex - 1, currentIndex + 1].forEach(idx => {
-    if (idx < 0 || idx >= items.length) return;
-    const video = items[idx].querySelector('.reel-video');
-    if (video && video.preload !== 'auto') {
-      video.preload = 'auto';
-    }
-  });
 }
 
 function closeGramiteReels() {
@@ -2286,11 +2247,12 @@ function createPostCard(post) {
           <div class="comments-status">Comments have not been loaded.</div>
         </div>
         <form class="comment-form" data-post-id="${escapeHTML(post.id)}">
-          <div class="comment-input-wrapper">
-            <textarea class="comment-input" name="content"
-                      maxlength="2000" placeholder="Write a comment..."
-                      autocomplete="off" rows="1" required></textarea>
-          </div>
+          <input class="comment-input" type="text" name="content"
+                 maxlength="2000" placeholder="Write a comment..."
+                 autocomplete="off" required>
+          <button class="comment-submit" type="submit" aria-label="Send comment">
+            <i class="fas fa-paper-plane" aria-hidden="true"></i>
+          </button>
         </form>
       </div>
     </article>
@@ -2336,9 +2298,6 @@ async function loadPosts() {
       posts.map(createPostCard).join('');
 
     await loadPostRelationships();
-
-    // Attach keyboard handlers to any comment textareas now in the DOM
-    document.querySelectorAll('.comment-form').forEach(attachKeyboardOnlySubmit);
   } catch (error) {
     console.error('Gramite feed error:',error);
 
@@ -2383,11 +2342,6 @@ async function refreshNewPosts() {
     if (emptyMessage) emptyMessage.remove();
 
     postGrid.insertAdjacentHTML('afterbegin',newPosts.map(createPostCard).join(''));
-
-    // Attach keyboard handlers to new comment textareas
-    postGrid.querySelectorAll('.comment-form').forEach(form => {
-      if (!form.dataset.kbAttached) attachKeyboardOnlySubmit(form);
-    });
 
     const newAuthorIds = [
       ...new Set(
@@ -2964,9 +2918,6 @@ document.getElementById('postGrid').addEventListener('click',function(event) {
   }
 });
 
-/* ---- COMMENT SUBMIT: KEYBOARD ONLY (Enter) ----
-   The form submits only when the user presses Enter on the keyboard.
-   Shift+Enter inserts a newline. There is no send button. */
 document.getElementById('postGrid').addEventListener('submit',async function(event) {
   const form = event.target.closest('.comment-form');
   if (!form) return;
@@ -2975,6 +2926,7 @@ document.getElementById('postGrid').addEventListener('submit',async function(eve
 
   const postId = form.dataset.postId;
   const input = form.querySelector('.comment-input');
+  const submitButton = form.querySelector('.comment-submit');
   const content = input.value.trim();
 
   if (!content) {
@@ -2984,6 +2936,8 @@ document.getElementById('postGrid').addEventListener('submit',async function(eve
 
   const section = document.getElementById('comments-' + postId);
   const list = section.querySelector('.comments-list');
+
+  submitButton.disabled = true;
 
   try {
     const {result} = await fetchJSON(ADD_COMMENT_URL,{
@@ -3008,7 +2962,6 @@ document.getElementById('postGrid').addEventListener('submit',async function(eve
     }
 
     input.value = '';
-    input.style.height = 'auto';
 
     if (result.comments_count !== undefined) {
       updateCommentCount(postId,result.comments_count);
@@ -3024,6 +2977,7 @@ document.getElementById('postGrid').addEventListener('submit',async function(eve
     console.error('Gramite add comment error:',error);
     alert(error.message || 'Unable to add your comment. Please try again.');
   } finally {
+    submitButton.disabled = false;
     input.focus();
   }
 });
@@ -3442,6 +3396,7 @@ const reelCommentsPanel = document.getElementById('reelCommentsPanel');
 const reelCommentsList = document.getElementById('reelCommentsList');
 const reelCommentForm = document.getElementById('reelCommentForm');
 const reelCommentInput = document.getElementById('reelCommentInput');
+const reelCommentSubmit = document.getElementById('reelCommentSubmit');
 
 let activeReelCommentPostId = null;
 
@@ -3454,7 +3409,6 @@ async function openReelComments(postId) {
   reelCommentsList.innerHTML =
     '<p class="reel-comments-loading">Loading comments...</p>';
   reelCommentInput.value = '';
-  reelCommentInput.style.height = 'auto';
 
   await loadReelComments(postId);
 }
@@ -3496,7 +3450,6 @@ async function loadReelComments(postId) {
   }
 }
 
-/* ---- REEL COMMENT SUBMIT: KEYBOARD ONLY (Enter) ---- */
 reelCommentForm.addEventListener('submit', async function(event) {
   event.preventDefault();
 
@@ -3504,6 +3457,8 @@ reelCommentForm.addEventListener('submit', async function(event) {
   const content = reelCommentInput.value.trim();
 
   if (!postId || !content) return;
+
+  reelCommentSubmit.disabled = true;
 
   try {
     const {result} = await fetchJSON(ADD_COMMENT_URL, {
@@ -3519,7 +3474,6 @@ reelCommentForm.addEventListener('submit', async function(event) {
     if (String(activeReelCommentPostId) !== String(postId)) return;
 
     reelCommentInput.value = '';
-    reelCommentInput.style.height = 'auto';
 
     const emptyMessage = reelCommentsList.querySelector('.reel-comments-empty');
     if (emptyMessage) reelCommentsList.innerHTML = '';
@@ -3554,7 +3508,7 @@ reelCommentForm.addEventListener('submit', async function(event) {
     console.error('Reels comment submission error:', error);
     alert(error.message || 'Unable to submit your comment.');
   } finally {
-    reelCommentInput.focus();
+    reelCommentSubmit.disabled = false;
   }
 });
 
@@ -3566,10 +3520,50 @@ reelCommentsPanel.addEventListener('click', function(event) {
 });
 
 /* ============================================================
-   Touch helpers — no tap-to-submit for comments.
-   Send button is removed. Comments are submitted only from the
-   keyboard (Enter key). Shift+Enter adds a new line.
+   FIX: Finger-tap send for Android touchscreens.
    ============================================================ */
+function bindFingerSubmit(formSelector, buttonSelector) {
+  document.querySelectorAll(formSelector).forEach(form => {
+    const button = form.querySelector(buttonSelector);
+    if (!button) return;
+
+    let lastSubmit = 0;
+
+    const triggerSubmit = function () {
+      const now = Date.now();
+      if (now - lastSubmit < 600) return;
+      lastSubmit = now;
+
+      if (typeof form.requestSubmit === 'function') {
+        form.requestSubmit();
+      } else {
+        form.dispatchEvent(new Event('submit', {bubbles:true, cancelable:true}));
+      }
+    };
+
+    button.addEventListener('click', function (event) {
+      const now = Date.now();
+      if (now - lastSubmit < 600) {
+        event.preventDefault();
+        return;
+      }
+      lastSubmit = now;
+    });
+
+    button.addEventListener('touchend', function (event) {
+      const touch = event.changedTouches && event.changedTouches[0];
+      if (!touch) return;
+
+      const target = document.elementFromPoint(touch.clientX, touch.clientY);
+      if (!target) return;
+
+      if (!button.contains(target) && !form.contains(target)) return;
+
+      triggerSubmit();
+    }, {passive:true});
+  });
+}
+
 function bindIconNavigation(selector) {
   document.querySelectorAll(selector).forEach(link => {
     const href = link.getAttribute('href');
@@ -3591,38 +3585,6 @@ function bindIconNavigation(selector) {
       event.preventDefault();
       window.location.href = href;
     }, {passive:false});
-  });
-}
-
-/* Attach keyboard handlers to a comment form.
-   - Enter sends the comment
-   - Shift + Enter inserts a newline
-   - Textarea auto-grows up to a max height */
-function attachKeyboardOnlySubmit(form) {
-  if (!form || form.dataset.kbAttached === '1') return;
-  form.dataset.kbAttached = '1';
-
-  const input = form.querySelector('.comment-input');
-  if (!input) return;
-
-  const autoResize = () => {
-    input.style.height = 'auto';
-    input.style.height = Math.min(input.scrollHeight, 120) + 'px';
-  };
-  input.addEventListener('input', autoResize);
-
-  input.addEventListener('keydown', function(event) {
-    if (event.key !== 'Enter' || event.shiftKey) return;
-
-    event.preventDefault();
-
-    if (!input.value.trim()) return;
-
-    if (typeof form.requestSubmit === 'function') {
-      form.requestSubmit();
-    } else {
-      form.dispatchEvent(new Event('submit', { cancelable:true, bubbles:true }));
-    }
   });
 }
 
@@ -3656,11 +3618,11 @@ document.addEventListener('DOMContentLoaded',async function() {
 
     startGramiteRealtime();
 
+    bindFingerSubmit('.comment-form', '.comment-submit');
+    bindFingerSubmit('#reelCommentForm', '#reelCommentSubmit');
+
     bindIconNavigation('.top-right-icons .icon-box a');
     bindIconNavigation('.icons .icon');
-
-    /* Keyboard-only comment submission for the static reel form */
-    attachKeyboardOnlySubmit(reelCommentForm);
 
     console.log('Gramite Home automatic, live, groups and Reels updates are running.');
 
