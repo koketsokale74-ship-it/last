@@ -39,6 +39,8 @@ padding-bottom:80px;
 background-image:radial-gradient(circle at 30% 10%,#1a0e0e 0%,#0c0c10 80%)
 }
 
+body.viewer-open{overflow:hidden}
+
 ::-webkit-scrollbar{width:4px}
 ::-webkit-scrollbar-track{background:var(--darker)}
 ::-webkit-scrollbar-thumb{background:var(--primary);border-radius:3px}
@@ -101,7 +103,7 @@ color:var(--text-main);font-family:inherit;font-size:14px;outline:none
 .products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin-bottom:28px}
 .product-card{background:var(--card-bg);border-radius:var(--radius-sm);overflow:hidden;border:1px solid var(--border-dim);transition:.3s}
 .product-card:hover{transform:translateY(-5px);border-color:var(--primary-soft);box-shadow:0 8px 30px rgba(255,26,26,.08)}
-.product-image-container{position:relative;width:100%;aspect-ratio:1/1;overflow:hidden;background:var(--darker)}
+.product-image-container{position:relative;width:100%;aspect-ratio:1/1;overflow:hidden;background:var(--darker);cursor:zoom-in}
 .product-image{width:100%;height:100%;object-fit:cover;transition:transform .5s}
 .product-card:hover .product-image{transform:scale(1.05)}
 .product-image-placeholder{width:100%;height:100%;align-items:center;justify-content:center;color:var(--text-muted);font-size:30px}
@@ -125,6 +127,7 @@ color:var(--text-main);font-family:inherit;font-size:14px;outline:none
 .seller-name-large{font-size:14px;font-weight:600;margin-bottom:8px}
 
 /* PRODUCT MODAL */
+
 .product-modal{display:none;position:fixed;inset:0;z-index:5000}
 .product-modal.active{display:block}
 .product-modal-overlay{position:absolute;inset:0;background:rgba(0,0,0,.88);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:15px}
@@ -132,7 +135,11 @@ color:var(--text-main);font-family:inherit;font-size:14px;outline:none
 .product-modal-close{position:sticky;top:0;margin-left:auto;margin-bottom:8px;display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border:none;background:#292932;color:white;font-size:22px;cursor:pointer;z-index:20}
 
 .product-gallery{position:relative;width:100%;margin-bottom:12px}
-.product-detail-image{width:100%;max-height:360px;aspect-ratio:1/1;object-fit:contain;background:#09090d;border-radius:14px;display:block;touch-action:pan-y}
+.product-detail-image{
+width:100%;max-height:360px;aspect-ratio:1/1;
+object-fit:contain;background:#09090d;border-radius:14px;
+display:block;touch-action:pan-y;cursor:zoom-in
+}
 .gallery-arrow{
 position:absolute;top:50%;transform:translateY(-50%);
 width:38px;height:38px;border-radius:50%;border:none;
@@ -167,6 +174,188 @@ border:1px solid var(--border-dim)
 .business-verified{color:#3399ff;margin-left:4px}
 .product-detail-loading,.product-detail-error{padding:55px 15px;text-align:center;color:var(--text-muted);line-height:1.6}
 .product-detail-loading i,.product-detail-error i{color:var(--primary);font-size:26px;margin-bottom:15px}
+
+/* FULL SCREEN IMAGE VIEWER */
+
+.image-viewer{
+display:none;
+position:fixed;
+inset:0;
+z-index:10000;
+background:#000;
+color:white;
+overflow:hidden;
+touch-action:pan-y;
+}
+
+.image-viewer.active{display:block}
+
+.viewer-top{
+position:absolute;
+top:0;
+left:0;
+right:0;
+z-index:5;
+padding:calc(15px + env(safe-area-inset-top,0px)) 16px 18px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+background:linear-gradient(to bottom,rgba(0,0,0,.85),transparent);
+}
+
+.viewer-title{
+font-size:13px;
+font-weight:600;
+color:#eee;
+max-width:65%;
+overflow:hidden;
+text-overflow:ellipsis;
+white-space:nowrap;
+}
+
+.viewer-counter{
+font-size:12px;
+color:#ddd;
+background:rgba(255,255,255,.13);
+padding:7px 12px;
+border-radius:30px;
+}
+
+.viewer-close{
+width:42px;
+height:42px;
+border:1px solid rgba(255,255,255,.2);
+border-radius:50%;
+background:rgba(30,30,30,.75);
+color:white;
+font-size:20px;
+cursor:pointer;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.viewer-stage{
+position:absolute;
+inset:65px 0 90px;
+display:flex;
+align-items:center;
+justify-content:center;
+overflow:hidden;
+}
+
+.viewer-image{
+max-width:100%;
+max-height:100%;
+width:auto;
+height:auto;
+object-fit:contain;
+display:block;
+user-select:none;
+-webkit-user-drag:none;
+transform:scale(1);
+transform-origin:center center;
+transition:transform .18s ease;
+cursor:zoom-in;
+}
+
+.viewer-image.zoomed{
+cursor:grab;
+}
+
+.viewer-arrow{
+position:absolute;
+top:50%;
+transform:translateY(-50%);
+width:44px;
+height:44px;
+border:1px solid rgba(255,255,255,.2);
+border-radius:50%;
+background:rgba(0,0,0,.55);
+color:white;
+font-size:18px;
+cursor:pointer;
+z-index:4;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.viewer-arrow.left{left:12px}
+.viewer-arrow.right{right:12px}
+
+.viewer-bottom{
+position:absolute;
+bottom:0;
+left:0;
+right:0;
+z-index:5;
+padding:15px 18px calc(20px + env(safe-area-inset-bottom,0px));
+display:flex;
+justify-content:center;
+align-items:center;
+gap:16px;
+background:linear-gradient(to top,rgba(0,0,0,.9),transparent);
+}
+
+.viewer-control{
+width:44px;
+height:44px;
+border:1px solid rgba(255,255,255,.2);
+border-radius:50%;
+background:rgba(255,255,255,.1);
+color:white;
+font-size:16px;
+cursor:pointer;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.viewer-hint{
+font-size:11px;
+color:#aaa;
+text-align:center;
+}
+
+.viewer-thumbnails{
+position:absolute;
+bottom:83px;
+left:0;
+right:0;
+display:flex;
+justify-content:center;
+gap:7px;
+padding:0 12px;
+z-index:4;
+pointer-events:auto;
+}
+
+.viewer-thumb{
+width:42px;
+height:42px;
+object-fit:cover;
+border:2px solid transparent;
+border-radius:6px;
+opacity:.6;
+cursor:pointer;
+background:#222;
+}
+
+.viewer-thumb.active{
+border-color:var(--primary);
+opacity:1;
+}
+
+@media(max-width:600px){
+.viewer-stage{inset:65px 0 120px}
+.viewer-arrow{width:36px;height:36px;font-size:14px}
+.viewer-arrow.left{left:7px}
+.viewer-arrow.right{right:7px}
+.viewer-bottom{padding-bottom:calc(15px + env(safe-area-inset-bottom,0px))}
+.viewer-thumb{width:35px;height:35px}
+.viewer-thumbnails{bottom:75px}
+}
 
 .bottom-nav{position:fixed;bottom:0;left:0;right:0;background:var(--darker);border-top:1px solid var(--border-dim);display:flex;justify-content:space-around;padding:10px 0 calc(12px + var(--safe-bottom));z-index:200}
 .nav-item{display:flex;flex-direction:column;align-items:center;color:var(--text-muted);text-decoration:none;font-size:10px;gap:3px;cursor:pointer}
@@ -270,6 +459,7 @@ border:1px solid var(--border-dim)
 </div>
 
 <!-- PRODUCT DETAILS MODAL -->
+
 <div class="product-modal" id="productModal" aria-hidden="true">
     <div class="product-modal-overlay" onclick="closeProductDetails(event)">
         <div class="product-modal-content" role="dialog" aria-modal="true" aria-label="Product details" onclick="event.stopPropagation()">
@@ -282,6 +472,54 @@ border:1px solid var(--border-dim)
             </div>
         </div>
     </div>
+</div>
+
+<!-- FULL SCREEN IMAGE VIEWER -->
+
+<div class="image-viewer" id="imageViewer" aria-hidden="true">
+
+    <div class="viewer-top">
+        <button class="viewer-close" onclick="closeImageViewer()" aria-label="Close image viewer">
+            <i class="fas fa-arrow-left"></i>
+        </button>
+
+        <div class="viewer-title" id="viewerTitle">Product image</div>
+
+        <div class="viewer-counter" id="viewerCounter">1 / 1</div>
+    </div>
+
+    <div class="viewer-stage"
+        id="viewerStage"
+        ontouchstart="viewerTouchStart(event)"
+        ontouchend="viewerTouchEnd(event)">
+
+        <button class="viewer-arrow left" id="viewerPrev" onclick="changeViewerImage(-1)" aria-label="Previous image">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+
+        <img id="viewerImage" class="viewer-image" src="" alt="Full-size product image"
+            onclick="toggleViewerZoom()">
+
+        <button class="viewer-arrow right" id="viewerNext" onclick="changeViewerImage(1)" aria-label="Next image">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+
+    </div>
+
+    <div class="viewer-thumbnails" id="viewerThumbnails"></div>
+
+    <div class="viewer-bottom">
+        <button class="viewer-control" onclick="zoomViewer(-0.5)" aria-label="Zoom out">
+            <i class="fas fa-search-minus"></i>
+        </button>
+
+        <div class="viewer-hint" id="viewerHint">Tap image to zoom · Swipe to navigate</div>
+
+        <button class="viewer-control" onclick="zoomViewer(0.5)" aria-label="Zoom in">
+            <i class="fas fa-search-plus"></i>
+        </button>
+    </div>
+
 </div>
 
 <div class="bottom-nav">
@@ -310,13 +548,25 @@ let currentCategory = 'all';
 let currentSearch = '';
 let searchTimeout = null;
 let loadingRequest = false;
+
 let galleryImages = [];
 let galleryIndex = 0;
 let galleryTouchStartX = 0;
 
+let viewerImages = [];
+let viewerIndex = 0;
+let viewerZoom = 1;
+let viewerTouchStartX = 0;
+let viewerTouchStartY = 0;
+let viewerTitleText = '';
+
 function escapeHTML(value) {
     return String(value ?? '').replace(/[&<>"']/g, character => ({
-        '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'
+        '&':'&amp;',
+        '<':'&lt;',
+        '>':'&gt;',
+        '"':'&quot;',
+        "'":'&#039;'
     })[character]);
 }
 
@@ -334,6 +584,10 @@ function formatPrice(price) {
     });
 }
 
+function isVerified(value) {
+    return value === true || value === 1 || value === '1';
+}
+
 function showMsg(title,message) {
     document.getElementById('msgTitle').textContent = title;
     document.getElementById('msgText').textContent = message;
@@ -346,6 +600,8 @@ function hideMsg() {
     document.getElementById('msgOverlay').style.display = 'none';
 }
 
+/* LOAD PRODUCTS */
+
 async function loadProducts() {
     if (loadingRequest) {
         clearTimeout(searchTimeout);
@@ -354,6 +610,7 @@ async function loadProducts() {
     }
 
     loadingRequest = true;
+
     const grid = document.getElementById('productsGrid');
     const status = document.getElementById('productStatus');
 
@@ -362,6 +619,7 @@ async function loadProducts() {
     grid.innerHTML = '';
 
     const params = new URLSearchParams({page:'1',limit:'50'});
+
     if (currentCategory !== 'all') params.set('category',currentCategory);
     if (currentSearch) params.set('search',currentSearch);
 
@@ -373,9 +631,13 @@ async function loadProducts() {
         });
 
         const data = await response.json();
-        if (!response.ok || !data.success) throw new Error(data.message || 'Unable to load products.');
+
+        if (!response.ok || !data.success) {
+            throw new Error(data.message || 'Unable to load products.');
+        }
 
         const products = Array.isArray(data.products) ? data.products : [];
+
         status.style.display = 'none';
 
         if (!products.length) {
@@ -392,7 +654,9 @@ async function loadProducts() {
 
     } catch(error) {
         console.error('Marketplace API error:',error);
+
         status.style.display = 'none';
+
         grid.innerHTML = `
             <div class="product-empty">
                 <i class="fas fa-exclamation-circle"></i>
@@ -405,10 +669,13 @@ async function loadProducts() {
     }
 }
 
+/* PRODUCT CARDS */
+
 function renderProducts(products) {
     const grid = document.getElementById('productsGrid');
 
     grid.innerHTML = products.map(product => {
+
         const id = Number(product.id);
         const image = getImageUrl(product.image_url || product.image);
         const avatar = getImageUrl(product.seller_avatar || product.seller_picture);
@@ -419,38 +686,58 @@ function renderProducts(products) {
 
         return `
             <div class="product-card" data-product-id="${id}">
-                <div class="product-image-container">
+
+                <div class="product-image-container"
+                    onclick="viewProduct(${id})"
+                    aria-label="Open product images">
+
                     ${image ? `
-                        <img src="${escapeHTML(image)}" alt="${title}" class="product-image" loading="lazy"
-                        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-                        <div class="product-image-placeholder" style="display:none"><i class="fas fa-image"></i></div>
+                        <img src="${escapeHTML(image)}"
+                            alt="${title}"
+                            class="product-image"
+                            loading="lazy"
+                            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+
+                        <div class="product-image-placeholder" style="display:none">
+                            <i class="fas fa-image"></i>
+                        </div>
                     ` : `
-                        <div class="product-image-placeholder" style="display:flex"><i class="fas fa-image"></i></div>
+                        <div class="product-image-placeholder" style="display:flex">
+                            <i class="fas fa-image"></i>
+                        </div>
                     `}
+
                     <div class="product-badge">Gramite</div>
                 </div>
+
                 <div class="product-info">
+
                     <div class="product-name">${title}</div>
+
                     <div class="product-price">${formatPrice(product.price)}</div>
+
                     <div class="product-seller">
                         ${avatar ? `<img src="${escapeHTML(avatar)}" alt="" class="seller-avatar" onerror="this.style.display='none'">` : ''}
                         <span class="seller-name">${seller}</span>
                         ${isVerified(product.seller_verified) ? '<i class="fas fa-check-circle seller-verified" title="Verified seller"></i>' : ''}
                     </div>
+
                     <div style="font-size:11px;color:var(--text-muted);margin-bottom:10px">
                         ${category} · ${stock} available
                     </div>
-                    <button class="product-action" onclick="viewProduct(${id})" ${stock < 1 ? 'disabled' : ''}>
+
+                    <button class="product-action"
+                        onclick="viewProduct(${id})"
+                        ${stock < 1 ? 'disabled' : ''}>
                         ${stock < 1 ? 'Out of Stock' : 'View Product'}
                     </button>
+
                 </div>
             </div>`;
     }).join('');
 }
 
-function isVerified(value) {
-    return value === true || value === 1 || value === '1';
-}
+/* PRODUCT GALLERY */
 
 function setGalleryImage(index) {
     if (!galleryImages.length) return;
@@ -484,13 +771,20 @@ function handleGalleryTouchStart(event) {
 
 function handleGalleryTouchEnd(event) {
     const difference = event.changedTouches[0].screenX - galleryTouchStartX;
+
     if (Math.abs(difference) < 45) return;
+
     changeGalleryImage(difference < 0 ? 1 : -1);
 }
 
 function renderGallery(images,title) {
+
     galleryImages = images
-        .map(item => getImageUrl(typeof item === 'string' ? item : item.image_url))
+        .map(item => getImageUrl(
+            typeof item === 'string'
+                ? item
+                : (item.image_url || item.image || item.url)
+        ))
         .filter(Boolean);
 
     galleryIndex = 0;
@@ -514,26 +808,188 @@ function renderGallery(images,title) {
         <div class="product-gallery"
             ontouchstart="handleGalleryTouchStart(event)"
             ontouchend="handleGalleryTouchEnd(event)">
+
             <img id="galleryMainImage"
                 class="product-detail-image"
                 src="${escapeHTML(galleryImages[0])}"
                 alt="${escapeHTML(title)}"
+                onclick="openImageViewer(galleryIndex)"
                 onerror="this.onerror=null;this.src='https://placehold.co/600x600/16161e/ffffff?text=Image+Unavailable'">
 
-            ${galleryImages.length > 1 ? `
-                <button class="gallery-arrow left" onclick="changeGalleryImage(-1)" aria-label="Previous image">
-                    <i class="fas fa-chevron-left"></i>
-                </button>
-                <button class="gallery-arrow right" onclick="changeGalleryImage(1)" aria-label="Next image">
-                    <i class="fas fa-chevron-right"></i>
-                </button>
-                <span class="gallery-counter" id="galleryCounter">1 / ${galleryImages.length}</span>
-            ` : ''}
+            <button class="gallery-arrow left"
+                onclick="changeGalleryImage(-1)"
+                aria-label="Previous image"
+                ${galleryImages.length < 2 ? 'style="display:none"' : ''}>
+                <i class="fas fa-chevron-left"></i>
+            </button>
+
+            <button class="gallery-arrow right"
+                onclick="changeGalleryImage(1)"
+                aria-label="Next image"
+                ${galleryImages.length < 2 ? 'style="display:none"' : ''}>
+                <i class="fas fa-chevron-right"></i>
+            </button>
+
+            <span class="gallery-counter" id="galleryCounter">
+                1 / ${galleryImages.length}
+            </span>
         </div>
+
         ${thumbnails}`;
 }
 
+/* FULL SCREEN IMAGE VIEWER */
+
+function openImageViewer(index) {
+    if (!galleryImages.length) return;
+
+    viewerImages = [...galleryImages];
+    viewerIndex = index || 0;
+
+    viewerTitleText =
+        document.getElementById('productDetailContent')
+        .querySelector('.product-detail-title')?.textContent || 'Product image';
+
+    const viewer = document.getElementById('imageViewer');
+
+    viewer.classList.add('active');
+    viewer.setAttribute('aria-hidden','false');
+
+    document.body.classList.add('viewer-open');
+
+    renderViewer();
+}
+
+function closeImageViewer() {
+    const viewer = document.getElementById('imageViewer');
+
+    viewer.classList.remove('active');
+    viewer.setAttribute('aria-hidden','true');
+
+    document.body.classList.remove('viewer-open');
+
+    resetViewerZoom();
+}
+
+function renderViewer() {
+    if (!viewerImages.length) return;
+
+    const image = document.getElementById('viewerImage');
+
+    image.src = viewerImages[viewerIndex];
+    image.alt = viewerTitleText + ' - Image ' + (viewerIndex + 1);
+
+    document.getElementById('viewerTitle').textContent = viewerTitleText;
+
+    document.getElementById('viewerCounter').textContent =
+        (viewerIndex + 1) + ' / ' + viewerImages.length;
+
+    document.getElementById('viewerPrev').style.display =
+        viewerImages.length > 1 ? 'flex' : 'none';
+
+    document.getElementById('viewerNext').style.display =
+        viewerImages.length > 1 ? 'flex' : 'none';
+
+    const thumbnails = document.getElementById('viewerThumbnails');
+
+    if (viewerImages.length > 1) {
+        thumbnails.innerHTML = viewerImages.map((url,index) => `
+            <img src="${escapeHTML(url)}"
+                class="viewer-thumb ${index === viewerIndex ? 'active' : ''}"
+                alt="Image ${index + 1}"
+                onclick="setViewerImage(${index})">
+        `).join('');
+
+        thumbnails.style.display = 'flex';
+    } else {
+        thumbnails.innerHTML = '';
+        thumbnails.style.display = 'none';
+    }
+
+    resetViewerZoom();
+}
+
+function setViewerImage(index) {
+    if (!viewerImages.length) return;
+
+    viewerIndex = (index + viewerImages.length) % viewerImages.length;
+    renderViewer();
+}
+
+function changeViewerImage(direction) {
+    if (viewerImages.length < 2) return;
+
+    viewerIndex =
+        (viewerIndex + direction + viewerImages.length) %
+        viewerImages.length;
+
+    renderViewer();
+}
+
+function resetViewerZoom() {
+    viewerZoom = 1;
+
+    const image = document.getElementById('viewerImage');
+
+    image.style.transform = 'scale(1)';
+    image.classList.remove('zoomed');
+
+    document.getElementById('viewerHint').textContent =
+        'Tap image to zoom · Swipe to navigate';
+}
+
+function zoomViewer(amount) {
+    viewerZoom = Math.min(4,Math.max(1,viewerZoom + amount));
+
+    applyViewerZoom();
+}
+
+function toggleViewerZoom() {
+    viewerZoom = viewerZoom === 1 ? 2 : 1;
+    applyViewerZoom();
+}
+
+function applyViewerZoom() {
+    const image = document.getElementById('viewerImage');
+
+    image.style.transform = 'scale(' + viewerZoom + ')';
+    image.classList.toggle('zoomed',viewerZoom > 1);
+
+    document.getElementById('viewerHint').textContent =
+        viewerZoom > 1
+            ? 'Zoom ' + viewerZoom.toFixed(1) + '× · Tap to reset'
+            : 'Tap image to zoom · Swipe to navigate';
+}
+
+function viewerTouchStart(event) {
+    if (!event.changedTouches || !event.changedTouches.length) return;
+
+    viewerTouchStartX = event.changedTouches[0].screenX;
+    viewerTouchStartY = event.changedTouches[0].screenY;
+}
+
+function viewerTouchEnd(event) {
+    if (!event.changedTouches || !event.changedTouches.length) return;
+
+    const differenceX =
+        event.changedTouches[0].screenX - viewerTouchStartX;
+
+    const differenceY =
+        event.changedTouches[0].screenY - viewerTouchStartY;
+
+    if (viewerZoom > 1) return;
+
+    if (Math.abs(differenceX) < 55) return;
+
+    if (Math.abs(differenceX) < Math.abs(differenceY)) return;
+
+    changeViewerImage(differenceX < 0 ? 1 : -1);
+}
+
+/* PRODUCT DETAILS */
+
 async function viewProduct(productId) {
+
     const modal = document.getElementById('productModal');
     const content = document.getElementById('productDetailContent');
 
@@ -544,6 +1000,7 @@ async function viewProduct(productId) {
 
     modal.classList.add('active');
     modal.setAttribute('aria-hidden','false');
+
     document.body.style.overflow = 'hidden';
 
     content.innerHTML = `
@@ -553,13 +1010,18 @@ async function viewProduct(productId) {
         </div>`;
 
     try {
-        const response = await fetch(PRODUCT_DETAILS_API + '?id=' + encodeURIComponent(productId), {
-            method:'GET',
-            headers:{'Accept':'application/json'},
-            credentials:'include'
-        });
+
+        const response = await fetch(
+            PRODUCT_DETAILS_API + '?id=' + encodeURIComponent(productId),
+            {
+                method:'GET',
+                headers:{'Accept':'application/json'},
+                credentials:'include'
+            }
+        );
 
         const data = await response.json();
+
         if (!response.ok || !data.success || !data.product) {
             throw new Error(data.message || 'Unable to retrieve product details.');
         }
@@ -568,51 +1030,88 @@ async function viewProduct(productId) {
 
         const title = escapeHTML(product.title || 'Untitled product');
         const category = escapeHTML(product.category || 'General');
-        const description = escapeHTML(product.description || 'No description provided by the seller.');
-        const sellerName = escapeHTML(product.seller_name || product.seller_username || 'Gramite Seller');
-        const sellerUsername = product.seller_username ? '@' + escapeHTML(product.seller_username) : 'Gramite Seller';
 
-        // Use the complete images array; fall back to the original image field.
-        const productImages = Array.isArray(product.images) && product.images.length
-            ? product.images
-            : (product.image ? [product.image] : []);
+        const description = escapeHTML(
+            product.description || 'No description provided by the seller.'
+        );
+
+        const sellerName = escapeHTML(
+            product.seller_name || product.seller_username || 'Gramite Seller'
+        );
+
+        const sellerUsername = product.seller_username
+            ? '@' + escapeHTML(product.seller_username)
+            : 'Gramite Seller';
+
+        const productImages =
+            Array.isArray(product.images) && product.images.length
+                ? product.images
+                : (product.image ? [product.image] : []);
 
         const gallery = renderGallery(productImages,title);
 
-        // API returns seller_avatar, not seller_picture.
-        const sellerPicture = getImageUrl(product.seller_avatar || product.seller_picture);
+        const sellerPicture = getImageUrl(
+            product.seller_avatar || product.seller_picture
+        );
 
-        const sellerLink = 'profile.html?user_id=' + encodeURIComponent(product.seller_id);
+        const sellerLink =
+            'profile.html?user_id=' + encodeURIComponent(product.seller_id);
+
         const stock = Math.max(0,Number(product.stock || 0));
         const views = Math.max(0,Number(product.views || 0));
         const verified = isVerified(product.seller_verified);
 
         let businessSection = '';
 
-        if (product.has_business_profile && product.business_username) {
-            const businessName = escapeHTML(product.business_name || 'Business');
+        if (
+            product.has_business_profile &&
+            product.business_username
+        ) {
+
+            const businessName = escapeHTML(
+                product.business_name || 'Business'
+            );
+
             const businessLogo = getImageUrl(product.business_logo);
+
             const businessLink = product.business_profile_url
                 ? product.business_profile_url
-                : 'businessprofile.html?username=' + encodeURIComponent(product.business_username);
+                : 'businessprofile.html?username=' +
+                    encodeURIComponent(product.business_username);
 
             businessSection = `
                 <h3 class="product-detail-heading">Business information</h3>
-                <a class="product-detail-business" href="${escapeHTML(businessLink)}">
-                    <img src="${escapeHTML(businessLogo || 'https://placehold.co/100x100/22222c/ffffff?text=Business')}"
+
+                <a class="product-detail-business"
+                    href="${escapeHTML(businessLink)}">
+
+                    <img src="${escapeHTML(
+                        businessLogo ||
+                        'https://placehold.co/100x100/22222c/ffffff?text=Business'
+                    )}"
                         alt="Business logo"
                         onerror="this.src='https://placehold.co/100x100/22222c/ffffff?text=Business'">
+
                     <div style="min-width:0">
                         <div class="business-label">Official business seller</div>
+
                         <div class="product-detail-seller-name">
                             ${businessName}
-                            ${isVerified(product.business_verified) ? '<i class="fas fa-check-circle business-verified" title="Verified business"></i>' : ''}
+                            ${
+                                isVerified(product.business_verified)
+                                ? '<i class="fas fa-check-circle business-verified" title="Verified business"></i>'
+                                : ''
+                            }
                         </div>
+
                         <div class="product-detail-seller-subtitle">
-                            @${escapeHTML(product.business_username)} · View business profile
+                            @${escapeHTML(product.business_username)}
+                            · View business profile
                         </div>
                     </div>
-                    <i class="fas fa-chevron-right" style="margin-left:auto;color:#9494a3"></i>
+
+                    <i class="fas fa-chevron-right"
+                        style="margin-left:auto;color:#9494a3"></i>
                 </a>`;
         }
 
@@ -623,7 +1122,9 @@ async function viewProduct(productId) {
 
             <h2 class="product-detail-title">${title}</h2>
 
-            <div class="product-detail-price">${formatPrice(product.price)}</div>
+            <div class="product-detail-price">
+                ${formatPrice(product.price)}
+            </div>
 
             <div class="product-detail-stock">
                 <i class="fas fa-box"></i>
@@ -634,82 +1135,156 @@ async function viewProduct(productId) {
             </div>
 
             <h3 class="product-detail-heading">Product description</h3>
+
             <div class="product-detail-description">${description}</div>
 
             <h3 class="product-detail-heading">Seller information</h3>
 
             <a class="product-detail-seller" href="${escapeHTML(sellerLink)}">
-                <img src="${escapeHTML(sellerPicture || 'https://placehold.co/100x100/22222c/ffffff?text=User')}"
+
+                <img src="${escapeHTML(
+                    sellerPicture ||
+                    'https://placehold.co/100x100/22222c/ffffff?text=User'
+                )}"
                     alt="Seller profile picture"
                     onerror="this.src='https://placehold.co/100x100/22222c/ffffff?text=User'">
 
                 <div style="min-width:0">
                     <div class="product-detail-seller-name">
                         ${sellerName}
-                        ${verified ? '<i class="fas fa-check-circle" style="color:#3399ff" title="Verified seller"></i>' : ''}
+
+                        ${
+                            verified
+                            ? '<i class="fas fa-check-circle" style="color:#3399ff" title="Verified seller"></i>'
+                            : ''
+                        }
                     </div>
+
                     <div class="product-detail-seller-subtitle">
                         ${sellerUsername} · View seller profile
                     </div>
                 </div>
 
-                <i class="fas fa-chevron-right" style="margin-left:auto;color:#9494a3"></i>
+                <i class="fas fa-chevron-right"
+                    style="margin-left:auto;color:#9494a3"></i>
             </a>
 
             ${businessSection}
         `;
 
     } catch(error) {
+
         console.error('Gramite product details error:',error);
 
         content.innerHTML = `
             <div class="product-detail-error">
                 <i class="fas fa-exclamation-circle"></i>
+
                 <h3>Unable to load product</h3>
-                <p style="margin-top:10px">${escapeHTML(error.message || 'Please try again.')}</p>
-                <button class="product-action" style="margin-top:20px"
-                    onclick="viewProduct(${Number(productId)})">Try Again</button>
+
+                <p style="margin-top:10px">
+                    ${escapeHTML(error.message || 'Please try again.')}
+                </p>
+
+                <button class="product-action"
+                    style="margin-top:20px"
+                    onclick="viewProduct(${Number(productId)})">
+                    Try Again
+                </button>
             </div>`;
     }
 }
 
 function closeProductDetails(event) {
+
     if (event && event.target !== event.currentTarget) return;
 
+    if (document.getElementById('imageViewer').classList.contains('active')) {
+        closeImageViewer();
+    }
+
     const modal = document.getElementById('productModal');
+
     modal.classList.remove('active');
     modal.setAttribute('aria-hidden','true');
+
     document.body.style.overflow = '';
+
     galleryImages = [];
     galleryIndex = 0;
 }
 
+/* KEYBOARD CONTROLS */
+
 document.addEventListener('keydown',function(event) {
+
+    const viewerOpen =
+        document.getElementById('imageViewer').classList.contains('active');
+
+    const modalOpen =
+        document.getElementById('productModal').classList.contains('active');
+
     if (event.key === 'Escape') {
-        closeProductDetails();
+
+        if (viewerOpen) {
+            closeImageViewer();
+            return;
+        }
+
+        if (modalOpen) {
+            closeProductDetails();
+        }
+
         hideMsg();
+        return;
     }
 
-    if (document.getElementById('productModal').classList.contains('active')) {
+    if (viewerOpen) {
+
+        if (event.key === 'ArrowLeft') changeViewerImage(-1);
+        if (event.key === 'ArrowRight') changeViewerImage(1);
+        if (event.key === '+' || event.key === '=') zoomViewer(0.5);
+        if (event.key === '-') zoomViewer(-0.5);
+
+        return;
+    }
+
+    if (modalOpen) {
         if (event.key === 'ArrowLeft') changeGalleryImage(-1);
         if (event.key === 'ArrowRight') changeGalleryImage(1);
     }
 });
 
+/* CATEGORY FILTERS */
+
 document.querySelectorAll('.category-btn').forEach(button => {
+
     button.addEventListener('click',function() {
-        document.querySelectorAll('.category-btn').forEach(item => item.classList.remove('active'));
+
+        document.querySelectorAll('.category-btn').forEach(item => {
+            item.classList.remove('active');
+        });
+
         this.classList.add('active');
+
         currentCategory = this.dataset.category || 'all';
+
         loadProducts();
     });
 });
 
+/* SEARCH */
+
 document.getElementById('searchInput').addEventListener('input',function() {
+
     currentSearch = this.value.trim();
+
     clearTimeout(searchTimeout);
+
     searchTimeout = setTimeout(loadProducts,450);
 });
+
+/* INITIALIZE */
 
 document.addEventListener('DOMContentLoaded',function() {
     loadProducts();
