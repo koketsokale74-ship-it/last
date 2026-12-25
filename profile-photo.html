@@ -1,0 +1,516 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0b0d">
+<title>Profile Photo | Gramite</title>
+
+<style>
+:root {
+    --red: #ff2929;
+    --bg: #0b0b0d;
+    --panel: #151518;
+    --border: #29292e;
+    --text: #f5f5f5;
+    --muted: #99999f;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    padding: 19px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+    background: #101012;
+}
+
+.logo {
+    color: var(--red);
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+main {
+    width: 100%;
+    max-width: 520px;
+    margin: auto;
+    padding: 35px 20px 50px;
+    text-align: center;
+}
+
+.progress {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 35px;
+}
+
+.progress span {
+    height: 5px;
+    width: 55px;
+    border-radius: 10px;
+    background: #303036;
+}
+
+.progress span.done {
+    background: var(--red);
+}
+
+h1 {
+    font-size: 27px;
+    margin: 0 0 12px;
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0 auto 35px;
+    max-width: 360px;
+}
+
+.photo-area {
+    margin-bottom: 25px;
+}
+
+.photo-wrap {
+    position: relative;
+    display: inline-block;
+}
+
+#preview {
+    width: 155px;
+    height: 155px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #252529;
+    border: 3px solid var(--red);
+}
+
+.camera {
+    position: absolute;
+    bottom: 5px;
+    right: 3px;
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    background: var(--red);
+    color: white;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+    border: 4px solid var(--bg);
+}
+
+.photo-label {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 15px;
+}
+
+.upload-btn,
+.continue-btn,
+.skip-btn {
+    width: 100%;
+    padding: 15px;
+    border: 0;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.upload-btn {
+    background: #252529;
+    color: white;
+    margin-bottom: 12px;
+}
+
+.continue-btn {
+    background: var(--red);
+    color: white;
+    margin-top: 5px;
+}
+
+.skip-btn {
+    background: transparent;
+    color: #c7c7cc;
+    margin-top: 8px;
+}
+
+.upload-btn:disabled,
+.continue-btn:disabled,
+.skip-btn:disabled {
+    opacity: .55;
+    cursor: wait;
+}
+
+.hint {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 17px;
+    line-height: 1.6;
+}
+
+#message {
+    display: none;
+    padding: 12px;
+    margin-bottom: 20px;
+    border-radius: 9px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.error {
+    display: block !important;
+    background: #401919;
+    color: #ffbaba;
+}
+
+.success {
+    display: block !important;
+    background: #12351f;
+    color: #b6ffc9;
+}
+
+@media (max-width: 400px) {
+    h1 {
+        font-size: 24px;
+    }
+
+    #preview {
+        width: 135px;
+        height: 135px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">GRAMITE</div>
+</header>
+
+<main>
+
+    <div class="progress">
+        <span class="done"></span>
+        <span class="done"></span>
+        <span></span>
+    </div>
+
+    <div id="message"></div>
+
+    <h1>Add your profile photo</h1>
+
+    <p class="subtitle">
+        Let people recognise you on Gramite.
+        Choose a profile picture that represents you.
+    </p>
+
+    <div class="photo-area">
+        <div class="photo-wrap">
+            <img
+                id="preview"
+                alt="Profile photo preview"
+                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Crect width='160' height='160' fill='%23252529'/%3E%3Ctext x='80' y='100' font-size='65' text-anchor='middle' fill='%23ffffff'%3E%3F%3C/text%3E%3C/svg%3E"
+            >
+
+            <label class="camera" for="photoInput">📷</label>
+        </div>
+
+        <input
+            type="file"
+            id="photoInput"
+            accept="image/jpeg,image/png,image/webp"
+            hidden
+        >
+
+        <div class="photo-label" id="photoLabel">
+            No new photo selected
+        </div>
+    </div>
+
+    <button class="upload-btn" id="chooseButton" type="button">
+        Choose a photo
+    </button>
+
+    <button class="continue-btn" id="continueButton" type="button">
+        Continue
+    </button>
+
+    <button class="skip-btn" id="skipButton" type="button">
+        Skip for now
+    </button>
+
+    <p class="hint">
+        JPG, PNG or WEBP · Maximum size 5 MB.
+        You can change your profile photo later in Edit Profile.
+    </p>
+
+</main>
+
+<script>
+const API = "https://api.gramite.online/auth";
+
+const $ = id => document.getElementById(id);
+
+let selectedPhoto = null;
+let currentProfilePicture = null;
+let busy = false;
+
+const placeholder =
+    "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Crect width='160' height='160' fill='%23252529'/%3E%3Ctext x='80' y='100' font-size='65' text-anchor='middle' fill='%23ffffff'%3E%3F%3C/text%3E%3C/svg%3E";
+
+function showMessage(message, type = "error") {
+    const box = $("message");
+    box.textContent = message;
+    box.className = type;
+    box.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+}
+
+async function readJSON(response) {
+    let data;
+
+    try {
+        data = await response.json();
+    } catch {
+        throw new Error("The server returned an invalid response.");
+    }
+
+    if (!response.ok || data.status !== "success") {
+        throw new Error(data.message || "Something went wrong.");
+    }
+
+    return data;
+}
+
+function pictureURL(path) {
+    if (!path) return null;
+
+    if (
+        path.startsWith("http://") ||
+        path.startsWith("https://")
+    ) {
+        return path;
+    }
+
+    return "https://api.gramite.online" +
+        (path.startsWith("/") ? path : "/" + path);
+}
+
+function setBusy(value) {
+    busy = value;
+
+    $("chooseButton").disabled = value;
+    $("continueButton").disabled = value;
+    $("skipButton").disabled = value;
+
+    $("chooseButton").textContent = value
+        ? "Please wait..."
+        : "Choose a photo";
+
+    $("continueButton").textContent = value
+        ? "Please wait..."
+        : "Continue";
+}
+
+async function loadAccount() {
+    try {
+        const response = await fetch(
+            API + "/get-profile.php",
+            {
+                method: "GET",
+                credentials: "include",
+                cache: "no-store"
+            }
+        );
+
+        const data = await readJSON(response);
+        const profile = data.profile || {};
+
+        if (
+            profile.onboarding_completed === true ||
+            Number(profile.onboarding_completed) === 1
+        ) {
+            window.location.replace("Home.html");
+            return;
+        }
+
+        if (
+            profile.profile_completed !== true &&
+            Number(profile.profile_completed) !== 1
+        ) {
+            window.location.replace("profile-setup.html");
+            return;
+        }
+
+        currentProfilePicture = profile.profile_picture || null;
+
+        if (currentProfilePicture) {
+            $("preview").src = pictureURL(currentProfilePicture);
+            $("photoLabel").textContent =
+                "Your current profile photo";
+        }
+
+    } catch (error) {
+        showMessage(
+            error.message || "Could not verify your account. Please log in again."
+        );
+    }
+}
+
+$("chooseButton").addEventListener("click", () => {
+    if (!busy) {
+        $("photoInput").click();
+    }
+});
+
+$("photoInput").addEventListener("change", event => {
+    const file = event.target.files[0];
+
+    if (!file) return;
+
+    const allowed = [
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+    ];
+
+    if (!allowed.includes(file.type)) {
+        showMessage("Choose a JPG, PNG or WEBP image.");
+        event.target.value = "";
+        return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+        showMessage("Your photo must be 5 MB or smaller.");
+        event.target.value = "";
+        return;
+    }
+
+    if (file.size === 0) {
+        showMessage("The selected image is empty.");
+        event.target.value = "";
+        return;
+    }
+
+    selectedPhoto = file;
+
+    const reader = new FileReader();
+
+    reader.onload = event => {
+        $("preview").src = event.target.result;
+    };
+
+    reader.onerror = () => {
+        showMessage("Could not preview this image.");
+    };
+
+    reader.readAsDataURL(file);
+
+    $("photoLabel").textContent = file.name;
+
+    $("message").className = "";
+    $("message").textContent = "";
+});
+
+async function uploadPhoto() {
+    if (!selectedPhoto) {
+        return false;
+    }
+
+    const formData = new FormData();
+
+    formData.append("photo", selectedPhoto);
+
+    const response = await fetch(
+        API + "/upload-profile-picture.php",
+        {
+            method: "POST",
+            credentials: "include",
+            body: formData
+        }
+    );
+
+    const data = await readJSON(response);
+
+    currentProfilePicture =
+        data.profile_picture || currentProfilePicture;
+
+    return true;
+}
+
+async function continueOnboarding() {
+    if (busy) return;
+
+    setBusy(true);
+
+    try {
+        if (selectedPhoto) {
+            await uploadPhoto();
+            showMessage(
+                "Profile photo uploaded successfully!",
+                "success"
+            );
+        } else if (!currentProfilePicture) {
+            showMessage(
+                "Choose a photo or select Skip for now.",
+                "error"
+            );
+            setBusy(false);
+            return;
+        }
+
+        window.location.href = "make-friends.html";
+
+    } catch (error) {
+        showMessage(
+            error.message || "Could not upload your photo."
+        );
+        setBusy(false);
+    }
+}
+
+function skipPhoto() {
+    if (busy) return;
+
+    window.location.href = "make-friends.html";
+}
+
+$("continueButton").addEventListener(
+    "click",
+    continueOnboarding
+);
+
+$("skipButton").addEventListener(
+    "click",
+    skipPhoto
+);
+
+loadAccount();
+</script>
+
+</body>
+</html>
