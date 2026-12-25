@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -459,6 +460,8 @@ font-size:13px
 .icon-comment{background:rgba(0,191,255,.15);color:var(--comment)}
 .icon-follow{background:rgba(255,26,26,.15);color:var(--primary)}
 .icon-request{background:rgba(34,197,94,.15);color:#22c55e}
+.icon-accepted{background:rgba(34,197,94,.15);color:#22c55e}
+.icon-declined{background:rgba(148,148,163,.12);color:var(--muted)}
 
 .friend-request-actions{
 display:flex;
@@ -782,12 +785,18 @@ function getNotificationType(type){
     if(type==='like') return 'likes';
     if(type==='comment') return 'comments';
     if(type==='follow') return 'follows';
-    if(type==='friend_request') return 'friend_requests';
+
+    if(
+        type==='friend_request' ||
+        type==='friend_accepted'
+    ){
+        return 'friend_requests';
+    }
 
     return 'all';
 }
 
-function getIcon(type){
+function getIcon(type,notification={}){
 
     if(type==='like'){
         return '<div class="notification-icon icon-like"><i class="fas fa-heart"></i></div>';
@@ -797,7 +806,16 @@ function getIcon(type){
         return '<div class="notification-icon icon-comment"><i class="fas fa-comment"></i></div>';
     }
 
+    if(type==='friend_accepted'){
+        return '<div class="notification-icon icon-accepted"><i class="fas fa-user-check"></i></div>';
+    }
+
     if(type==='friend_request'){
+
+        if(notification.friend_request_event==='declined'){
+            return '<div class="notification-icon icon-declined"><i class="fas fa-user-minus"></i></div>';
+        }
+
         return '<div class="notification-icon icon-request"><i class="fas fa-user-plus"></i></div>';
     }
 
@@ -808,13 +826,25 @@ function getMessage(type,notification){
 
     if(type==='like'){
         return Number(notification.comment_id)>0
-            ? 'liked your comment.'
+            ? 'reacted to your comment.'
             : 'liked your post.';
     }
 
     if(type==='comment') return 'commented or replied.';
     if(type==='follow') return 'started following you.';
-    if(type==='friend_request') return 'sent you a friend request.';
+
+    if(type==='friend_request'){
+
+        if(notification.friend_request_event==='declined'){
+            return 'declined your friend request.';
+        }
+
+        return 'sent you a friend request.';
+    }
+
+    if(type==='friend_accepted'){
+        return 'accepted your friend request.';
+    }
 
     return 'interacted with you.';
 }
@@ -919,6 +949,22 @@ function getFriendRequestStatus(n){
 function renderFriendRequestActions(n){
 
     const status = getFriendRequestStatus(n);
+    const event = String(n.friend_request_event||'received');
+
+    /*
+     * A declined event is a notification sent to the original requester.
+     * It must never display Accept or Decline controls.
+     */
+
+    if(event==='declined'){
+
+        return `
+            <div class="friend-request-status declined">
+                <i class="fas fa-user-minus"></i>
+                Your friend request was declined
+            </div>
+        `;
+    }
 
     if(status==='pending'){
 
@@ -947,7 +993,7 @@ function renderFriendRequestActions(n){
         `;
     }
 
-    if(status==='accepted'){
+    if(status==='accepted' || n.type==='friend_accepted'){
 
         return `
             <div class="friend-request-status">
@@ -1001,13 +1047,6 @@ function renderCard(n){
     const commentContent = escapeHTML(n.comment_content||'');
     const postContent = escapeHTML(n.post_content||'');
 
-    /*
-     * IMPORTANT PROFILE NAVIGATION FIX
-     *
-     * Use the sender's actual database user ID.
-     * Do not use username as the profile identifier.
-     */
-
     const actorId = Number(n.actor_id || 0);
 
     const profileLink = actorId > 0
@@ -1028,8 +1067,11 @@ function renderCard(n){
     const reactionSummary =
         commentId>0 ? renderReactionSummary(commentId) : '';
 
+    const isFriendNotification =
+        type==='friend_request' || type==='friend_accepted';
+
     const friendRequestActions =
-        type==='friend_request'
+        isFriendNotification
             ? renderFriendRequestActions(n)
             : '';
 
@@ -1087,8 +1129,8 @@ function renderCard(n){
     ` : '';
 
     const preview =
+        !isFriendNotification &&
         type!=='follow' &&
-        type!=='friend_request' &&
         postContent
         ? `<div class="notification-preview">${postContent}</div>`
         : '';
@@ -1157,7 +1199,7 @@ function renderCard(n){
                 ${friendRequestActions}
                 ${commentSection}
 
-                ${type!=='follow' && type!=='friend_request' && postLink ? `
+                ${!isFriendNotification && type!=='follow' && postLink ? `
                     <button
                         type="button"
                         class="mark-all-btn open-post"
@@ -1170,7 +1212,7 @@ function renderCard(n){
 
             </div>
 
-            ${getIcon(type)}
+            ${getIcon(type,n)}
 
         </article>
 
