@@ -391,8 +391,6 @@ a:hover{
             </p>
         </div>
 
-        <!-- GOOGLE FIRST -->
-
         <div class="google-section">
 
             <div class="google-title">
@@ -412,8 +410,6 @@ a:hover{
         </div>
 
         <div class="divider">OR SIGN UP WITH EMAIL</div>
-
-        <!-- NORMAL REGISTRATION -->
 
         <form id="register-form">
 
@@ -569,6 +565,10 @@ const GOOGLE_LOGIN_URL =
 const GOOGLE_CLIENT_ID =
 '885136030500-vs1o00mgkc00b8vb3qgib3chnb6ftklg.apps.googleusercontent.com';
 
+/* REQUEST TIMEOUT */
+
+const REQUEST_TIMEOUT = 20000;
+
 
 /* ELEMENTS */
 
@@ -612,13 +612,15 @@ async function readResponse(response){
     let data = {};
 
     try{
+
         data = raw ? JSON.parse(raw) : {};
+
     }catch(error){
 
         throw new Error(
             response.ok
-            ? 'The server returned an invalid response. Please contact Gramite support.'
-            : 'The server could not process your request. Please try again.'
+            ? 'Gramite returned an invalid server response. Please try again later.'
+            : 'Gramite server error (' + response.status + '). Please try again later.'
         );
 
     }
@@ -633,6 +635,71 @@ async function readResponse(response){
     }
 
     return data;
+
+}
+
+
+/* API REQUEST HELPER */
+
+async function apiRequest(url,payload,includeCredentials=false){
+
+    const controller = new AbortController();
+
+    const timeout = window.setTimeout(
+        ()=>controller.abort(),
+        REQUEST_TIMEOUT
+    );
+
+    try{
+
+        const options = {
+
+            method:'POST',
+
+            headers:{
+                'Content-Type':'application/json',
+                'Accept':'application/json'
+            },
+
+            signal:controller.signal,
+
+            body:JSON.stringify(payload)
+
+        };
+
+        if(includeCredentials){
+            options.credentials = 'include';
+        }
+
+        const response = await fetch(url,options);
+
+        return await readResponse(response);
+
+    }catch(error){
+
+        if(error.name === 'AbortError'){
+
+            throw new Error(
+                'The request timed out. Please check your connection and try again.'
+            );
+
+        }
+
+        if(error instanceof TypeError){
+
+            throw new Error(
+                'Unable to reach the Gramite registration server. Please try again. If this continues, the API connection or server configuration needs attention.'
+            );
+
+        }
+
+        throw error;
+
+    }finally{
+
+        window.clearTimeout(timeout);
+
+    }
 
 }
 
@@ -669,6 +736,10 @@ form.addEventListener('submit',async event=>{
     event.preventDefault();
 
     clearMessage();
+
+    if(submitButton.disabled){
+        return;
+    }
 
     if(!form.reportValidity()){
         return;
@@ -708,18 +779,11 @@ form.addEventListener('submit',async event=>{
 
     try{
 
-        const response = await fetch(API_REGISTER_URL,{
+        const result = await apiRequest(
 
-            method:'POST',
+            API_REGISTER_URL,
 
-            headers:{
-                'Content-Type':'application/json',
-                'Accept':'application/json'
-            },
-
-            credentials:'include',
-
-            body:JSON.stringify({
+            {
 
                 full_name:
                 document.getElementById('full-name').value.trim(),
@@ -732,11 +796,11 @@ form.addEventListener('submit',async event=>{
 
                 password:passwordInput.value
 
-            })
+            },
 
-        });
+            false
 
-        const result = await readResponse(response);
+        );
 
         localStorage.setItem(
             'gramite_intro_completed',
@@ -760,13 +824,9 @@ form.addEventListener('submit',async event=>{
     }catch(error){
 
         showMessage(
-
-            error instanceof TypeError
-            ? 'Unable to connect to Gramite. Check your internet connection or try again later.'
-            : error.message,
-
+            error.message ||
+            'An unexpected registration error occurred.',
             'error'
-
         );
 
     }finally{
@@ -797,32 +857,41 @@ function initializeGoogleRegistration(){
 
     }
 
-    google.accounts.id.initialize({
+    try{
 
-        client_id:GOOGLE_CLIENT_ID,
+        google.accounts.id.initialize({
 
-        callback:handleGoogleCredential,
+            client_id:GOOGLE_CLIENT_ID,
 
-        auto_select:false
+            callback:handleGoogleCredential,
 
-    });
+            auto_select:false
 
-    googleArea.innerHTML = '';
+        });
 
-    google.accounts.id.renderButton(
+        googleArea.innerHTML = '';
 
-        googleArea,
+        google.accounts.id.renderButton(
 
-        {
-            theme:'outline',
-            size:'large',
-            shape:'rectangular',
-            text:'signup_with',
-            width:Math.min(360,googleArea.clientWidth),
-            logo_alignment:'center'
-        }
+            googleArea,
 
-    );
+            {
+                theme:'outline',
+                size:'large',
+                shape:'rectangular',
+                text:'signup_with',
+                width:Math.min(360,googleArea.clientWidth),
+                logo_alignment:'center'
+            }
+
+        );
+
+    }catch(error){
+
+        googleArea.innerHTML =
+        '<span class="google-loading">Google registration could not be initialized. Use email registration below.</span>';
+
+    }
 
 }
 
@@ -850,26 +919,17 @@ async function handleGoogleCredential(response){
 
     try{
 
-        const resultResponse = await fetch(GOOGLE_LOGIN_URL,{
+        const result = await apiRequest(
 
-            method:'POST',
+            GOOGLE_LOGIN_URL,
 
-            headers:{
-                'Content-Type':'application/json',
-                'Accept':'application/json'
+            {
+                credential:response.credential
             },
 
-            credentials:'include',
+            true
 
-            body:JSON.stringify({
-
-                credential:response.credential
-
-            })
-
-        });
-
-        const result = await readResponse(resultResponse);
+        );
 
         if(!result.user){
 
@@ -908,13 +968,9 @@ async function handleGoogleCredential(response){
     }catch(error){
 
         showMessage(
-
-            error instanceof TypeError
-            ? 'Unable to connect to Gramite. Please check your internet connection.'
-            : error.message,
-
+            error.message ||
+            'Google registration failed. Please try again.',
             'error'
-
         );
 
         googleArea.style.opacity = '1';
