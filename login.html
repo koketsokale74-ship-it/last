@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -40,8 +41,6 @@ body {
     overflow-x: hidden;
 }
 
-/* BACKGROUND */
-
 .background {
     position: fixed;
     inset: 0;
@@ -82,8 +81,6 @@ body {
     mask-image: linear-gradient(to bottom, black, transparent 90%);
 }
 
-/* MAIN */
-
 .wrapper {
     position: relative;
     z-index: 2;
@@ -94,8 +91,6 @@ body {
     gap: 75px;
     align-items: center;
 }
-
-/* BRAND SIDE */
 
 .brand-section {
     padding: 20px 0;
@@ -202,8 +197,6 @@ body {
     font-size: 14px;
 }
 
-/* LOGIN CARD */
-
 .login-card {
     width: 100%;
     padding: 38px;
@@ -254,8 +247,6 @@ body {
     font-size: 13px;
     line-height: 1.7;
 }
-
-/* INPUTS */
 
 .field {
     margin-bottom: 21px;
@@ -315,8 +306,6 @@ body {
     font-family: inherit;
 }
 
-/* FORGOT */
-
 .forgot-row {
     display: flex;
     justify-content: flex-end;
@@ -333,8 +322,6 @@ a {
 a:hover {
     color: white;
 }
-
-/* BUTTON */
 
 .primary {
     width: 100%;
@@ -361,8 +348,6 @@ a:hover {
     cursor: wait;
 }
 
-/* DIVIDER */
-
 .divider {
     display: flex;
     align-items: center;
@@ -382,8 +367,6 @@ a:hover {
     background: rgba(255,255,255,.10);
 }
 
-/* GOOGLE */
-
 .google-area {
     min-height: 44px;
     width: 100%;
@@ -402,8 +385,6 @@ a:hover {
     text-align: center;
     padding: 12px;
 }
-
-/* MESSAGE */
 
 .message {
     display: none;
@@ -431,8 +412,6 @@ a:hover {
     border: 1px solid rgba(42,190,100,.17);
 }
 
-/* FOOTER */
-
 .signup {
     text-align: center;
     color: #929298;
@@ -459,8 +438,6 @@ a:hover {
     color: #85858b;
     font-size: 11px;
 }
-
-/* RESPONSIVE */
 
 @media(max-width: 850px) {
     body {
@@ -542,8 +519,6 @@ a:hover {
 
 <main class="wrapper">
 
-    <!-- BRAND SECTION -->
-
     <section class="brand-section">
 
         <div class="brand">
@@ -587,8 +562,6 @@ a:hover {
         </div>
 
     </section>
-
-    <!-- LOGIN SECTION -->
 
     <section>
 
@@ -711,15 +684,21 @@ function showMessage(message, type = 'error') {
 }
 
 async function readResponse(response) {
-    const text = await response.text();
+    const responseText = await response.text();
 
     try {
-        return JSON.parse(text);
+        return JSON.parse(responseText);
     } catch {
         throw new Error(
             'Gramite returned an invalid server response.'
         );
     }
+}
+
+function isTrue(value) {
+    return value === true ||
+           value === 1 ||
+           value === '1';
 }
 
 /* PASSWORD VISIBILITY */
@@ -735,7 +714,7 @@ document.getElementById('toggle-password')
 
 });
 
-/* PROFILE REDIRECTION */
+/* ONBOARDING REDIRECTION */
 
 function redirectToProfile(user) {
 
@@ -745,21 +724,28 @@ function redirectToProfile(user) {
         );
     }
 
-    const completed =
-        user.profile_completed === true ||
-        user.profile_completed === 1 ||
-        user.profile_completed === '1';
+    const onboardingCompleted =
+        isTrue(user.onboarding_completed);
+
+    const profileCompleted =
+        isTrue(user.profile_completed);
 
     showMessage(
         'Login successful! Opening Gramite...',
         'success'
     );
 
-    if (completed) {
+    if (onboardingCompleted) {
         window.location.replace('Home.html');
-    } else {
-        window.location.replace('profile-setup.html');
+        return;
     }
+
+    if (profileCompleted) {
+        window.location.replace('profile-photo.html');
+        return;
+    }
+
+    window.location.replace('profile-setup.html');
 }
 
 /* VERIFY LOGIN SESSION */
@@ -767,7 +753,7 @@ function redirectToProfile(user) {
 async function redirectAfterLogin() {
 
     showMessage(
-        'Password accepted. Verifying your session...',
+        'Verifying your Gramite session...',
         'success'
     );
 
@@ -784,8 +770,8 @@ async function redirectAfterLogin() {
 
     if (!response.ok || result.status !== 'success') {
         throw new Error(
-            'Your password was accepted, but your session check failed: ' +
-            (result.message || 'Please log in again.')
+            'Your login was accepted, but your session could not be verified: ' +
+            (result.message || 'Please try again.')
         );
     }
 
@@ -835,7 +821,8 @@ form.addEventListener('submit', async function(event) {
     } catch (error) {
 
         showMessage(
-            error.message || 'Something went wrong. Please try again.',
+            error.message ||
+            'Something went wrong. Please try again.',
             'error'
         );
 
@@ -865,7 +852,10 @@ async function handleGoogleCredential(response) {
     googleLoginInProgress = true;
     messageBox.className = 'message';
 
-    showMessage('Signing in with Google...', 'success');
+    showMessage(
+        'Signing in with Google...',
+        'success'
+    );
 
     try {
 
@@ -894,39 +884,8 @@ async function handleGoogleCredential(response) {
             );
         }
 
-        let user = result.user || result.profile || null;
-
-        if (!user || !user.id) {
-
-            const profileResponse = await fetch(
-                API + 'get-profile.php',
-                {
-                    method: 'GET',
-                    credentials: 'include',
-                    cache: 'no-store',
-                    headers: {
-                        'Accept': 'application/json'
-                    }
-                }
-            );
-
-            const profileResult =
-                await readResponse(profileResponse);
-
-            if (
-                !profileResponse.ok ||
-                profileResult.status !== 'success'
-            ) {
-                throw new Error(
-                    'Google accepted your account, but Gramite could not verify your login session: ' +
-                    (profileResult.message || 'Please try again.')
-                );
-            }
-
-            user = profileResult.profile;
-        }
-
-        redirectToProfile(user);
+        // Get the latest onboarding status from the database.
+        await redirectAfterLogin();
 
     } catch (error) {
 
@@ -991,7 +950,7 @@ function initializeGoogleSignIn() {
     }
 }
 
-/* ASYNCHRONOUS GOOGLE SCRIPT */
+/* GOOGLE SCRIPT */
 
 const googleScript = document.querySelector(
     'script[src="https://accounts.google.com/gsi/client"]'
