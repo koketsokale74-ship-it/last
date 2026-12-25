@@ -6,6 +6,110 @@
 <meta name="theme-color" content="#1a1a1a">
 <title>Gramite - Home</title>
 
+<style>
+html {
+    visibility: hidden;
+}
+</style>
+
+<script>
+(async function protectGramiteHome() {
+    "use strict";
+
+    const API = "https://api.gramite.online";
+
+    try {
+        // Check login session
+        const sessionResponse = await fetch(
+            API + "/auth/check-session.php",
+            { credentials: "include" }
+        );
+
+        if (!sessionResponse.ok) {
+            throw new Error("Unable to verify session.");
+        }
+
+        const session = await sessionResponse.json();
+
+        if (!session.authenticated) {
+            window.location.replace("login.html");
+            return;
+        }
+
+        // Get the current user's profile and onboarding status
+        const profileResponse = await fetch(
+            API + "/auth/get-profile.php",
+            { credentials: "include" }
+        );
+
+        if (!profileResponse.ok) {
+            throw new Error("Unable to verify profile.");
+        }
+
+        const result = await profileResponse.json();
+
+        const profile =
+            result.profile ||
+            result.user ||
+            result.data?.profile ||
+            result.data?.user ||
+            result;
+
+        function isTrue(value) {
+            return value === true ||
+                   value === 1 ||
+                   value === "1";
+        }
+
+        // Fully completed accounts can access Home
+        if (isTrue(profile.onboarding_completed)) {
+            document.documentElement.style.visibility = "visible";
+            return;
+        }
+
+        // Profile setup has not been completed
+        if (!isTrue(profile.profile_completed)) {
+            window.location.replace("profile-setup.html");
+            return;
+        }
+
+        // Profile setup is complete; continue onboarding
+        window.location.replace("profile-photo.html");
+
+    } catch (error) {
+        console.error("Gramite onboarding check:", error);
+
+        document.documentElement.style.visibility = "visible";
+        document.body.innerHTML = `
+            <div style="
+                background:#101010;
+                color:white;
+                min-height:100vh;
+                display:flex;
+                align-items:center;
+                justify-content:center;
+                text-align:center;
+                padding:25px;
+                font-family:Arial,sans-serif;
+            ">
+                <div>
+                    <h2 style="color:#ff1a1a;">Gramite</h2>
+                    <p>We couldn't verify your account.</p>
+                    <button onclick="location.reload()" style="
+                        margin-top:15px;
+                        padding:12px 22px;
+                        background:#ff1a1a;
+                        color:white;
+                        border:0;
+                        border-radius:8px;
+                    ">Try again</button>
+                </div>
+            </div>
+        `;
+    }
+})();
+</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
