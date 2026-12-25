@@ -240,7 +240,7 @@ button:disabled {
         <p id="message" role="status"></p>
 
         <button class="complete" id="completeBtn" type="submit">
-            Complete profile
+            Continue
         </button>
 
         <button class="skip" id="skipBtn" type="button">
@@ -256,40 +256,64 @@ button:disabled {
 
 <script>
 const API = "https://api.gramite.online/auth/";
+
 const message = document.getElementById("message");
 const form = document.getElementById("setupForm");
 const completeBtn = document.getElementById("completeBtn");
 const skipBtn = document.getElementById("skipBtn");
 
+let pageReady = false;
+
+function goToPhotoPage() {
+    window.location.replace("profile-photo.html");
+}
+
 async function checkLogin() {
     try {
         const response = await fetch(API + "check-session.php", {
-            credentials: "include"
+            credentials: "include",
+            cache: "no-store"
         });
 
         const data = await response.json();
 
-        if (!data.authenticated) {
+        if (!response.ok || !data.authenticated) {
             window.location.replace("login.html");
             return;
         }
 
         const profileResponse = await fetch(API + "get-profile.php", {
-            credentials: "include"
+            credentials: "include",
+            cache: "no-store"
         });
 
         const profileData = await profileResponse.json();
 
-        if (profileData.status !== "success") {
+        if (
+            !profileResponse.ok ||
+            profileData.status !== "success" ||
+            !profileData.profile
+        ) {
             throw new Error("Could not check your profile.");
         }
 
-        if (profileData.profile.profile_completed) {
+        const profile = profileData.profile;
+
+        // Only the separate onboarding flag controls completion.
+        if (profile.onboarding_completed === true ||
+            Number(profile.onboarding_completed) === 1) {
             window.location.replace("Home.html");
             return;
         }
 
-        const profile = profileData.profile;
+        // Profile questions already completed: continue to photo.
+        if (
+            profile.profile_completed === true ||
+            Number(profile.profile_completed) === 1
+        ) {
+            goToPhotoPage();
+            return;
+        }
 
         document.getElementById("full_name").value =
             profile.full_name || "";
@@ -307,19 +331,28 @@ async function checkLogin() {
             profile.website || "";
 
         const savedInterests = profile.interests || [];
+        const savedGoals = profile.goals || [];
 
         document.querySelectorAll("#interests input").forEach(input => {
             input.checked = savedInterests.includes(input.value);
         });
 
+        document.querySelectorAll("#goals input").forEach(input => {
+            input.checked = savedGoals.includes(input.value);
+        });
+
+        pageReady = true;
+
     } catch (error) {
-        message.textContent = error.message ||
-            "Could not connect to Gramite. Please refresh.";
+        message.textContent =
+            error.message || "Could not connect to Gramite. Please refresh.";
     }
 }
 
 form.addEventListener("submit", async function(event) {
     event.preventDefault();
+
+    if (!pageReady) return;
 
     message.textContent = "";
     completeBtn.disabled = true;
@@ -340,8 +373,8 @@ form.addEventListener("submit", async function(event) {
         bio: document.getElementById("bio").value.trim(),
         location: document.getElementById("location").value.trim(),
         website: document.getElementById("website").value.trim(),
-        interests: interests,
-        goals: goals
+        interests,
+        goals
     };
 
     try {
@@ -357,10 +390,12 @@ form.addEventListener("submit", async function(event) {
         const result = await response.json();
 
         if (!response.ok || result.status !== "success") {
-            throw new Error(result.message || "Could not save your profile.");
+            throw new Error(
+                result.message || "Could not save your profile."
+            );
         }
 
-        window.location.replace("Home.html");
+        goToPhotoPage();
 
     } catch (error) {
         message.textContent = error.message;
@@ -370,7 +405,11 @@ form.addEventListener("submit", async function(event) {
 });
 
 skipBtn.addEventListener("click", async function() {
-    if (!confirm("Skip profile setup for now? You can update your profile later.")) {
+    if (!pageReady) return;
+
+    if (!confirm(
+        "Skip profile setup for now? You can update your profile later."
+    )) {
         return;
     }
 
@@ -391,10 +430,12 @@ skipBtn.addEventListener("click", async function() {
         const result = await response.json();
 
         if (!response.ok || result.status !== "success") {
-            throw new Error(result.message || "Could not skip setup.");
+            throw new Error(
+                result.message || "Could not skip setup."
+            );
         }
 
-        window.location.replace("Home.html");
+        goToPhotoPage();
 
     } catch (error) {
         message.textContent = error.message;
