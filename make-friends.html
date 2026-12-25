@@ -1,1 +1,775 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101010">
+<title>Find Friends | Gramite</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --red: #ff1a1a;
+    --bg: #101010;
+    --card: #191919;
+    --border: #303030;
+    --muted: #999;
+    --green: #22d66b;
+    --orange: #ff922b;
+}
+
+body {
+    background: var(--bg);
+    color: #fff;
+    font-family: Inter, Arial, sans-serif;
+    min-height: 100vh;
+}
+
+button, input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.page {
+    width: 100%;
+    max-width: 760px;
+    margin: auto;
+    padding: 22px 18px 110px;
+}
+
+.top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 35px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--red);
+}
+
+.step {
+    color: #aaa;
+    font-size: 12px;
+}
+
+.progress {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 28px;
+}
+
+.progress span {
+    height: 4px;
+    flex: 1;
+    border-radius: 20px;
+    background: #333;
+}
+
+.progress span.active {
+    background: var(--red);
+}
+
+h1 {
+    font-size: clamp(27px, 6vw, 36px);
+    line-height: 1.2;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: #aaa;
+    line-height: 1.6;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.search-wrap {
+    position: relative;
+    margin-bottom: 18px;
+}
+
+.search-wrap input {
+    width: 100%;
+    padding: 15px 16px 15px 44px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    outline: none;
+    background: #1b1b1b;
+    color: #fff;
+    font-size: 14px;
+}
+
+.search-wrap input:focus {
+    border-color: var(--red);
+}
+
+.search-icon {
+    position: absolute;
+    left: 15px;
+    top: 13px;
+    color: #888;
+    font-size: 19px;
+}
+
+.section-title {
+    font-size: 14px;
+    color: #ddd;
+    margin: 22px 0 13px;
+}
+
+.users {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.user-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    border-radius: 15px;
+}
+
+.avatar-wrap {
+    position: relative;
+    width: 51px;
+    height: 51px;
+    flex-shrink: 0;
+}
+
+.avatar {
+    width: 51px;
+    height: 51px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #292929;
+    display: block;
+}
+
+.avatar-wrap.has-status {
+    padding: 3px;
+    border: 2px solid var(--orange);
+    border-radius: 50%;
+}
+
+.avatar-wrap.has-status .avatar {
+    width: 41px;
+    height: 41px;
+}
+
+.online-dot {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: var(--green);
+    border: 2px solid var(--card);
+    border-radius: 50%;
+    right: 0;
+    bottom: 1px;
+}
+
+.user-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.name-row {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+
+.full-name {
+    font-size: 14px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.verified {
+    color: #3995ff;
+    font-size: 13px;
+}
+
+.username {
+    color: #999;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.bio {
+    color: #aaa;
+    font-size: 11px;
+    margin-top: 5px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.action {
+    border: 0;
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+    min-width: 88px;
+}
+
+.primary {
+    background: var(--red);
+    color: white;
+}
+
+.secondary {
+    background: #303030;
+    color: white;
+}
+
+.accept {
+    background: #176b3b;
+    color: white;
+}
+
+.reject {
+    background: #303030;
+    color: #ff7777;
+}
+
+.action:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.actions {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.status-text {
+    color: #aaa;
+    font-size: 11px;
+    text-align: center;
+    min-width: 85px;
+}
+
+.message {
+    text-align: center;
+    padding: 35px 15px;
+    color: #999;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.error {
+    color: #ff7777;
+}
+
+.bottom {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 15px 18px calc(15px + env(safe-area-inset-bottom));
+    background: rgba(16,16,16,.96);
+    border-top: 1px solid #292929;
+    backdrop-filter: blur(12px);
+}
+
+.bottom-inner {
+    max-width: 724px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.skip {
+    background: transparent;
+    color: #aaa;
+    border: 0;
+    padding: 13px 8px;
+    font-size: 13px;
+}
+
+.continue {
+    flex: 1;
+    border: 0;
+    border-radius: 12px;
+    background: var(--red);
+    color: white;
+    padding: 15px;
+    font-weight: 800;
+    font-size: 14px;
+}
+
+.continue:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+.notice {
+    color: #888;
+    font-size: 11px;
+    margin-top: 15px;
+    text-align: center;
+}
+
+@media (max-width: 420px) {
+    .page {
+        padding-left: 13px;
+        padding-right: 13px;
+    }
+
+    .user-card {
+        gap: 9px;
+        padding: 10px;
+    }
+
+    .action {
+        min-width: 75px;
+        padding: 9px 8px;
+        font-size: 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main class="page">
+
+    <header class="top">
+        <div class="logo">gramite<span>.</span></div>
+        <div class="step">STEP 3 OF 3</div>
+    </header>
+
+    <div class="progress">
+        <span class="active"></span>
+        <span class="active"></span>
+        <span class="active"></span>
+    </div>
+
+    <h1>Find your people.</h1>
+
+    <p class="subtitle">
+        Discover people on Gramite. Send friend requests to connect
+        with people, creators, innovators and communities.
+        You can also do this later.
+    </p>
+
+    <div class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input
+            type="search"
+            id="searchInput"
+            placeholder="Search people..."
+            autocomplete="off"
+        >
+    </div>
+
+    <h2 class="section-title">People on Gramite</h2>
+
+    <div id="users" class="users">
+        <div class="message">Loading people...</div>
+    </div>
+
+    <p class="notice">
+        Friend requests must be accepted before you become friends.
+    </p>
+
+</main>
+
+<footer class="bottom">
+    <div class="bottom-inner">
+        <button class="skip" id="skipButton" type="button">Skip</button>
+        <button class="continue" id="continueButton" type="button">
+            Continue to Gramite →
+        </button>
+    </div>
+</footer>
+
+<script>
+(() => {
+    "use strict";
+
+    const API = "https://api.gramite.online";
+
+    const SESSION_API = API + "/auth/check-session.php";
+    const PROFILE_API = API + "/auth/get-profile.php";
+    const SEARCH_API = API + "/auth/search.php";
+    const FRIEND_API = API + "/friends/friend-actions.php";
+    const COMPLETE_API = API + "/auth/complete-onboarding.php";
+
+    const usersContainer = document.getElementById("users");
+    const searchInput = document.getElementById("searchInput");
+    const continueButton = document.getElementById("continueButton");
+    const skipButton = document.getElementById("skipButton");
+
+    let currentUsers = [];
+    let searchTimer = null;
+    let busy = false;
+
+    function isTrue(value) {
+        return value === true ||
+            value === 1 ||
+            value === "1";
+    }
+
+    async function getJSON(url, options = {}) {
+        const response = await fetch(url, {
+            credentials: "include",
+            ...options
+        });
+
+        let data;
+
+        try {
+            data = await response.json();
+        } catch (error) {
+            throw new Error("The server returned an invalid response.");
+        }
+
+        if (!response.ok || data.status === "error") {
+            throw new Error(data.message || "Something went wrong.");
+        }
+
+        return data;
+    }
+
+    function showMessage(message, isError = false) {
+        usersContainer.innerHTML = "";
+
+        const element = document.createElement("div");
+        element.className = "message" + (isError ? " error" : "");
+        element.textContent = message;
+
+        usersContainer.appendChild(element);
+    }
+
+    function getProfileObject(data) {
+        return data.profile || data.user || data.data?.profile ||
+            data.data?.user || data;
+    }
+
+    async function checkAccount() {
+        const session = await getJSON(SESSION_API);
+
+        if (!session.authenticated) {
+            window.location.replace("login.html");
+            return false;
+        }
+
+        const profileResponse = await getJSON(PROFILE_API);
+        const profile = getProfileObject(profileResponse);
+
+        if (isTrue(profile.onboarding_completed)) {
+            window.location.replace("Home.html");
+            return false;
+        }
+
+        if (!isTrue(profile.profile_completed)) {
+            window.location.replace("profile-setup.html");
+            return false;
+        }
+
+        return true;
+    }
+
+    function createAvatar(user) {
+        const wrap = document.createElement("div");
+        wrap.className = "avatar-wrap";
+
+        if (isTrue(user.has_active_status)) {
+            wrap.classList.add("has-status");
+        }
+
+        const img = document.createElement("img");
+        img.className = "avatar";
+
+        const picture = user.profile_picture || "";
+
+        if (picture) {
+            img.src = picture.startsWith("http")
+                ? picture
+                : API + (picture.startsWith("/") ? picture : "/" + picture);
+        } else {
+            img.src = "data:image/svg+xml," + encodeURIComponent(
+                '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100" height="100" fill="#292929"/><circle cx="50" cy="38" r="19" fill="#777"/><path d="M15 100c2-26 16-38 35-38s33 12 35 38" fill="#777"/></svg>'
+            );
+        }
+
+        img.alt = user.full_name || user.username || "Gramite user";
+        img.onerror = () => {
+            img.src = "data:image/svg+xml," + encodeURIComponent(
+                '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100" height="100" fill="#292929"/></svg>'
+            );
+        };
+
+        wrap.appendChild(img);
+
+        if (isTrue(user.is_online)) {
+            const dot = document.createElement("span");
+            dot.className = "online-dot";
+            wrap.appendChild(dot);
+        }
+
+        return wrap;
+    }
+
+    function createActionButton(label, className, callback) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "action " + className;
+        button.textContent = label;
+        button.addEventListener("click", callback);
+        return button;
+    }
+
+    function createUserCard(user) {
+        const card = document.createElement("article");
+        card.className = "user-card";
+
+        card.appendChild(createAvatar(user));
+
+        const info = document.createElement("div");
+        info.className = "user-info";
+
+        const nameRow = document.createElement("div");
+        nameRow.className = "name-row";
+
+        const name = document.createElement("span");
+        name.className = "full-name";
+        name.textContent = user.full_name || user.username || "Gramite user";
+        nameRow.appendChild(name);
+
+        if (isTrue(user.is_verified)) {
+            const verified = document.createElement("span");
+            verified.className = "verified";
+            verified.textContent = "✓";
+            verified.title = "Verified";
+            nameRow.appendChild(verified);
+        }
+
+        const username = document.createElement("div");
+        username.className = "username";
+        username.textContent = user.username
+            ? "@" + user.username.replace(/^@/, "")
+            : "";
+
+        info.appendChild(nameRow);
+        info.appendChild(username);
+
+        if (user.bio) {
+            const bio = document.createElement("div");
+            bio.className = "bio";
+            bio.textContent = user.bio;
+            info.appendChild(bio);
+        }
+
+        card.appendChild(info);
+
+        const status = user.friendship_status || "none";
+        const actions = document.createElement("div");
+        actions.className = "actions";
+
+        if (status === "friends") {
+            const label = document.createElement("div");
+            label.className = "status-text";
+            label.textContent = "✓ Friends";
+            actions.appendChild(label);
+
+        } else if (status === "sent") {
+            const label = document.createElement("div");
+            label.className = "status-text";
+            label.textContent = "Request sent";
+            actions.appendChild(label);
+
+        } else if (status === "received") {
+            actions.appendChild(createActionButton(
+                "Accept",
+                "accept",
+                () => friendAction("accept_request", user.id)
+            ));
+
+            actions.appendChild(createActionButton(
+                "Reject",
+                "reject",
+                () => friendAction("decline_request", user.id)
+            ));
+
+        } else {
+            actions.appendChild(createActionButton(
+                "Be My Friend",
+                "primary",
+                () => friendAction("send_request", user.id)
+            ));
+        }
+
+        card.appendChild(actions);
+
+        return card;
+    }
+
+    async function loadPeople(query = "") {
+        usersContainer.innerHTML = "";
+        showMessage("Loading people...");
+
+        try {
+            const params = new URLSearchParams({
+                directory: "1",
+                type: "people"
+            });
+
+            if (query.trim()) {
+                params.set("q", query.trim());
+            }
+
+            const data = await getJSON(
+                SEARCH_API + "?" + params.toString()
+            );
+
+            const people = data.results?.people ||
+                data.data?.results?.people ||
+                [];
+
+            currentUsers = Array.isArray(people) ? people : [];
+
+            if (!currentUsers.length) {
+                showMessage(
+                    query.trim()
+                        ? "No people found. Try another search."
+                        : "No other users are available yet."
+                );
+                return;
+            }
+
+            usersContainer.innerHTML = "";
+
+            currentUsers.forEach(user => {
+                usersContainer.appendChild(createUserCard(user));
+            });
+
+        } catch (error) {
+            showMessage(error.message || "Unable to load people.", true);
+        }
+    }
+
+    async function friendAction(action, userId) {
+        try {
+            const buttons = usersContainer.querySelectorAll("button");
+            buttons.forEach(button => button.disabled = true);
+
+            const data = await getJSON(FRIEND_API, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    action: action,
+                    user_id: userId
+                })
+            });
+
+            if (data.status !== "success") {
+                throw new Error(data.message || "Friend action failed.");
+            }
+
+            await loadPeople(searchInput.value);
+
+        } catch (error) {
+            alert(error.message || "Unable to complete this action.");
+            await loadPeople(searchInput.value);
+        }
+    }
+
+    async function finishOnboarding() {
+        if (busy) return;
+
+        busy = true;
+        continueButton.disabled = true;
+        skipButton.disabled = true;
+        continueButton.textContent = "Finishing setup...";
+
+        try {
+            const data = await getJSON(COMPLETE_API, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    action: "complete"
+                })
+            });
+
+            if (data.status !== "success") {
+                throw new Error(
+                    data.message || "Unable to finish onboarding."
+                );
+            }
+
+            window.location.replace("Home.html");
+
+        } catch (error) {
+            alert(error.message || "Unable to finish setup.");
+
+            busy = false;
+            continueButton.disabled = false;
+            skipButton.disabled = false;
+            continueButton.textContent = "Continue to Gramite →";
+        }
+    }
+
+    searchInput.addEventListener("input", () => {
+        clearTimeout(searchTimer);
+
+        searchTimer = setTimeout(() => {
+            loadPeople(searchInput.value);
+        }, 350);
+    });
+
+    continueButton.addEventListener("click", finishOnboarding);
+    skipButton.addEventListener("click", finishOnboarding);
+
+    async function start() {
+        try {
+            const allowed = await checkAccount();
+
+            if (!allowed) return;
+
+            await loadPeople();
+
+        } catch (error) {
+            showMessage(
+                error.message || "Unable to verify your account.",
+                true
+            );
+        }
+    }
+
+    start();
+})();
+</script>
+
+</body>
+</html>
