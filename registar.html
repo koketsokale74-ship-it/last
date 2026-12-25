@@ -5,248 +5,369 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#c91f32">
-<title>Create account | Gramite</title>
+<meta name="description" content="Join Gramite. Connect, share and discover new ideas.">
+<title>Create Account | Gramite</title>
 
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 
 <style>
 :root{
-color-scheme:light;
---red:#c91f32;
---dark:#a81728;
---ink:#191919;
---muted:#6b6b6b;
---line:#e8e8e8;
---page:#f7f7f8
+    color-scheme:light;
+    --red:#c91f32;
+    --dark:#a81728;
+    --ink:#191919;
+    --muted:#777;
+    --line:#e9e9ec;
+    --page:#f5f5f7;
+    --white:#fff;
+    --green:#168342;
 }
 
-*{box-sizing:border-box}
+*{
+    box-sizing:border-box;
+}
 
 body{
-margin:0;
-min-height:100vh;
-padding:24px;
-display:grid;
-place-items:center;
-background:
-radial-gradient(circle at 10% 10%,rgba(201,31,50,.09),transparent 30%),
-radial-gradient(circle at 90% 90%,rgba(201,31,50,.06),transparent 28%),
-var(--page);
-color:var(--ink);
-font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif
+    margin:0;
+    min-height:100vh;
+    padding:28px 18px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:
+        radial-gradient(ellipse at 8% 8%,rgba(201,31,50,.12),transparent 36%),
+        radial-gradient(ellipse at 95% 90%,rgba(201,31,50,.09),transparent 32%),
+        var(--page);
+    color:var(--ink);
+    font-family:Inter,-apple-system,BlinkMacSystemFont,
+    "Segoe UI",Roboto,sans-serif;
 }
 
-.shell{width:min(100%,480px)}
+button,input{
+    font:inherit;
+}
+
+.shell{
+    width:100%;
+    max-width:470px;
+}
 
 .brand{
-display:flex;
-align-items:center;
-justify-content:center;
-gap:10px;
-margin-bottom:22px;
-font-size:28px;
-font-weight:800;
-letter-spacing:-1.2px
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    margin-bottom:20px;
 }
 
 .brand-mark{
-width:38px;
-height:38px;
-display:grid;
-place-items:center;
-border-radius:12px;
-background:var(--red);
-color:white;
-font-size:23px;
-box-shadow:0 7px 18px rgba(201,31,50,.22)
+    width:43px;
+    height:43px;
+    display:grid;
+    place-items:center;
+    border-radius:14px;
+    color:white;
+    background:linear-gradient(145deg,#e53549,#a81728);
+    font-size:25px;
+    font-weight:900;
+    box-shadow:0 7px 20px rgba(201,31,50,.24);
+}
+
+.brand-name{
+    font-size:30px;
+    font-weight:850;
+    letter-spacing:-1.5px;
+}
+
+.brand-name span{
+    color:var(--red);
 }
 
 .card{
-background:#fff;
-border:1px solid rgba(0,0,0,.06);
-border-radius:22px;
-padding:clamp(24px,6vw,36px);
-box-shadow:0 18px 55px rgba(25,25,25,.08)
+    background:rgba(255,255,255,.97);
+    border:1px solid rgba(0,0,0,.055);
+    border-radius:24px;
+    padding:32px;
+    box-shadow:0 20px 65px rgba(0,0,0,.075);
 }
 
-h1{
-margin:0;
-font-size:28px;
-letter-spacing:-.8px
+.heading{
+    text-align:center;
 }
 
-.intro{
-margin:9px 0 22px;
-color:var(--muted);
-line-height:1.5
+.heading h1{
+    margin:0;
+    font-size:29px;
+    font-weight:800;
+    letter-spacing:-1px;
 }
 
-.field-row{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:12px
+.heading p{
+    margin:9px 0 23px;
+    color:var(--muted);
+    font-size:14px;
+    line-height:1.6;
 }
 
-label{
-display:block;
-margin:15px 0 8px;
-font-size:14px;
-font-weight:650
+/* GOOGLE SECTION */
+
+.google-section{
+    margin-bottom:23px;
 }
 
-input{
-width:100%;
-min-height:49px;
-border:1px solid var(--line);
-border-radius:12px;
-padding:0 13px;
-font:inherit;
-font-size:16px;
-outline:none;
-background:#fff
+.google-title{
+    font-size:13px;
+    font-weight:750;
+    text-align:center;
+    margin-bottom:12px;
 }
 
-input:focus{
-border-color:var(--red);
-box-shadow:0 0 0 3px rgba(201,31,50,.12)
+.google-button-wrap{
+    min-height:50px;
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    border:1px solid #dedee3;
+    border-radius:13px;
+    background:white;
+    overflow:hidden;
+    transition:.2s;
 }
 
-.password-wrap{position:relative}
-
-.password-wrap input{padding-right:76px}
-
-.toggle{
-position:absolute;
-right:9px;
-top:50%;
-transform:translateY(-50%);
-border:0;
-background:transparent;
-color:var(--muted);
-font:inherit;
-font-size:13px;
-font-weight:650;
-cursor:pointer;
-padding:8px
+.google-button-wrap:hover{
+    border-color:#c9c9ce;
+    box-shadow:0 4px 14px rgba(0,0,0,.05);
 }
 
-.hint{
-margin:7px 0 0;
-color:var(--muted);
-font-size:12px
-}
-
-.primary{
-width:100%;
-min-height:52px;
-margin-top:23px;
-border:0;
-border-radius:12px;
-background:var(--red);
-color:#fff;
-font:inherit;
-font-weight:750;
-font-size:16px;
-cursor:pointer
-}
-
-.primary:hover{background:var(--dark)}
-
-.primary:disabled{
-opacity:.65;
-cursor:wait
-}
-
-.divider{
-display:flex;
-align-items:center;
-gap:13px;
-margin:22px 0;
-color:#929292;
-font-size:12px;
-font-weight:650
-}
-
-.divider::before,
-.divider::after{
-content:"";
-height:1px;
-flex:1;
-background:var(--line)
-}
-
-.google-area{
-width:100%;
-min-height:44px;
-display:flex;
-justify-content:center;
-align-items:center
+.google-button-wrap iframe{
+    max-width:100%;
 }
 
 .google-loading{
-color:var(--muted);
-font-size:13px
+    color:var(--muted);
+    font-size:13px;
+    padding:12px;
+    text-align:center;
 }
+
+.google-note{
+    margin:9px 0 0;
+    text-align:center;
+    font-size:11px;
+    color:#999;
+}
+
+/* DIVIDER */
+
+.divider{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin:22px 0;
+    color:#999;
+    font-size:11px;
+    font-weight:750;
+    letter-spacing:1px;
+}
+
+.divider:before,
+.divider:after{
+    content:"";
+    height:1px;
+    flex:1;
+    background:var(--line);
+}
+
+/* FORM */
+
+.field-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+}
+
+.field{
+    min-width:0;
+    margin-bottom:15px;
+}
+
+label{
+    display:block;
+    margin-bottom:8px;
+    font-size:13px;
+    font-weight:700;
+}
+
+input{
+    width:100%;
+    height:49px;
+    padding:0 13px;
+    border:1px solid var(--line);
+    border-radius:11px;
+    outline:none;
+    background:#fafafa;
+    color:var(--ink);
+    font-size:14px;
+    transition:.2s;
+}
+
+input:hover{
+    border-color:#d4d4d8;
+}
+
+input:focus{
+    background:white;
+    border-color:var(--red);
+    box-shadow:0 0 0 3px rgba(201,31,50,.10);
+}
+
+input::placeholder{
+    color:#aaa;
+}
+
+.password-wrap{
+    position:relative;
+}
+
+.password-wrap input{
+    padding-right:68px;
+}
+
+.toggle{
+    position:absolute;
+    right:8px;
+    top:50%;
+    transform:translateY(-50%);
+    border:0;
+    background:transparent;
+    color:var(--red);
+    font-size:12px;
+    font-weight:750;
+    cursor:pointer;
+    padding:8px;
+}
+
+.hint{
+    margin:7px 0 0;
+    font-size:11px;
+    color:#999;
+}
+
+.primary{
+    width:100%;
+    min-height:52px;
+    margin-top:8px;
+    border:0;
+    border-radius:12px;
+    background:linear-gradient(110deg,#dc3448,#b51c30);
+    color:white;
+    font-size:15px;
+    font-weight:800;
+    cursor:pointer;
+    box-shadow:0 7px 17px rgba(201,31,50,.19);
+    transition:transform .2s,box-shadow .2s,opacity .2s;
+}
+
+.primary:hover{
+    transform:translateY(-1px);
+    box-shadow:0 10px 23px rgba(201,31,50,.25);
+}
+
+.primary:disabled{
+    opacity:.65;
+    cursor:wait;
+    transform:none;
+}
+
+/* MESSAGES */
 
 .message{
-display:none;
-margin:16px 0 0;
-padding:12px 13px;
-border-radius:10px;
-font-size:14px;
-line-height:1.45
+    display:none;
+    margin-top:15px;
+    padding:13px;
+    border-radius:11px;
+    font-size:13px;
+    line-height:1.5;
+    overflow-wrap:anywhere;
 }
 
-.message.show{display:block}
+.message.show{
+    display:block;
+}
 
 .message.error{
-background:#fff0f1;
-color:#9d1425
+    background:#fff0f1;
+    color:#a31527;
+    border:1px solid #ffd7dc;
 }
 
 .message.success{
-background:#edf9f0;
-color:#176b32
+    background:#effaf2;
+    color:#176c35;
+    border:1px solid #d2efd9;
 }
 
+/* BOTTOM */
+
 .signin{
-margin:22px 0 0;
-text-align:center;
-color:var(--muted);
-font-size:14px
+    margin:22px 0 0;
+    text-align:center;
+    color:var(--muted);
+    font-size:13px;
 }
 
 a{
-color:var(--red);
-text-decoration:none;
-font-weight:650
+    color:var(--red);
+    font-weight:750;
+    text-decoration:none;
 }
 
-a:hover{text-decoration:underline}
+a:hover{
+    text-decoration:underline;
+}
 
 .back{
-display:block;
-margin-top:20px;
-text-align:center;
-color:var(--muted);
-font-size:13px;
-font-weight:550
+    display:block;
+    text-align:center;
+    margin-top:19px;
+    color:#777;
+    font-size:12px;
+    font-weight:600;
 }
 
 .footer{
-margin-top:22px;
-text-align:center;
-color:#929292;
-font-size:12px
+    text-align:center;
+    margin-top:21px;
+    color:#999;
+    font-size:11px;
 }
 
-@media(max-width:460px){
-body{padding:16px}
-.card{border-radius:18px}
-.field-row{
-grid-template-columns:1fr;
-gap:0
+@media(max-width:480px){
+    body{
+        padding:18px 13px;
+        align-items:flex-start;
+    }
+
+    .shell{
+        margin:auto 0;
+    }
+
+    .card{
+        padding:25px 19px;
+        border-radius:20px;
+    }
+
+    .heading h1{
+        font-size:26px;
+    }
 }
+
+@media(max-width:360px){
+    .field-row{
+        grid-template-columns:1fr;
+        gap:0;
+    }
 }
 </style>
 </head>
@@ -255,151 +376,189 @@ gap:0
 
 <main class="shell">
 
-<div class="brand" aria-label="Gramite">
-<span class="brand-mark" aria-hidden="true">G</span>
-<span>gramite</span>
-</div>
+    <div class="brand" aria-label="Gramite">
+        <div class="brand-mark">G</div>
+        <div class="brand-name">gramite<span>.</span></div>
+    </div>
 
-<section class="card" aria-labelledby="heading">
+    <section class="card">
 
-<h1 id="heading">Create your account</h1>
+        <div class="heading">
+            <h1>Create your account</h1>
+            <p>
+                Your ideas deserve a place to grow.
+                Join Gramite and connect with the world.
+            </p>
+        </div>
 
-<p class="intro">
-Join Gramite to connect, share and discover new ideas.
-</p>
+        <!-- GOOGLE FIRST -->
 
-<form id="register-form">
+        <div class="google-section">
 
-<label for="full-name">Full name</label>
+            <div class="google-title">
+                Get started quickly
+            </div>
 
-<input
-id="full-name"
-name="full_name"
-type="text"
-maxlength="100"
-autocomplete="name"
-placeholder="Enter your full name"
-required
->
+            <div class="google-button-wrap" id="google-area">
+                <span class="google-loading">
+                    Loading Google registration...
+                </span>
+            </div>
 
-<div class="field-row">
+            <p class="google-note">
+                Secure registration with your Google account.
+            </p>
 
-<div>
-<label for="username">Username</label>
+        </div>
 
-<input
-id="username"
-name="username"
-type="text"
-minlength="3"
-maxlength="30"
-pattern="[A-Za-z0-9_]{3,30}"
-autocomplete="username"
-placeholder="Choose a username"
-required
->
-</div>
+        <div class="divider">OR SIGN UP WITH EMAIL</div>
 
-<div>
-<label for="email">Email address</label>
+        <!-- NORMAL REGISTRATION -->
 
-<input
-id="email"
-name="email"
-type="email"
-maxlength="255"
-autocomplete="email"
-placeholder="you@example.com"
-required
->
-</div>
+        <form id="register-form">
 
-</div>
+            <div class="field">
+                <label for="full-name">Full name</label>
+                <input
+                    id="full-name"
+                    name="full_name"
+                    type="text"
+                    maxlength="100"
+                    autocomplete="name"
+                    placeholder="Enter your full name"
+                    required
+                >
+            </div>
 
-<label for="password">Password</label>
+            <div class="field-row">
 
-<div class="password-wrap">
+                <div class="field">
+                    <label for="username">Username</label>
+                    <input
+                        id="username"
+                        name="username"
+                        type="text"
+                        minlength="3"
+                        maxlength="30"
+                        pattern="[A-Za-z0-9_]{3,30}"
+                        autocomplete="username"
+                        placeholder="Username"
+                        required
+                    >
+                    <p class="hint">Letters, numbers and _</p>
+                </div>
 
-<input
-id="password"
-name="password"
-type="password"
-minlength="8"
-autocomplete="new-password"
-placeholder="Create a password"
-required
->
+                <div class="field">
+                    <label for="email">Email address</label>
+                    <input
+                        id="email"
+                        name="email"
+                        type="email"
+                        maxlength="255"
+                        autocomplete="email"
+                        placeholder="Email address"
+                        required
+                    >
+                </div>
 
-<button
-class="toggle"
-type="button"
-data-toggle="password"
-aria-label="Show password"
-aria-pressed="false"
->Show</button>
+            </div>
 
-</div>
+            <div class="field">
 
-<p class="hint">Use at least 8 characters.</p>
+                <label for="password">Password</label>
 
-<label for="confirm-password">Confirm password</label>
+                <div class="password-wrap">
 
-<div class="password-wrap">
+                    <input
+                        id="password"
+                        name="password"
+                        type="password"
+                        minlength="8"
+                        autocomplete="new-password"
+                        placeholder="Create a password"
+                        required
+                    >
 
-<input
-id="confirm-password"
-name="confirm_password"
-type="password"
-minlength="8"
-autocomplete="new-password"
-placeholder="Enter your password again"
-required
->
+                    <button
+                        type="button"
+                        class="toggle"
+                        data-toggle="password"
+                    >Show</button>
 
-<button
-class="toggle"
-type="button"
-data-toggle="confirm-password"
-aria-label="Show password"
-aria-pressed="false"
->Show</button>
+                </div>
 
-</div>
+                <p class="hint">
+                    Use at least 8 characters.
+                </p>
 
-<button
-class="primary"
-id="submit-button"
-type="submit"
->
-Create account
-</button>
+            </div>
 
-</form>
+            <div class="field">
 
-<div class="message" id="message" role="status" aria-live="polite"></div>
+                <label for="confirm-password">
+                    Confirm password
+                </label>
 
-<div class="divider">OR</div>
+                <div class="password-wrap">
 
-<div class="google-area" id="google-area">
-<span class="google-loading">Loading Google registration…</span>
-</div>
+                    <input
+                        id="confirm-password"
+                        name="confirm_password"
+                        type="password"
+                        minlength="8"
+                        autocomplete="new-password"
+                        placeholder="Enter password again"
+                        required
+                    >
 
-<p class="signin">
-Already have an account?
-<a href="login.html">Log in</a>
-</p>
+                    <button
+                        type="button"
+                        class="toggle"
+                        data-toggle="confirm-password"
+                    >Show</button>
 
-</section>
+                </div>
 
-<a class="back" href="index.html">← Back to welcome page</a>
+            </div>
 
-<p class="footer">
-© <span id="year"></span> Gramite. Connect. Share. Innovate.
-</p>
+            <button
+                class="primary"
+                id="submit-button"
+                type="submit"
+            >
+                Create Gramite Account
+            </button>
+
+        </form>
+
+        <div
+            class="message"
+            id="message"
+            role="status"
+            aria-live="polite"
+        ></div>
+
+        <p class="signin">
+            Already part of Gramite?
+            <a href="login.html">Log in</a>
+        </p>
+
+    </section>
+
+    <a class="back" href="index.html">
+        ← Back to welcome page
+    </a>
+
+    <p class="footer">
+        © <span id="year"></span> Gramite.
+        Connect. Share. Innovate.
+    </p>
 
 </main>
 
 <script>
+
+/* API CONFIGURATION */
 
 const API_REGISTER_URL =
 'https://api.gramite.online/auth/register.php';
@@ -410,367 +569,393 @@ const GOOGLE_LOGIN_URL =
 const GOOGLE_CLIENT_ID =
 '885136030500-vs1o00mgkc00b8vb3qgib3chnb6ftklg.apps.googleusercontent.com';
 
+
+/* ELEMENTS */
+
 const form = document.getElementById('register-form');
-
 const passwordInput = document.getElementById('password');
-
 const confirmInput = document.getElementById('confirm-password');
-
 const submitButton = document.getElementById('submit-button');
-
 const messageBox = document.getElementById('message');
-
 const googleArea = document.getElementById('google-area');
 
 document.getElementById('year').textContent =
 new Date().getFullYear();
 
-/* Message display */
 
-function showMessage(text,type){
+/* MESSAGE SYSTEM */
 
-messageBox.textContent = text;
+function showMessage(message,type){
 
-messageBox.className = 'message show ' + type;
+    messageBox.textContent = message;
+
+    messageBox.className =
+    'message show ' + type;
 
 }
 
 function clearMessage(){
 
-messageBox.className = 'message';
+    messageBox.textContent = '';
 
-messageBox.textContent = '';
+    messageBox.className = 'message';
 
 }
 
-/* Password visibility */
+
+/* API RESPONSE HANDLING */
+
+async function readResponse(response){
+
+    const raw = await response.text();
+
+    let data = {};
+
+    try{
+        data = raw ? JSON.parse(raw) : {};
+    }catch(error){
+
+        throw new Error(
+            response.ok
+            ? 'The server returned an invalid response. Please contact Gramite support.'
+            : 'The server could not process your request. Please try again.'
+        );
+
+    }
+
+    if(!response.ok || data.status !== 'success'){
+
+        throw new Error(
+            data.message ||
+            'Registration failed. Please try again.'
+        );
+
+    }
+
+    return data;
+
+}
+
+
+/* PASSWORD VISIBILITY */
 
 document.querySelectorAll('[data-toggle]').forEach(button=>{
 
-button.addEventListener('click',()=>{
+    button.addEventListener('click',()=>{
 
-const input = document.getElementById(button.dataset.toggle);
+        const input =
+        document.getElementById(button.dataset.toggle);
 
-const showing = input.type === 'text';
+        const visible = input.type === 'text';
 
-input.type = showing ? 'password' : 'text';
+        input.type = visible ? 'password' : 'text';
 
-button.textContent = showing ? 'Show' : 'Hide';
+        button.textContent = visible ? 'Show' : 'Hide';
 
-button.setAttribute('aria-pressed',String(!showing));
+        button.setAttribute(
+            'aria-label',
+            visible ? 'Show password' : 'Hide password'
+        );
 
-button.setAttribute(
-'aria-label',
-showing ? 'Show password' : 'Hide password'
-);
+    });
 
 });
 
-});
 
-/* Normal Gramite registration */
+/* FORM REGISTRATION */
 
 form.addEventListener('submit',async event=>{
 
-event.preventDefault();
+    event.preventDefault();
 
-clearMessage();
+    clearMessage();
 
-if(passwordInput.value !== confirmInput.value){
+    if(!form.reportValidity()){
+        return;
+    }
 
-showMessage(
-'Your passwords do not match. Please check them.',
-'error'
-);
+    if(passwordInput.value !== confirmInput.value){
 
-confirmInput.focus();
+        showMessage(
+            'Your passwords do not match. Please check them.',
+            'error'
+        );
 
-return;
+        confirmInput.focus();
 
-}
+        return;
 
-if(new TextEncoder().encode(passwordInput.value).length > 72){
+    }
 
-showMessage(
-'Your password is too long. Please use 72 bytes or fewer.',
-'error'
-);
+    if(new TextEncoder().encode(passwordInput.value).length > 72){
 
-passwordInput.focus();
+        showMessage(
+            'Your password must be 72 bytes or fewer.',
+            'error'
+        );
 
-return;
+        passwordInput.focus();
 
-}
+        return;
 
-submitButton.disabled = true;
+    }
 
-submitButton.textContent = 'Creating account…';
+    const originalText = submitButton.textContent;
 
-try{
+    submitButton.disabled = true;
 
-const response = await fetch(API_REGISTER_URL,{
+    submitButton.textContent = 'Creating your account...';
 
-method:'POST',
+    try{
 
-headers:{
-'Content-Type':'application/json'
-},
+        const response = await fetch(API_REGISTER_URL,{
 
-credentials:'include',
+            method:'POST',
 
-body:JSON.stringify({
+            headers:{
+                'Content-Type':'application/json',
+                'Accept':'application/json'
+            },
 
-full_name:
-document.getElementById('full-name').value.trim(),
+            credentials:'include',
 
-username:
-document.getElementById('username').value.trim(),
+            body:JSON.stringify({
 
-email:
-document.getElementById('email').value.trim(),
+                full_name:
+                document.getElementById('full-name').value.trim(),
 
-password:passwordInput.value
+                username:
+                document.getElementById('username').value.trim(),
 
-})
+                email:
+                document.getElementById('email').value.trim(),
+
+                password:passwordInput.value
+
+            })
+
+        });
+
+        const result = await readResponse(response);
+
+        localStorage.setItem(
+            'gramite_intro_completed',
+            'true'
+        );
+
+        showMessage(
+            'Your account has been created successfully! Redirecting to login...',
+            'success'
+        );
+
+        form.reset();
+
+        window.setTimeout(()=>{
+
+            window.location.href =
+            'login.html?registered=1';
+
+        },1200);
+
+    }catch(error){
+
+        showMessage(
+
+            error instanceof TypeError
+            ? 'Unable to connect to Gramite. Check your internet connection or try again later.'
+            : error.message,
+
+            'error'
+
+        );
+
+    }finally{
+
+        submitButton.disabled = false;
+
+        submitButton.textContent = originalText;
+
+    }
 
 });
 
-const result = await response.json().catch(()=>({}));
 
-if(!response.ok || result.status !== 'success'){
-
-throw new Error(
-result.message ||
-'We could not create your account. Please try again.'
-);
-
-}
-
-localStorage.setItem(
-'gramite_intro_completed',
-'true'
-);
-
-showMessage(
-'Your Gramite account has been created. Taking you to the login page…',
-'success'
-);
-
-form.reset();
-
-window.setTimeout(()=>{
-
-window.location.href = 'login.html?registered=1';
-
-},1400);
-
-}catch(error){
-
-showMessage(
-
-error instanceof TypeError
-?'Could not reach Gramite. Check your internet connection and try again.'
-:error.message,
-
-'error'
-
-);
-
-}finally{
-
-submitButton.disabled = false;
-
-submitButton.textContent = 'Create account';
-
-}
-
-});
-
-/* Google registration and login */
+/* GOOGLE REGISTRATION */
 
 function initializeGoogleRegistration(){
 
-if(!window.google || !window.google.accounts || !window.google.accounts.id){
+    if(
+        !window.google ||
+        !window.google.accounts ||
+        !window.google.accounts.id
+    ){
 
-googleArea.innerHTML =
-'<span class="google-loading">Google registration is temporarily unavailable. Please refresh the page.</span>';
+        googleArea.innerHTML =
+        '<span class="google-loading">Google registration unavailable. Please refresh the page.</span>';
 
-return;
+        return;
+
+    }
+
+    google.accounts.id.initialize({
+
+        client_id:GOOGLE_CLIENT_ID,
+
+        callback:handleGoogleCredential,
+
+        auto_select:false
+
+    });
+
+    googleArea.innerHTML = '';
+
+    google.accounts.id.renderButton(
+
+        googleArea,
+
+        {
+            theme:'outline',
+            size:'large',
+            shape:'rectangular',
+            text:'signup_with',
+            width:Math.min(360,googleArea.clientWidth),
+            logo_alignment:'center'
+        }
+
+    );
 
 }
 
-google.accounts.id.initialize({
 
-client_id:GOOGLE_CLIENT_ID,
-
-callback:handleGoogleCredential,
-
-auto_select:false
-
-});
-
-googleArea.innerHTML = '';
-
-google.accounts.id.renderButton(
-
-googleArea,
-
-{
-theme:'outline',
-size:'large',
-shape:'rectangular',
-text:'signup_with',
-width:320,
-logo_alignment:'left'
-}
-
-);
-
-}
-
-/* Process Google credential */
+/* GOOGLE AUTHENTICATION */
 
 async function handleGoogleCredential(response){
 
-if(!response || !response.credential){
+    if(!response || !response.credential){
 
-showMessage(
-'Google did not return a valid credential. Please try again.',
-'error'
-);
+        showMessage(
+            'Google did not provide a valid authentication credential.',
+            'error'
+        );
 
-return;
+        return;
 
-}
+    }
 
-clearMessage();
+    clearMessage();
 
-const googleButton = googleArea;
+    googleArea.style.opacity = '.55';
 
-googleButton.style.opacity = '0.6';
+    googleArea.style.pointerEvents = 'none';
 
-googleButton.style.pointerEvents = 'none';
+    try{
 
-try{
+        const resultResponse = await fetch(GOOGLE_LOGIN_URL,{
 
-const resultResponse = await fetch(GOOGLE_LOGIN_URL,{
+            method:'POST',
 
-method:'POST',
+            headers:{
+                'Content-Type':'application/json',
+                'Accept':'application/json'
+            },
 
-headers:{
-'Content-Type':'application/json',
-'Accept':'application/json'
-},
+            credentials:'include',
 
-credentials:'include',
+            body:JSON.stringify({
 
-body:JSON.stringify({
+                credential:response.credential
 
-credential:response.credential
+            })
 
-})
+        });
 
-});
+        const result = await readResponse(resultResponse);
 
-const result = await resultResponse.json().catch(()=>({}));
+        if(!result.user){
 
-if(!resultResponse.ok || result.status !== 'success'){
+            throw new Error(
+                'Google authentication succeeded, but user information was not returned.'
+            );
 
-throw new Error(
-result.message ||
-'Google registration failed. Please try again.'
-);
+        }
 
-}
+        localStorage.setItem(
+            'gramite_intro_completed',
+            'true'
+        );
 
-if(!result.user){
+        showMessage(
 
-throw new Error(
-'Google authentication succeeded, but account information was not returned.'
-);
+            result.is_new_user
+            ? 'Your Gramite account has been created successfully!'
+            : 'Welcome back to Gramite!',
 
-}
+            'success'
 
-localStorage.setItem(
-'gramite_intro_completed',
-'true'
-);
+        );
 
-showMessage(
+        window.setTimeout(()=>{
 
-result.is_new_user
-?'Your Gramite account has been created successfully!'
-:'Welcome back! Your existing Gramite account has been signed in.',
+            const completed =
+            Number(result.user.profile_completed) === 1;
 
-'success'
+            window.location.href = completed
+            ? 'Home.html'
+            : 'profile-setup.html';
 
-);
+        },900);
 
-window.setTimeout(()=>{
+    }catch(error){
 
-const completed =
-Number(result.user.profile_completed) === 1;
+        showMessage(
 
-window.location.href = completed
-?'Home.html'
-:'profile-setup.html';
+            error instanceof TypeError
+            ? 'Unable to connect to Gramite. Please check your internet connection.'
+            : error.message,
 
-},800);
+            'error'
 
-}catch(error){
+        );
 
-showMessage(
+        googleArea.style.opacity = '1';
 
-error instanceof TypeError
-?'Could not connect to Gramite. Check your internet connection and try again.'
-:error.message,
+        googleArea.style.pointerEvents = 'auto';
 
-'error'
-
-);
-
-googleButton.style.opacity = '1';
-
-googleButton.style.pointerEvents = 'auto';
+    }
 
 }
 
-}
 
-/* Initialize Google after its script loads */
+/* WAIT FOR GOOGLE SCRIPT */
 
 function waitForGoogle(){
 
-if(window.google && window.google.accounts && window.google.accounts.id){
+    let attempts = 0;
 
-initializeGoogleRegistration();
+    const interval = window.setInterval(()=>{
 
-return;
+        attempts++;
 
-}
+        if(
+            window.google &&
+            window.google.accounts &&
+            window.google.accounts.id
+        ){
 
-let attempts = 0;
+            window.clearInterval(interval);
 
-const interval = window.setInterval(()=>{
+            initializeGoogleRegistration();
 
-attempts++;
+        }else if(attempts >= 40){
 
-if(window.google && window.google.accounts && window.google.accounts.id){
+            window.clearInterval(interval);
 
-window.clearInterval(interval);
+            googleArea.innerHTML =
+            '<span class="google-loading">Google could not load. You can still register using your email below.</span>';
 
-initializeGoogleRegistration();
+        }
 
-}else if(attempts >= 30){
-
-window.clearInterval(interval);
-
-googleArea.innerHTML =
-'<span class="google-loading">Could not load Google. Refresh the page and try again.</span>';
-
-}
-
-},300);
+    },250);
 
 }
 
