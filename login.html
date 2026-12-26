@@ -660,6 +660,8 @@ a:hover {
 </main>
 
 <script>
+'use strict';
+
 const API = 'https://api.gramite.online/auth/';
 
 const GOOGLE_CLIENT_ID =
@@ -674,31 +676,103 @@ const googleArea = document.getElementById('google-area');
 const googleLoading = document.getElementById('google-loading');
 
 let googleLoginInProgress = false;
+let passwordLoginInProgress = false;
 
 document.getElementById('year').textContent =
     new Date().getFullYear();
+
+/* MESSAGE HANDLING */
 
 function showMessage(message, type = 'error') {
     messageBox.textContent = message;
     messageBox.className = 'message show ' + type;
 }
 
-async function readResponse(response) {
-    const responseText = await response.text();
-
-    try {
-        return JSON.parse(responseText);
-    } catch {
-        throw new Error(
-            'Gramite returned an invalid server response.'
-        );
-    }
+function clearMessage() {
+    messageBox.textContent = '';
+    messageBox.className = 'message';
 }
 
 function isTrue(value) {
     return value === true ||
            value === 1 ||
            value === '1';
+}
+
+/* API REQUEST HANDLER */
+
+async function apiRequest(endpoint, options = {}) {
+
+    const controller = new AbortController();
+
+    const timeout = setTimeout(() => {
+        controller.abort();
+    }, 25000);
+
+    try {
+
+        const response = await fetch(API + endpoint, {
+            ...options,
+            mode: 'cors',
+            credentials: 'include',
+            cache: 'no-store',
+            signal: controller.signal
+        });
+
+        const responseText = await response.text();
+
+        let result;
+
+        try {
+            result = JSON.parse(responseText);
+        } catch {
+
+            throw new Error(
+                endpoint +
+                ' returned an invalid server response. HTTP ' +
+                response.status +
+                '. Check the PHP error log.'
+            );
+        }
+
+        if (!response.ok) {
+
+            throw new Error(
+                result.message ||
+                endpoint + ' failed. HTTP ' + response.status
+            );
+        }
+
+        if (!result || typeof result !== 'object') {
+            throw new Error(
+                endpoint + ' returned an unexpected response.'
+            );
+        }
+
+        return result;
+
+    } catch (error) {
+
+        if (error.name === 'AbortError') {
+            throw new Error(
+                endpoint +
+                ' timed out. The API server did not respond within 25 seconds.'
+            );
+        }
+
+        if (error instanceof TypeError) {
+            throw new Error(
+                'NETWORK/CORS ERROR at ' + endpoint +
+                '. Your browser could not access the Gramite API. ' +
+                'Check the API server, CORS settings and hosting security rules.'
+            );
+        }
+
+        throw error;
+
+    } finally {
+        clearTimeout(timeout);
+    }
 }
 
 /* PASSWORD VISIBILITY */
@@ -753,48 +827,61 @@ function redirectToProfile(user) {
 async function redirectAfterLogin() {
 
     showMessage(
-        'Verifying your Gramite session...',
+        'Authentication successful. Verifying your session...',
         'success'
     );
 
-    const response = await fetch(API + 'get-profile.php', {
-        method: 'GET',
-        credentials: 'include',
-        cache: 'no-store',
-        headers: {
-            'Accept': 'application/json'
-        }
-    });
+    let result;
 
-    const result = await readResponse(response);
+    try {
 
-    if (!response.ok || result.status !== 'success') {
+        result = await apiRequest('get-profile.php', {
+            method: 'GET',
+            headers: {
+                'Accept': 'application/json'
+            }
+        });
+
+    } catch (error) {
+
         throw new Error(
-            'Your login was accepted, but your session could not be verified: ' +
-            (result.message || 'Please try again.')
+            'AUTHENTICATION SUCCEEDED, BUT SESSION VERIFICATION FAILED: ' +
+            error.message
+        );
+    }
+
+    if (result.status !== 'success') {
+
+        throw new Error(
+            'Your login request completed, but Gramite could not verify your session: ' +
+            (result.message || 'No authenticated session was returned.')
         );
     }
 
     redirectToProfile(result.profile);
 }
 
-/* NORMAL LOGIN */
+/* NORMAL PASSWORD LOGIN */
 
 form.addEventListener('submit', async function(event) {
 
     event.preventDefault();
 
-    messageBox.className = 'message';
+    if (passwordLoginInProgress) {
+        return;
+    }
+
+    passwordLoginInProgress = true;
+
+    clearMessage();
 
     submitButton.disabled = true;
     submitButton.textContent = 'Logging in...';
 
     try {
 
-        const response = await fetch(API + 'login.php', {
+        const result = await apiRequest('login.php', {
             method: 'POST',
-            credentials: 'include',
-            cache: 'no-store',
             headers: {
                 'Content-Type': 'application/json',
                 'Accept': 'application/json'
@@ -805,12 +892,11 @@ form.addEventListener('submit', async function(event) {
             })
         });
 
-        const result = await readResponse(response);
+        if (result.status !== 'success') {
 
-        if (!response.ok || result.status !== 'success') {
             throw new Error(
                 result.message ||
-                'Login failed. Check your details.'
+                'Login failed. Check your username and password.'
             );
         }
 
@@ -822,13 +908,14 @@ form.addEventListener('submit', async function(event) {
 
         showMessage(
             error.message ||
-            'Something went wrong. Please try again.',
+            'An unexpected login error occurred.',
             'error'
         );
 
+        passwordLoginInProgress = false;
+
         submitButton.disabled = false;
         submitButton.textContent = 'Log in to Gramite →';
-
     }
 
 });
@@ -842,49 +929,45 @@ async function handleGoogleCredential(response) {
     }
 
     if (!response || !response.credential) {
+
         showMessage(
             'Google did not return a valid sign-in credential. Please try again.',
             'error'
         );
+
         return;
     }
 
     googleLoginInProgress = true;
-    messageBox.className = 'message';
+
+    clearMessage();
 
     showMessage(
-        'Signing in with Google...',
+        'Authenticating your Google account...',
         'success'
     );
 
     try {
 
-        const apiResponse = await fetch(
-            API + 'google-login.php',
-            {
-                method: 'POST',
-                credentials: 'include',
-                cache: 'no-store',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Accept': 'application/json'
-                },
-                body: JSON.stringify({
-                    credential: response.credential
-                })
-            }
-        );
+        const result = await apiRequest('google-login.php', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+            },
+            body: JSON.stringify({
+                credential: response.credential
+            })
+        });
 
-        const result = await readResponse(apiResponse);
+        if (result.status !== 'success') {
 
-        if (!apiResponse.ok || result.status !== 'success') {
             throw new Error(
                 result.message ||
-                'Google login failed. Please try again.'
+                'Google authentication failed.'
             );
         }
 
-        // Get the latest onboarding status from the database.
         await redirectAfterLogin();
 
     } catch (error) {
@@ -899,11 +982,11 @@ async function handleGoogleCredential(response) {
     }
 }
 
-/* GLOBAL GOOGLE CALLBACK */
+/* GOOGLE CALLBACK */
 
 window.handleGoogleCredential = handleGoogleCredential;
 
-/* GOOGLE BUTTON */
+/* GOOGLE BUTTON INITIALIZATION */
 
 function initializeGoogleSignIn() {
 
@@ -912,8 +995,10 @@ function initializeGoogleSignIn() {
         !window.google.accounts ||
         !window.google.accounts.id
     ) {
+
         googleLoading.textContent =
-            'Google sign-in is temporarily unavailable. Refresh the page to try again.';
+            'Google sign-in is temporarily unavailable. Please refresh the page.';
+
         return;
     }
 
@@ -945,12 +1030,16 @@ function initializeGoogleSignIn() {
     } catch (error) {
 
         googleArea.textContent =
-            'Could not load Google sign-in. Please refresh the page.';
+            'Could not initialize Google sign-in. Please refresh the page.';
 
+        console.error(
+            'GRAMITE GOOGLE INITIALIZATION ERROR:',
+            error
+        );
     }
 }
 
-/* GOOGLE SCRIPT */
+/* GOOGLE SCRIPT LOADING */
 
 const googleScript = document.querySelector(
     'script[src="https://accounts.google.com/gsi/client"]'
@@ -960,21 +1049,38 @@ if (window.google && window.google.accounts) {
 
     initializeGoogleSignIn();
 
-} else {
+} else if (googleScript) {
 
     googleScript.addEventListener(
         'load',
-        initializeGoogleSignIn
+        initializeGoogleSignIn,
+        { once: true }
     );
 
-    googleScript.addEventListener('error', function() {
+    googleScript.addEventListener(
+        'error',
+        function() {
 
-        googleLoading.textContent =
-            'Google sign-in could not load. Check your internet connection.';
+            googleLoading.textContent =
+                'Google sign-in could not load. Check your internet connection.';
 
-    });
+        },
+        { once: true }
+    );
 
+} else {
+
+    googleLoading.textContent =
+        'Google sign-in script was not found.';
 }
+
+/* DIAGNOSTICS */
+
+console.log('GRAMITE LOGIN INITIALIZED');
+console.log('Frontend origin:', window.location.origin);
+console.log('API endpoint:', API);
+console.log('Google sign-in available:', !!window.google);
+
 </script>
 
 </body>
