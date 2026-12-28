@@ -393,6 +393,64 @@ a {text-decoration:none;color:inherit}
   margin:0;
 }
 
+/* ============ GRAMITE PICTURES SECTION ============ */
+.gramite-pictures {
+  width:100%;
+  margin:25px 0 40px;
+  padding:0 16px;
+  color:white;
+  font-family:'Montserrat',sans-serif;
+}
+.pictures-header {
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:15px;
+}
+.pictures-header h2 {
+  margin:0;
+  color:#ff1a1a;
+  font-size:21px;
+  font-weight:700;
+}
+.pictures-header span {
+  color:#999;
+  font-size:12px;
+}
+.pictures-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+}
+.pictures-grid img {
+  width:100%;
+  aspect-ratio:1 / 1;
+  object-fit:cover;
+  border-radius:10px;
+  background:#222;
+  border:1px solid #2a2a2a;
+  cursor:pointer;
+  display:block;
+}
+.load-pictures-btn {
+  width:100%;
+  margin-top:15px;
+  padding:12px;
+  background:#ff1a1a;
+  color:white;
+  border:none;
+  border-radius:8px;
+  font-weight:bold;
+  font-family:'Montserrat',sans-serif;
+  cursor:pointer;
+  transition:background .2s ease, opacity .2s ease;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+}
+.load-pictures-btn:hover:not(:disabled) {background:var(--primary-dark)}
+.load-pictures-btn:disabled {opacity:.6;cursor:not-allowed}
+
 /* ============ POST CARD ============ */
 .card {
   background:transparent;
@@ -1052,6 +1110,7 @@ body.reels-open {
   .reel-actions {right:4px;bottom:70px;gap:18px}
   .reel-action {font-size:24px}
   .gramite-groups-section {padding:0 10px}
+  .gramite-pictures {padding:0 10px}
   #notificationBadge {top:2px;right:2px;min-width:16px;height:16px;font-size:9px}
 }
 
@@ -1071,6 +1130,8 @@ body.reels-open {
     padding:18px;
   }
   .gramite-groups-section {padding:0 64px}
+  .gramite-pictures {padding:0 64px}
+  .pictures-grid {grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
   .reel-item {background:#080808}
   .reel-video {max-width:480px;left:50%;transform:translateX(-50%)}
   .reel-shade {max-width:480px;left:50%;transform:translateX(-50%)}
@@ -1198,6 +1259,22 @@ body.reels-open {
       <div class="grid" id="postGrid">
         <div class="feed-message">Loading Gramite posts...</div>
       </div>
+    </section>
+
+    <!-- GRAMITE PICTURES SECTION -->
+    <section class="gramite-pictures">
+      <div class="pictures-header">
+        <h2>Pictures</h2>
+        <span>Discover photography</span>
+      </div>
+
+      <div id="gramitePictures" class="pictures-grid">
+        <p>Loading pictures...</p>
+      </div>
+
+      <button id="loadMorePictures" class="load-pictures-btn" type="button">
+        Explore more pictures
+      </button>
     </section>
   </main>
 </div>
@@ -2381,7 +2458,6 @@ function setupNotificationClick() {
         throw new Error(result.message || 'Server could not mark notifications as read.');
       }
 
-      // Hide the badge after successful database update.
       if (badge) {
         badge.textContent = '';
         badge.style.display = 'none';
@@ -2408,7 +2484,6 @@ const COMMENT_REACTIONS = [
 ];
 
 function createPostCard(post) {
-  const name = post.full_name || post.username || 'Gramite user';
   const content = post.content || '';
   const profileLink = getProfileLink(post.user_id);
   const mediaURL = getMediaURL(post.media_url);
@@ -3884,6 +3959,87 @@ document.querySelectorAll('.nav-link.pencil-link').forEach(link => {
     window.location.href = 'posting.html';
   });
 });
+</script>
+
+<script>
+(function () {
+    const container = document.getElementById('gramitePictures');
+    const loadButton = document.getElementById('loadMorePictures');
+
+    if (!container || !loadButton) return;
+
+    const API = 'https://api.gramite.online/images/feed.php';
+
+    let page = 1;
+    let loading = false;
+    let hasMore = true;
+
+    async function loadPictures() {
+        if (loading || !hasMore) return;
+
+        loading = true;
+        loadButton.disabled = true;
+        loadButton.textContent = 'Loading pictures...';
+
+        try {
+            const response = await fetch(
+                API + '?q=nature&page=' + page
+            );
+
+            if (!response.ok) {
+                throw new Error('Picture request failed');
+            }
+
+            const data = await response.json();
+
+            if (!data.success) {
+                throw new Error(data.message || 'Could not load pictures');
+            }
+
+            if (page === 1) {
+                container.innerHTML = '';
+            }
+
+            data.images.forEach(function (picture) {
+                const image = document.createElement('img');
+
+                image.src = picture.image_url;
+                image.alt = picture.tags || 'Gramite picture';
+                image.loading = 'lazy';
+
+                image.addEventListener('click', function () {
+                    window.open(
+                        picture.full_image_url,
+                        '_blank',
+                        'noopener'
+                    );
+                });
+
+                container.appendChild(image);
+            });
+
+            hasMore = data.has_more;
+            page++;
+
+            loadButton.textContent = hasMore
+                ? 'Explore more pictures'
+                : 'No more pictures';
+
+            loadButton.style.display = hasMore ? 'block' : 'none';
+
+        } catch (error) {
+            console.error('Gramite pictures:', error);
+            loadButton.textContent = 'Try again';
+        } finally {
+            loading = false;
+            loadButton.disabled = false;
+        }
+    }
+
+    loadButton.addEventListener('click', loadPictures);
+
+    loadPictures();
+})();
 </script>
 
 </body>
