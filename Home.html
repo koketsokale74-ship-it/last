@@ -432,8 +432,8 @@ a {text-decoration:none;color:inherit}
   font-family: 'Montserrat', sans-serif;
   cursor: pointer;
   transition: background 0.2s ease, opacity 0.2s ease;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
 }
 .load-pictures-btn:hover:not(:disabled) {
   background: var(--primary-dark);
@@ -548,8 +548,8 @@ a {text-decoration:none;color:inherit}
   cursor: pointer;
   font-family: 'Montserrat', sans-serif;
   font-weight: 600;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
 }
 
 .picture-action.liked {
@@ -615,8 +615,125 @@ a {text-decoration:none;color:inherit}
   font-family: 'Montserrat', sans-serif;
   font-weight: bold;
   cursor: pointer;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+}
+
+/* ============ GRAMITE WORLD NEWS POSTS ============ */
+
+.world-news-post {
+    background: #1a1a1a;
+    border: 1px solid #482020;
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+.world-news-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 14px;
+}
+
+.world-news-logo {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #351414;
+    color: #ff1a1a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 17px;
+    flex-shrink: 0;
+}
+
+.world-news-account {
+    flex: 1;
+    min-width: 0;
+}
+
+.world-news-account strong {
+    display: block;
+    font-size: 12px;
+    color: white;
+}
+
+.world-news-account small {
+    display: block;
+    color: #999;
+    font-size: 10px;
+    margin-top: 3px;
+}
+
+.world-news-badge {
+    background: rgba(255,26,26,.15);
+    color: #ff5555;
+    border: 1px solid rgba(255,26,26,.3);
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.world-news-image {
+    width: 100%;
+    max-height: 350px;
+    object-fit: cover;
+    display: block;
+    background: #222;
+}
+
+.world-news-content {
+    padding: 14px;
+}
+
+.world-news-title {
+    font-size: 14px;
+    line-height: 1.6;
+    color: white;
+    font-weight: 600;
+    margin-bottom: 8px;
+    margin-top: 0;
+}
+
+.world-news-description {
+    color: #aaa;
+    font-size: 11px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.world-news-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 14px;
+    border-top: 1px solid #303030;
+    padding-top: 12px;
+}
+
+.world-news-publisher {
+    color: #888;
+    font-size: 9px;
+}
+
+.world-news-read {
+    background: #ff1a1a;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 9px 13px;
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.world-news-read:hover {
+    background: #d90000;
 }
 
 /* ============ POST CARD ============ */
@@ -1290,6 +1407,10 @@ body.reels-open {
     margin-right:64px;
     padding:0;
   }
+  .world-news-post {
+    grid-column:1 / -1;
+    margin-bottom:0;
+  }
   .section-title {margin-left:64px}
   .button-group {margin-left:64px}
   .card {
@@ -1555,6 +1676,16 @@ let statusRefreshInterval = null;
 
 let groupsRefreshInterval = null;
 let groupsSignature = '';
+
+function syncGramiteWorldNewsInFeed() {
+  const grid = document.getElementById('postGrid');
+  if (!grid || typeof window.insertGramiteNewsIntoFeed !== 'function') return;
+
+  const existingPosts = grid.querySelectorAll(':scope > .card').length;
+  if (existingPosts > 0) {
+    window.insertGramiteNewsIntoFeed(grid, existingPosts);
+  }
+}
 
 async function fetchJSON(url, options = {}) {
   const response = await fetch(url, {
@@ -1860,63 +1991,6 @@ document.addEventListener('click', function(event) {
   event.stopPropagation();
   openLightbox(src);
 }, true);
-
-function createPostAuthorAvatar(post) {
-  const avatar = document.createElement('div');
-
-  const showOrangeRing =
-    post.is_friend === true &&
-    post.has_active_status === true;
-
-  avatar.className = 'post-author-avatar';
-
-  if (showOrangeRing) {
-    avatar.classList.add('has-active-status');
-  }
-
-  const image = document.createElement('img');
-
-  image.className = 'profile-pic-small';
-  image.src = resolvePublicMedia(post.profile_picture, DEFAULT_PROFILE_IMAGE);
-  image.alt = post.full_name || 'User';
-  image.loading = 'lazy';
-
-  image.onerror = function () {
-    this.onerror = null;
-    this.src = DEFAULT_PROFILE_IMAGE;
-  };
-
-  avatar.appendChild(image);
-
-  if (post.is_online === true) {
-    const onlineDot = document.createElement('span');
-    onlineDot.className = 'online-indicator';
-    onlineDot.title = 'Online';
-    avatar.appendChild(onlineDot);
-  }
-
-  return avatar;
-}
-
-function createPostAuthorName(post) {
-  const container = document.createElement('span');
-  container.className = 'username-small';
-
-  const nameText = document.createTextNode(
-    post.full_name || post.username || 'Gramite user'
-  );
-  container.appendChild(nameText);
-
-  if (post.is_verified === true) {
-    const verified = document.createElement('span');
-    verified.className = 'post-author-verified';
-    verified.textContent = '✓';
-    verified.title = 'Verified account';
-    container.appendChild(verified);
-  }
-
-  return container;
-}
 
 function buildAuthorHeaderHTML(post) {
   const profileLink = getProfileLink(post.user_id);
@@ -2784,6 +2858,8 @@ async function loadPosts() {
     document.getElementById('postGrid').innerHTML =
       posts.map(createPostCard).join('');
 
+    syncGramiteWorldNewsInFeed();
+
     await loadPostRelationships();
 
     document.querySelectorAll('.comment-form').forEach(attachKeyboardOnlySubmit);
@@ -2831,6 +2907,8 @@ async function refreshNewPosts() {
     if (emptyMessage) emptyMessage.remove();
 
     postGrid.insertAdjacentHTML('afterbegin',newPosts.map(createPostCard).join(''));
+
+    syncGramiteWorldNewsInFeed();
 
     postGrid.querySelectorAll('.comment-form').forEach(form => {
       if (!form.dataset.kbAttached) attachKeyboardOnlySubmit(form);
@@ -4433,6 +4511,295 @@ document.querySelectorAll('.nav-link.pencil-link').forEach(link => {
 
     loadPictures();
 })();
+</script>
+
+<script>
+/* ==========================================
+   GRAMITE WORLD NEWS IN HOME FEED
+========================================== */
+
+const GRAMITE_WORLD_API =
+    "https://api.gramite.online/news/feed.php";
+
+let gramiteNewsArticles = [];
+let gramiteNewsLoaded = false;
+
+/*
+   Retrieve news from Gramite World.
+   The API already provides up to 60 stories.
+*/
+
+async function fetchGramiteWorldNews() {
+    try {
+        const response = await fetch(
+            GRAMITE_WORLD_API + "?category=for-you",
+            {
+                method: "GET",
+                cache: "no-store"
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error("News API error");
+        }
+
+        const data = await response.json();
+
+        if (
+            data.success !== true ||
+            !Array.isArray(data.articles)
+        ) {
+            throw new Error("Invalid news response");
+        }
+
+        gramiteNewsArticles = data.articles.filter(article =>
+            article.title &&
+            article.url
+        );
+
+        gramiteNewsLoaded = true;
+
+        console.log(
+            "Gramite World news loaded:",
+            gramiteNewsArticles.length
+        );
+
+        if (typeof syncGramiteWorldNewsInFeed === "function") {
+            syncGramiteWorldNewsInFeed();
+        }
+
+    } catch (error) {
+        console.error("Gramite World news:", error);
+        gramiteNewsLoaded = false;
+    }
+}
+
+/* SAFE URL VALIDATION */
+
+function gramiteNewsValidUrl(value) {
+    try {
+        const url = new URL(value);
+
+        if (
+            url.protocol === "https:" ||
+            url.protocol === "http:"
+        ) {
+            return url.href;
+        }
+    } catch (error) {}
+
+    return "";
+}
+
+/* NEWS DATE */
+
+function gramiteNewsDate(value) {
+    if (!value) return "Latest";
+
+    const date = new Date(
+        typeof value === "number"
+            ? (value < 100000000000 ? value * 1000 : value)
+            : value
+    );
+
+    if (isNaN(date.getTime())) return "Latest";
+
+    return date.toLocaleDateString("en-ZA", {
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+    });
+}
+
+/* CREATE NEWS POST */
+
+function createGramiteNewsPost(article) {
+
+    const post = document.createElement("article");
+
+    post.className = "world-news-post";
+
+    const header = document.createElement("div");
+    header.className = "world-news-header";
+
+    const logo = document.createElement("div");
+    logo.className = "world-news-logo";
+    logo.innerHTML = '<i class="fas fa-globe"></i>';
+
+    const account = document.createElement("div");
+    account.className = "world-news-account";
+
+    const name = document.createElement("strong");
+    name.textContent = "GRAMITE WORLD";
+
+    const details = document.createElement("small");
+    details.textContent =
+        "World News · " +
+        gramiteNewsDate(
+            article.published_at || article.timestamp
+        );
+
+    account.append(name, details);
+
+    const badge = document.createElement("span");
+    badge.className = "world-news-badge";
+    badge.textContent = "NEWS";
+
+    header.append(logo, account, badge);
+
+    post.appendChild(header);
+
+    /* NEWS IMAGE */
+
+    const imageUrl = gramiteNewsValidUrl(
+        article.image || ""
+    );
+
+    if (imageUrl) {
+        const image = document.createElement("img");
+
+        image.className = "world-news-image";
+        image.src = imageUrl;
+        image.alt = article.title;
+        image.loading = "lazy";
+
+        image.onerror = function() {
+            this.remove();
+        };
+
+        post.appendChild(image);
+    }
+
+    /* NEWS CONTENT */
+
+    const content = document.createElement("div");
+    content.className = "world-news-content";
+
+    const title = document.createElement("h3");
+    title.className = "world-news-title";
+    title.textContent = article.title;
+
+    const description = document.createElement("p");
+    description.className = "world-news-description";
+    description.textContent =
+        article.description || "Discover the latest news.";
+
+    const footer = document.createElement("div");
+    footer.className = "world-news-footer";
+
+    const publisher = document.createElement("span");
+    publisher.className = "world-news-publisher";
+    publisher.textContent =
+        article.publisher || "Gramite World";
+
+    const readButton = document.createElement("button");
+    readButton.className = "world-news-read";
+    readButton.textContent = "Read on Gramite";
+
+    readButton.addEventListener("click", function() {
+        window.location.href =
+            "world.html";
+    });
+
+    footer.append(publisher, readButton);
+
+    content.append(title, description, footer);
+
+    post.appendChild(content);
+
+    return post;
+}
+
+/* INSERT NEWS INTO HOME FEED */
+
+/*
+   feedContainer = your existing Home feed element.
+
+   existingPosts = number of ordinary posts currently displayed.
+
+   News maximum = approximately 5% of combined feed.
+*/
+
+function insertGramiteNewsIntoFeed(
+    feedContainer,
+    existingPosts
+) {
+
+    if (!gramiteNewsLoaded || !feedContainer) {
+        return;
+    }
+
+    const totalPosts = Math.max(
+        0,
+        Number(existingPosts) || 0
+    );
+
+    if (totalPosts === 0) {
+        return;
+    }
+
+    const newsCount = Math.min(
+        gramiteNewsArticles.length,
+        Math.floor(totalPosts * 0.05 / 0.95)
+    );
+
+    if (newsCount <= 0) return;
+
+    /*
+       Avoid inserting the same news posts twice.
+    */
+
+    if (
+        feedContainer.querySelector(
+            ".world-news-post"
+        )
+    ) {
+        return;
+    }
+
+    /*
+       Insert news between ordinary posts.
+       Spread news across the feed.
+    */
+
+    const interval = Math.max(
+        1,
+        Math.floor(totalPosts / newsCount)
+    );
+
+    let inserted = 0;
+
+    for (
+        let i = 0;
+        i < totalPosts && inserted < newsCount;
+        i += interval
+    ) {
+
+        const article = gramiteNewsArticles[inserted];
+
+        const newsPost = createGramiteNewsPost(article);
+
+        const posts = feedContainer.children;
+
+        const position = Math.min(
+            i + inserted,
+            posts.length
+        );
+
+        feedContainer.insertBefore(
+            newsPost,
+            posts[position] || null
+        );
+
+        inserted++;
+    }
+}
+
+window.insertGramiteNewsIntoFeed = insertGramiteNewsIntoFeed;
+
+/* LOAD NEWS */
+
+fetchGramiteWorldNews();
 </script>
 
 </body>
