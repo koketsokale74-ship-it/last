@@ -7,6 +7,7 @@
 <meta name="theme-color" content="#0b0b0e">
 <title>Gramite · Admin Center</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#0b0b0e;color:#f5f5f5;font-family:Inter,Arial,sans-serif}
@@ -36,14 +37,15 @@ td{color:#ddd}
 .muted{color:#888}
 .section{margin-top:17px}
 .list-item{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid #292930;font-size:13px}
-.status{color:#5cdb91}
 .error{background:#321616;color:#ff7777;padding:15px;border-radius:10px;margin-top:20px;display:none}
 .loading{color:#aaa;margin-top:25px}
 footer{text-align:center;color:#666;padding:30px;font-size:12px}
+
 @media(max-width:850px){
 .grid{grid-template-columns:repeat(2,1fr)}
 .section-grid{grid-template-columns:1fr}
 }
+
 @media(max-width:480px){
 main{padding:18px}
 header{padding:0 16px}
@@ -51,18 +53,22 @@ header{padding:0 16px}
 }
 </style>
 </head>
+
 <body>
+
 <header>
 <div class="logo">GRAMITE<span>.</span></div>
 <div class="header-right">Private Admin Center</div>
 </header>
 
 <main>
+
 <div class="heading">
 <div>
 <h1>Platform overview</h1>
 <div class="subtitle">Monitor your Gramite platform activity.</div>
 </div>
+
 <div>
 <select id="period">
 <option value="7">Last 7 days</option>
@@ -73,96 +79,132 @@ header{padding:0 16px}
 </div>
 </div>
 
-<div id="loading" class="loading">Loading analytics...</div>
+<div id="loading" class="loading">Verifying administrator access...</div>
 <div id="error" class="error"></div>
 
 <div id="dashboard" style="display:none">
+
 <div class="grid">
+
 <div class="card">
 <div class="metric-label">Total active members</div>
 <div class="metric" id="members">0</div>
 <div class="metric-note">Registered active accounts</div>
 </div>
+
 <div class="card">
 <div class="metric-label">New registrations</div>
 <div class="metric" id="registrations">0</div>
 <div class="metric-note">Selected reporting period</div>
 </div>
+
 <div class="card">
 <div class="metric-label">Unique visitors</div>
 <div class="metric" id="visitors">0</div>
 <div class="metric-note">Distinct tracked visitors</div>
 </div>
+
 <div class="card">
 <div class="metric-label">Page views</div>
 <div class="metric" id="views">0</div>
 <div class="metric-note">Recorded page views</div>
 </div>
+
 <div class="card">
 <div class="metric-label">Sessions</div>
 <div class="metric" id="sessions">0</div>
 <div class="metric-note">Analytics sessions started</div>
 </div>
+
 <div class="card">
 <div class="metric-label">Total events</div>
 <div class="metric" id="events">0</div>
 <div class="metric-note">Recorded platform events</div>
 </div>
+
 <div class="card">
 <div class="metric-label">Online visitors</div>
 <div class="metric" id="onlineVisitors">0</div>
 <div class="metric-note">Recently active visitors</div>
 </div>
+
 <div class="card">
 <div class="metric-label">Online members</div>
 <div class="metric" id="onlineMembers">0</div>
 <div class="metric-note">Recently active members</div>
 </div>
+
 </div>
 
 <div class="section-grid">
+
 <div class="card">
 <h2>Website traffic</h2>
-<div class="chart-wrap"><canvas id="trafficChart"></canvas></div>
-</div>
-<div class="card">
-<h2>Device statistics</h2>
-<div class="chart-wrap"><canvas id="deviceChart"></canvas></div>
+<div class="chart-wrap">
+<canvas id="trafficChart"></canvas>
 </div>
 </div>
 
+<div class="card">
+<h2>Device statistics</h2>
+<div class="chart-wrap">
+<canvas id="deviceChart"></canvas>
+</div>
+</div>
+
+</div>
+
 <div class="section-grid">
+
 <div class="card">
 <h2>Top pages</h2>
 <table>
-<thead><tr><th>Page</th><th>Views</th><th>Visitors</th></tr></thead>
+<thead>
+<tr>
+<th>Page</th>
+<th>Views</th>
+<th>Visitors</th>
+</tr>
+</thead>
 <tbody id="pages"></tbody>
 </table>
 </div>
+
 <div class="card">
 <h2>Browser statistics</h2>
 <div id="browsers"></div>
 </div>
+
 </div>
 
 <div class="section-grid">
+
 <div class="card">
 <h2>Recent activity</h2>
 <table>
-<thead><tr><th>Event</th><th>Category</th><th>Date</th></tr></thead>
+<thead>
+<tr>
+<th>Event</th>
+<th>Category</th>
+<th>Date</th>
+</tr>
+</thead>
 <tbody id="activity"></tbody>
 </table>
 </div>
+
 <div class="card">
 <h2>Event breakdown</h2>
 <div id="eventBreakdown"></div>
 </div>
+
 </div>
 
 <div class="card section">
 <div class="metric-label">Last successful update</div>
 <div id="updated" style="margin-top:9px">—</div>
 </div>
+
 </div>
 </main>
 
@@ -170,11 +212,15 @@ header{padding:0 16px}
 
 <script>
 (function(){
+
 'use strict';
 
 const API='https://api.gramite.online/analytics/dashboard.php';
+
 let trafficChart=null;
 let deviceChart=null;
+let refreshTimer=null;
+let authorized=false;
 
 const $=id=>document.getElementById(id);
 
@@ -192,6 +238,20 @@ return String(value??'').replace(/[&<>"']/g,char=>({
 }[char]));
 }
 
+function redirectHome(){
+authorized=false;
+
+if(refreshTimer){
+clearInterval(refreshTimer);
+}
+
+$('dashboard').style.display='none';
+$('loading').style.display='block';
+$('loading').textContent='Access denied. Redirecting...';
+
+window.location.replace('https://gramite.online/Home.html');
+}
+
 function showError(message){
 $('loading').style.display='none';
 $('error').style.display='block';
@@ -199,18 +259,30 @@ $('error').textContent=message;
 }
 
 async function loadDashboard(){
+
+if(!authorized && $('loading').textContent.includes('Access denied')){
+return;
+}
+
 $('error').style.display='none';
 $('loading').style.display='block';
 $('loading').textContent='Loading analytics...';
 
 try{
+
 const days=$('period').value;
 
-const response=await fetch(API+'?days='+encodeURIComponent(days),{
+const response=await fetch(
+API+'?days='+encodeURIComponent(days),
+{
 method:'GET',
 credentials:'include',
-headers:{'Accept':'application/json'}
-});
+headers:{
+'Accept':'application/json'
+},
+cache:'no-store'
+}
+);
 
 let result;
 
@@ -220,17 +292,23 @@ result=await response.json();
 throw new Error('The API returned an invalid response.');
 }
 
-if(response.status===401){
-throw new Error('You are not logged in. Sign in with your Gramite administrator account first.');
+// SERVER-SIDE AUTHORIZATION CHECK
+
+if(response.status===401 || response.status===403){
+redirectHome();
+return;
 }
 
-if(response.status===403){
-throw new Error('Access denied. This page is restricted to active super administrators.');
-}
-
-if(!response.ok||result.status!=='success'){
+if(!response.ok || result.status!=='success'){
 throw new Error(result.message||'Unable to load analytics.');
 }
+
+if(!result.dashboard){
+throw new Error('Dashboard data is missing.');
+}
+
+// Authorization succeeded.
+authorized=true;
 
 renderDashboard(result.dashboard);
 
@@ -238,12 +316,19 @@ $('loading').style.display='none';
 $('dashboard').style.display='block';
 
 }catch(error){
+
+if(!authorized){
 $('dashboard').style.display='none';
-showError(error.message||'Connection failed. Please try again.');
 }
+
+showError(error.message||'Connection failed. Please try again.');
+
+}
+
 }
 
 function renderDashboard(data){
+
 const o=data.overview||{};
 
 $('members').textContent=number(o.total_members);
@@ -262,19 +347,26 @@ renderBrowsers(data.browsers||[]);
 renderActivity(data.recent_activity||[]);
 renderEvents(data.event_breakdown||[]);
 
-$('updated').textContent=new Date(data.generated_at||Date.now()).toLocaleString();
+$('updated').textContent=
+new Date(data.generated_at||Date.now()).toLocaleString();
+
 }
 
 function renderTraffic(rows){
+
 const labels=rows.map(r=>r.day);
 const values=rows.map(r=>Number(r.page_views||0));
 
-if(trafficChart)trafficChart.destroy();
+if(trafficChart){
+trafficChart.destroy();
+}
 
 trafficChart=new Chart($('trafficChart'),{
+
 type:'line',
+
 data:{
-labels,
+labels:labels,
 datasets:[{
 label:'Page views',
 data:values,
@@ -285,79 +377,144 @@ tension:.35,
 borderWidth:2
 }]
 },
+
 options:{
 responsive:true,
 maintainAspectRatio:false,
-plugins:{legend:{labels:{color:'#aaa'}}},
+
+plugins:{
+legend:{
+labels:{color:'#aaa'}
+}
+},
+
 scales:{
-x:{ticks:{color:'#999'},grid:{color:'#292930'}},
-y:{beginAtZero:true,ticks:{color:'#999'},grid:{color:'#292930'}}
+x:{
+ticks:{color:'#999'},
+grid:{color:'#292930'}
+},
+y:{
+beginAtZero:true,
+ticks:{color:'#999'},
+grid:{color:'#292930'}
 }
 }
+}
+
 });
+
 }
 
 function renderDevices(rows){
-if(deviceChart)deviceChart.destroy();
+
+if(deviceChart){
+deviceChart.destroy();
+}
 
 deviceChart=new Chart($('deviceChart'),{
+
 type:'doughnut',
+
 data:{
 labels:rows.map(r=>r.device_type||'Unknown'),
+
 datasets:[{
 data:rows.map(r=>Number(r.views||0)),
-backgroundColor:['#ff1a1a','#e58b32','#7777ee','#36a987','#777']
+backgroundColor:[
+'#ff1a1a',
+'#e58b32',
+'#7777ee',
+'#36a987',
+'#777'
+]
 }]
 },
+
 options:{
 responsive:true,
 maintainAspectRatio:false,
-plugins:{legend:{position:'bottom',labels:{color:'#aaa'}}}
+
+plugins:{
+legend:{
+position:'bottom',
+labels:{color:'#aaa'}
 }
+}
+}
+
 });
+
 }
 
 function renderPages(rows){
-$('pages').innerHTML=rows.length?rows.map(r=>`
+
+$('pages').innerHTML=rows.length
+? rows.map(r=>`
 <tr>
 <td>${safe(r.page_path)}</td>
 <td>${number(r.views)}</td>
 <td>${number(r.visitors)}</td>
-</tr>`).join(''):'<tr><td colspan="3" class="muted">No page data yet.</td></tr>';
+</tr>
+`).join('')
+: '<tr><td colspan="3" class="muted">No page data yet.</td></tr>';
+
 }
 
 function renderBrowsers(rows){
-$('browsers').innerHTML=rows.length?rows.map(r=>`
+
+$('browsers').innerHTML=rows.length
+? rows.map(r=>`
 <div class="list-item">
 <span>${safe(r.browser||'Unknown')}</span>
 <strong>${number(r.views)}</strong>
-</div>`).join(''):'<div class="muted">No browser data yet.</div>';
+</div>
+`).join('')
+: '<div class="muted">No browser data yet.</div>';
+
 }
 
 function renderActivity(rows){
-$('activity').innerHTML=rows.length?rows.map(r=>`
+
+$('activity').innerHTML=rows.length
+? rows.map(r=>`
 <tr>
 <td>${safe(r.event_name)}</td>
 <td>${safe(r.event_category||'—')}</td>
 <td>${safe(r.created_at)}</td>
-</tr>`).join(''):'<tr><td colspan="3" class="muted">No recent activity.</td></tr>';
+</tr>
+`).join('')
+: '<tr><td colspan="3" class="muted">No recent activity.</td></tr>';
+
 }
 
 function renderEvents(rows){
-$('eventBreakdown').innerHTML=rows.length?rows.map(r=>`
+
+$('eventBreakdown').innerHTML=rows.length
+? rows.map(r=>`
 <div class="list-item">
 <span>${safe(r.event_name)}</span>
 <strong>${number(r.total)}</strong>
-</div>`).join(''):'<div class="muted">No events recorded.</div>';
+</div>
+`).join('')
+: '<div class="muted">No events recorded.</div>';
+
 }
 
 $('refresh').addEventListener('click',loadDashboard);
 $('period').addEventListener('change',loadDashboard);
 
+// Initial server-side permission verification.
 loadDashboard();
-setInterval(loadDashboard,30000);
+
+// Refresh only after successful authorization.
+refreshTimer=setInterval(function(){
+if(authorized){
+loadDashboard();
+}
+},30000);
 
 })();
 </script>
+
 </body>
 </html>
