@@ -780,11 +780,20 @@ function relativeTime(dateString){
     return date.toLocaleDateString();
 }
 
+/* Notification categories */
+
 function getNotificationType(type){
 
     if(type==='like') return 'likes';
     if(type==='comment') return 'comments';
-    if(type==='follow') return 'follows';
+
+    if(
+        type==='follow' ||
+        type==='new_follower' ||
+        type==='unfollow'
+    ){
+        return 'follows';
+    }
 
     if(
         type==='friend_request' ||
@@ -795,6 +804,8 @@ function getNotificationType(type){
 
     return 'all';
 }
+
+/* Notification icons */
 
 function getIcon(type,notification={}){
 
@@ -819,8 +830,14 @@ function getIcon(type,notification={}){
         return '<div class="notification-icon icon-request"><i class="fas fa-user-plus"></i></div>';
     }
 
+    if(type==='unfollow'){
+        return '<div class="notification-icon icon-follow"><i class="fas fa-user-minus"></i></div>';
+    }
+
     return '<div class="notification-icon icon-follow"><i class="fas fa-user-plus"></i></div>';
 }
+
+/* Notification messages */
 
 function getMessage(type,notification){
 
@@ -831,7 +848,14 @@ function getMessage(type,notification){
     }
 
     if(type==='comment') return 'commented or replied.';
-    if(type==='follow') return 'started following you.';
+
+    if(type==='follow' || type==='new_follower'){
+        return 'started following you.';
+    }
+
+    if(type==='unfollow'){
+        return 'stopped following you.';
+    }
 
     if(type==='friend_request'){
 
@@ -951,11 +975,6 @@ function renderFriendRequestActions(n){
     const status = getFriendRequestStatus(n);
     const event = String(n.friend_request_event||'received');
 
-    /*
-     * A declined event is a notification sent to the original requester.
-     * It must never display Accept or Decline controls.
-     */
-
     if(event==='declined'){
 
         return `
@@ -1016,6 +1035,8 @@ function renderFriendRequestActions(n){
     return '';
 }
 
+/* Render one notification */
+
 function renderCard(n){
 
     const rawUsername = n.actor_username || '';
@@ -1069,6 +1090,9 @@ function renderCard(n){
 
     const isFriendNotification =
         type==='friend_request' || type==='friend_accepted';
+
+    const isFollowNotification =
+        ['follow','new_follower','unfollow'].includes(type);
 
     const friendRequestActions =
         isFriendNotification
@@ -1130,7 +1154,7 @@ function renderCard(n){
 
     const preview =
         !isFriendNotification &&
-        type!=='follow' &&
+        !isFollowNotification &&
         postContent
         ? `<div class="notification-preview">${postContent}</div>`
         : '';
@@ -1199,7 +1223,7 @@ function renderCard(n){
                 ${friendRequestActions}
                 ${commentSection}
 
-                ${!isFriendNotification && type!=='follow' && postLink ? `
+                ${!isFriendNotification && !isFollowNotification && postLink ? `
                     <button
                         type="button"
                         class="mark-all-btn open-post"
@@ -1218,6 +1242,8 @@ function renderCard(n){
 
     `;
 }
+
+/* Counts and badges */
 
 function updateCounts(){
 
@@ -1248,6 +1274,8 @@ function emptyState(title,message,icon='fa-bell'){
         </div>
     `;
 }
+
+/* Render notifications */
 
 function renderNotifications(){
 
@@ -1285,6 +1313,8 @@ function renderNotifications(){
     allList.classList.toggle('hidden',activeTab!=='all');
     verifiedList.classList.toggle('hidden',activeTab!=='verified');
 }
+
+/* Mark all notifications as read */
 
 async function markAllAsRead(silent=false){
 
@@ -1343,6 +1373,8 @@ async function markAllAsRead(silent=false){
 
     }
 }
+
+/* Load notifications from the API */
 
 async function loadNotifications(){
 
@@ -1411,6 +1443,8 @@ async function loadNotifications(){
 
     }
 }
+
+/* React to comments */
 
 async function reactToComment(button){
 
@@ -1491,6 +1525,8 @@ async function reactToComment(button){
     }
 }
 
+/* Reply to comments */
+
 async function replyToComment(form){
 
     const commentId = Number(form.dataset.commentId);
@@ -1544,6 +1580,8 @@ async function replyToComment(form){
 
     }
 }
+
+/* Accept or decline friend requests */
 
 async function handleFriendRequest(button){
 
