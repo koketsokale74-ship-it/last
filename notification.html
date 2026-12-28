@@ -492,6 +492,42 @@ opacity:.5;
 cursor:not-allowed
 }
 
+/* Follow Back */
+
+.follow-back-btn{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+gap:7px;
+margin-top:11px;
+padding:9px 17px;
+border:0;
+border-radius:20px;
+background:var(--primary);
+color:white;
+font-size:11px;
+font-weight:700;
+cursor:pointer;
+transition:.2s
+}
+
+.follow-back-btn:hover:not(:disabled){
+background:#e60000;
+transform:translateY(-1px)
+}
+
+.follow-back-btn.following{
+background:var(--darker);
+border:1px solid var(--border);
+color:var(--muted);
+cursor:default
+}
+
+.follow-back-btn:disabled{
+opacity:.8;
+cursor:not-allowed
+}
+
 .friend-request-status{
 display:inline-flex;
 align-items:center;
@@ -725,6 +761,10 @@ let loading = false;
 let markingAsRead = false;
 
 const commentReactionStates = {};
+
+/* Follow Back state */
+const followBackStates = new Set();
+const followBackRequests = new Set();
 
 const allList = document.getElementById('all-notifications');
 const verifiedList = document.getElementById('verified-notifications');
@@ -1035,6 +1075,50 @@ function renderFriendRequestActions(n){
     return '';
 }
 
+/* Follow Back button */
+
+function renderFollowBackButton(n){
+
+    const type = String(n.type||'');
+    const actorId = Number(n.actor_id||0);
+
+    if(
+        !['new_follower','follow'].includes(type) ||
+        !actorId
+    ){
+        return '';
+    }
+
+    const following = followBackStates.has(actorId);
+    const processing = followBackRequests.has(actorId);
+
+    if(following){
+
+        return `
+            <button
+                type="button"
+                class="follow-back-btn following"
+                disabled
+            >
+                <i class="fas fa-check"></i> Following
+            </button>
+        `;
+    }
+
+    return `
+        <button
+            type="button"
+            class="follow-back-btn"
+            data-follow-back="${actorId}"
+            ${processing?'disabled':''}
+        >
+            ${processing
+                ? '<i class="fas fa-spinner fa-spin"></i> Following...'
+                : '<i class="fas fa-user-plus"></i> Follow Back'}
+        </button>
+    `;
+}
+
 /* Render one notification */
 
 function renderCard(n){
@@ -1098,6 +1182,8 @@ function renderCard(n){
         isFriendNotification
             ? renderFriendRequestActions(n)
             : '';
+
+    const followBackButton = renderFollowBackButton(n);
 
     const commentSection = type==='comment' && commentId>0 ? `
 
@@ -1221,6 +1307,7 @@ function renderCard(n){
 
                 ${preview}
                 ${friendRequestActions}
+                ${followBackButton}
                 ${commentSection}
 
                 ${!isFriendNotification && !isFollowNotification && postLink ? `
@@ -1440,6 +1527,70 @@ async function loadNotifications(){
 
         loading = false;
         refreshIcon.classList.remove('fa-spin');
+
+    }
+}
+
+/* Follow Back */
+
+async function followBack(button){
+
+    const userId = Number(button.dataset.followBack);
+
+    if(!userId || followBackStates.has(userId) || followBackRequests.has(userId)){
+        return;
+    }
+
+    followBackRequests.add(userId);
+
+    button.disabled = true;
+    button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Following...';
+
+    try{
+
+        const response = await fetch(FRIEND_ACTION_API,{
+            method:'POST',
+            credentials:'include',
+            headers:{
+                'Content-Type':'application/json',
+                'Accept':'application/json'
+            },
+            body:JSON.stringify({
+                action:'follow',
+                user_id:userId
+            })
+        });
+
+        const result = await response.json();
+
+        if(
+            !response.ok ||
+            result.success===false ||
+            result.status==='error'
+        ){
+            throw new Error(
+                result.message || 'Unable to follow this user.'
+            );
+        }
+
+        followBackStates.add(userId);
+
+        showToast('You are now following this user.');
+
+        renderNotifications();
+
+    }catch(error){
+
+        console.error('Gramite Follow Back error:',error);
+
+        button.disabled = false;
+        button.innerHTML = '<i class="fas fa-user-plus"></i> Follow Back';
+
+        showToast(error.message || 'Unable to follow back.');
+
+    }finally{
+
+        followBackRequests.delete(userId);
 
     }
 }
@@ -1689,6 +1840,19 @@ document.querySelectorAll('.filter-chip').forEach(button=>{
 
 document.addEventListener('click',event=>{
 
+    /* Follow Back */
+
+    const followBackButton = event.target.closest('[data-follow-back]');
+
+    if(followBackButton){
+        event.preventDefault();
+        event.stopPropagation();
+        followBack(followBackButton);
+        return;
+    }
+
+    /* Friend requests */
+
     const friendButton = event.target.closest('[data-friend-action]');
 
     if(friendButton){
@@ -1698,6 +1862,8 @@ document.addEventListener('click',event=>{
         return;
     }
 
+    /* Comment reactions */
+
     const reactionButton = event.target.closest('.comment-reaction');
 
     if(reactionButton){
@@ -1706,6 +1872,8 @@ document.addEventListener('click',event=>{
         reactToComment(reactionButton);
         return;
     }
+
+    /* Show reactions */
 
     const showReactions = event.target.closest('.show-reactions');
 
@@ -1728,6 +1896,8 @@ document.addEventListener('click',event=>{
 
         return;
     }
+
+    /* Open original post */
 
     const postButton = event.target.closest('.open-post');
 
