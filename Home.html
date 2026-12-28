@@ -115,6 +115,10 @@ html {
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 
+<!-- Firebase Cloud Messaging -->
+<script src="https://www.gstatic.com/firebasejs/13.0.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/13.0.0/firebase-messaging-compat.js"></script>
+
 <style>
 :root {
   --primary:#ff0000;
@@ -188,7 +192,7 @@ a {text-decoration:none;color:inherit}
 .notification-link {
   position: relative;
 }
-#notificationBadge {
+.notification-link .badge {
   position: absolute;
   top: 4px;
   right: 6px;
@@ -1396,7 +1400,7 @@ body.reels-open {
   .reel-action {font-size:24px}
   .gramite-groups-section {padding:0 10px}
   .gramite-pictures {padding:0 10px}
-  #notificationBadge {top:2px;right:2px;min-width:16px;height:16px;font-size:9px}
+  .notification-link .badge {top:2px;right:2px;min-width:16px;height:16px;font-size:9px}
 }
 
 @media(min-width:700px) {
@@ -1521,6 +1525,9 @@ body.reels-open {
         <a href="world.html"><button>World</button></a>
         <a href="thingyoulike.html"><button>You Like</button></a>
         <a href="Home.html"><button class="red-button">Friends Post</button></a>
+        <button type="button" onclick="enableGramiteNotifications()">
+          Enable Gramite Notifications
+        </button>
       </div>
 
       <section class="gramite-groups-section">
@@ -4800,6 +4807,100 @@ window.insertGramiteNewsIntoFeed = insertGramiteNewsIntoFeed;
 /* LOAD NEWS */
 
 fetchGramiteWorldNews();
+</script>
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyDmrVopgBOwv2or5ISaYRtq-c8RvUHvuHg",
+  authDomain: "gramite-79782.firebaseapp.com",
+  projectId: "gramite-79782",
+  storageBucket: "gramite-79782.firebasestorage.app",
+  messagingSenderId: "693736337572",
+  appId: "1:693736337572:web:48873d287b4e0da6123631",
+  measurementId: "G-TJHGX8BV6V"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+let messaging = null;
+
+if (firebase.messaging.isSupported()) {
+  messaging = firebase.messaging();
+}
+
+const GRAMITE_VAPID_KEY =
+"BG9ydLEE7MSDkbMD-OYATnhXWlW9qrSXhUIVHC3bp3JO-cx0Nvk5LsAUpQMEiOwU1PhpUgpWpHMnfz8ghOr1iAY";
+
+/*
+  Call this function when the user clicks
+  the Enable Notifications button.
+*/
+
+async function enableGramiteNotifications() {
+  try {
+    if (!messaging) {
+      alert("Push notifications are not supported by this browser.");
+      return;
+    }
+
+    if (!("serviceWorker" in navigator)) {
+      alert("Service workers are not supported.");
+      return;
+    }
+
+    const permission = await Notification.requestPermission();
+
+    if (permission !== "granted") {
+      alert("Notification permission was not granted.");
+      return;
+    }
+
+    const registration = await navigator.serviceWorker.register(
+      "/firebase-messaging-sw.js"
+    );
+
+    await navigator.serviceWorker.ready;
+
+    const token = await messaging.getToken({
+      vapidKey: GRAMITE_VAPID_KEY,
+      serviceWorkerRegistration: registration
+    });
+
+    if (!token) {
+      alert("Could not generate your notification token.");
+      return;
+    }
+
+    // Send token to your backend.
+    const response = await fetch(
+      "https://api.gramite.online/notifications/save-token.php",
+      {
+        method: "POST",
+        credentials: "include",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          token: token
+        })
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      console.error("Token save failed:", result);
+      alert("Could not save notification settings. Please try again.");
+      return;
+    }
+
+    alert("Gramite notifications enabled!");
+
+  } catch (error) {
+    console.error("Gramite notification error:", error);
+    alert("Something went wrong while enabling notifications.");
+  }
+}
 </script>
 
 </body>
