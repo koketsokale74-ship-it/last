@@ -31,6 +31,8 @@ body{
     padding-bottom:90px;
 }
 
+body.modal-open{overflow:hidden}
+
 .header{
     position:sticky;
     top:0;
@@ -43,18 +45,10 @@ body{
     border-bottom:1px solid var(--border);
 }
 
-.header-title{
-    font-size:20px;
-    font-weight:700;
-}
-
+.header-title{font-size:20px;font-weight:700}
 .header-title span{color:var(--primary)}
 
-.header-actions{
-    display:flex;
-    align-items:center;
-    gap:20px;
-}
+.header-actions{display:flex;align-items:center;gap:20px}
 
 .header-action{
     color:white;
@@ -108,10 +102,7 @@ body{
     position:relative;
 }
 
-.globe-icon i{
-    font-size:37px;
-    color:var(--primary);
-}
+.globe-icon i{font-size:37px;color:var(--primary)}
 
 .hero-label{
     color:#ff7777;
@@ -167,10 +158,7 @@ body{
     font-size:18px;
 }
 
-.intro strong{
-    display:block;
-    font-size:12px;
-}
+.intro strong{display:block;font-size:12px}
 
 .intro small{
     display:block;
@@ -187,10 +175,7 @@ body{
     margin:27px 0 14px;
 }
 
-.section-title i{
-    color:var(--primary);
-    margin-right:8px;
-}
+.section-title i{color:var(--primary);margin-right:8px}
 
 /* CATEGORIES */
 
@@ -235,10 +220,7 @@ body{
 
 .feed-heading h3{font-size:15px}
 
-.feed-heading span{
-    font-size:10px;
-    color:var(--gray);
-}
+.feed-heading span{font-size:10px;color:var(--gray)}
 
 .article{
     background:var(--card);
@@ -265,16 +247,8 @@ body{
     margin-bottom:9px;
 }
 
-.publisher{
-    color:#ff6666;
-    font-size:10px;
-    font-weight:700;
-}
-
-.article-date{
-    color:#777;
-    font-size:9px;
-}
+.publisher{color:#ff6666;font-size:10px;font-weight:700}
+.article-date{color:#777;font-size:9px}
 
 .article h3{
     font-size:14px;
@@ -300,9 +274,12 @@ body{
     color:white;
     text-decoration:none;
     padding:9px 14px;
+    border:0;
     border-radius:7px;
+    font-family:inherit;
     font-size:10px;
     font-weight:600;
+    cursor:pointer;
 }
 
 .read-link:hover{background:#d90000}
@@ -337,12 +314,133 @@ body{
     cursor:pointer;
 }
 
-.load-more{
-    display:block;
-    margin:18px auto;
+.load-more{display:block;margin:18px auto}
+.load-more[hidden]{display:none}
+
+/* ARTICLE READER */
+
+.article-modal{
+    position:fixed;
+    inset:0;
+    z-index:1000;
+    background:rgba(0,0,0,.94);
+    display:none;
+    overflow-y:auto;
+    padding:15px;
 }
 
-.load-more[hidden]{display:none}
+.article-modal.open{display:block}
+
+.reader-container{
+    max-width:760px;
+    margin:0 auto;
+    min-height:100%;
+    background:#151515;
+    border:1px solid var(--border);
+    border-radius:15px;
+    overflow:hidden;
+}
+
+.reader-header{
+    position:sticky;
+    top:0;
+    z-index:2;
+    background:#111;
+    border-bottom:1px solid var(--border);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:15px 18px;
+}
+
+.reader-brand{
+    font-size:15px;
+    font-weight:700;
+}
+
+.reader-brand span{color:var(--primary)}
+
+.reader-close{
+    width:36px;
+    height:36px;
+    border-radius:50%;
+    border:1px solid var(--border);
+    background:#222;
+    color:white;
+    font-size:17px;
+    cursor:pointer;
+}
+
+.reader-body{padding:22px 20px 30px}
+
+.reader-label{
+    color:var(--primary);
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:1.5px;
+    margin-bottom:12px;
+}
+
+.reader-meta{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:8px;
+    color:#999;
+    font-size:10px;
+    margin-bottom:15px;
+}
+
+.reader-title{
+    font-size:clamp(21px,5vw,30px);
+    line-height:1.5;
+    font-weight:700;
+    margin-bottom:20px;
+}
+
+.reader-image{
+    display:none;
+    width:100%;
+    max-height:420px;
+    object-fit:cover;
+    border-radius:12px;
+    margin-bottom:22px;
+    background:#222;
+}
+
+.reader-description{
+    color:#ddd;
+    font-size:13px;
+    line-height:2;
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
+}
+
+.reader-note{
+    background:#201515;
+    border:1px solid #482020;
+    padding:14px;
+    border-radius:10px;
+    margin-top:25px;
+    color:#aaa;
+    font-size:10px;
+    line-height:1.8;
+}
+
+.reader-note i{
+    color:var(--primary);
+    margin-right:6px;
+}
+
+.reader-source{
+    display:inline-block;
+    margin-top:18px;
+    color:#ff7777;
+    font-size:11px;
+    text-decoration:none;
+}
+
+.reader-source:hover{text-decoration:underline}
 
 /* WORLD REGIONS */
 
@@ -406,10 +504,7 @@ body{
     margin-bottom:12px;
 }
 
-.feature h3{
-    font-size:12px;
-    margin-bottom:6px;
-}
+.feature h3{font-size:12px;margin-bottom:6px}
 
 .feature p{
     color:var(--gray);
@@ -428,16 +523,8 @@ body{
     padding:22px;
 }
 
-.message i{
-    color:var(--primary);
-    font-size:25px;
-    margin-bottom:12px;
-}
-
-.message h3{
-    font-size:15px;
-    margin-bottom:8px;
-}
+.message i{color:var(--primary);font-size:25px;margin-bottom:12px}
+.message h3{font-size:15px;margin-bottom:8px}
 
 .message p{
     color:var(--gray);
@@ -485,6 +572,8 @@ body{
     .regions,.features{grid-template-columns:1fr}
     .hero{padding:37px 15px}
     .container{padding-left:13px;padding-right:13px}
+    .article-modal{padding:0}
+    .reader-container{border-radius:0;border-left:0;border-right:0}
 }
 </style>
 </head>
@@ -506,8 +595,6 @@ body{
 </header>
 
 <main class="container">
-
-    <!-- WORLD INTRODUCTION -->
 
     <section class="hero">
         <div class="globe-icon">
@@ -534,8 +621,6 @@ body{
             <small>Discover global stories and developments in one place.</small>
         </div>
     </div>
-
-    <!-- WORLD CONTENT -->
 
     <h3 class="section-title">
         <i class="fas fa-compass"></i>
@@ -568,8 +653,6 @@ body{
         Load More Stories
     </button>
 
-    <!-- GEOGRAPHICAL DISCOVERY -->
-
     <h3 class="section-title">
         <i class="fas fa-earth-africa"></i>
         Explore by Region
@@ -578,68 +661,36 @@ body{
     <section class="regions">
 
         <div class="region">
-            <div class="region-icon">
-                <i class="fas fa-earth-africa"></i>
-            </div>
-            <div>
-                <h3>Africa</h3>
-                <span>People, places and developments</span>
-            </div>
+            <div class="region-icon"><i class="fas fa-earth-africa"></i></div>
+            <div><h3>Africa</h3><span>People, places and developments</span></div>
         </div>
 
         <div class="region">
-            <div class="region-icon">
-                <i class="fas fa-earth-americas"></i>
-            </div>
-            <div>
-                <h3>North America</h3>
-                <span>Explore North America</span>
-            </div>
+            <div class="region-icon"><i class="fas fa-earth-americas"></i></div>
+            <div><h3>North America</h3><span>Explore North America</span></div>
         </div>
 
         <div class="region">
-            <div class="region-icon">
-                <i class="fas fa-earth-europe"></i>
-            </div>
-            <div>
-                <h3>Europe</h3>
-                <span>Discover European developments</span>
-            </div>
+            <div class="region-icon"><i class="fas fa-earth-europe"></i></div>
+            <div><h3>Europe</h3><span>Discover European developments</span></div>
         </div>
 
         <div class="region">
-            <div class="region-icon">
-                <i class="fas fa-earth-asia"></i>
-            </div>
-            <div>
-                <h3>Asia</h3>
-                <span>Explore Asian developments</span>
-            </div>
+            <div class="region-icon"><i class="fas fa-earth-asia"></i></div>
+            <div><h3>Asia</h3><span>Explore Asian developments</span></div>
         </div>
 
         <div class="region">
-            <div class="region-icon">
-                <i class="fas fa-globe-americas"></i>
-            </div>
-            <div>
-                <h3>South America</h3>
-                <span>Discover South America</span>
-            </div>
+            <div class="region-icon"><i class="fas fa-globe-americas"></i></div>
+            <div><h3>South America</h3><span>Discover South America</span></div>
         </div>
 
         <div class="region">
-            <div class="region-icon">
-                <i class="fas fa-globe"></i>
-            </div>
-            <div>
-                <h3>Oceania</h3>
-                <span>Explore Oceania</span>
-            </div>
+            <div class="region-icon"><i class="fas fa-globe"></i></div>
+            <div><h3>Oceania</h3><span>Explore Oceania</span></div>
         </div>
 
     </section>
-
-    <!-- GLOBAL DISCOVERY AREAS -->
 
     <h3 class="section-title">
         <i class="fas fa-rocket"></i>
@@ -649,49 +700,37 @@ body{
     <section class="features">
 
         <div class="feature">
-            <div class="feature-icon">
-                <i class="fas fa-video"></i>
-            </div>
+            <div class="feature-icon"><i class="fas fa-video"></i></div>
             <h3>Global Discovery</h3>
             <p>Discover ideas, videos and content from people around the world.</p>
         </div>
 
         <div class="feature">
-            <div class="feature-icon">
-                <i class="fas fa-users"></i>
-            </div>
+            <div class="feature-icon"><i class="fas fa-users"></i></div>
             <h3>Global Creators</h3>
             <p>Explore creators, innovators and talented people across countries.</p>
         </div>
 
         <div class="feature">
-            <div class="feature-icon">
-                <i class="fas fa-flask"></i>
-            </div>
+            <div class="feature-icon"><i class="fas fa-flask"></i></div>
             <h3>Science & Innovation</h3>
             <p>Follow discoveries, research, inventions and scientific developments.</p>
         </div>
 
         <div class="feature">
-            <div class="feature-icon">
-                <i class="fas fa-landmark"></i>
-            </div>
+            <div class="feature-icon"><i class="fas fa-landmark"></i></div>
             <h3>Global Business</h3>
             <p>Discover international markets, businesses and economic developments.</p>
         </div>
 
         <div class="feature">
-            <div class="feature-icon">
-                <i class="fas fa-microchip"></i>
-            </div>
+            <div class="feature-icon"><i class="fas fa-microchip"></i></div>
             <h3>Technology</h3>
             <p>Stay informed about technology, digital innovation and AI.</p>
         </div>
 
         <div class="feature">
-            <div class="feature-icon">
-                <i class="fas fa-comments"></i>
-            </div>
+            <div class="feature-icon"><i class="fas fa-comments"></i></div>
             <h3>World Communities</h3>
             <p>Discover cultures, communities, conversations and different perspectives.</p>
         </div>
@@ -700,9 +739,7 @@ body{
 
     <section class="message">
         <i class="fas fa-globe"></i>
-
         <h3>One Platform. A World of Possibilities.</h3>
-
         <p>
             Connect beyond borders. Discover new perspectives,
             explore ideas and stay connected with developments
@@ -716,6 +753,55 @@ body{
     </footer>
 
 </main>
+
+<!-- IN-PAGE ARTICLE READER -->
+
+<div class="article-modal" id="articleModal" role="dialog"
+     aria-modal="true" aria-labelledby="readerTitle">
+
+    <div class="reader-container">
+
+        <div class="reader-header">
+            <div class="reader-brand">GRAMITE <span>WORLD</span></div>
+
+            <button class="reader-close" id="closeReader" aria-label="Close article">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <article class="reader-body">
+
+            <div class="reader-label">
+                <i class="fas fa-globe"></i> WORLD REPORT
+            </div>
+
+            <div class="reader-meta">
+                <span id="readerPublisher">GRAMITE WORLD</span>
+                <span id="readerDate">Latest</span>
+            </div>
+
+            <h1 class="reader-title" id="readerTitle"></h1>
+
+            <img class="reader-image" id="readerImage" alt="Article image">
+
+            <div class="reader-description" id="readerDescription"></div>
+
+            <div class="reader-note">
+                <i class="fas fa-info-circle"></i>
+                This story is displayed inside Gramite using content
+                supplied by its news publisher. Some publishers provide
+                summaries rather than their complete articles.
+            </div>
+
+            <a class="reader-source" id="readerSource"
+               href="#" target="_blank" rel="noopener noreferrer" hidden>
+                <i class="fas fa-external-link-alt"></i>
+                Visit original publisher
+            </a>
+
+        </article>
+    </div>
+</div>
 
 <nav class="bottom-nav">
 
@@ -768,13 +854,18 @@ const feedTitle = document.getElementById("feedTitle");
 const feedCount = document.getElementById("feedCount");
 const loadMoreButton = document.getElementById("loadMore");
 
+const articleModal = document.getElementById("articleModal");
+const closeReaderButton = document.getElementById("closeReader");
+
 function validUrl(value) {
     try {
         const url = new URL(value);
+
         if (url.protocol === "https:" || url.protocol === "http:") {
             return url.href;
         }
     } catch(error) {}
+
     return "";
 }
 
@@ -799,6 +890,78 @@ function formatArticleDate(value) {
     });
 }
 
+/* OPEN ARTICLE INSIDE GRAMITE */
+
+function openArticle(article) {
+
+    document.getElementById("readerPublisher").textContent =
+        article.publisher || "GRAMITE WORLD";
+
+    document.getElementById("readerDate").textContent =
+        formatArticleDate(article.published_at || article.timestamp);
+
+    document.getElementById("readerTitle").textContent =
+        article.title || "Untitled story";
+
+    document.getElementById("readerDescription").textContent =
+        article.description || "No additional article content is available.";
+
+    const image = document.getElementById("readerImage");
+    const imageUrl = validUrl(article.image || "");
+
+    image.style.display = "none";
+    image.removeAttribute("src");
+
+    if (imageUrl) {
+        image.src = imageUrl;
+        image.style.display = "block";
+
+        image.onerror = function() {
+            this.style.display = "none";
+        };
+    }
+
+    const source = document.getElementById("readerSource");
+    const articleUrl = validUrl(article.url || "");
+
+    if (articleUrl) {
+        source.href = articleUrl;
+        source.hidden = false;
+    } else {
+        source.hidden = true;
+        source.removeAttribute("href");
+    }
+
+    articleModal.classList.add("open");
+    document.body.classList.add("modal-open");
+
+    articleModal.scrollTop = 0;
+    closeReaderButton.focus();
+}
+
+/* CLOSE ARTICLE */
+
+function closeArticle() {
+    articleModal.classList.remove("open");
+    document.body.classList.remove("modal-open");
+}
+
+closeReaderButton.addEventListener("click", closeArticle);
+
+articleModal.addEventListener("click", function(event) {
+    if (event.target === articleModal) {
+        closeArticle();
+    }
+});
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape" && articleModal.classList.contains("open")) {
+        closeArticle();
+    }
+});
+
+/* CREATE NEWS CARD */
+
 function createArticle(article) {
     const card = document.createElement("article");
     card.className = "article";
@@ -811,9 +974,11 @@ function createArticle(article) {
         image.src = imageUrl;
         image.alt = article.title || "World story";
         image.loading = "lazy";
+
         image.onerror = function() {
             this.remove();
         };
+
         card.appendChild(image);
     }
 
@@ -841,28 +1006,29 @@ function createArticle(article) {
     const description = document.createElement("p");
     description.className = "article-description";
     description.textContent = article.description ||
-        "Open the original article to discover more.";
+        "Discover the latest developments in this story.";
 
     const footer = document.createElement("div");
     footer.className = "article-footer";
 
-    const articleUrl = validUrl(article.url || "");
+    const readButton = document.createElement("button");
+    readButton.className = "read-link";
+    readButton.type = "button";
+    readButton.textContent = "Read on Gramite";
 
-    if (articleUrl) {
-        const link = document.createElement("a");
-        link.className = "read-link";
-        link.href = articleUrl;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.textContent = "Read Full Story ↗";
-        footer.appendChild(link);
-    }
+    readButton.addEventListener("click", function() {
+        openArticle(article);
+    });
+
+    footer.appendChild(readButton);
 
     content.append(meta, heading, description, footer);
     card.appendChild(content);
 
     return card;
 }
+
+/* RENDER NEWS */
 
 function renderWorldFeed() {
     worldFeed.replaceChildren();
@@ -876,6 +1042,7 @@ function renderWorldFeed() {
         empty.className = "feed-status";
         empty.innerHTML =
             '<i class="fas fa-globe"></i>No stories are available in this category right now.';
+
         worldFeed.appendChild(empty);
         loadMoreButton.hidden = true;
         return;
@@ -888,7 +1055,10 @@ function renderWorldFeed() {
     loadMoreButton.hidden = visibleArticles >= worldArticles.length;
 }
 
+/* LOAD NEWS FROM PHP API */
+
 async function loadWorld(refresh = false) {
+
     worldFeed.innerHTML =
         '<div class="feed-status"><i class="fas fa-spinner fa-spin"></i>Loading stories from around the world...</div>';
 
@@ -938,7 +1108,9 @@ async function loadWorld(refresh = false) {
 /* CATEGORY SWITCHING */
 
 document.querySelectorAll(".category").forEach(button => {
+
     button.addEventListener("click", function() {
+
         document.querySelectorAll(".category").forEach(item => {
             item.classList.remove("active");
         });
@@ -950,6 +1122,7 @@ document.querySelectorAll(".category").forEach(button => {
 
         loadWorld();
     });
+
 });
 
 /* LOAD MORE */
