@@ -1,0 +1,363 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0b0e">
+<title>Gramite · Admin Center</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b0b0e;color:#f5f5f5;font-family:Inter,Arial,sans-serif}
+header{height:70px;border-bottom:1px solid #242429;display:flex;align-items:center;justify-content:space-between;padding:0 25px}
+.logo{font-size:23px;font-weight:900;color:#ff1a1a}
+.logo span{color:white}
+.header-right{color:#aaa;font-size:13px}
+main{max-width:1400px;margin:auto;padding:28px}
+.heading{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+h1{font-size:27px;margin:0}
+.subtitle{color:#888;margin-top:8px;font-size:13px}
+select,button{background:#17171c;border:1px solid #33333b;color:white;padding:11px 14px;border-radius:9px}
+button{cursor:pointer}
+button:hover{border-color:#ff1a1a}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-top:25px}
+.card{background:#121216;border:1px solid #26262d;border-radius:13px;padding:20px;min-width:0}
+.metric-label{color:#999;font-size:13px}
+.metric{font-size:29px;font-weight:800;margin-top:12px}
+.metric-note{color:#777;font-size:12px;margin-top:8px}
+.section-grid{display:grid;grid-template-columns:2fr 1fr;gap:15px;margin-top:17px}
+h2{font-size:16px;margin:0 0 18px}
+.chart-wrap{height:280px;position:relative}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:12px 8px;border-bottom:1px solid #292930}
+th{color:#999;font-weight:500}
+td{color:#ddd}
+.muted{color:#888}
+.section{margin-top:17px}
+.list-item{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid #292930;font-size:13px}
+.status{color:#5cdb91}
+.error{background:#321616;color:#ff7777;padding:15px;border-radius:10px;margin-top:20px;display:none}
+.loading{color:#aaa;margin-top:25px}
+footer{text-align:center;color:#666;padding:30px;font-size:12px}
+@media(max-width:850px){
+.grid{grid-template-columns:repeat(2,1fr)}
+.section-grid{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+main{padding:18px}
+header{padding:0 16px}
+.metric{font-size:24px}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">GRAMITE<span>.</span></div>
+<div class="header-right">Private Admin Center</div>
+</header>
+
+<main>
+<div class="heading">
+<div>
+<h1>Platform overview</h1>
+<div class="subtitle">Monitor your Gramite platform activity.</div>
+</div>
+<div>
+<select id="period">
+<option value="7">Last 7 days</option>
+<option value="30">Last 30 days</option>
+<option value="90">Last 90 days</option>
+</select>
+<button id="refresh">Refresh</button>
+</div>
+</div>
+
+<div id="loading" class="loading">Loading analytics...</div>
+<div id="error" class="error"></div>
+
+<div id="dashboard" style="display:none">
+<div class="grid">
+<div class="card">
+<div class="metric-label">Total active members</div>
+<div class="metric" id="members">0</div>
+<div class="metric-note">Registered active accounts</div>
+</div>
+<div class="card">
+<div class="metric-label">New registrations</div>
+<div class="metric" id="registrations">0</div>
+<div class="metric-note">Selected reporting period</div>
+</div>
+<div class="card">
+<div class="metric-label">Unique visitors</div>
+<div class="metric" id="visitors">0</div>
+<div class="metric-note">Distinct tracked visitors</div>
+</div>
+<div class="card">
+<div class="metric-label">Page views</div>
+<div class="metric" id="views">0</div>
+<div class="metric-note">Recorded page views</div>
+</div>
+<div class="card">
+<div class="metric-label">Sessions</div>
+<div class="metric" id="sessions">0</div>
+<div class="metric-note">Analytics sessions started</div>
+</div>
+<div class="card">
+<div class="metric-label">Total events</div>
+<div class="metric" id="events">0</div>
+<div class="metric-note">Recorded platform events</div>
+</div>
+<div class="card">
+<div class="metric-label">Online visitors</div>
+<div class="metric" id="onlineVisitors">0</div>
+<div class="metric-note">Recently active visitors</div>
+</div>
+<div class="card">
+<div class="metric-label">Online members</div>
+<div class="metric" id="onlineMembers">0</div>
+<div class="metric-note">Recently active members</div>
+</div>
+</div>
+
+<div class="section-grid">
+<div class="card">
+<h2>Website traffic</h2>
+<div class="chart-wrap"><canvas id="trafficChart"></canvas></div>
+</div>
+<div class="card">
+<h2>Device statistics</h2>
+<div class="chart-wrap"><canvas id="deviceChart"></canvas></div>
+</div>
+</div>
+
+<div class="section-grid">
+<div class="card">
+<h2>Top pages</h2>
+<table>
+<thead><tr><th>Page</th><th>Views</th><th>Visitors</th></tr></thead>
+<tbody id="pages"></tbody>
+</table>
+</div>
+<div class="card">
+<h2>Browser statistics</h2>
+<div id="browsers"></div>
+</div>
+</div>
+
+<div class="section-grid">
+<div class="card">
+<h2>Recent activity</h2>
+<table>
+<thead><tr><th>Event</th><th>Category</th><th>Date</th></tr></thead>
+<tbody id="activity"></tbody>
+</table>
+</div>
+<div class="card">
+<h2>Event breakdown</h2>
+<div id="eventBreakdown"></div>
+</div>
+</div>
+
+<div class="card section">
+<div class="metric-label">Last successful update</div>
+<div id="updated" style="margin-top:9px">—</div>
+</div>
+</div>
+</main>
+
+<footer>GRAMITE · Let Gramite be born.</footer>
+
+<script>
+(function(){
+'use strict';
+
+const API='https://api.gramite.online/analytics/dashboard.php';
+let trafficChart=null;
+let deviceChart=null;
+
+const $=id=>document.getElementById(id);
+
+function number(value){
+return Number(value||0).toLocaleString();
+}
+
+function safe(value){
+return String(value??'').replace(/[&<>"']/g,char=>({
+'&':'&amp;',
+'<':'&lt;',
+'>':'&gt;',
+'"':'&quot;',
+"'":'&#039;'
+}[char]));
+}
+
+function showError(message){
+$('loading').style.display='none';
+$('error').style.display='block';
+$('error').textContent=message;
+}
+
+async function loadDashboard(){
+$('error').style.display='none';
+$('loading').style.display='block';
+$('loading').textContent='Loading analytics...';
+
+try{
+const days=$('period').value;
+
+const response=await fetch(API+'?days='+encodeURIComponent(days),{
+method:'GET',
+credentials:'include',
+headers:{'Accept':'application/json'}
+});
+
+let result;
+
+try{
+result=await response.json();
+}catch(e){
+throw new Error('The API returned an invalid response.');
+}
+
+if(response.status===401){
+throw new Error('You are not logged in. Sign in with your Gramite administrator account first.');
+}
+
+if(response.status===403){
+throw new Error('Access denied. This page is restricted to active super administrators.');
+}
+
+if(!response.ok||result.status!=='success'){
+throw new Error(result.message||'Unable to load analytics.');
+}
+
+renderDashboard(result.dashboard);
+
+$('loading').style.display='none';
+$('dashboard').style.display='block';
+
+}catch(error){
+$('dashboard').style.display='none';
+showError(error.message||'Connection failed. Please try again.');
+}
+}
+
+function renderDashboard(data){
+const o=data.overview||{};
+
+$('members').textContent=number(o.total_members);
+$('registrations').textContent=number(o.new_registrations);
+$('visitors').textContent=number(o.unique_visitors);
+$('views').textContent=number(o.page_views);
+$('sessions').textContent=number(o.sessions);
+$('events').textContent=number(o.events);
+$('onlineVisitors').textContent=number(o.online_visitors);
+$('onlineMembers').textContent=number(o.online_members);
+
+renderTraffic(data.daily_traffic||[]);
+renderDevices(data.devices||[]);
+renderPages(data.top_pages||[]);
+renderBrowsers(data.browsers||[]);
+renderActivity(data.recent_activity||[]);
+renderEvents(data.event_breakdown||[]);
+
+$('updated').textContent=new Date(data.generated_at||Date.now()).toLocaleString();
+}
+
+function renderTraffic(rows){
+const labels=rows.map(r=>r.day);
+const values=rows.map(r=>Number(r.page_views||0));
+
+if(trafficChart)trafficChart.destroy();
+
+trafficChart=new Chart($('trafficChart'),{
+type:'line',
+data:{
+labels,
+datasets:[{
+label:'Page views',
+data:values,
+borderColor:'#ff1a1a',
+backgroundColor:'rgba(255,26,26,.12)',
+fill:true,
+tension:.35,
+borderWidth:2
+}]
+},
+options:{
+responsive:true,
+maintainAspectRatio:false,
+plugins:{legend:{labels:{color:'#aaa'}}},
+scales:{
+x:{ticks:{color:'#999'},grid:{color:'#292930'}},
+y:{beginAtZero:true,ticks:{color:'#999'},grid:{color:'#292930'}}
+}
+}
+});
+}
+
+function renderDevices(rows){
+if(deviceChart)deviceChart.destroy();
+
+deviceChart=new Chart($('deviceChart'),{
+type:'doughnut',
+data:{
+labels:rows.map(r=>r.device_type||'Unknown'),
+datasets:[{
+data:rows.map(r=>Number(r.views||0)),
+backgroundColor:['#ff1a1a','#e58b32','#7777ee','#36a987','#777']
+}]
+},
+options:{
+responsive:true,
+maintainAspectRatio:false,
+plugins:{legend:{position:'bottom',labels:{color:'#aaa'}}}
+}
+});
+}
+
+function renderPages(rows){
+$('pages').innerHTML=rows.length?rows.map(r=>`
+<tr>
+<td>${safe(r.page_path)}</td>
+<td>${number(r.views)}</td>
+<td>${number(r.visitors)}</td>
+</tr>`).join(''):'<tr><td colspan="3" class="muted">No page data yet.</td></tr>';
+}
+
+function renderBrowsers(rows){
+$('browsers').innerHTML=rows.length?rows.map(r=>`
+<div class="list-item">
+<span>${safe(r.browser||'Unknown')}</span>
+<strong>${number(r.views)}</strong>
+</div>`).join(''):'<div class="muted">No browser data yet.</div>';
+}
+
+function renderActivity(rows){
+$('activity').innerHTML=rows.length?rows.map(r=>`
+<tr>
+<td>${safe(r.event_name)}</td>
+<td>${safe(r.event_category||'—')}</td>
+<td>${safe(r.created_at)}</td>
+</tr>`).join(''):'<tr><td colspan="3" class="muted">No recent activity.</td></tr>';
+}
+
+function renderEvents(rows){
+$('eventBreakdown').innerHTML=rows.length?rows.map(r=>`
+<div class="list-item">
+<span>${safe(r.event_name)}</span>
+<strong>${number(r.total)}</strong>
+</div>`).join(''):'<div class="muted">No events recorded.</div>';
+}
+
+$('refresh').addEventListener('click',loadDashboard);
+$('period').addEventListener('change',loadDashboard);
+
+loadDashboard();
+setInterval(loadDashboard,30000);
+
+})();
+</script>
+</body>
+</html>
