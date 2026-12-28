@@ -393,63 +393,73 @@ a {text-decoration:none;color:inherit}
   margin:0;
 }
 
-/* ============ GRAMITE PICTURES SECTION ============ */
+/* ============ GRAMITE FULL-SIZE PICTURE FEED ============ */
 .gramite-pictures {
-  width:100%;
-  margin:25px 0 40px;
-  padding:0 16px;
-  color:white;
-  font-family:'Montserrat',sans-serif;
+  width: 100%;
+  max-width: 750px;
+  margin: 30px auto 40px;
+  padding: 0 12px;
+  color: #fff;
+  font-family: Inter, 'Montserrat', sans-serif;
 }
 .pictures-header {
-  display:flex;
-  align-items:baseline;
-  justify-content:space-between;
-  gap:12px;
-  margin-bottom:15px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
 }
 .pictures-header h2 {
-  margin:0;
-  color:#ff1a1a;
-  font-size:21px;
-  font-weight:700;
+  margin: 0 0 5px;
+  color: #ff1a1a;
+  font-size: 23px;
+  font-weight: 800;
 }
 .pictures-header span {
-  color:#999;
-  font-size:12px;
+  color: #aaa;
+  font-size: 13px;
 }
 .pictures-grid {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:8px;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 24px !important;
+  width: 100%;
 }
 .pictures-grid img {
-  width:100%;
-  aspect-ratio:1 / 1;
-  object-fit:cover;
-  border-radius:10px;
-  background:#222;
-  border:1px solid #2a2a2a;
-  cursor:pointer;
-  display:block;
+  display: block;
+  width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  aspect-ratio: auto !important;
+  object-fit: contain !important;
+  border-radius: 12px;
+  border: 1px solid #2a2a2a;
+  background: #151515;
+  cursor: pointer;
 }
 .load-pictures-btn {
-  width:100%;
-  margin-top:15px;
-  padding:12px;
-  background:#ff1a1a;
-  color:white;
-  border:none;
-  border-radius:8px;
-  font-weight:bold;
-  font-family:'Montserrat',sans-serif;
-  cursor:pointer;
-  transition:background .2s ease, opacity .2s ease;
-  touch-action:manipulation;
-  -webkit-tap-highlight-color:transparent;
+  width: 100%;
+  margin: 20px 0;
+  padding: 15px;
+  background: #ff1a1a;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  font-family: 'Montserrat', sans-serif;
+  cursor: pointer;
+  transition: background 0.2s ease, opacity 0.2s ease;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
-.load-pictures-btn:hover:not(:disabled) {background:var(--primary-dark)}
-.load-pictures-btn:disabled {opacity:.6;cursor:not-allowed}
+.load-pictures-btn:hover:not(:disabled) {
+  background: var(--primary-dark);
+}
+.load-pictures-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
 
 /* ============ POST CARD ============ */
 .card {
@@ -1130,8 +1140,6 @@ body.reels-open {
     padding:18px;
   }
   .gramite-groups-section {padding:0 64px}
-  .gramite-pictures {padding:0 64px}
-  .pictures-grid {grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
   .reel-item {background:#080808}
   .reel-video {max-width:480px;left:50%;transform:translateX(-50%)}
   .reel-shade {max-width:480px;left:50%;transform:translateX(-50%)}
