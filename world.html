@@ -5,370 +5,486 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0a0a0a">
-<title>World - Coming Soon | Gramite</title>
+<title>World | Gramite</title>
 
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 :root {
-    --primary: #ff1a1a;
-    --dark: #121212;
-    --darker: #0a0a0a;
-    --card: #1a1a1a;
-    --border: #303030;
-    --gray: #999;
-    --white: #fff;
+    --primary:#ff1a1a;
+    --dark:#121212;
+    --darker:#0a0a0a;
+    --card:#1a1a1a;
+    --border:#303030;
+    --gray:#999;
+    --white:#fff;
 }
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:var(--dark);
+    color:var(--white);
+    overflow-x:hidden;
+    padding-bottom:90px;
 }
 
-body {
-    font-family: 'Poppins', sans-serif;
-    background: var(--dark);
-    color: var(--white);
-    overflow-x: hidden;
+.header{
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:var(--darker);
+    padding:16px 20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid var(--border);
 }
 
-.header {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    background: var(--darker);
-    padding: 16px 20px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid var(--border);
+.header-title{
+    font-size:20px;
+    font-weight:700;
 }
 
-.header-title {
-    font-size: 20px;
-    font-weight: 700;
+.header-title span{color:var(--primary)}
+
+.header-actions{
+    display:flex;
+    align-items:center;
+    gap:20px;
 }
 
-.header-title span {
-    color: var(--primary);
+.header-action{
+    color:white;
+    font-size:19px;
+    text-decoration:none;
+    background:none;
+    border:0;
+    cursor:pointer;
 }
 
-.header-action {
-    color: white;
-    font-size: 19px;
-    text-decoration: none;
-}
-
-.container {
-    max-width: 850px;
-    margin: auto;
-    padding: 25px 17px 110px;
+.container{
+    max-width:850px;
+    margin:auto;
+    padding:22px 15px 30px;
 }
 
 /* HERO */
 
-.hero {
-    position: relative;
-    overflow: hidden;
-    text-align: center;
-    padding: 48px 20px 40px;
-    border-radius: 20px;
-    border: 1px solid #482020;
-    background: linear-gradient(150deg, #271010, #151515 75%);
+.hero{
+    position:relative;
+    overflow:hidden;
+    text-align:center;
+    padding:43px 20px;
+    border-radius:20px;
+    border:1px solid #482020;
+    background:linear-gradient(150deg,#271010,#151515 75%);
 }
 
-.hero::before {
-    content: "";
-    position: absolute;
-    width: 230px;
-    height: 230px;
-    background: rgba(255,26,26,.12);
-    filter: blur(70px);
-    border-radius: 50%;
-    right: -70px;
-    top: -100px;
+.hero::before{
+    content:"";
+    position:absolute;
+    width:230px;
+    height:230px;
+    background:rgba(255,26,26,.12);
+    filter:blur(70px);
+    border-radius:50%;
+    right:-70px;
+    top:-100px;
 }
 
-.globe-icon {
-    width: 90px;
-    height: 90px;
-    margin: 0 auto 22px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(255,26,26,.12);
-    border: 1px solid rgba(255,26,26,.4);
-    position: relative;
+.globe-icon{
+    width:80px;
+    height:80px;
+    margin:0 auto 18px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:rgba(255,26,26,.12);
+    border:1px solid rgba(255,26,26,.4);
+    position:relative;
 }
 
-.globe-icon i {
-    font-size: 40px;
-    color: var(--primary);
+.globe-icon i{
+    font-size:37px;
+    color:var(--primary);
 }
 
-.coming-badge {
-    display: inline-block;
-    padding: 7px 15px;
-    border-radius: 30px;
-    background: rgba(255,26,26,.13);
-    border: 1px solid rgba(255,26,26,.4);
-    color: #ff6666;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 1.2px;
-    margin-bottom: 18px;
+.hero-label{
+    color:#ff7777;
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:2px;
+    margin-bottom:12px;
+    position:relative;
 }
 
-.hero h1 {
-    font-size: clamp(30px, 6vw, 43px);
-    line-height: 1.2;
-    font-weight: 800;
-    margin-bottom: 14px;
-    position: relative;
+.hero h1{
+    font-size:clamp(29px,6vw,42px);
+    line-height:1.25;
+    font-weight:800;
+    margin-bottom:13px;
+    position:relative;
 }
 
-.hero h1 span {
-    color: var(--primary);
+.hero h1 span{color:var(--primary)}
+
+.hero p{
+    color:#aaa;
+    max-width:520px;
+    margin:auto;
+    font-size:12px;
+    line-height:1.9;
+    position:relative;
 }
 
-.hero p {
-    color: #aaa;
-    max-width: 520px;
-    margin: auto;
-    font-size: 13px;
-    line-height: 1.9;
-    position: relative;
+/* INTRO */
+
+.intro{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    background:var(--card);
+    border:1px solid var(--border);
+    padding:15px;
+    border-radius:13px;
+    margin:20px 0;
 }
 
-/* STATUS */
-
-.status {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-    background: var(--card);
-    border: 1px solid var(--border);
-    padding: 17px;
-    border-radius: 13px;
-    margin: 24px 0;
+.intro-icon{
+    width:40px;
+    height:40px;
+    border-radius:11px;
+    background:rgba(255,26,26,.12);
+    color:var(--primary);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+    font-size:18px;
 }
 
-.status-dot {
-    width: 11px;
-    height: 11px;
-    border-radius: 50%;
-    flex-shrink: 0;
-    background: #ff9d26;
-    box-shadow: 0 0 12px rgba(255,157,38,.5);
+.intro strong{
+    display:block;
+    font-size:12px;
 }
 
-.status strong {
-    display: block;
-    font-size: 13px;
+.intro small{
+    display:block;
+    color:var(--gray);
+    font-size:10px;
+    margin-top:3px;
 }
 
-.status small {
-    color: var(--gray);
-    font-size: 11px;
+/* SECTION TITLES */
+
+.section-title{
+    font-size:17px;
+    font-weight:700;
+    margin:27px 0 14px;
 }
 
-/* REGIONS */
-
-.section-title {
-    font-size: 17px;
-    font-weight: 700;
-    margin: 30px 0 15px;
+.section-title i{
+    color:var(--primary);
+    margin-right:8px;
 }
 
-.section-title i {
-    color: var(--primary);
-    margin-right: 8px;
+/* CATEGORIES */
+
+.categories{
+    display:flex;
+    gap:9px;
+    overflow-x:auto;
+    padding:3px 1px 13px;
+    scrollbar-width:none;
 }
 
-.regions {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
+.categories::-webkit-scrollbar{display:none}
+
+.category{
+    flex-shrink:0;
+    padding:9px 15px;
+    border:1px solid var(--border);
+    border-radius:25px;
+    background:var(--card);
+    color:#aaa;
+    font-family:inherit;
+    font-size:10px;
+    cursor:pointer;
+    transition:.2s;
 }
 
-.region {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 16px 13px;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 13px;
-    transition: .25s;
+.category.active{
+    background:var(--primary);
+    color:white;
+    border-color:var(--primary);
+    font-weight:700;
 }
 
-.region:hover {
-    border-color: var(--primary);
-    transform: translateY(-2px);
+/* NEWS FEED */
+
+.feed-heading{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin:8px 0 14px;
 }
 
-.region-icon {
-    width: 42px;
-    height: 42px;
-    border-radius: 11px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    background: rgba(255,26,26,.12);
-    color: var(--primary);
-    font-size: 19px;
+.feed-heading h3{font-size:15px}
+
+.feed-heading span{
+    font-size:10px;
+    color:var(--gray);
 }
 
-.region h3 {
-    font-size: 12px;
-    margin-bottom: 3px;
+.article{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:14px;
+    overflow:hidden;
+    margin-bottom:14px;
 }
 
-.region span {
-    font-size: 10px;
-    color: var(--gray);
+.article-image{
+    width:100%;
+    max-height:270px;
+    object-fit:cover;
+    display:block;
+    background:#222;
 }
 
-/* FEATURES */
+.article-content{padding:15px}
 
-.features {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 13px;
+.article-meta{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    margin-bottom:9px;
 }
 
-.feature {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 19px 15px;
-    transition: .25s;
+.publisher{
+    color:#ff6666;
+    font-size:10px;
+    font-weight:700;
 }
 
-.feature:hover {
-    border-color: var(--primary);
-    transform: translateY(-3px);
+.article-date{
+    color:#777;
+    font-size:9px;
 }
 
-.feature-icon {
-    width: 42px;
-    height: 42px;
-    border-radius: 11px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(255,26,26,.12);
-    color: var(--primary);
-    margin-bottom: 13px;
-    font-size: 19px;
+.article h3{
+    font-size:14px;
+    line-height:1.6;
+    margin-bottom:9px;
 }
 
-.feature h3 {
-    font-size: 13px;
-    margin-bottom: 7px;
+.article-description{
+    color:#aaa;
+    font-size:11px;
+    line-height:1.8;
 }
 
-.feature p {
-    color: var(--gray);
-    font-size: 11px;
-    line-height: 1.8;
+.article-footer{
+    display:flex;
+    justify-content:flex-end;
+    margin-top:14px;
 }
 
-.feature-label {
-    display: inline-block;
-    color: #ff7777;
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: .7px;
-    margin-top: 12px;
+.read-link{
+    display:inline-block;
+    background:var(--primary);
+    color:white;
+    text-decoration:none;
+    padding:9px 14px;
+    border-radius:7px;
+    font-size:10px;
+    font-weight:600;
 }
 
-/* MESSAGE */
+.read-link:hover{background:#d90000}
 
-.message {
-    margin-top: 25px;
-    background: #1d1515;
-    border: 1px solid #482020;
-    border-radius: 15px;
-    text-align: center;
-    padding: 23px;
+.feed-status{
+    text-align:center;
+    padding:35px 15px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:13px;
+    color:#aaa;
+    font-size:11px;
+    line-height:2;
 }
 
-.message i {
-    color: var(--primary);
-    font-size: 27px;
-    margin-bottom: 12px;
+.feed-status i{
+    display:block;
+    font-size:25px;
+    color:var(--primary);
+    margin-bottom:12px;
 }
 
-.message h3 {
-    font-size: 16px;
-    margin-bottom: 8px;
+.retry-button,.load-more{
+    margin-top:13px;
+    padding:10px 18px;
+    border:1px solid var(--border);
+    background:#222;
+    color:white;
+    border-radius:8px;
+    font-family:inherit;
+    font-size:10px;
+    cursor:pointer;
 }
 
-.message p {
-    color: var(--gray);
-    font-size: 12px;
-    line-height: 1.8;
+.load-more{
+    display:block;
+    margin:18px auto;
 }
 
-.footer {
-    text-align: center;
-    margin-top: 30px;
-    color: #666;
-    font-size: 11px;
+.load-more[hidden]{display:none}
+
+/* WORLD REGIONS */
+
+.regions{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
+}
+
+.region{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:15px 12px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:13px;
+}
+
+.region-icon{
+    width:40px;
+    height:40px;
+    border-radius:11px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+    background:rgba(255,26,26,.12);
+    color:var(--primary);
+    font-size:18px;
+}
+
+.region h3{font-size:11px;margin-bottom:3px}
+.region span{font-size:9px;color:var(--gray)}
+
+/* DISCOVERY FEATURES */
+
+.features{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
+}
+
+.feature{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:13px;
+    padding:17px 14px;
+}
+
+.feature-icon{
+    width:40px;
+    height:40px;
+    border-radius:11px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:rgba(255,26,26,.12);
+    color:var(--primary);
+    font-size:18px;
+    margin-bottom:12px;
+}
+
+.feature h3{
+    font-size:12px;
+    margin-bottom:6px;
+}
+
+.feature p{
+    color:var(--gray);
+    font-size:10px;
+    line-height:1.8;
+}
+
+/* FOOTER */
+
+.message{
+    margin-top:25px;
+    background:#1d1515;
+    border:1px solid #482020;
+    border-radius:15px;
+    text-align:center;
+    padding:22px;
+}
+
+.message i{
+    color:var(--primary);
+    font-size:25px;
+    margin-bottom:12px;
+}
+
+.message h3{
+    font-size:15px;
+    margin-bottom:8px;
+}
+
+.message p{
+    color:var(--gray);
+    font-size:11px;
+    line-height:1.8;
+}
+
+.footer{
+    text-align:center;
+    margin-top:27px;
+    color:#666;
+    font-size:10px;
+    line-height:1.8;
 }
 
 /* BOTTOM NAV */
 
-.bottom-nav {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    z-index: 100;
-    background: var(--darker);
-    border-top: 1px solid var(--border);
-    display: flex;
-    justify-content: space-around;
-    padding: 12px 0 calc(12px + env(safe-area-inset-bottom));
+.bottom-nav{
+    position:fixed;
+    bottom:0;
+    left:0;
+    right:0;
+    z-index:100;
+    background:var(--darker);
+    border-top:1px solid var(--border);
+    display:flex;
+    justify-content:space-around;
+    padding:12px 0 calc(12px + env(safe-area-inset-bottom));
 }
 
-.nav-item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 5px;
-    color: var(--gray);
-    text-decoration: none;
-    font-size: 10px;
+.nav-item{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:5px;
+    color:var(--gray);
+    text-decoration:none;
+    font-size:10px;
 }
 
-.nav-item i {
-    font-size: 21px;
-}
+.nav-item i{font-size:20px}
+.nav-item.active{color:var(--primary)}
 
-.nav-item.active {
-    color: var(--primary);
-}
-
-@media(max-width:480px) {
-    .regions,
-    .features {
-        grid-template-columns: 1fr;
-    }
-
-    .hero {
-        padding: 40px 15px;
-    }
-
-    .container {
-        padding-left: 13px;
-        padding-right: 13px;
-    }
+@media(max-width:480px){
+    .regions,.features{grid-template-columns:1fr}
+    .hero{padding:37px 15px}
+    .container{padding-left:13px;padding-right:13px}
 }
 </style>
 </head>
@@ -378,46 +494,85 @@ body {
 <header class="header">
     <div class="header-title">Gramite <span>World</span></div>
 
-    <a href="Home.html" class="header-action">
-        <i class="fas fa-house"></i>
-    </a>
+    <div class="header-actions">
+        <button class="header-action" onclick="loadWorld(true)" aria-label="Refresh">
+            <i class="fas fa-rotate-right"></i>
+        </button>
+
+        <a href="Home.html" class="header-action" aria-label="Home">
+            <i class="fas fa-house"></i>
+        </a>
+    </div>
 </header>
 
 <main class="container">
 
-    <section class="hero">
+    <!-- WORLD INTRODUCTION -->
 
+    <section class="hero">
         <div class="globe-icon">
             <i class="fas fa-globe-americas"></i>
         </div>
 
-        <div class="coming-badge">
-            <i class="fas fa-clock"></i>
-            UPCOMING FEATURE
-        </div>
+        <div class="hero-label">WELCOME TO GRAMITE WORLD</div>
 
-        <h1>The World Is <span>Coming</span> to Gramite.</h1>
+        <h1>Explore the <span>World.</span></h1>
 
         <p>
-            Connect beyond borders. Discover people, cultures,
-            ideas and communities from every corner of the world.
-            Your global discovery experience is coming.
+            Discover what is happening around the planet.
+            Explore countries, people, ideas, cultures,
+            science, innovation and global developments.
         </p>
-
     </section>
 
-    <div class="status">
-        <div class="status-dot"></div>
-
+    <div class="intro">
+        <div class="intro-icon">
+            <i class="fas fa-earth-africa"></i>
+        </div>
         <div>
-            <strong>Currently in development</strong>
-            <small>Gramite World is not available yet.</small>
+            <strong>A world without borders.</strong>
+            <small>Discover global stories and developments in one place.</small>
         </div>
     </div>
 
+    <!-- WORLD CONTENT -->
+
+    <h3 class="section-title">
+        <i class="fas fa-compass"></i>
+        Discover the World
+    </h3>
+
+    <div class="categories" id="categories">
+        <button class="category active" data-category="for-you">For You</button>
+        <button class="category" data-category="world">World News</button>
+        <button class="category" data-category="south-africa">South Africa</button>
+        <button class="category" data-category="business">Business</button>
+        <button class="category" data-category="technology">Technology</button>
+        <button class="category" data-category="science">Science</button>
+        <button class="category" data-category="sport">Sport</button>
+    </div>
+
+    <div class="feed-heading">
+        <h3 id="feedTitle">Discover what's happening</h3>
+        <span id="feedCount"></span>
+    </div>
+
+    <section id="worldFeed">
+        <div class="feed-status">
+            <i class="fas fa-spinner fa-spin"></i>
+            Discovering the world...
+        </div>
+    </section>
+
+    <button class="load-more" id="loadMore" hidden>
+        Load More Stories
+    </button>
+
+    <!-- GEOGRAPHICAL DISCOVERY -->
+
     <h3 class="section-title">
         <i class="fas fa-earth-africa"></i>
-        Explore the World
+        Explore by Region
     </h3>
 
     <section class="regions">
@@ -428,7 +583,7 @@ body {
             </div>
             <div>
                 <h3>Africa</h3>
-                <span>Explore African communities</span>
+                <span>People, places and developments</span>
             </div>
         </div>
 
@@ -438,7 +593,7 @@ body {
             </div>
             <div>
                 <h3>North America</h3>
-                <span>Discover North America</span>
+                <span>Explore North America</span>
             </div>
         </div>
 
@@ -448,7 +603,7 @@ body {
             </div>
             <div>
                 <h3>Europe</h3>
-                <span>Explore European communities</span>
+                <span>Discover European developments</span>
             </div>
         </div>
 
@@ -458,7 +613,7 @@ body {
             </div>
             <div>
                 <h3>Asia</h3>
-                <span>Discover Asian communities</span>
+                <span>Explore Asian developments</span>
             </div>
         </div>
 
@@ -468,7 +623,7 @@ body {
             </div>
             <div>
                 <h3>South America</h3>
-                <span>Explore South America</span>
+                <span>Discover South America</span>
             </div>
         </div>
 
@@ -478,15 +633,17 @@ body {
             </div>
             <div>
                 <h3>Oceania</h3>
-                <span>Discover Oceania</span>
+                <span>Explore Oceania</span>
             </div>
         </div>
 
     </section>
 
+    <!-- GLOBAL DISCOVERY AREAS -->
+
     <h3 class="section-title">
         <i class="fas fa-rocket"></i>
-        What's Coming?
+        Explore More
     </h3>
 
     <section class="features">
@@ -496,8 +653,7 @@ body {
                 <i class="fas fa-video"></i>
             </div>
             <h3>Global Discovery</h3>
-            <p>Discover posts and videos shared by people around the world.</p>
-            <span class="feature-label">COMING SOON</span>
+            <p>Discover ideas, videos and content from people around the world.</p>
         </div>
 
         <div class="feature">
@@ -505,44 +661,39 @@ body {
                 <i class="fas fa-users"></i>
             </div>
             <h3>Global Creators</h3>
-            <p>Find creators, innovators and talented people across countries.</p>
-            <span class="feature-label">COMING SOON</span>
+            <p>Explore creators, innovators and talented people across countries.</p>
         </div>
 
         <div class="feature">
             <div class="feature-icon">
-                <i class="fas fa-map-marked-alt"></i>
+                <i class="fas fa-flask"></i>
             </div>
-            <h3>Regional Discovery</h3>
-            <p>Explore content from different countries and geographical regions.</p>
-            <span class="feature-label">COMING SOON</span>
+            <h3>Science & Innovation</h3>
+            <p>Follow discoveries, research, inventions and scientific developments.</p>
         </div>
 
         <div class="feature">
             <div class="feature-icon">
                 <i class="fas fa-landmark"></i>
             </div>
-            <h3>Cultural Highlights</h3>
-            <p>Discover traditions, festivals, food, languages and cultures.</p>
-            <span class="feature-label">COMING SOON</span>
+            <h3>Global Business</h3>
+            <p>Discover international markets, businesses and economic developments.</p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">
+                <i class="fas fa-microchip"></i>
+            </div>
+            <h3>Technology</h3>
+            <p>Stay informed about technology, digital innovation and AI.</p>
         </div>
 
         <div class="feature">
             <div class="feature-icon">
                 <i class="fas fa-comments"></i>
             </div>
-            <h3>International Communities</h3>
-            <p>Connect with communities and people who share your interests.</p>
-            <span class="feature-label">COMING SOON</span>
-        </div>
-
-        <div class="feature">
-            <div class="feature-icon">
-                <i class="fas fa-search"></i>
-            </div>
-            <h3>Global Search</h3>
-            <p>Find people, topics and content from across Gramite.</p>
-            <span class="feature-label">COMING SOON</span>
+            <h3>World Communities</h3>
+            <p>Discover cultures, communities, conversations and different perspectives.</p>
         </div>
 
     </section>
@@ -553,16 +704,15 @@ body {
         <h3>One Platform. A World of Possibilities.</h3>
 
         <p>
-            Gramite aims to bring people closer, inspire
-            creativity and make it easier to discover ideas
-            from different parts of the world.
-            The journey is just beginning.
+            Connect beyond borders. Discover new perspectives,
+            explore ideas and stay connected with developments
+            from every corner of the world.
         </p>
     </section>
 
     <footer class="footer">
         <p>Made with ❤️ by Gramite</p>
-        <p style="margin-top:5px;">Let Gramite Be Born.</p>
+        <p>Let Gramite Be Born.</p>
     </footer>
 
 </main>
@@ -595,6 +745,224 @@ body {
     </a>
 
 </nav>
+
+<script>
+const WORLD_API = "https://api.gramite.online/news/feed.php";
+
+const categoryTitles = {
+    "for-you":"Discover what's happening",
+    "world":"World News",
+    "south-africa":"South African News",
+    "business":"Global Business",
+    "technology":"Technology Around the World",
+    "science":"Science & Innovation",
+    "sport":"World Sport"
+};
+
+let selectedCategory = "for-you";
+let worldArticles = [];
+let visibleArticles = 12;
+
+const worldFeed = document.getElementById("worldFeed");
+const feedTitle = document.getElementById("feedTitle");
+const feedCount = document.getElementById("feedCount");
+const loadMoreButton = document.getElementById("loadMore");
+
+function validUrl(value) {
+    try {
+        const url = new URL(value);
+        if (url.protocol === "https:" || url.protocol === "http:") {
+            return url.href;
+        }
+    } catch(error) {}
+    return "";
+}
+
+function formatArticleDate(value) {
+    if (!value) return "Latest";
+
+    let date;
+
+    if (typeof value === "number" || /^\d+$/.test(String(value))) {
+        const number = Number(value);
+        date = new Date(number < 100000000000 ? number * 1000 : number);
+    } else {
+        date = new Date(value);
+    }
+
+    if (isNaN(date.getTime())) return "Latest";
+
+    return date.toLocaleDateString("en-ZA", {
+        day:"numeric",
+        month:"short",
+        year:"numeric"
+    });
+}
+
+function createArticle(article) {
+    const card = document.createElement("article");
+    card.className = "article";
+
+    const imageUrl = validUrl(article.image || "");
+
+    if (imageUrl) {
+        const image = document.createElement("img");
+        image.className = "article-image";
+        image.src = imageUrl;
+        image.alt = article.title || "World story";
+        image.loading = "lazy";
+        image.onerror = function() {
+            this.remove();
+        };
+        card.appendChild(image);
+    }
+
+    const content = document.createElement("div");
+    content.className = "article-content";
+
+    const meta = document.createElement("div");
+    meta.className = "article-meta";
+
+    const publisher = document.createElement("span");
+    publisher.className = "publisher";
+    publisher.textContent = article.publisher || "GRAMITE WORLD";
+
+    const date = document.createElement("span");
+    date.className = "article-date";
+    date.textContent = formatArticleDate(
+        article.published_at || article.timestamp
+    );
+
+    meta.append(publisher, date);
+
+    const heading = document.createElement("h3");
+    heading.textContent = article.title || "Untitled story";
+
+    const description = document.createElement("p");
+    description.className = "article-description";
+    description.textContent = article.description ||
+        "Open the original article to discover more.";
+
+    const footer = document.createElement("div");
+    footer.className = "article-footer";
+
+    const articleUrl = validUrl(article.url || "");
+
+    if (articleUrl) {
+        const link = document.createElement("a");
+        link.className = "read-link";
+        link.href = articleUrl;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "Read Full Story ↗";
+        footer.appendChild(link);
+    }
+
+    content.append(meta, heading, description, footer);
+    card.appendChild(content);
+
+    return card;
+}
+
+function renderWorldFeed() {
+    worldFeed.replaceChildren();
+
+    const visible = worldArticles.slice(0, visibleArticles);
+
+    feedCount.textContent = worldArticles.length + " stories";
+
+    if (!visible.length) {
+        const empty = document.createElement("div");
+        empty.className = "feed-status";
+        empty.innerHTML =
+            '<i class="fas fa-globe"></i>No stories are available in this category right now.';
+        worldFeed.appendChild(empty);
+        loadMoreButton.hidden = true;
+        return;
+    }
+
+    visible.forEach(article => {
+        worldFeed.appendChild(createArticle(article));
+    });
+
+    loadMoreButton.hidden = visibleArticles >= worldArticles.length;
+}
+
+async function loadWorld(refresh = false) {
+    worldFeed.innerHTML =
+        '<div class="feed-status"><i class="fas fa-spinner fa-spin"></i>Loading stories from around the world...</div>';
+
+    loadMoreButton.hidden = true;
+
+    try {
+        const url = WORLD_API +
+            "?category=" + encodeURIComponent(selectedCategory) +
+            (refresh ? "&_=" + Date.now() : "");
+
+        const response = await fetch(url, {
+            method:"GET",
+            cache:"no-store"
+        });
+
+        if (!response.ok) {
+            throw new Error("Server returned HTTP " + response.status);
+        }
+
+        const data = await response.json();
+
+        if (!data || data.success !== true ||
+            !Array.isArray(data.articles)) {
+            throw new Error("Invalid news API response");
+        }
+
+        worldArticles = data.articles;
+        visibleArticles = 12;
+
+        renderWorldFeed();
+
+    } catch(error) {
+        console.error("Gramite World error:", error);
+
+        worldFeed.innerHTML =
+            '<div class="feed-status">' +
+            '<i class="fas fa-triangle-exclamation"></i>' +
+            'We could not load the latest stories.<br>' +
+            'Please check your internet connection and try again.' +
+            '<br><button class="retry-button" onclick="loadWorld(true)">Try Again</button>' +
+            '</div>';
+
+        feedCount.textContent = "";
+    }
+}
+
+/* CATEGORY SWITCHING */
+
+document.querySelectorAll(".category").forEach(button => {
+    button.addEventListener("click", function() {
+        document.querySelectorAll(".category").forEach(item => {
+            item.classList.remove("active");
+        });
+
+        this.classList.add("active");
+
+        selectedCategory = this.dataset.category;
+        feedTitle.textContent = categoryTitles[selectedCategory];
+
+        loadWorld();
+    });
+});
+
+/* LOAD MORE */
+
+loadMoreButton.addEventListener("click", function() {
+    visibleArticles += 12;
+    renderWorldFeed();
+});
+
+/* INITIAL LOAD */
+
+loadWorld();
+</script>
 
 </body>
 </html>
