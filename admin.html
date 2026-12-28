@@ -39,6 +39,10 @@ td{color:#ddd}
 .list-item{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid #292930;font-size:13px}
 .error{background:#321616;color:#ff7777;padding:15px;border-radius:10px;margin-top:20px;display:none}
 .loading{color:#aaa;margin-top:25px}
+.live-indicator{color:#36c98b;font-size:12px;white-space:nowrap}
+.online-dot{display:inline-block;width:8px;height:8px;background:#36c98b;border-radius:50%;margin-right:7px}
+.live-count{font-size:26px;font-weight:800;margin:10px 0 18px}
+.table-wrap{overflow-x:auto}
 footer{text-align:center;color:#666;padding:30px;font-size:12px}
 
 @media(max-width:850px){
@@ -136,6 +140,41 @@ header{padding:0 16px}
 
 </div>
 
+<!-- LIVE VISITORS -->
+
+<div class="card section">
+
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+<h2 style="margin:0">Live Visitors</h2>
+<span class="live-indicator">
+<span class="online-dot"></span>LIVE
+</span>
+</div>
+
+<div class="live-count" id="liveTotal">0 online</div>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Visitor</th>
+<th>Type</th>
+<th>Current page</th>
+<th>Last activity</th>
+</tr>
+</thead>
+<tbody id="liveVisitors">
+<tr>
+<td colspan="4" class="muted">Loading visitors...</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+</div>
+
+<!-- CHARTS -->
+
 <div class="section-grid">
 
 <div class="card">
@@ -154,10 +193,13 @@ header{padding:0 16px}
 
 </div>
 
+<!-- TOP PAGES AND BROWSERS -->
+
 <div class="section-grid">
 
 <div class="card">
 <h2>Top pages</h2>
+<div class="table-wrap">
 <table>
 <thead>
 <tr>
@@ -169,6 +211,7 @@ header{padding:0 16px}
 <tbody id="pages"></tbody>
 </table>
 </div>
+</div>
 
 <div class="card">
 <h2>Browser statistics</h2>
@@ -177,10 +220,13 @@ header{padding:0 16px}
 
 </div>
 
+<!-- ACTIVITY AND EVENTS -->
+
 <div class="section-grid">
 
 <div class="card">
 <h2>Recent activity</h2>
+<div class="table-wrap">
 <table>
 <thead>
 <tr>
@@ -191,6 +237,7 @@ header{padding:0 16px}
 </thead>
 <tbody id="activity"></tbody>
 </table>
+</div>
 </div>
 
 <div class="card">
@@ -216,11 +263,14 @@ header{padding:0 16px}
 'use strict';
 
 const API='https://api.gramite.online/analytics/dashboard.php';
+const LIVE_API='https://api.gramite.online/analytics/live-visitors.php';
 
 let trafficChart=null;
 let deviceChart=null;
 let refreshTimer=null;
 let authorized=false;
+let loadingDashboard=false;
+let loadingVisitors=false;
 
 const $=id=>document.getElementById(id);
 
@@ -239,6 +289,7 @@ return String(value??'').replace(/[&<>"']/g,char=>({
 }
 
 function redirectHome(){
+
 authorized=false;
 
 if(refreshTimer){
@@ -250,19 +301,22 @@ $('loading').style.display='block';
 $('loading').textContent='Access denied. Redirecting...';
 
 window.location.replace('https://gramite.online/Home.html');
+
 }
 
 function showError(message){
+
 $('loading').style.display='none';
 $('error').style.display='block';
 $('error').textContent=message;
+
 }
 
 async function loadDashboard(){
 
-if(!authorized && $('loading').textContent.includes('Access denied')){
-return;
-}
+if(loadingDashboard)return;
+
+loadingDashboard=true;
 
 $('error').style.display='none';
 $('loading').style.display='block';
@@ -292,8 +346,6 @@ result=await response.json();
 throw new Error('The API returned an invalid response.');
 }
 
-// SERVER-SIDE AUTHORIZATION CHECK
-
 if(response.status===401 || response.status===403){
 redirectHome();
 return;
@@ -307,13 +359,14 @@ if(!result.dashboard){
 throw new Error('Dashboard data is missing.');
 }
 
-// Authorization succeeded.
 authorized=true;
 
 renderDashboard(result.dashboard);
 
 $('loading').style.display='none';
 $('dashboard').style.display='block';
+
+await loadLiveVisitors();
 
 }catch(error){
 
@@ -322,6 +375,10 @@ $('dashboard').style.display='none';
 }
 
 showError(error.message||'Connection failed. Please try again.');
+
+}finally{
+
+loadingDashboard=false;
 
 }
 
@@ -500,17 +557,102 @@ $('eventBreakdown').innerHTML=rows.length
 
 }
 
-$('refresh').addEventListener('click',loadDashboard);
-$('period').addEventListener('change',loadDashboard);
+// LIVE VISITORS
 
-// Initial server-side permission verification.
-loadDashboard();
+async function loadLiveVisitors(){
 
-// Refresh only after successful authorization.
-refreshTimer=setInterval(function(){
-if(authorized){
-loadDashboard();
+if(!authorized || loadingVisitors)return;
+
+loadingVisitors=true;
+
+try{
+
+const response=await fetch(LIVE_API,{
+method:'GET',
+credentials:'include',
+headers:{
+'Accept':'application/json'
+},
+cache:'no-store'
+});
+
+if(response.status===401 || response.status===403){
+redirectHome();
+return;
 }
+
+const data=await response.json();
+
+if(!response.ok || data.status!=='success'){
+throw new Error(data.message||'Unable to load live visitors.');
+}
+
+const visitors=Array.isArray(data.visitors)
+? data.visitors
+: [];
+
+$('liveTotal').textContent=
+number(data.total_online)+' online';
+
+$('liveVisitors').innerHTML=visitors.length
+
+? visitors.map(v=>`
+<tr>
+<td>
+<span class="online-dot"></span>
+<strong>${safe(v.username)}</strong>
+</td>
+<td>${safe(v.visitor_type)}</td>
+<td>${safe(v.current_page)}</td>
+<td>${safe(v.last_seen)}</td>
+</tr>
+`).join('')
+
+: '<tr><td colspan="4" class="muted">No visitors currently online.</td></tr>';
+
+}catch(error){
+
+$('liveVisitors').innerHTML=
+'<tr><td colspan="4" class="muted">Unable to load live visitors.</td></tr>';
+
+console.error('Gramite live visitors:',error);
+
+}finally{
+
+loadingVisitors=false;
+
+}
+
+}
+
+// BUTTONS
+
+$('refresh').addEventListener('click',function(){
+
+loadDashboard();
+
+});
+
+$('period').addEventListener('change',function(){
+
+loadDashboard();
+
+});
+
+// INITIAL AUTHORIZATION
+
+loadDashboard();
+
+// AUTOMATIC REFRESH EVERY 30 SECONDS
+
+refreshTimer=setInterval(function(){
+
+if(authorized){
+
+loadDashboard();
+
+}
+
 },30000);
 
 })();
