@@ -4903,5 +4903,52 @@ async function enableGramiteNotifications() {
 }
 </script>
 
+<script>
+(function () {
+    "use strict";
+
+    const TRACK_URL = "https://api.gramite.online/analytics/track.php";
+    let lastTrackedKey = "";
+
+    function trackPageView() {
+        const key = `${window.location.pathname}|${Date.now().toString().slice(0, -3)}`;
+        if (key === lastTrackedKey) return;
+        lastTrackedKey = key;
+
+        fetch(TRACK_URL, {
+            method: "POST",
+            credentials: "include",
+            keepalive: true,
+            headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            },
+            body: JSON.stringify({
+                page: window.location.pathname,
+                event: "page_view",
+                category: "website"
+            })
+        })
+        .then(async (response) => {
+            const data = await response.json().catch(() => null);
+            if (!response.ok || !data || data.status !== "success") {
+                console.error("Gramite analytics:", data?.message || `HTTP ${response.status}`);
+            }
+        })
+        .catch((error) => {
+            console.error("Gramite analytics connection failed:", error);
+        });
+    }
+
+    trackPageView();
+
+    window.addEventListener("pageshow", (event) => {
+        if (event.persisted) {
+            trackPageView();
+        }
+    });
+})();
+</script>
+
 </body>
 </html>
