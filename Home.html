@@ -4950,5 +4950,42 @@ async function enableGramiteNotifications() {
 })();
 </script>
 
+<script>
+(function () {
+    const TRACK_URL = 'https://api.gramite.online/analytics/track.php';
+
+    function sendHeartbeat() {
+        if (document.visibilityState !== 'visible') {
+            return;
+        }
+
+        fetch(TRACK_URL, {
+            method: 'POST',
+            credentials: 'include',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                page: window.location.pathname,
+                event: 'heartbeat',
+                category: 'presence'
+            })
+        }).catch(function (error) {
+            console.error('Gramite heartbeat failed:', error);
+        });
+    }
+
+    sendHeartbeat();
+
+    setInterval(sendHeartbeat, 30000);
+
+    document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'visible') {
+            sendHeartbeat();
+        }
+    });
+})();
+</script>
+
 </body>
 </html>
