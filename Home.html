@@ -419,24 +419,6 @@ a {text-decoration:none;color:inherit}
   color: #aaa;
   font-size: 13px;
 }
-.pictures-grid {
-  display: grid !important;
-  grid-template-columns: minmax(0, 1fr) !important;
-  gap: 24px !important;
-  width: 100%;
-}
-.pictures-grid img {
-  display: block;
-  width: 100% !important;
-  height: auto !important;
-  max-height: none !important;
-  aspect-ratio: auto !important;
-  object-fit: contain !important;
-  border-radius: 12px;
-  border: 1px solid #2a2a2a;
-  background: #151515;
-  cursor: pointer;
-}
 .load-pictures-btn {
   width: 100%;
   margin: 20px 0;
@@ -459,6 +441,182 @@ a {text-decoration:none;color:inherit}
 .load-pictures-btn:disabled {
   opacity: 0.6;
   cursor: not-allowed;
+}
+
+/* ============ GRAMITE SOCIAL PICTURE POSTS ============ */
+.pictures-grid {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 22px !important;
+  width: 100%;
+}
+
+.gramite-picture-post {
+  width: 100%;
+  background: #171717;
+  border: 1px solid #292929;
+  border-radius: 14px;
+  overflow: hidden;
+  color: white;
+}
+
+.picture-post-header {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 14px;
+}
+
+.picture-avatar {
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #ff1a1a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 19px;
+}
+
+.picture-user-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.picture-username {
+  font-size: 14px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.picture-handle {
+  color: #999;
+  font-size: 12px;
+  margin-top: 3px;
+  overflow-wrap: anywhere;
+}
+
+.picture-more {
+  font-size: 23px;
+  color: #aaa;
+  line-height: 1;
+}
+
+.picture-caption {
+  padding: 0 14px 13px;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.picture-post-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+  background: #080808;
+  cursor: pointer;
+}
+
+.picture-credit {
+  padding: 10px 14px;
+  font-size: 11px;
+  color: #999;
+  border-bottom: 1px solid #303030;
+}
+
+.picture-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 13px 5px;
+  border-bottom: 1px solid #303030;
+}
+
+.picture-action {
+  background: transparent;
+  border: none;
+  color: #ddd;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px;
+  cursor: pointer;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.picture-action.liked {
+  color: #ff3030;
+}
+
+.picture-action span {
+  font-size: 19px;
+  line-height: 1;
+}
+
+.picture-comments {
+  padding: 12px;
+}
+
+.picture-comment-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 10px;
+}
+
+.picture-comment {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #ddd;
+  overflow-wrap: anywhere;
+}
+
+.picture-comment strong {
+  color: white;
+  margin-right: 5px;
+}
+
+.picture-comment-form {
+  display: flex;
+  gap: 8px;
+}
+
+.picture-comment-form input {
+  flex: 1;
+  min-width: 0;
+  background: #252525;
+  border: 1px solid #383838;
+  border-radius: 20px;
+  padding: 11px 13px;
+  color: white;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px;
+  outline: none;
+}
+
+.picture-comment-form input:focus {
+  border-color: #ff1a1a;
+}
+
+.picture-comment-form button {
+  background: #ff1a1a;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  padding: 0 16px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: bold;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
 /* ============ POST CARD ============ */
@@ -3977,10 +4135,248 @@ document.querySelectorAll('.nav-link.pencil-link').forEach(link => {
     if (!container || !loadButton) return;
 
     const API = 'https://api.gramite.online/images/feed.php';
+    const LIKES_KEY = 'gramite_picture_likes_v1';
+    const COMMENTS_KEY = 'gramite_picture_comments_v1';
 
     let page = 1;
     let loading = false;
     let hasMore = true;
+
+    function readStorage(key) {
+        try {
+            return JSON.parse(localStorage.getItem(key) || '{}') || {};
+        } catch (e) {
+            return {};
+        }
+    }
+
+    function writeStorage(key, value) {
+        try {
+            localStorage.setItem(key, JSON.stringify(value));
+        } catch (e) {}
+    }
+
+    const likedState = readStorage(LIKES_KEY);
+    const commentsState = readStorage(COMMENTS_KEY);
+
+    function getPictureKey(picture, index) {
+        return String(picture.id || picture.full_image_url || picture.image_url || index);
+    }
+
+    function renderComments(listEl, comments) {
+        listEl.innerHTML = '';
+        comments.forEach(function (comment) {
+            const item = document.createElement('div');
+            item.className = 'picture-comment';
+
+            const author = document.createElement('strong');
+            author.textContent = comment.author || 'Gramite member';
+
+            item.appendChild(author);
+            item.appendChild(document.createTextNode(comment.text || ''));
+            listEl.appendChild(item);
+        });
+    }
+
+    function createPicturePost(picture, index) {
+        const key = getPictureKey(picture, index);
+        const photographer = (picture.user || picture.author || 'Gramite Creator').trim();
+        const handle = '@' + photographer.toLowerCase().replace(/[^a-z0-9_]+/g, '').slice(0, 18 || 'gramite');
+        const initial = photographer.charAt(0).toUpperCase() || 'G';
+        const caption = picture.tags || 'Captured in nature';
+        const credit = picture.source || picture.credit || 'Source: Pixabay via Gramite';
+
+        const baseLikes = Number(picture.likes ?? picture.likes_count ?? 0) || 0;
+        const isLiked = Boolean(likedState[key]);
+        const likeCount = baseLikes + (isLiked ? 1 : 0);
+        const comments = Array.isArray(commentsState[key]) ? commentsState[key] : [];
+
+        const article = document.createElement('article');
+        article.className = 'gramite-picture-post';
+
+        // Header
+        const header = document.createElement('div');
+        header.className = 'picture-post-header';
+
+        const avatar = document.createElement('div');
+        avatar.className = 'picture-avatar';
+        avatar.textContent = initial;
+
+        const userInfo = document.createElement('div');
+        userInfo.className = 'picture-user-info';
+
+        const username = document.createElement('div');
+        username.className = 'picture-username';
+        username.textContent = photographer;
+
+        const handleEl = document.createElement('div');
+        handleEl.className = 'picture-handle';
+        handleEl.textContent = handle;
+
+        userInfo.appendChild(username);
+        userInfo.appendChild(handleEl);
+
+        const more = document.createElement('div');
+        more.className = 'picture-more';
+        more.textContent = '⋯';
+
+        header.appendChild(avatar);
+        header.appendChild(userInfo);
+        header.appendChild(more);
+        article.appendChild(header);
+
+        // Caption
+        const captionEl = document.createElement('div');
+        captionEl.className = 'picture-caption';
+        captionEl.textContent = caption;
+        article.appendChild(captionEl);
+
+        // Image
+        const image = document.createElement('img');
+        image.className = 'picture-post-image';
+        image.src = picture.image_url;
+        image.alt = caption;
+        image.loading = 'lazy';
+        image.addEventListener('click', function () {
+            const targetUrl = picture.full_image_url || picture.image_url;
+            if (typeof openLightbox === 'function') {
+                openLightbox(targetUrl);
+            } else {
+                window.open(targetUrl, '_blank', 'noopener');
+            }
+        });
+        article.appendChild(image);
+
+        // Credit
+        const creditEl = document.createElement('div');
+        creditEl.className = 'picture-credit';
+        creditEl.textContent = credit;
+        article.appendChild(creditEl);
+
+        // Actions
+        const actions = document.createElement('div');
+        actions.className = 'picture-actions';
+
+        const likeBtn = document.createElement('button');
+        likeBtn.type = 'button';
+        likeBtn.className = 'picture-action' + (isLiked ? ' liked' : '');
+        const likeIcon = document.createElement('span');
+        likeIcon.textContent = isLiked ? '♥' : '♡';
+        const likeText = document.createElement('b');
+        likeText.textContent = String(likeCount);
+        likeBtn.appendChild(likeIcon);
+        likeBtn.appendChild(likeText);
+
+        const commentBtn = document.createElement('button');
+        commentBtn.type = 'button';
+        commentBtn.className = 'picture-action';
+        const commentIcon = document.createElement('span');
+        commentIcon.textContent = '💬';
+        const commentText = document.createElement('b');
+        commentText.textContent = String(comments.length);
+        commentBtn.appendChild(commentIcon);
+        commentBtn.appendChild(commentText);
+
+        const shareBtn = document.createElement('button');
+        shareBtn.type = 'button';
+        shareBtn.className = 'picture-action';
+        const shareIcon = document.createElement('span');
+        shareIcon.textContent = '↗';
+        const shareText = document.createElement('b');
+        shareText.textContent = 'Share';
+        shareBtn.appendChild(shareIcon);
+        shareBtn.appendChild(shareText);
+
+        actions.appendChild(likeBtn);
+        actions.appendChild(commentBtn);
+        actions.appendChild(shareBtn);
+        article.appendChild(actions);
+
+        // Comments section
+        const commentsSection = document.createElement('div');
+        commentsSection.className = 'picture-comments';
+
+        const commentList = document.createElement('div');
+        commentList.className = 'picture-comment-list';
+        renderComments(commentList, comments);
+
+        const form = document.createElement('form');
+        form.className = 'picture-comment-form';
+
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.placeholder = 'Write a comment...';
+        input.maxLength = 500;
+        input.required = true;
+
+        const submitBtn = document.createElement('button');
+        submitBtn.type = 'submit';
+        submitBtn.textContent = 'Post';
+
+        form.appendChild(input);
+        form.appendChild(submitBtn);
+
+        commentsSection.appendChild(commentList);
+        commentsSection.appendChild(form);
+        article.appendChild(commentsSection);
+
+        // Wire Like
+        likeBtn.addEventListener('click', function () {
+            const nextLiked = !likedState[key];
+            likedState[key] = nextLiked;
+            writeStorage(LIKES_KEY, likedState);
+
+            likeBtn.classList.toggle('liked', nextLiked);
+            likeIcon.textContent = nextLiked ? '♥' : '♡';
+            likeText.textContent = String(baseLikes + (nextLiked ? 1 : 0));
+        });
+
+        // Wire Comment focus
+        commentBtn.addEventListener('click', function () {
+            input.focus();
+            input.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+
+        // Wire Share
+        shareBtn.addEventListener('click', async function () {
+            const shareUrl = picture.full_image_url || picture.image_url || window.location.href;
+            try {
+                if (navigator.share) {
+                    await navigator.share({
+                        title: photographer + ' on Gramite',
+                        text: caption,
+                        url: shareUrl
+                    });
+                } else if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(shareUrl);
+                    shareText.textContent = 'Copied';
+                    setTimeout(function () { shareText.textContent = 'Share'; }, 1500);
+                }
+            } catch (err) {
+                if (err && err.name !== 'AbortError') {
+                    console.error('Picture share error:', err);
+                }
+            }
+        });
+
+        // Wire Comment submit
+        form.addEventListener('submit', function (event) {
+            event.preventDefault();
+            const text = input.value.trim();
+            if (!text) return;
+
+            const updated = Array.isArray(commentsState[key]) ? commentsState[key].slice() : [];
+            updated.push({ author: 'You', text: text });
+            commentsState[key] = updated;
+            writeStorage(COMMENTS_KEY, commentsState);
+
+            renderComments(commentList, updated);
+            commentText.textContent = String(updated.length);
+            input.value = '';
+        });
+
+        return article;
+    }
 
     async function loadPictures() {
         if (loading || !hasMore) return;
@@ -4008,25 +4404,14 @@ document.querySelectorAll('.nav-link.pencil-link').forEach(link => {
                 container.innerHTML = '';
             }
 
-            data.images.forEach(function (picture) {
-                const image = document.createElement('img');
+            const images = Array.isArray(data.images) ? data.images : [];
+            const startIndex = container.children.length;
 
-                image.src = picture.image_url;
-                image.alt = picture.tags || 'Gramite picture';
-                image.loading = 'lazy';
-
-                image.addEventListener('click', function () {
-                    window.open(
-                        picture.full_image_url,
-                        '_blank',
-                        'noopener'
-                    );
-                });
-
-                container.appendChild(image);
+            images.forEach(function (picture, idx) {
+                container.appendChild(createPicturePost(picture, startIndex + idx));
             });
 
-            hasMore = data.has_more;
+            hasMore = Boolean(data.has_more);
             page++;
 
             loadButton.textContent = hasMore
