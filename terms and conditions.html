@@ -2,969 +2,1492 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Terms & Conditions · Gramite</title>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary: #ff0000;
-            --primary-dark: #e60000;
-            --dark: #121212;
-            --darker: #0a0a0a;
-            --light: #f8f8f8;
-            --gray: #808080;
-            --dark-gray: #2e2e2e;
-            --card-bg: #1a1a1a;
-            --card-border: #333333;
-            --success: #00ff88;
-            --danger: #ff0000;
-            --font-family: 'Poppins', sans-serif;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="description" content="Read the Terms and Conditions governing your use of Gramite.">
+<title>Terms & Conditions · Gramite</title>
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-        body {
-            font-family: var(--font-family);
-            background-color: var(--dark);
-            color: var(--light);
-            min-height: 100vh;
-            display: flex;
-        }
+<style>
+:root{
+--primary:#ff0000;
+--primary-dark:#d90000;
+--dark:#121212;
+--darker:#080808;
+--light:#f8f8f8;
+--gray:#999;
+--dark-gray:#292929;
+--card-bg:#191919;
+--card-border:#303030;
+--success:#00d889;
+--font:'Poppins',sans-serif;
+}
 
-        /* Scrollbar styling */
-        ::-webkit-scrollbar {
-            width: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: var(--darker);
-        }
-        ::-webkit-scrollbar-thumb {
-            background: var(--primary);
-            border-radius: 3px;
-        }
+*{margin:0;padding:0;box-sizing:border-box}
 
-        /* ===== SIDEBAR ===== */
-        .sidebar {
-            width: 72px;
-            background: var(--darker);
-            height: 100vh;
-            position: fixed;
-            left: 0;
-            top: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 20px 0;
-            border-right: 1px solid var(--dark-gray);
-            z-index: 100;
-            overflow-y: auto;
-        }
+html{scroll-behavior:smooth}
 
-        .sidebar .logo {
-            font-size: 22px;
-            font-weight: 700;
-            color: var(--primary);
-            margin-bottom: 30px;
-            letter-spacing: -0.5px;
-        }
+body{
+font-family:var(--font);
+background:var(--dark);
+color:var(--light);
+min-height:100vh;
+}
 
-        .sidebar .nav-items {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            flex: 1;
-        }
+button{font-family:inherit}
 
-        .sidebar .nav-item {
-            width: 44px;
-            height: 44px;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--gray);
-            transition: all 0.3s ease;
-            cursor: pointer;
-            position: relative;
-        }
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--darker)}
+::-webkit-scrollbar-thumb{background:var(--primary);border-radius:5px}
 
-        .sidebar .nav-item:hover {
-            background: rgba(255, 255, 255, 0.05);
-            color: var(--light);
-        }
+/* MAIN SIDEBAR */
 
-        .sidebar .nav-item.active {
-            background: var(--primary);
-            color: white;
-        }
+.sidebar{
+width:72px;
+background:var(--darker);
+height:100vh;
+position:fixed;
+left:0;top:0;
+display:flex;
+flex-direction:column;
+align-items:center;
+padding:20px 0;
+border-right:1px solid var(--dark-gray);
+z-index:100;
+overflow-y:auto;
+}
 
-        .sidebar .nav-item i {
-            font-size: 20px;
-        }
+.logo{
+font-size:23px;
+font-weight:700;
+color:var(--primary);
+margin-bottom:30px;
+}
 
-        .sidebar .nav-item .badge {
-            position: absolute;
-            top: -4px;
-            right: -4px;
-            background: var(--primary);
-            color: white;
-            font-size: 9px;
-            padding: 2px 6px;
-            border-radius: 10px;
-            font-weight: 600;
-            min-width: 18px;
-            text-align: center;
-        }
+.nav-items,.bottom-nav{
+display:flex;
+flex-direction:column;
+gap:9px;
+}
 
-        .sidebar .bottom-nav {
-            margin-top: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
+.nav-items{flex:1}
 
-        /* ===== MAIN CONTENT ===== */
-        .main-container {
-            margin-left: 72px;
-            flex: 1;
-            padding: 30px 40px;
-            max-width: calc(100% - 72px);
-            overflow-y: auto;
-            height: 100vh;
-        }
+.sidebar .nav-item{
+width:44px;
+height:44px;
+border-radius:12px;
+display:flex;
+align-items:center;
+justify-content:center;
+color:var(--gray);
+cursor:pointer;
+position:relative;
+text-decoration:none;
+transition:.2s;
+}
 
-        .page-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 30px;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
+.sidebar .nav-item:hover{
+background:#222;
+color:white;
+}
 
-        .page-header h1 {
-            font-size: 28px;
-            font-weight: 700;
-        }
+.sidebar .nav-item i{font-size:19px}
 
-        .page-header .subtitle {
-            color: var(--gray);
-            font-size: 14px;
-        }
+.sidebar .nav-item.active{
+background:var(--primary);
+color:white;
+}
 
-        .last-updated {
-            color: var(--gray);
-            font-size: 13px;
-            background: var(--card-bg);
-            padding: 8px 16px;
-            border-radius: 8px;
-            border: 1px solid var(--card-border);
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-        }
+/* MAIN */
 
-        .last-updated i {
-            color: var(--primary);
-        }
+.main-container{
+margin-left:72px;
+padding:30px 40px;
+max-width:calc(100% - 72px);
+min-height:100vh;
+}
 
-        /* ===== TERMS CONTENT ===== */
-        .terms-container {
-            display: flex;
-            gap: 30px;
-        }
+.page-header{
+display:flex;
+justify-content:space-between;
+align-items:flex-start;
+flex-wrap:wrap;
+gap:15px;
+margin-bottom:30px;
+}
 
-        /* Sidebar navigation */
-        .terms-nav {
-            width: 220px;
-            min-width: 220px;
-            position: sticky;
-            top: 0;
-            height: fit-content;
-            max-height: calc(100vh - 120px);
-            overflow-y: auto;
-        }
+.page-header h1{
+font-size:28px;
+font-weight:700;
+}
 
-        .terms-nav .nav-item {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 10px 14px;
-            border-radius: 10px;
-            color: var(--gray);
-            cursor: pointer;
-            transition: all 0.3s ease;
-            font-weight: 500;
-            font-size: 13px;
-            margin-bottom: 2px;
-        }
+.subtitle{
+color:var(--gray);
+font-size:14px;
+margin-top:5px;
+}
 
-        .terms-nav .nav-item:hover {
-            background: rgba(255, 255, 255, 0.05);
-            color: var(--light);
-        }
+.last-updated{
+color:var(--gray);
+font-size:12px;
+background:var(--card-bg);
+padding:10px 15px;
+border-radius:9px;
+border:1px solid var(--card-border);
+display:flex;
+align-items:center;
+gap:9px;
+}
 
-        .terms-nav .nav-item.active {
-            background: rgba(255, 0, 80, 0.1);
-            color: var(--primary);
-        }
+.last-updated i{color:var(--primary)}
 
-        .terms-nav .nav-item i {
-            width: 18px;
-            font-size: 14px;
-        }
+/* TERMS LAYOUT */
 
-        .terms-nav .nav-divider {
-            height: 1px;
-            background: var(--dark-gray);
-            margin: 8px 0;
-        }
+.terms-container{
+display:flex;
+gap:30px;
+align-items:flex-start;
+}
 
-        /* Terms content */
-        .terms-content {
-            flex: 1;
-        }
+.terms-nav{
+width:220px;
+min-width:220px;
+position:sticky;
+top:20px;
+max-height:calc(100vh - 40px);
+overflow-y:auto;
+padding-right:5px;
+}
 
-        .terms-section {
-            display: none;
-            animation: fadeIn 0.4s ease;
-        }
+.terms-nav .nav-item{
+display:flex;
+align-items:center;
+gap:12px;
+padding:11px 13px;
+border-radius:10px;
+color:var(--gray);
+cursor:pointer;
+transition:.2s;
+font-size:12px;
+font-weight:500;
+margin-bottom:3px;
+border:0;
+background:transparent;
+width:100%;
+text-align:left;
+}
 
-        .terms-section.active {
-            display: block;
-        }
+.terms-nav .nav-item:hover{
+background:#222;
+color:white;
+}
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+.terms-nav .nav-item.active{
+background:rgba(255,0,0,.12);
+color:var(--primary);
+}
 
-        .terms-section h2 {
-            font-size: 22px;
-            font-weight: 600;
-            margin-bottom: 6px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
+.terms-nav .nav-item i{
+width:18px;
+text-align:center;
+}
 
-        .terms-section h2 i {
-            color: var(--primary);
-        }
+.nav-divider{
+height:1px;
+background:var(--dark-gray);
+margin:9px 0;
+}
 
-        .terms-section .section-desc {
-            color: var(--gray);
-            font-size: 14px;
-            margin-bottom: 24px;
-        }
+.terms-content{flex:1;min-width:0}
 
-        /* Terms cards */
-        .terms-card {
-            background: var(--card-bg);
-            border-radius: 16px;
-            padding: 24px;
-            border: 1px solid var(--card-border);
-            margin-bottom: 20px;
-        }
+.terms-section{
+display:none;
+animation:fadeIn .3s ease;
+}
 
-        .terms-card .card-title {
-            font-size: 16px;
-            font-weight: 600;
-            margin-bottom: 12px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
+.terms-section.active{display:block}
 
-        .terms-card .card-title i {
-            color: var(--primary);
-        }
+@keyframes fadeIn{
+from{opacity:0;transform:translateY(8px)}
+to{opacity:1;transform:translateY(0)}
+}
 
-        .terms-card .card-content {
-            color: var(--gray);
-            line-height: 1.8;
-            font-size: 14px;
-        }
+.terms-section h2{
+font-size:22px;
+font-weight:600;
+margin-bottom:6px;
+display:flex;
+align-items:center;
+gap:11px;
+}
 
-        .terms-card .card-content p {
-            margin-bottom: 12px;
-        }
+.terms-section h2 i{color:var(--primary)}
 
-        .terms-card .card-content ul {
-            list-style: none;
-            padding-left: 0;
-        }
+.section-desc{
+color:var(--gray);
+font-size:13px;
+margin-bottom:23px;
+}
 
-        .terms-card .card-content ul li {
-            padding: 6px 0 6px 28px;
-            position: relative;
-        }
+/* CARDS */
 
-        .terms-card .card-content ul li::before {
-            content: '▸';
-            position: absolute;
-            left: 0;
-            color: var(--primary);
-            font-weight: 700;
-        }
+.terms-card{
+background:var(--card-bg);
+border:1px solid var(--card-border);
+border-radius:15px;
+padding:24px;
+margin-bottom:18px;
+}
 
-        .terms-card .card-content strong {
-            color: var(--light);
-        }
+.card-title{
+font-size:15px;
+font-weight:600;
+margin-bottom:13px;
+display:flex;
+align-items:center;
+gap:10px;
+}
 
-        .terms-card .highlight-box {
-            background: rgba(255, 0, 80, 0.05);
-            border-left: 3px solid var(--primary);
-            padding: 16px 20px;
-            border-radius: 0 8px 8px 0;
-            margin: 12px 0;
-        }
+.card-title i{color:var(--primary)}
 
-        .terms-card .highlight-box strong {
-            color: var(--primary);
-        }
+.card-content{
+color:#aaa;
+font-size:13px;
+line-height:1.9;
+}
 
-        /* ===== ACCEPTANCE SECTION ===== */
-        .acceptance-section {
-            margin-top: 30px;
-            padding: 24px;
-            background: var(--card-bg);
-            border-radius: 16px;
-            border: 1px solid var(--card-border);
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-        }
+.card-content p{margin-bottom:12px}
 
-        .acceptance-section .left {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-        }
+.card-content ul{
+list-style:none;
+margin:10px 0;
+}
 
-        .acceptance-section .left .checkbox {
-            width: 24px;
-            height: 24px;
-            border: 2px solid var(--card-border);
-            border-radius: 6px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.3s ease;
-            flex-shrink: 0;
-        }
+.card-content li{
+position:relative;
+padding:5px 0 5px 25px;
+}
 
-        .acceptance-section .left .checkbox.active {
-            background: var(--primary);
-            border-color: var(--primary);
-        }
+.card-content li:before{
+content:"▸";
+position:absolute;
+left:0;
+color:var(--primary);
+font-weight:bold;
+}
 
-        .acceptance-section .left .checkbox.active i {
-            display: block;
-        }
+.card-content strong{color:#fff}
 
-        .acceptance-section .left .checkbox i {
-            display: none;
-            color: white;
-            font-size: 14px;
-        }
+.card-content a{
+color:var(--primary);
+text-decoration:none;
+}
 
-        .acceptance-section .left .text {
-            color: var(--gray);
-            font-size: 14px;
-        }
+.card-content a:hover{text-decoration:underline}
 
-        .acceptance-section .left .text strong {
-            color: var(--light);
-        }
+.highlight-box{
+background:rgba(255,0,0,.055);
+border-left:3px solid var(--primary);
+padding:15px 18px;
+border-radius:0 8px 8px 0;
+margin:14px 0;
+}
 
-        .accept-btn {
-            padding: 10px 28px;
-            background: var(--primary);
-            color: white;
-            border: none;
-            border-radius: 10px;
-            font-family: var(--font-family);
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
+.highlight-box strong{color:var(--primary)}
 
-        .accept-btn:hover {
-            background: var(--primary-dark);
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(255, 0, 80, 0.3);
-        }
+.small-note{
+font-size:11px;
+color:#777;
+margin-top:12px;
+}
 
-        .accept-btn:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-            transform: none !important;
-        }
+/* ACCEPTANCE */
 
-        /* ===== RESPONSIVE ===== */
-        @media (max-width: 1024px) {
-            .terms-container {
-                flex-direction: column;
-            }
-            .terms-nav {
-                width: 100%;
-                min-width: unset;
-                display: flex;
-                flex-wrap: wrap;
-                gap: 4px;
-                position: relative;
-                max-height: none;
-                overflow-y: visible;
-            }
-            .terms-nav .nav-item {
-                padding: 8px 14px;
-                font-size: 12px;
-            }
-            .terms-nav .nav-divider {
-                display: none;
-            }
-            .main-container {
-                padding: 20px;
-            }
-        }
+.acceptance-section{
+margin-top:28px;
+padding:24px;
+background:var(--card-bg);
+border:1px solid var(--card-border);
+border-radius:15px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+gap:18px;
+}
 
-        @media (max-width: 768px) {
-            .sidebar {
-                width: 60px;
-            }
-            .sidebar .logo {
-                font-size: 18px;
-            }
-            .sidebar .nav-item {
-                width: 40px;
-                height: 40px;
-            }
-            .sidebar .nav-item i {
-                font-size: 17px;
-            }
-            .main-container {
-                margin-left: 60px;
-                max-width: calc(100% - 60px);
-                padding: 16px;
-            }
-            .page-header h1 {
-                font-size: 22px;
-            }
-            .terms-card {
-                padding: 16px;
-            }
-            .acceptance-section {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-            .accept-btn {
-                width: 100%;
-                justify-content: center;
-            }
-            .last-updated {
-                width: 100%;
-                justify-content: center;
-            }
-        }
+.acceptance-left{
+display:flex;
+align-items:center;
+gap:13px;
+flex:1;
+}
 
-        @media (max-width: 480px) {
-            .page-header {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-            .terms-section h2 {
-                font-size: 18px;
-            }
-            .terms-card .card-content {
-                font-size: 13px;
-            }
-            .terms-nav .nav-item {
-                font-size: 11px;
-                padding: 6px 12px;
-            }
-        }
+.acceptance-left input{
+width:21px;
+height:21px;
+accent-color:var(--primary);
+cursor:pointer;
+flex-shrink:0;
+}
 
-        /* Toast notification */
-        .toast {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            background: var(--card-bg);
-            border: 1px solid var(--primary);
-            padding: 16px 24px;
-            border-radius: 12px;
-            box-shadow: 0 8px 30px rgba(0,0,0,0.5);
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            transform: translateY(100px);
-            opacity: 0;
-            transition: all 0.4s ease;
-            z-index: 1001;
-        }
+.acceptance-text{
+font-size:13px;
+color:var(--gray);
+}
 
-        .toast.show {
-            transform: translateY(0);
-            opacity: 1;
-        }
+.acceptance-text strong{
+color:white;
+display:block;
+margin-bottom:4px;
+}
 
-        .toast i {
-            color: var(--success);
-            font-size: 20px;
-        }
-    </style>
+.accept-btn{
+padding:12px 25px;
+background:var(--primary);
+color:white;
+border:0;
+border-radius:9px;
+font-weight:600;
+font-size:13px;
+cursor:pointer;
+transition:.2s;
+}
+
+.accept-btn:hover:not(:disabled){
+background:var(--primary-dark);
+transform:translateY(-2px);
+}
+
+.accept-btn:disabled{
+opacity:.4;
+cursor:not-allowed;
+}
+
+.accept-btn i{margin-right:7px}
+
+/* STATUS */
+
+.accepted-status{
+display:none;
+padding:15px;
+border:1px solid rgba(0,216,137,.3);
+background:rgba(0,216,137,.06);
+border-radius:10px;
+color:var(--success);
+font-size:12px;
+margin-top:14px;
+line-height:1.7;
+}
+
+.accepted-status.show{display:block}
+
+/* TOAST */
+
+.toast{
+position:fixed;
+bottom:25px;
+right:25px;
+background:#1b1b1b;
+border:1px solid var(--primary);
+padding:15px 22px;
+border-radius:10px;
+display:flex;
+align-items:center;
+gap:12px;
+opacity:0;
+transform:translateY(30px);
+transition:.3s;
+z-index:1000;
+pointer-events:none;
+font-size:13px;
+}
+
+.toast.show{
+opacity:1;
+transform:translateY(0);
+}
+
+.toast i{color:var(--success)}
+
+/* MOBILE */
+
+@media(max-width:1024px){
+.terms-container{flex-direction:column}
+.terms-nav{
+width:100%;
+min-width:0;
+position:relative;
+top:auto;
+max-height:none;
+overflow:visible;
+display:flex;
+flex-wrap:wrap;
+gap:4px;
+}
+.terms-nav .nav-item{
+width:auto;
+padding:9px 12px;
+}
+.nav-divider{display:none}
+.main-container{padding:22px}
+}
+
+@media(max-width:768px){
+.sidebar{width:58px}
+.sidebar .nav-item{width:40px;height:40px}
+.sidebar .nav-item i{font-size:17px}
+.logo{font-size:20px}
+.main-container{
+margin-left:58px;
+max-width:calc(100% - 58px);
+padding:17px;
+}
+.page-header h1{font-size:23px}
+.terms-card{padding:17px}
+.acceptance-section{align-items:stretch;flex-direction:column}
+.accept-btn{width:100%}
+}
+
+@media(max-width:480px){
+.page-header{flex-direction:column}
+.last-updated{width:100%}
+.terms-section h2{font-size:19px}
+.card-content{font-size:12px}
+.terms-nav .nav-item{font-size:11px;padding:8px 10px}
+.toast{left:15px;right:15px;bottom:15px}
+}
+</style>
 </head>
+
 <body>
 
-    <!-- ===== SIDEBAR ===== -->
-    <div class="sidebar">
-        <div class="logo">G</div>
-        <div class="nav-items">
-            <div class="nav-item" onclick="window.location.href='Home.html'">
-                <i class="fas fa-home"></i>
-            </div>
-            <div class="nav-item" onclick="window.location.href='chathome.html'">
-                <i class="fas fa-comment-dots"></i>
-                <span class="badge">12</span>
-            </div>
-            <div class="nav-item" onclick="window.location.href='groups.html'">
-                <i class="fas fa-users"></i>
-                <span class="badge">8</span>
-            </div>
-            <div class="nav-item" onclick="window.location.href='notification.html'">
-                <i class="fas fa-bell"></i>
-                <span class="badge">3</span>
-            </div>
-            <div class="nav-item" onclick="window.location.href='searching.html'">
-                <i class="fas fa-search"></i>
-            </div>
-        </div>
-        <div class="bottom-nav">
-            <div class="nav-item" onclick="window.location.href='settings.html'">
-                <i class="fas fa-cog"></i>
-            </div>
-            <div class="nav-item" onclick="window.location.href='menu.html'">
-                <i class="fas fa-bars"></i>
-            </div>
-        </div>
-    </div>
+<!-- SIDEBAR -->
 
-    <!-- ===== MAIN CONTENT ===== -->
-    <div class="main-container">
-        <div class="page-header">
-            <div>
-                <h1>Terms & Conditions</h1>
-                <div class="subtitle">Please read these terms carefully before using Gramite</div>
-            </div>
-            <div class="last-updated">
-                <i class="fas fa-clock"></i> Last Updated: July 13, 2026
-            </div>
-        </div>
+<aside class="sidebar">
+<div class="logo">G</div>
 
-        <div class="terms-container">
-            <!-- Navigation -->
-            <div class="terms-nav">
-                <div class="nav-item active" data-section="overview" onclick="switchSection('overview')">
-                    <i class="fas fa-info-circle"></i> Overview
-                </div>
-                <div class="nav-item" data-section="acceptance" onclick="switchSection('acceptance')">
-                    <i class="fas fa-check-circle"></i> Acceptance
-                </div>
-                <div class="nav-divider"></div>
-                <div class="nav-item" data-section="user-obligations" onclick="switchSection('user-obligations')">
-                    <i class="fas fa-user-check"></i> User Obligations
-                </div>
-                <div class="nav-item" data-section="content" onclick="switchSection('content')">
-                    <i class="fas fa-file-alt"></i> Content Policy
-                </div>
-                <div class="nav-item" data-section="privacy" onclick="switchSection('privacy')">
-                    <i class="fas fa-shield-alt"></i> Privacy & Data
-                </div>
-                <div class="nav-divider"></div>
-                <div class="nav-item" data-section="intellectual" onclick="switchSection('intellectual')">
-                    <i class="fas fa-copyright"></i> Intellectual Property
-                </div>
-                <div class="nav-item" data-section="limitations" onclick="switchSection('limitations')">
-                    <i class="fas fa-exclamation-triangle"></i> Limitations
-                </div>
-                <div class="nav-item" data-section="termination" onclick="switchSection('termination')">
-                    <i class="fas fa-times-circle"></i> Termination
-                </div>
-                <div class="nav-divider"></div>
-                <div class="nav-item" data-section="governing" onclick="switchSection('governing')">
-                    <i class="fas fa-gavel"></i> Governing Law
-                </div>
-                <div class="nav-item" data-section="changes" onclick="switchSection('changes')">
-                    <i class="fas fa-edit"></i> Changes to Terms
-                </div>
-                <div class="nav-item" data-section="contact" onclick="switchSection('contact')">
-                    <i class="fas fa-envelope"></i> Contact Us
-                </div>
-            </div>
+<nav class="nav-items">
 
-            <!-- Content -->
-            <div class="terms-content">
+<a class="nav-item" href="Home.html" title="Home">
+<i class="fas fa-home"></i>
+</a>
 
-                <!-- ===== OVERVIEW ===== -->
-                <div class="terms-section active" id="section-overview">
-                    <h2><i class="fas fa-info-circle"></i> Overview</h2>
-                    <p class="section-desc">Welcome to Gramite! These Terms & Conditions govern your use of our platform.</p>
+<a class="nav-item" href="chathome.html" title="Messages">
+<i class="fas fa-comment-dots"></i>
+</a>
 
-                    <div class="terms-card">
-                        <div class="card-title"><i class="fas fa-file-signature"></i> Introduction</div>
-                        <div class="card-content">
-                            <p>Gramite is a social media platform that connects people around the world. By using Gramite, you agree to comply with these Terms & Conditions. If you do not agree, please do not use our services.</p>
-                            <p>These terms apply to all users, including visitors, registered users, and content creators. We reserve the right to update these terms at any time. Continued use of the platform constitutes acceptance of any changes.</p>
-                            <div class="highlight-box">
-                                <strong>⚠️ Important:</strong> By creating an account or using Gramite, you confirm that you are at least 13 years old and have the legal capacity to enter into this agreement.
-                            </div>
-                        </div>
-                    </div>
-                </div>
+<a class="nav-item" href="groups.html" title="Groups">
+<i class="fas fa-users"></i>
+</a>
 
-                <!-- ===== ACCEPTANCE ===== -->
-                <div class="terms-section" id="section-acceptance">
-                    <h2><i class="fas fa-check-circle"></i> Acceptance of Terms</h2>
-                    <p class="section-desc">Your use of Gramite constitutes acceptance of these terms.</p>
+<a class="nav-item" href="notification.html" title="Notifications">
+<i class="fas fa-bell"></i>
+</a>
 
-                    <div class="terms-card">
-                        <div class="card-title"><i class="fas fa-handshake"></i> Agreement</div>
-                        <div class="card-content">
-                            <p>By accessing or using Gramite, you agree to be bound by these Terms & Conditions. If you are using Gramite on behalf of an organization, you agree to these terms on behalf of that organization.</p>
-                            <p>You also agree to our <strong>Privacy Policy</strong> and <strong>Community Guidelines</strong>, which are incorporated by reference into these terms.</p>
-                            <ul>
-                                <li><strong>Account Creation:</strong> You must provide accurate information when creating an account.</li>
-                                <li><strong>Account Security:</strong> You are responsible for maintaining the security of your account.</li>
-                                <li><strong>Notification:</strong> You agree to receive communications from us regarding your account and platform updates.</li>
-                            </ul>
-                            <div class="highlight-box">
-                                <strong>📌 Note:</strong> If you do not agree to these terms, you must immediately stop using Gramite and delete your account.
-                            </div>
-                        </div>
-                    </div>
-                </div>
+<a class="nav-item" href="searching.html" title="Search">
+<i class="fas fa-search"></i>
+</a>
 
-                <!-- ===== USER OBLIGATIONS ===== -->
-                <div class="terms-section" id="section-user-obligations">
-                    <h2><i class="fas fa-user-check"></i> User Obligations</h2>
-                    <p class="section-desc">Your responsibilities as a Gramite user.</p>
+</nav>
 
-                    <div class="terms-card">
-                        <div class="card-title"><i class="fas fa-list-check"></i> What You Agree To</div>
-                        <div class="card-content">
-                            <p>As a user of Gramite, you agree to:</p>
-                            <ul>
-                                <li><strong>Comply with Laws:</strong> Use Gramite in accordance with all applicable laws and regulations.</li>
-                                <li><strong>Respect Others:</strong> Treat other users with respect and kindness. Harassment, hate speech, and bullying are strictly prohibited.</li>
-                                <li><strong>Accurate Information:</strong> Provide truthful and accurate information in your profile and content.</li>
-                                <li><strong>No Impersonation:</strong> Do not impersonate others or use fake identities.</li>
-                                <li><strong>No Unauthorized Access:</strong> Do not attempt to gain unauthorized access to other accounts or systems.</li>
-                                <li><strong>No Spam:</strong> Do not send unsolicited commercial messages or spam.</li>
-                                <li><strong>No Malicious Activity:</strong> Do not upload viruses, malware, or any harmful code.</li>
-                            </ul>
-                            <div class="highlight-box">
-                                <strong>🚫 Prohibited:</strong> Using Gramite for illegal activities, distributing harmful content, or violating the rights of others will result in immediate account termination.
-                            </div>
-                        </div>
-                    </div>
-                </div>
+<div class="bottom-nav">
 
-                <!-- ===== CONTENT POLICY ===== -->
-                <div class="terms-section" id="section-content">
-                    <h2><i class="fas fa-file-alt"></i> Content Policy</h2>
-                    <p class="section-desc">Guidelines for content shared on Gramite.</p>
+<a class="nav-item" href="settings.html" title="Settings">
+<i class="fas fa-cog"></i>
+</a>
 
-                    <div class="terms-card">
-                        <div class="card-title"><i class="fas fa-upload"></i> Content Ownership & Responsibility</div>
-                        <div class="card-content">
-                            <p>You retain ownership of the content you post on Gramite. However, by posting content, you grant Gramite a worldwide, non-exclusive, royalty-free license to use, reproduce, and distribute your content for platform purposes.</p>
-                            <p>Content guidelines include:</p>
-                            <ul>
-                                <li><strong>Original Content:</strong> Only post content that you have the right to share.</li>
-                                <li><strong>Appropriate Content:</strong> Do not post explicit, violent, or offensive material.</li>
-                                <li><strong>Copyright:</strong> Respect the intellectual property rights of others.</li>
-                                <li><strong>Reporting:</strong> Report inappropriate content to our moderation team.</li>
-                            </ul>
-                            <div class="highlight-box">
-                                <strong>📸 Tip:</strong> We encourage creative expression, but all content must comply with our Community Guidelines. Violations may result in content removal or account suspension.
-                            </div>
-                        </div>
-                    </div>
-                </div>
+<a class="nav-item" href="menu.html" title="Menu">
+<i class="fas fa-bars"></i>
+</a>
 
-                <!-- ===== PRIVACY & DATA ===== -->
-                <div class="terms-section" id="section-privacy">
-                    <h2><i class="fas fa-shield-alt"></i> Privacy & Data</h2>
-                    <p class="section-desc">How we handle your personal information.</p>
+</div>
+</aside>
 
-                    <div class="terms-card">
-                        <div class="card-title"><i class="fas fa-lock"></i> Data Protection</div>
-                        <div class="card-content">
-                            <p>Gramite is committed to protecting your privacy. We collect and process data in accordance with our Privacy Policy, which is an integral part of these terms.</p>
-                            <p>Key privacy principles include:</p>
-                            <ul>
-                                <li><strong>Data Collection:</strong> We collect data necessary for platform functionality, including account information, usage data, and content interactions.</li>
-                                <li><strong>Data Security:</strong> We implement industry-standard security measures to protect your data.</li>
-                                <li><strong>Third-Party Sharing:</strong> We do not sell your personal data to third parties without your explicit consent.</li>
-                                <li><strong>Your Rights:</strong> You have the right to access, modify, and delete your personal data.</li>
-                            </ul>
-                            <div class="highlight-box">
-                                <strong>🔒 Secure:</strong> Your privacy matters to us. Visit our Privacy Policy for detailed information about how we handle your data.
-                            </div>
-                        </div>
-                    </div>
-                </div>
+<!-- MAIN -->
 
-                <!-- ===== INTELLECTUAL PROPERTY ===== -->
-                <div class="terms-section" id="section-intellectual">
-                    <h2><i class="fas fa-copyright"></i> Intellectual Property</h2>
-                    <p class="section-desc">Rights and ownership of intellectual property on Gramite.</p>
+<main class="main-container">
 
-                    <div class="terms-card">
-                        <div class="card-title"><i class="fas fa-trademark"></i> Ownership</div>
-                        <div class="card-content">
-                            <p>Gramite and its content, features, and functionality are owned by Gramite and protected by intellectual property laws. This includes:</p>
-                            <ul>
-                                <li><strong>Trademarks:</strong> The Gramite name, logo, and branding are registered trademarks.</li>
-                                <li><strong>Code & Design:</strong> The platform's source code, design, and structure are proprietary.</li>
-                                <li><strong>User Content:</strong> You retain ownership of your content, but grant Gramite a license to use it.</li>
-                                <li><strong>Infringement:</strong> We take intellectual property rights seriously and respond to claims of infringement.</li>
-                            </ul>
-                            <div class="highlight-box">
-                                <strong>⚖️ Legal:</strong> Unauthorized use of Gramite's intellectual property or content may result in legal action.
-                            </div>
-                        </div>
-                    </div>
-                </div>
+<header class="page-header">
+<div>
+<h1>Terms & Conditions</h1>
+<div class="subtitle">
+The rules and responsibilities governing your use of Gramite.
+</div>
+</div>
 
-                <!-- ===== LIMITATIONS ===== -->
-                <div class="terms-section" id="section-limitations">
-                    <h2><i class="fas fa-exclamation-triangle"></i> Limitations of Liability</h2>
-                    <p class="section-desc">Understanding the scope of our liability.</p>
+<div class="last-updated">
+<i class="fas fa-clock"></i>
+Last Updated: 29 December 2026
+</div>
+</header>
 
-                    <div class="terms-card">
-                        <div class="card-title"><i class="fas fa-scale-balanced"></i> Liability</div>
-                        <div class="card-content">
-                            <p>Gramite is provided "as is" without warranties of any kind. We do not guarantee uninterrupted or error-free service.</p>
-                            <p>Limitations include:</p>
-                            <ul>
-                                <li><strong>No Warranty:</strong> We do not warrant that the platform will meet your expectations or be error-free.</li>
-                                <li><strong>Indirect Damages:</strong> We are not liable for indirect, incidental, or consequential damages.</li>
-                                <li><strong>Third-Party Content:</strong> We are not responsible for content posted by users or third parties.</li>
-                                <li><strong>Service Interruptions:</strong> We are not liable for service interruptions, data loss, or unauthorized access.</li>
-                            </ul>
-                            <div class="highlight-box">
-                                <strong>ℹ️ Note:</strong> Some jurisdictions do not allow the exclusion of certain warranties or limitations of liability, so some of these exclusions may not apply to you.
-                            </div>
-                        </div>
-                    </div>
-                </div>
+<div class="terms-container">
 
-                <!-- ===== TERMINATION ===== -->
-                <div class="terms-section" id="section-termination">
-                    <h2><i class="fas fa-times-circle"></i> Termination</h2>
-                    <p class="section-desc">How and when your account may be terminated.</p>
+<!-- NAVIGATION -->
 
-                    <div class="terms-card">
-                        <div class="card-title"><i class="fas fa-ban"></i> Account Termination</div>
-                        <div class="card-content">
-                            <p>We reserve the right to suspend or terminate your account at our discretion, including but not limited to:</p>
-                            <ul>
-                                <li><strong>Violation of Terms:</strong> Breach of these Terms & Conditions or Community Guidelines.</li>
-                                <li><strong>Illegal Activity:</strong> Use of the platform for illegal purposes.</li>
-                                <li><strong>Inactivity:</strong> Extended periods of account inactivity.</li>
-                                <li><strong>Request:</strong> You may terminate your account at any time by following the account deletion process.</li>
-                            </ul>
-                            <div class="highlight-box">
-                                <strong>🗑️ Deletion:</strong> Upon termination, your content may be removed from the platform, but some information may be retained for legal or compliance purposes.
-                            </div>
-                        </div>
-                    </div>
-                </div>
+<nav class="terms-nav" aria-label="Terms sections">
 
-                <!-- ===== GOVERNING LAW ===== -->
-                <div class="terms-section" id="section-governing">
-                    <h2><i class="fas fa-gavel"></i> Governing Law</h2>
-                    <p class="section-desc">Legal jurisdiction and applicable laws.</p>
+<button class="nav-item active" data-section="overview">
+<i class="fas fa-info-circle"></i> Overview
+</button>
 
-                    <div class="terms-card">
-                        <div class="card-title"><i class="fas fa-flag"></i> Jurisdiction</div>
-                        <div class="card-content">
-                            <p>These Terms & Conditions shall be governed by and interpreted in accordance with the laws of the United States, without regard to conflict of law principles.</p>
-                            <p>Any disputes arising from these terms or your use of Gramite shall be subject to the exclusive jurisdiction of the courts located in the United States.</p>
-                            <ul>
-                                <li><strong>Dispute Resolution:</strong> We encourage users to resolve disputes informally. If a formal resolution is necessary, it will be handled in accordance with applicable laws.</li>
-                                <li><strong>International Users:</strong> If you are accessing Gramite from outside the United States, you are responsible for compliance with local laws.</li>
-                            </ul>
-                            <div class="highlight-box">
-                                <strong>🌍 Global Reach:</strong> Gramite is available worldwide, but these terms are governed by U.S. law.
-                            </div>
-                        </div>
-                    </div>
-                </div>
+<button class="nav-item" data-section="acceptance">
+<i class="fas fa-check-circle"></i> Acceptance
+</button>
 
-                <!-- ===== CHANGES TO TERMS ===== -->
-                <div class="terms-section" id="section-changes">
-                    <h2><i class="fas fa-edit"></i> Changes to Terms</h2>
-                    <p class="section-desc">How and when we update our terms.</p>
+<div class="nav-divider"></div>
 
-                    <div class="terms-card">
-                        <div class="card-title"><i class="fas fa-sync-alt"></i> Updates</div>
-                        <div class="card-content">
-                            <p>Gramite reserves the right to update these Terms & Conditions at any time. Changes will be effective immediately upon posting unless otherwise stated.</p>
-                            <p>We will notify users of significant changes through:</p>
-                            <ul>
-                                <li><strong>Email Notification:</strong> We will send an email to the address associated with your account.</li>
-                                <li><strong>Platform Notice:</strong> A notification will be displayed on the platform.</li>
-                                <li><strong>Updated Date:</strong> The "Last Updated" date at the top of the page will be revised.</li>
-                            </ul>
-                            <div class="highlight-box">
-                                <strong>👀 Stay Informed:</strong> We recommend reviewing these terms periodically to stay informed of any changes. Continued use of Gramite constitutes acceptance of the updated terms.
-                            </div>
-                        </div>
-                    </div>
-                </div>
+<button class="nav-item" data-section="accounts">
+<i class="fas fa-user"></i> Accounts
+</button>
 
-                <!-- ===== CONTACT ===== -->
-                <div class="terms-section" id="section-contact">
-                    <h2><i class="fas fa-envelope"></i> Contact Us</h2>
-                    <p class="section-desc">How to get in touch with us.</p>
+<button class="nav-item" data-section="obligations">
+<i class="fas fa-user-check"></i> User Obligations
+</button>
 
-                    <div class="terms-card">
-                        <div class="card-title"><i class="fas fa-headset"></i> Support</div>
-                        <div class="card-content">
-                            <p>If you have any questions, concerns, or feedback regarding these Terms & Conditions, please contact us:</p>
-                            <ul>
-                                <li><strong>Email:</strong> <a href="mailto:legal@gramite.com" style="color:var(--primary);text-decoration:none;">legal@gramite.com</a></li>
-                                <li><strong>Support:</strong> <a href="help-support.html" style="color:var(--primary);text-decoration:none;">Visit our Help Center</a></li>
-                                <li><strong>Address:</strong> Gramite Inc., 123 Digital Avenue, Silicon Valley, CA 94043</li>
-                            </ul>
-                            <div class="highlight-box" style="margin-top:12px;">
-                                <strong>💬 We're Here to Help:</strong> Our support team is available 24/7 to assist with any questions or concerns.
-                            </div>
-                        </div>
-                    </div>
-                </div>
+<button class="nav-item" data-section="content">
+<i class="fas fa-file-alt"></i> Content Policy
+</button>
 
-                <!-- ===== ACCEPTANCE SECTION ===== -->
-                <div class="acceptance-section">
-                    <div class="left">
-                        <div class="checkbox" id="termsCheckbox" onclick="toggleTermsAcceptance()">
-                            <i class="fas fa-check"></i>
-                        </div>
-                        <div class="text">
-                            <strong>I agree to the Terms & Conditions</strong>
-                            <div>By checking this box, you confirm that you have read and agree to these terms.</div>
-                        </div>
-                    </div>
-                    <button class="accept-btn" id="acceptBtn" disabled onclick="acceptTerms()">
-                        <i class="fas fa-check-circle"></i> Accept Terms
-                    </button>
-                </div>
+<button class="nav-item" data-section="community">
+<i class="fas fa-users"></i> Community Safety
+</button>
 
-            </div>
-        </div>
-    </div>
+<div class="nav-divider"></div>
 
-    <!-- Toast -->
-    <div class="toast" id="toast">
-        <i class="fas fa-check-circle"></i>
-        <span id="toastMessage">Action completed successfully!</span>
-    </div>
+<button class="nav-item" data-section="privacy">
+<i class="fas fa-shield-alt"></i> Privacy & Data
+</button>
 
-    <script>
-        // ===== SECTION NAVIGATION =====
-        function switchSection(section) {
-            document.querySelectorAll('.terms-nav .nav-item').forEach(i => i.classList.remove('active'));
-            document.querySelector(`.terms-nav .nav-item[data-section="${section}"]`).classList.add('active');
+<button class="nav-item" data-section="intellectual">
+<i class="fas fa-copyright"></i> Intellectual Property
+</button>
 
-            document.querySelectorAll('.terms-section').forEach(s => s.classList.remove('active'));
-            document.getElementById(`section-${section}`).classList.add('active');
+<button class="nav-item" data-section="marketplace">
+<i class="fas fa-store"></i> Marketplace
+</button>
 
-            // Update URL hash
-            window.location.hash = section;
+<div class="nav-divider"></div>
+
+<button class="nav-item" data-section="liability">
+<i class="fas fa-exclamation-triangle"></i> Liability
+</button>
+
+<button class="nav-item" data-section="termination">
+<i class="fas fa-times-circle"></i> Termination
+</button>
+
+<button class="nav-item" data-section="law">
+<i class="fas fa-gavel"></i> Governing Law
+</button>
+
+<button class="nav-item" data-section="changes">
+<i class="fas fa-edit"></i> Changes
+</button>
+
+<button class="nav-item" data-section="contact">
+<i class="fas fa-envelope"></i> Contact Us
+</button>
+
+</nav>
+
+<!-- CONTENT -->
+
+<div class="terms-content">
+
+<!-- OVERVIEW -->
+
+<section class="terms-section active" id="section-overview">
+
+<h2><i class="fas fa-info-circle"></i> Overview</h2>
+<p class="section-desc">Welcome to Gramite. Please understand these terms before using the platform.</p>
+
+<div class="terms-card">
+<div class="card-title"><i class="fas fa-file-signature"></i> Introduction</div>
+<div class="card-content">
+
+<p>Gramite is an online social and digital platform designed to connect people, encourage creativity, support communities and provide opportunities to discover and share content.</p>
+
+<p>These Terms and Conditions govern access to and use of Gramite, including its website, accounts, profiles, posts, videos, messaging, groups, marketplace and other services made available by the platform.</p>
+
+<p>By accessing or using Gramite, you agree to these terms. If you do not agree, you should stop using the services.</p>
+
+<div class="highlight-box">
+<strong>Important:</strong> These terms must be read together with the applicable Privacy Policy and Community Guidelines. They do not remove any rights that consumers or users have under mandatory applicable law.
+</div>
+
+<p>Gramite is intended to serve users internationally. Applicable mandatory laws in your country may provide additional rights and protections.</p>
+
+</div>
+</div>
+
+<div class="terms-card">
+<div class="card-title"><i class="fas fa-building"></i> About Gramite</div>
+<div class="card-content">
+<p>Gramite operates through its online services, including:</p>
+<ul>
+<li>Website: <strong>https://gramite.online</strong></li>
+<li>Platform services and user accounts.</li>
+<li>Social networking, content discovery and communication.</li>
+<li>Community groups and marketplace features.</li>
+</ul>
+<p>The legal name and registered business details of the entity operating Gramite should be supplied in the final published legal documents once formally established and verified.</p>
+</div>
+</div>
+
+</section>
+
+<!-- ACCEPTANCE -->
+
+<section class="terms-section" id="section-acceptance">
+
+<h2><i class="fas fa-check-circle"></i> Acceptance of Terms</h2>
+<p class="section-desc">Your agreement to the rules of Gramite.</p>
+
+<div class="terms-card">
+<div class="card-title"><i class="fas fa-handshake"></i> Your Agreement</div>
+<div class="card-content">
+
+<p>By registering for an account, accessing or using Gramite, you acknowledge that you have had an opportunity to read these Terms and Conditions.</p>
+
+<p>You agree to:</p>
+<ul>
+<li>Use Gramite responsibly and lawfully.</li>
+<li>Provide accurate registration information.</li>
+<li>Respect the rights of other users.</li>
+<li>Follow the platform's applicable policies.</li>
+<li>Take reasonable steps to secure your account.</li>
+</ul>
+
+<p>If you use Gramite on behalf of an organisation, you confirm that you have authority to accept these terms on its behalf.</p>
+
+<div class="highlight-box">
+<strong>Electronic agreement:</strong> Where legally valid, clicking an acceptance button or taking another clearly identified acceptance action may constitute electronic acceptance of these terms.
+</div>
+
+</div>
+</div>
+
+</section>
+
+<!-- ACCOUNTS -->
+
+<section class="terms-section" id="section-accounts">
+
+<h2><i class="fas fa-user"></i> User Accounts</h2>
+<p class="section-desc">Registration, security and account responsibilities.</p>
+
+<div class="terms-card">
+<div class="card-title"><i class="fas fa-user-plus"></i> Creating an Account</div>
+<div class="card-content">
+
+<p>To use certain Gramite services, you may need to create an account.</p>
+
+<ul>
+<li>Provide accurate and current information.</li>
+<li>Use a username that does not unlawfully infringe another person's rights.</li>
+<li>Do not impersonate another person, organisation or business.</li>
+<li>Keep your login credentials confidential.</li>
+<li>Notify Gramite if you believe your account has been compromised.</li>
+</ul>
+
+<p>You are responsible for activities carried out through your account, subject to applicable law and any security failures attributable to Gramite.</p>
+
+</div>
+</div>
+
+<div class="terms-card">
+<div class="card-title"><i class="fas fa-child"></i> Age Requirements</div>
+<div class="card-content">
+
+<p>You must satisfy the minimum age requirements displayed during registration and any additional requirements imposed by applicable law.</p>
+
+<p>Where applicable law requires parental or guardian consent for a child to use a service or for personal information to be processed, that requirement must be respected.</p>
+
+<p>Gramite may request appropriate age verification where reasonably necessary and lawful.</p>
+
+<div class="highlight-box">
+<strong>Important:</strong> Do not provide false age information or use another person's identity to create an account.
+</div>
+
+</div>
+</div>
+
+<div class="terms-card">
+<div class="card-title"><i class="fas fa-user-edit"></i> Account Information</div>
+<div class="card-content">
+<p>You may update your profile information through the available account settings.</p>
+<p>Gramite may take reasonable steps to protect account integrity, investigate suspected fraud and restrict access where necessary for security or legal compliance.</p>
+</div>
+</div>
+
+</section>
+
+<!-- OBLIGATIONS -->
+
+<section class="terms-section" id="section-obligations">
+
+<h2><i class="fas fa-user-check"></i> User Obligations</h2>
+<p class="section-desc">Your responsibilities when using Gramite.</p>
+
+<div class="terms-card">
+<div class="card-title"><i class="fas fa-list-check"></i> Acceptable Behaviour</div>
+<div class="card-content">
+
+<p>You agree not to:</p>
+
+<ul>
+<li>Harass, threaten, bully or intimidate other users.</li>
+<li>Publish unlawful hate speech or discriminatory abuse.</li>
+<li>Impersonate people, businesses or organisations.</li>
+<li>Use Gramite to commit fraud or deceive others.</li>
+<li>Distribute malware, viruses or harmful software.</li>
+<li>Attempt unauthorised access to accounts or systems.</li>
+<li>Manipulate engagement through fake accounts or automated activity.</li>
+<li>Send spam or unauthorised bulk communications.</li>
+<li>Collect personal information about other users without a lawful basis.</li>
+<li>Interfere with the normal operation or security of Gramite.</li>
+</ul>
+
+<div class="highlight-box">
+<strong>Enforcement:</strong> Violations may result in content removal, restrictions, temporary suspension or account termination, depending on the seriousness of the conduct and applicable law.
+</div>
+
+</div>
+</div>
+
+</section>
+
+<!-- CONTENT -->
+
+<section class="terms-section" id="section-content">
+
+<h2><i class="fas fa-file-alt"></i> Content Policy</h2>
+<p class="section-desc">Ownership, posting and use of content.</p>
+
+<div class="terms-card">
+<div class="card-title"><i class="fas fa-images"></i> Your Content</div>
+<div class="card-content">
+
+<p>You generally retain ownership of the photographs, videos, text, artwork and other original material that you create and post on Gramite.</p>
+
+<p>By uploading or publishing content, you grant Gramite a worldwide, non-exclusive, royalty-free licence to host, store, reproduce, display, distribute and technically adapt that content only as reasonably necessary to:</p>
+
+<ul>
+<li>Operate and provide the platform.</li>
+<li>Display content to the audiences you select.</li>
+<li>Enable sharing and interactions you request.</li>
+<li>Maintain, secure and improve platform functionality.</li>
+<li>Comply with applicable legal obligations.</li>
+</ul>
+
+<p>This licence continues only for as long as reasonably necessary for those purposes, including legitimate backup, security and legal retention requirements.</p>
+
+<p>It does not transfer ownership of your content to Gramite.</p>
+
+</div>
+</div>
+
+<div class="terms-card">
+<div class="card-title"><i class="fas fa-ban"></i> Prohibited Content</div>
+<div class="card-content">
+
+<p>You must not upload or distribute content that:</p>
+
+<ul>
+<li>Unlawfully infringes copyright, trademarks or other intellectual property rights.</li>
+<li>Contains unlawful threats, exploitation or harassment.</li>
+<li>Promotes criminal activity or fraud.</li>
+<li>Contains malware or malicious links.</li>
+<li>Violates applicable laws concerning sexual exploitation or abuse.</li>
+<li>Shares private or confidential information without lawful authority.</li>
+<li>Violates the platform's applicable safety rules.</li>
+</ul>
+
+</div>
+</div>
+
+<div class="terms-card">
+<div class="card-title"><i class="fas fa-trash-alt"></i> Removing Content</div>
+<div class="card-content">
+<p>You may remove content you have posted using the available platform features.</p>
+<p>Some copies may remain temporarily in backups, caches, recipient devices or records that must be retained for legitimate legal or security purposes.</p>
+<p>Gramite may remove or restrict content when reasonably necessary to enforce these terms, protect users or comply with the law.</p>
+</div>
+</div>
+
+</section>
+
+<!-- COMMUNITY -->
+
+<section class="terms-section" id="section-community">
+
+<h2><i class="fas fa-users"></i> Community Safety</h2>
+<p class="section-desc">Building a respectful and safe community.</p>
+
+<div class="terms-card">
+<div class="card-title"><i class="fas fa-heart"></i> Respect and Safety</div>
+<div class="card-content">
+
+<p>Gramite aims to provide an environment where people can communicate, create and discover content responsibly.</p>
+
+<p>Users should:</p>
+<ul>
+<li>Respect different opinions and personal boundaries.</li>
+<li>Avoid bullying, intimidation and targeted harassment.</li>
+<li>Respect other people's privacy.</li>
+<li>Use reporting features to flag harmful content.</li>
+<li>Avoid sharing another person's private images or information without lawful authority.</li>
+</ul>
+
+</div>
+</div>
+
+<div class="terms-card">
+<div class="card-title"><i class="fas fa-flag"></i> Reporting and Moderation</div>
+<div class="card-content">
+<p>Gramite may review reports concerning content, accounts or activities that appear to violate these terms.</p>
+<p>Depending on the circumstances, moderation measures may include:</p>
+<ul>
+<li>Warnings.</li>
+<li>Content removal.</li>
+<li>Temporary account restrictions.</li>
+<li>Suspension or termination.</li>
+<li>Referral to appropriate authorities where legally required or justified.</li>
+</ul>
+<p>Where appropriate, users may be given an opportunity to appeal moderation decisions.</p>
+</div>
+</div>
+
+</section>
+
+<!-- PRIVACY -->
+
+<section class="terms-section" id="section-privacy">
+
+<h2><i class="fas fa-shield-alt"></i> Privacy & Data</h2>
+<p class="section-desc">How personal information is handled.</p>
+
+<div class="terms-card">
+<div class="card-title"><i class="fas fa-lock"></i> Data Protection</div>
+<div class="card-content">
+
+<p>Gramite processes personal information in connection with account registration, platform functionality, communication, security and other legitimate platform purposes.</p>
+
+<p>Where applicable, processing must comply with the Protection of Personal Information Act 4 of 2013 (POPIA), together with other applicable data-protection laws.</p>
+
+<p>Depending on the services you use, information may include:</p>
+
+<ul>
+<li>Account and registration information.</li>
+<li>Profile information.</li>
+<li>Content and uploaded media.</li>
+<li>Messages and interactions.</li>
+<li>Device, technical and usage information.</li>
+<li>Security and login records.</li>
+</ul>
+
+</div>
+</div>
+
+<div class="terms-card">
+<div class="card-title"><i class="fas fa-user-shield"></i> Your Privacy Rights</div>
+<div class="card-content">
+
+<p>Subject to applicable law, you may have rights to:</p>
+
+<ul>
+<li>Request access to your personal information.</li>
+<li>Request correction of inaccurate information.</li>
+<li>Request deletion where legally permitted.</li>
+<li>Object to certain forms of processing.</li>
+<li>Withdraw consent where processing relies on consent.</li>
+<li>Raise concerns about the handling of your information.</li>
+</ul>
+
+<p>These rights are subject to applicable legal limitations and retention obligations.</p>
+
+</div>
+</div>
+
+<div class="terms-card">
+<div class="card-title"><i class="fas fa-server"></i> Data Security and Third Parties</div>
+<div class="card-content">
+
+<p>Gramite aims to use reasonable technical and organisational safeguards to protect personal information.</p>
+
+<p>Some services may rely on third-party providers, such as hosting providers, authentication services and technical infrastructure providers.</p>
+
+<p>Personal information may be processed or transferred across borders where legally permitted and subject to applicable safeguards.</p>
+
+<div class="highlight-box">
+<strong>Privacy:</strong> Please consult the Gramite Privacy Policy for detailed information about processing purposes, retention, third-party providers and your privacy rights.
+</div>
+
+</div>
+</div>
+
+</section>
+
+<!-- INTELLECTUAL PROPERTY -->
+
+<section class="terms-section" id="section-intellectual">
+
+<h2><i class="fas fa-copyright"></i> Intellectual Property</h2>
+<p class="section-desc">Protecting Gramite and user-created work.</p>
+
+<div class="terms-card">
+<div class="card-title"><i class="fas fa-trademark"></i> Gramite Property</div>
+<div class="card-content">
+
+<p>The Gramite platform's original software, interface, design elements, branding and other materials may be protected by copyright, trademark and other intellectual property laws.</p>
+
+<p>Unless otherwise stated, you may not:</p>
+
+<ul>
+<li>Copy or redistribute proprietary platform software without permission.</li>
+<li>Use Gramite branding in a misleading manner.</li>
+<li>Claim ownership of Gramite's original platform materials.</li>
+<li>Reverse engineer or interfere with protected systems where prohibited by law.</li>
+</ul>
+
+<p>Nothing in these terms claims that the Gramite name or logo has been formally registered as a trademark unless and until such registration is confirmed.</p>
+
+</div>
+</div>
+
+<div class="terms-card">
+<div class="card-title"><i class="fas fa-balance-scale"></i> Copyright Complaints</div>
+<div class="card-content">
+<p>If you believe content on Gramite unlawfully infringes your intellectual property rights, please contact Gramite through its available support channels and provide sufficient information to identify the material and explain your claim.</p>
+<p>Gramite may investigate and take appropriate action where justified.</p>
+</div>
+</div>
+
+</section>
+
+<!-- MARKETPLACE -->
+
+<section class="terms-section" id="section-marketplace">
+
+<h2><i class="fas fa-store"></i> Marketplace</h2>
+<p class="section-desc">Rules for buying and selling through Gramite.</p>
+
+<div class="terms-card">
+<div class="card-title"><i class="fas fa-shopping-bag"></i> Marketplace Users</div>
+<div class="card-content">
+
+<p>Gramite may provide marketplace features that allow users or businesses to list, discover and purchase products or services.</p>
+
+<p>Where you list products, you agree to:</p>
+
+<ul>
+<li>Provide accurate product descriptions.</li>
+<li>Use genuine and appropriately licensed product images.</li>
+<li>Display accurate pricing and availability.</li>
+<li>Comply with applicable consumer and trading laws.</li>
+<li>Not list prohibited or unlawful products.</li>
+</ul>
+
+</div>
+</div>
+
+<div class="terms-card">
+<div class="card-title"><i class="fas fa-handshake"></i> Buyers and Sellers</div>
+<div class="card-content">
+
+<p>Unless expressly stated otherwise, sellers remain responsible for their products, descriptions, fulfilment and applicable legal obligations.</p>
+
+<p>Buyers should review product information, seller details, prices, delivery terms and return policies before purchasing.</p>
+
+<p>Gramite's role in a transaction depends on the specific marketplace service and payment arrangements provided. Gramite does not automatically guarantee every third-party seller or transaction.</p>
+
+<div class="highlight-box">
+<strong>Important:</strong> Nothing in these terms excludes consumer rights or seller obligations that cannot legally be excluded under applicable law.
+</div>
+
+</div>
+</div>
+
+<div class="terms-card">
+<div class="card-title"><i class="fas fa-credit-card"></i> Payments and Subscriptions</div>
+<div class="card-content">
+<p>If Gramite introduces paid services, subscriptions, advertising or transaction fees, the applicable price, billing frequency, cancellation rules and payment conditions should be displayed before the transaction.</p>
+<p>Additional terms may apply to specific paid products or services.</p>
+</div>
+</div>
+
+</section>
+
+<!-- LIABILITY -->
+
+<section class="terms-section" id="section-liability">
+
+<h2><i class="fas fa-exclamation-triangle"></i> Liability and Service Availability</h2>
+<p class="section-desc">Understanding platform availability and responsibility.</p>
+
+<div class="terms-card">
+<div class="card-title"><i class="fas fa-server"></i> Platform Availability</div>
+<div class="card-content">
+
+<p>Gramite aims to maintain reliable services, but uninterrupted availability cannot be guaranteed.</p>
+
+<p>Services may occasionally be affected by:</p>
+<ul>
+<li>Maintenance and software updates.</li>
+<li>Hosting or network interruptions.</li>
+<li>Technical failures.</li>
+<li>Security incidents.</li>
+<li>Third-party service disruptions.</li>
+</ul>
+
+</div>
+</div>
+
+<div class="terms-card">
+<div class="card-title"><i class="fas fa-scale-balanced"></i> Limitation of Liability</div>
+<div class="card-content">
+
+<p>To the extent permitted by applicable law, Gramite is not responsible for losses arising solely from circumstances beyond its reasonable control or from users' unlawful conduct.</p>
+
+<p>Gramite is not automatically responsible for the accuracy, legality or quality of content independently posted by users or third parties.</p>
+
+<p>However, nothing in these terms excludes or limits liability where such exclusion or limitation is prohibited by law, including applicable consumer protection rights, or liability that cannot lawfully be excluded.</p>
+
+<div class="highlight-box">
+<strong>Legal protection:</strong> These terms are not intended to remove mandatory rights or remedies available to users under applicable legislation.
+</div>
+
+</div>
+</div>
+
+</section>
+
+<!-- TERMINATION -->
+
+<section class="terms-section" id="section-termination">
+
+<h2><i class="fas fa-times-circle"></i> Suspension and Termination</h2>
+<p class="section-desc">Account restrictions and account deletion.</p>
+
+<div class="terms-card">
+<div class="card-title"><i class="fas fa-ban"></i> Account Restrictions</div>
+<div class="card-content">
+
+<p>Gramite may restrict, suspend or terminate access to an account where reasonably necessary, including when:</p>
+
+<ul>
+<li>A user seriously violates these terms.</li>
+<li>An account is involved in fraud or unlawful activity.</li>
+<li>There is a serious security risk.</li>
+<li>Continued access creates a significant risk to other users or the platform.</li>
+<li>Gramite is legally required to take action.</li>
+</ul>
+
+<p>Where reasonably practicable and legally appropriate, Gramite may provide notice and an opportunity to address or appeal a decision.</p>
+
+</div>
+</div>
+
+<div class="terms-card">
+<div class="card-title"><i class="fas fa-trash-alt"></i> Deleting Your Account</div>
+<div class="card-content">
+
+<p>You may request account deletion through the available account settings or support channels.</p>
+
+<p>Deletion may result in the loss of access to your profile, posts and other account features.</p>
+
+<p>Some records may be retained where necessary to comply with legal obligations, resolve disputes, prevent fraud or protect platform security.</p>
+
+</div>
+</div>
+
+</section>
+
+<!-- GOVERNING LAW -->
+
+<section class="terms-section" id="section-law">
+
+<h2><i class="fas fa-gavel"></i> Governing Law</h2>
+<p class="section-desc">Applicable laws and dispute resolution.</p>
+
+<div class="terms-card">
+<div class="card-title"><i class="fas fa-flag"></i> South African Law</div>
+<div class="card-content">
+
+<p>These terms are intended to be interpreted consistently with the laws of the Republic of South Africa, including where applicable:</p>
+
+<ul>
+<li>Protection of Personal Information Act 4 of 2013 (POPIA).</li>
+<li>Consumer Protection Act 68 of 2008.</li>
+<li>Electronic Communications and Transactions Act 25 of 2002.</li>
+<li>Other applicable South African legislation.</li>
+</ul>
+
+<p>Where a user accesses Gramite from another country, mandatory laws that apply to that user may also apply.</p>
+
+</div>
+</div>
+
+<div class="terms-card">
+<div class="card-title"><i class="fas fa-handshake"></i> Dispute Resolution</div>
+<div class="card-content">
+<p>Users are encouraged to contact Gramite to attempt to resolve disputes informally.</p>
+<p>Where a dispute cannot be resolved informally, the appropriate legal procedures and courts will be determined under applicable law.</p>
+<p>Nothing in these terms prevents a user from exercising a statutory right to approach a competent regulator, tribunal or court.</p>
+</div>
+</div>
+
+</section>
+
+<!-- CHANGES -->
+
+<section class="terms-section" id="section-changes">
+
+<h2><i class="fas fa-edit"></i> Changes to Terms</h2>
+<p class="section-desc">How Gramite may update these terms.</p>
+
+<div class="terms-card">
+<div class="card-title"><i class="fas fa-sync-alt"></i> Updates</div>
+<div class="card-content">
+
+<p>Gramite may update these terms to reflect changes in the platform, services, applicable laws or business operations.</p>
+
+<p>Where appropriate, significant changes may be communicated through:</p>
+
+<ul>
+<li>Notifications on Gramite.</li>
+<li>Email communications where appropriate.</li>
+<li>A notice displayed on the relevant platform page.</li>
+<li>An updated revision date.</li>
+</ul>
+
+<p>Where required by applicable law, users will be asked to provide fresh acceptance before the updated terms apply to them.</p>
+
+<div class="highlight-box">
+<strong>Stay informed:</strong> Check this page periodically for the latest version.
+</div>
+
+</div>
+</div>
+
+<div class="terms-card">
+<div class="card-title"><i class="fas fa-history"></i> Previous Versions</div>
+<div class="card-content">
+<p>Gramite should maintain appropriate records of material terms revisions and acceptance events where required for legal, security and accountability purposes.</p>
+</div>
+</div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="terms-section" id="section-contact">
+
+<h2><i class="fas fa-envelope"></i> Contact Us</h2>
+<p class="section-desc">Questions about these Terms and Conditions.</p>
+
+<div class="terms-card">
+<div class="card-title"><i class="fas fa-headset"></i> Gramite Support</div>
+<div class="card-content">
+
+<p>If you have questions about these terms, your account or platform policies, please use the official Gramite support channel.</p>
+
+<ul>
+<li><strong>Website:</strong> <a href="https://gramite.online/">gramite.online</a></li>
+<li><strong>Help Center:</strong> <a href="help-support.html">Visit Gramite Help & Support</a></li>
+<li><strong>Privacy:</strong> Refer to the Gramite Privacy Policy when published.</li>
+</ul>
+
+<div class="highlight-box">
+<strong>Business information:</strong> Gramite's verified legal entity name, registered address and official legal contact email should be published here once confirmed.
+</div>
+
+<p class="small-note">Please do not send passwords or sensitive account credentials when requesting support.</p>
+
+</div>
+</div>
+
+</section>
+
+<!-- ACCEPTANCE -->
+
+<div class="acceptance-section">
+
+<div class="acceptance-left">
+
+<input type="checkbox" id="termsCheckbox">
+
+<div class="acceptance-text">
+<strong>I agree to the Gramite Terms & Conditions</strong>
+By selecting this option, you confirm that you have read and agree to these terms.
+</div>
+
+</div>
+
+<button class="accept-btn" id="acceptBtn" disabled>
+<i class="fas fa-check-circle"></i>
+Accept Terms
+</button>
+
+</div>
+
+<div class="accepted-status" id="acceptedStatus" role="status">
+<i class="fas fa-check-circle"></i>
+<strong>Acceptance saved on this device.</strong>
+<br>
+This browser record is not a server-side legal acceptance record.
+</div>
+
+</div>
+</div>
+</main>
+
+<!-- TOAST -->
+
+<div class="toast" id="toast" role="status">
+<i class="fas fa-check-circle"></i>
+<span id="toastMessage"></span>
+</div>
+
+<script>
+"use strict";
+
+/* =====================================
+   GRAMITE TERMS & CONDITIONS
+===================================== */
+
+const TERMS_VERSION = "2026-12-29";
+
+const STORAGE_KEY = "gramite_terms_acceptance";
+
+const checkbox = document.getElementById("termsCheckbox");
+const acceptBtn = document.getElementById("acceptBtn");
+const acceptedStatus = document.getElementById("acceptedStatus");
+const toast = document.getElementById("toast");
+const toastMessage = document.getElementById("toastMessage");
+
+let toastTimer;
+
+/* =====================================
+   SECTION NAVIGATION
+===================================== */
+
+const navigationItems = document.querySelectorAll(
+    ".terms-nav .nav-item"
+);
+
+const sections = document.querySelectorAll(
+    ".terms-section"
+);
+
+function switchSection(sectionName) {
+
+    const target = document.getElementById(
+        "section-" + sectionName
+    );
+
+    if (!target) return;
+
+    navigationItems.forEach(item => {
+        item.classList.toggle(
+            "active",
+            item.dataset.section === sectionName
+        );
+    });
+
+    sections.forEach(section => {
+        section.classList.toggle(
+            "active",
+            section.id === "section-" + sectionName
+        );
+    });
+
+    if (window.location.hash !== "#" + sectionName) {
+        history.replaceState(
+            null,
+            "",
+            "#" + sectionName
+        );
+    }
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+navigationItems.forEach(item => {
+
+    item.addEventListener("click", () => {
+
+        switchSection(item.dataset.section);
+
+    });
+
+});
+
+/* =====================================
+   URL HASH
+===================================== */
+
+function loadSectionFromHash() {
+
+    const sectionName = window.location.hash.substring(1);
+
+    if (
+        sectionName &&
+        document.getElementById("section-" + sectionName)
+    ) {
+        switchSection(sectionName);
+    }
+}
+
+window.addEventListener("hashchange", loadSectionFromHash);
+
+loadSectionFromHash();
+
+/* =====================================
+   ACCEPTANCE CHECKBOX
+===================================== */
+
+checkbox.addEventListener("change", () => {
+
+    acceptBtn.disabled = !checkbox.checked;
+
+});
+
+/* =====================================
+   CHECK EXISTING ACCEPTANCE
+===================================== */
+
+function loadAcceptance() {
+
+    try {
+
+        const saved = localStorage.getItem(STORAGE_KEY);
+
+        if (!saved) return;
+
+        const record = JSON.parse(saved);
+
+        if (
+            record &&
+            record.version === TERMS_VERSION &&
+            record.accepted === true
+        ) {
+
+            checkbox.checked = true;
+            acceptBtn.disabled = false;
+
+            acceptBtn.innerHTML =
+                '<i class="fas fa-check-circle"></i> Accepted on this device';
+
+            acceptedStatus.classList.add("show");
+
         }
 
-        // ===== TERMS ACCEPTANCE =====
-        let termsAccepted = false;
+    } catch (error) {
 
-        function toggleTermsAcceptance() {
-            const checkbox = document.getElementById('termsCheckbox');
-            checkbox.classList.toggle('active');
-            termsAccepted = checkbox.classList.contains('active');
-            document.getElementById('acceptBtn').disabled = !termsAccepted;
-        }
+        console.error("Could not read terms acceptance:", error);
 
-        function acceptTerms() {
-            if (!termsAccepted) return;
-            
-            // Simulate accepting terms
-            const btn = document.getElementById('acceptBtn');
-            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
-            btn.disabled = true;
+    }
 
-            setTimeout(() => {
-                btn.innerHTML = '<i class="fas fa-check-circle"></i> Accepted!';
-                showToast('Terms accepted successfully! You can now use Gramite.');
-                
-                // Reset after a moment
-                setTimeout(() => {
-                    btn.innerHTML = '<i class="fas fa-check-circle"></i> Terms Accepted';
-                }, 3000);
-            }, 1500);
-        }
+}
 
-        // ===== TOAST =====
-        function showToast(message) {
-            const toast = document.getElementById('toast');
-            const toastMessage = document.getElementById('toastMessage');
-            toastMessage.textContent = message;
-            toast.classList.add('show');
-            setTimeout(() => {
-                toast.classList.remove('show');
-            }, 4000);
-        }
+/* =====================================
+   ACCEPT TERMS
+===================================== */
 
-        // ===== SET ACTIVE SECTION BASED ON URL HASH =====
-        window.addEventListener('load', function() {
-            const hash = window.location.hash.replace('#', '');
-            if (hash) {
-                const navItem = document.querySelector(`.terms-nav .nav-item[data-section="${hash}"]`);
-                if (navItem) {
-                    navItem.click();
-                }
-            }
-            
-            // Check if user has previously accepted terms
-            const hasAccepted = localStorage.getItem('gramite_terms_accepted');
-            if (hasAccepted === 'true') {
-                document.getElementById('termsCheckbox').classList.add('active');
-                termsAccepted = true;
-                document.getElementById('acceptBtn').disabled = false;
-                document.getElementById('acceptBtn').innerHTML = '<i class="fas fa-check-circle"></i> Terms Accepted';
-            }
-        });
+acceptBtn.addEventListener("click", () => {
 
-        // ===== KEYBOARD SHORTCUTS =====
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Enter' && document.activeElement === document.getElementById('termsCheckbox')) {
-                toggleTermsAcceptance();
-            }
-        });
-    </script>
+    if (!checkbox.checked) {
+
+        showToast("Please agree to the terms first.");
+
+        return;
+
+    }
+
+    const record = {
+
+        accepted: true,
+
+        version: TERMS_VERSION,
+
+        acceptedAt: new Date().toISOString(),
+
+        method: "website_checkbox"
+
+    };
+
+    try {
+
+        localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(record)
+        );
+
+        acceptBtn.innerHTML =
+            '<i class="fas fa-check-circle"></i> Accepted on this device';
+
+        acceptBtn.disabled = false;
+
+        acceptedStatus.classList.add("show");
+
+        showToast(
+            "Acceptance saved on this device."
+        );
+
+    } catch (error) {
+
+        console.error("Acceptance storage failed:", error);
+
+        showToast(
+            "Could not save acceptance. Please check your browser storage."
+        );
+
+    }
+
+});
+
+/* =====================================
+   TOAST
+===================================== */
+
+function showToast(message) {
+
+    toastMessage.textContent = message;
+
+    toast.classList.add("show");
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(() => {
+
+        toast.classList.remove("show");
+
+    }, 3500);
+
+}
+
+/* =====================================
+   INITIALISE
+===================================== */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    loadAcceptance();
+
+});
+
+loadAcceptance();
+
+</script>
 
 </body>
 </html>
