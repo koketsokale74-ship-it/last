@@ -2,18 +2,73 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
-    <meta name="theme-color" content="#050507" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <meta name="theme-color" content="#050507">
 
-    <title>Gramite · Welcome</title>
+    <!-- GOOGLE SEARCH IDENTITY -->
+    <title>GRAMITE | Connect, Create & Discover</title>
 
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+    <meta name="description" content="Discover GRAMITE, a social platform connecting people, creativity, science and innovation. Create, connect, discover and share with Gramite.">
+
+    <meta name="author" content="GRAMITE">
+    <meta name="robots" content="index, follow">
+    <meta name="application-name" content="GRAMITE">
+
+    <link rel="canonical" href="https://gramite.online/">
+
+    <!-- OPEN GRAPH -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="GRAMITE">
+    <meta property="og:title" content="GRAMITE | Connect, Create & Discover">
+    <meta property="og:description" content="A platform connecting people, creativity, science and innovation.">
+    <meta property="og:url" content="https://gramite.online/">
+    <meta property="og:image" content="https://gramite.online/1798032134689.jpg">
+
+    <!-- TWITTER -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="GRAMITE | Connect, Create & Discover">
+    <meta name="twitter:description" content="Connect. Create. Discover.">
+    <meta name="twitter:image" content="https://gramite.online/1798032134689.jpg">
+
+    <!-- GOOGLE STRUCTURED DATA: WEBSITE -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "GRAMITE",
+      "alternateName": "Gramite",
+      "url": "https://gramite.online/"
+    }
+    </script>
+
+    <!-- GOOGLE STRUCTURED DATA: ORGANIZATION -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "@id": "https://gramite.online/#organization",
+      "name": "GRAMITE",
+      "alternateName": "Gramite",
+      "url": "https://gramite.online/",
+      "logo": "https://gramite.online/1798032134689.jpg",
+      "description": "GRAMITE is a digital social platform connecting people, creativity, science and innovation.",
+      "foundingLocation": {
+        "@type": "Country",
+        "name": "South Africa"
+      },
+      "sameAs": [
+        "https://github.com/koketsokale74-ship-it/last"
+      ]
+    }
+    </script>
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
     <style>
         * {
@@ -23,9 +78,9 @@
         }
 
         :root {
-            --primary: #ff2d55;
-            --primary-2: #ff7a45;
-            --primary-glow: rgba(255,45,85,.4);
+            --primary: #ff1a1a;
+            --primary-2: #ff5555;
+            --primary-glow: rgba(255,26,26,.4);
 
             --bg: #050507;
             --bg-elevated: #0c0c12;
@@ -78,9 +133,9 @@
             pointer-events: none;
 
             background:
-                radial-gradient(ellipse 700px 500px at 15% 10%, rgba(255,45,85,.14), transparent 60%),
-                radial-gradient(ellipse 600px 600px at 90% 85%, rgba(255,122,69,.10), transparent 60%),
-                radial-gradient(ellipse 500px 500px at 50% 100%, rgba(255,45,85,.06), transparent 65%);
+                radial-gradient(ellipse 700px 500px at 15% 10%, rgba(255,26,26,.14), transparent 60%),
+                radial-gradient(ellipse 600px 600px at 90% 85%, rgba(255,85,85,.10), transparent 60%),
+                radial-gradient(ellipse 500px 500px at 50% 100%, rgba(255,26,26,.06), transparent 65%);
         }
 
         .mesh::after {
@@ -188,21 +243,6 @@
             align-items: center;
             gap: 11px;
         }
-
-        /*
-          ==========================================
-          GRAMITE LOGO LOCATION
-          ==========================================
-
-          Place your logo image here:
-
-          assets/gramite-logo.png
-
-          If your image is in another folder,
-          change the image src below.
-
-          Recommended: transparent PNG or SVG.
-        */
 
         .logo-image {
             width: 42px;
@@ -327,7 +367,7 @@
             font-weight: 600;
             line-height: 1;
             color: transparent;
-            -webkit-text-stroke: 1px rgba(255,45,85,.16);
+            -webkit-text-stroke: 1px rgba(255,26,26,.16);
             user-select: none;
         }
 
@@ -338,8 +378,8 @@
 
             background: linear-gradient(
                 160deg,
-                rgba(255,45,85,.14),
-                rgba(255,122,69,.05)
+                rgba(255,26,26,.14),
+                rgba(255,85,85,.05)
             );
 
             display: flex;
@@ -347,7 +387,7 @@
             justify-content: center;
             position: relative;
 
-            border: 1px solid rgba(255,45,85,.14);
+            border: 1px solid rgba(255,26,26,.14);
             backdrop-filter: blur(6px);
         }
 
@@ -489,10 +529,7 @@
             transition: width .5s cubic-bezier(.22,1,.36,1);
         }
 
-        .progress-seg.done .fill {
-            width: 100%;
-        }
-
+        .progress-seg.done .fill,
         .progress-seg.current .fill {
             width: 100%;
         }
@@ -609,7 +646,7 @@
             z-index: 1000;
             text-align: center;
 
-            box-shadow: 0 40px 80px rgba(0,0,0,.6), 0 0 60px rgba(255,45,85,.08);
+            box-shadow: 0 40px 80px rgba(0,0,0,.6), 0 0 60px rgba(255,26,26,.08);
         }
 
         .msg-box .icon-big {
@@ -912,22 +949,12 @@
 
             <div class="logo">
 
-                <!-- ====================================
-                     PUT YOUR GRAMITE LOGO HERE
-                     ====================================
-
-                     Current logo path:
-                     assets/gramite-logo.png
-
-                     Replace the path if necessary.
-                -->
-
                 <img
                     src="1798032134689.jpg"
                     alt="Gramite Logo"
                     class="logo-image"
                     id="gramiteLogo"
-                />
+                >
 
                 <div class="logo-fallback" id="logoFallback">G</div>
 
@@ -1211,9 +1238,7 @@
 
     <script>
 
-        // ==========================================
         // LOGO FALLBACK
-        // ==========================================
 
         const gramiteLogo = document.getElementById('gramiteLogo');
         const logoFallback = document.getElementById('logoFallback');
@@ -1223,9 +1248,7 @@
             logoFallback.style.display = 'flex';
         });
 
-        // ==========================================
         // ONBOARDING CONFIGURATION
-        // ==========================================
 
         let currentSlide = 0;
 
@@ -1250,17 +1273,13 @@
         const msgBox = document.getElementById('msgBox');
         const msgOverlay = document.getElementById('msgOverlay');
 
-        // ==========================================
         // HELPERS
-        // ==========================================
 
         function pad(number) {
             return String(number + 1).padStart(2, '0');
         }
 
-        // ==========================================
         // UPDATE SLIDE
-        // ==========================================
 
         function updateSlide(index) {
 
@@ -1322,9 +1341,7 @@
 
         }
 
-        // ==========================================
         // NEXT SLIDE
-        // ==========================================
 
         function nextSlide() {
 
@@ -1345,9 +1362,7 @@
 
         }
 
-        // ==========================================
         // SKIP ONBOARDING
-        // ==========================================
 
         function skipOnboarding() {
 
@@ -1360,9 +1375,7 @@
 
         }
 
-        // ==========================================
         // PROGRESS NAVIGATION
-        // ==========================================
 
         segs.forEach((seg, index) => {
 
@@ -1388,9 +1401,7 @@
 
         skipBtn.addEventListener('click', skipOnboarding);
 
-        // ==========================================
         // KEYBOARD NAVIGATION
-        // ==========================================
 
         document.addEventListener('keydown', (event) => {
 
@@ -1426,9 +1437,7 @@
 
         });
 
-        // ==========================================
         // TOUCH SWIPE
-        // ==========================================
 
         let touchStartX = 0;
         let touchEndX = 0;
@@ -1463,9 +1472,7 @@
 
         }, { passive: true });
 
-        // ==========================================
         // WELCOME MESSAGE
-        // ==========================================
 
         function showMsg(title, message) {
 
@@ -1489,9 +1496,7 @@
 
         msgOverlay.addEventListener('click', hideMsg);
 
-        // ==========================================
         // GET STARTED
-        // ==========================================
 
         function handleGetStarted() {
 
@@ -1508,9 +1513,7 @@
             handleGetStarted
         );
 
-        // ==========================================
         // AUTO PLAY
-        // ==========================================
 
         function startAutoPlay() {
 
@@ -1546,7 +1549,7 @@
 
         }
 
-        // Stop autoplay when the user interacts.
+        // STOP AUTOPLAY WHEN USER INTERACTS
 
         document.addEventListener('click', (event) => {
 
@@ -1562,9 +1565,7 @@
 
         document.addEventListener('touchstart', stopAutoPlay, { once: true });
 
-        // ==========================================
         // INITIALIZE
-        // ==========================================
 
         updateSlide(0);
 
