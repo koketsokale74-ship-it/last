@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0b0b0e">
 <title>Gramite · Search</title>
+<meta name="description" content="Discover people, posts, videos and hashtags on Gramite.">
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -670,20 +671,16 @@ body{padding:18px 12px 50px}
 </head>
 
 <body>
-
 <div class="app-wrapper">
 
 <h1 class="page-heading">Discover <span>Gramite</span></h1>
 
 <div class="search-header">
 <i class="fas fa-search" id="searchIcon"></i>
-
 <input type="search" id="searchInput" class="search-input"
 placeholder="Search people, posts, videos, hashtags..."
 autocomplete="off">
-
-<button class="clear-search" id="clearSearch"
-aria-label="Clear search" type="button">
+<button class="clear-search" id="clearSearch" aria-label="Clear search" type="button">
 <i class="fas fa-times"></i>
 </button>
 </div>
@@ -705,11 +702,8 @@ aria-label="Clear search" type="button">
 </div>
 
 <section class="directory-section" id="directorySection">
-
 <div class="directory-header">
-<div class="directory-title">
-<i class="fas fa-users"></i>All Gramite Users
-</div>
+<div class="directory-title"><i class="fas fa-users"></i>All Gramite Users</div>
 <span class="directory-count" id="directoryCount">Loading...</span>
 </div>
 
@@ -721,7 +715,6 @@ Discover people on Gramite, find new friends and connect with creators.
 <i class="fas fa-search"></i>
 <input type="search" id="directoryInput" class="directory-input"
 placeholder="Find people by name or username..." autocomplete="off">
-
 <button type="button" class="directory-refresh" id="directoryRefresh"
 aria-label="Refresh users" title="Refresh users">
 <i class="fas fa-rotate"></i>
@@ -741,7 +734,6 @@ Loading Gramite users...
 See all users <i class="fas fa-arrow-right"></i>
 </button>
 </div>
-
 </section>
 
 <div id="searchStatus" class="state-box" style="margin-top:20px;">
@@ -792,55 +784,51 @@ Hashtags <span class="result-count" id="hashtagsCount"></span>
 const API_URL='https://api.gramite.online/auth/search.php';
 const HISTORY_API='https://api.gramite.online/auth/search-history.php';
 const FRIEND_ACTION_API='https://api.gramite.online/friends/friend-actions.php';
-
 const MEDIA_BASE_URL='https://api.gramite.online';
 
 /* ELEMENTS */
 
-const searchInput=document.getElementById('searchInput');
-const clearSearch=document.getElementById('clearSearch');
-const searchStatus=document.getElementById('searchStatus');
-const resultsArea=document.getElementById('resultsArea');
+const $=id=>document.getElementById(id);
 
-const historyPanel=document.getElementById('historyPanel');
-const historyResults=document.getElementById('historyResults');
-const clearHistoryButton=document.getElementById('clearHistory');
+const searchInput=$('searchInput');
+const clearSearch=$('clearSearch');
+const searchStatus=$('searchStatus');
+const resultsArea=$('resultsArea');
+const historyPanel=$('historyPanel');
+const historyResults=$('historyResults');
 
-const directoryInput=document.getElementById('directoryInput');
-const directoryResults=document.getElementById('directoryResults');
-const directoryCount=document.getElementById('directoryCount');
-const directoryRefresh=document.getElementById('directoryRefresh');
-const directorySeeAll=document.getElementById('directorySeeAll');
+const directoryInput=$('directoryInput');
+const directoryResults=$('directoryResults');
+const directoryCount=$('directoryCount');
 
 let activeType='all';
 let debounceTimer=null;
-let currentController=null;
-let requestNumber=0;
-
 let directoryTimer=null;
+let currentController=null;
 let directoryController=null;
+let requestNumber=0;
 let directoryRequestNumber=0;
 
 const sections={
 people:{
-section:document.getElementById('peopleSection'),
-results:document.getElementById('peopleResults'),
-count:document.getElementById('peopleCount')
+section:$('peopleSection'),
+results:$('peopleResults'),
+count:$('peopleCount')
 },
 posts:{
-section:document.getElementById('postsSection'),
-results:document.getElementById('postsResults'),
-count:document.getElementById('postsCount')
+section:$('postsSection'),
+results:$('postsResults'),
+count:$('postsCount')
 },
 videos:{
-section:document.getElementById('videosSection'),
-results:document.getElementById('videosResults'),
-count:document.getElementById('videosCount')
+section:$('videosSection'),
+results:$('videosResults'),
+count:$('videosCount')
 },
 hashtags:{
-section:document.getElementById('hashtagsSection'),
-results:document.getElementById('hashtagsResults'),
-count:document.getElementById('hashtagsCount')
+section:$('hashtagsSection'),
+results:$('hashtagsResults'),
+count:$('hashtagsCount')
 }
 };
 
@@ -848,46 +836,33 @@ count:document.getElementById('hashtagsCount')
 
 function makeElement(tag,className,text){
 const element=document.createElement(tag);
-
 if(className)element.className=className;
 if(text!==undefined)element.textContent=text;
-
 return element;
 }
 
 function setStatus(icon,title,message){
-searchStatus.replaceChildren();
-
-searchStatus.append(
+searchStatus.replaceChildren(
 makeElement('i',icon),
 makeElement('strong','',title),
 makeElement('p','',message)
 );
-
 searchStatus.classList.remove('hidden');
 resultsArea.classList.add('hidden');
 }
 
 function showLoading(){
-searchStatus.replaceChildren();
-
-searchStatus.append(
+searchStatus.replaceChildren(
 makeElement('div','loading-spinner'),
 makeElement('p','','Searching Gramite...')
 );
-
 searchStatus.classList.remove('hidden');
 resultsArea.classList.add('hidden');
 }
 
 function getInitials(name){
-return String(name||'?')
-.trim()
-.split(/\s+/)
-.slice(0,2)
-.map(part=>part.charAt(0))
-.join('')
-.toUpperCase();
+return String(name||'?').trim().split(/\s+/).slice(0,2)
+.map(part=>part.charAt(0)).join('').toUpperCase();
 }
 
 /* MEDIA URLS */
@@ -900,11 +875,7 @@ let value=String(path).trim().replace(/\\/g,'/');
 
 if(!value)return '';
 
-value=value.replace(
-/^.*?public_html\/uploads\//i,
-'/uploads/'
-);
-
+value=value.replace(/^.*?public_html\/uploads\//i,'/uploads/');
 value=value.replace(/^public_html\//i,'');
 
 if(/^uploads\//i.test(value)){
@@ -914,13 +885,8 @@ value='/'+value;
 if(/^https?:\/\//i.test(value)){
 const url=new URL(value);
 
-if(url.protocol!=='https:'&&url.protocol!=='http:'){
-return '';
-}
-
 if(
-(url.hostname==='gramite.online'||
-url.hostname==='www.gramite.online')&&
+(url.hostname==='gramite.online'||url.hostname==='www.gramite.online')&&
 url.pathname.toLowerCase().includes('/uploads/')
 ){
 url.hostname='api.gramite.online';
@@ -931,13 +897,7 @@ return url.href;
 
 if(value.startsWith('//'))return '';
 
-const url=new URL(value,MEDIA_BASE_URL);
-
-if(url.protocol!=='https:'&&url.protocol!=='http:'){
-return '';
-}
-
-return url.href;
+return new URL(value,MEDIA_BASE_URL).href;
 
 }catch(error){
 console.error('Invalid media URL:',path,error);
@@ -950,32 +910,23 @@ return '';
 function openProfile(userId){
 if(!userId)return;
 
-window.location.href=
-'profile.html?user_id='+encodeURIComponent(userId);
+window.location.href='profile.html?user_id='+encodeURIComponent(userId);
 }
 
 /* FILTERS */
 
 function updateFilters(){
 document.querySelectorAll('.filter-btn').forEach(button=>{
-button.classList.toggle(
-'active',
-button.dataset.type===activeType
-);
+button.classList.toggle('active',button.dataset.type===activeType);
 });
 }
 
 /* AVATARS */
 
-function makeAvatar(url,name,className,user){
-user=user||{};
-
+function makeAvatar(url,name,className,user={}){
 const wrapper=makeElement('div','avatar-wrap');
 
-const hasActiveStatus=Number(user.has_active_status)===1;
-const isOnline=Number(user.is_online)===1;
-
-if(hasActiveStatus){
+if(Number(user.has_active_status)===1){
 wrapper.classList.add('has-active-status');
 }
 
@@ -983,13 +934,11 @@ const imageURL=getMediaURL(url);
 let avatar;
 
 if(imageURL){
-
 avatar=makeElement('img',className);
 avatar.src=imageURL;
 avatar.alt=(name||'User')+' profile picture';
 avatar.loading='lazy';
 avatar.decoding='async';
-avatar.referrerPolicy='no-referrer';
 
 avatar.addEventListener('error',function(){
 const fallback=makeElement(
@@ -997,23 +946,20 @@ const fallback=makeElement(
 className+' avatar-fallback',
 getInitials(name)
 );
-
 avatar.replaceWith(fallback);
-});
+},{once:true});
 
 }else{
-
 avatar=makeElement(
 'div',
 className+' avatar-fallback',
 getInitials(name)
 );
-
 }
 
 wrapper.appendChild(avatar);
 
-if(isOnline){
+if(Number(user.is_online)===1){
 const onlineDot=makeElement('span','online-indicator');
 onlineDot.title='Online';
 wrapper.appendChild(onlineDot);
@@ -1022,43 +968,12 @@ wrapper.appendChild(onlineDot);
 return wrapper;
 }
 
-/* DIRECTORY */
-
-function showDirectoryLoading(){
-directoryResults.replaceChildren();
-
-const state=makeElement(
-'div',
-'directory-state',
-'Loading Gramite users...'
-);
-
-state.prepend(makeElement('div','loading-spinner'));
-
-directoryResults.appendChild(state);
-directoryCount.textContent='Loading...';
-}
-
-function makeFriendButton(label,className,disabled){
-const button=makeElement(
-'button',
-'friend-action '+className,
-label
-);
-
-button.type='button';
-button.disabled=Boolean(disabled);
-
-return button;
-}
-
 /* FRIEND ACTION API */
 
 async function performFriendAction(action,userId){
 if(!userId)return null;
 
 try{
-
 const response=await fetch(FRIEND_ACTION_API,{
 method:'POST',
 credentials:'include',
@@ -1086,164 +1001,110 @@ throw new Error(data.message||'Friend action failed.');
 return data;
 
 }catch(error){
-
 console.error('Friend action error:',error);
-
-alert(
-error.message||
-'Unable to complete this action. Please try again.'
-);
-
+alert(error.message||'Unable to complete this action. Please try again.');
 return null;
 }
 }
 
-/* SEND REQUEST */
+/* DIRECTORY FRIENDSHIP BUTTONS */
 
-async function sendFriendRequest(userId,button){
-button.disabled=true;
-button.textContent='Sending...';
-
-const data=await performFriendAction('send_request',userId);
-
-if(!data){
-button.disabled=false;
-button.textContent='Be My Friend';
-return;
+function makeFriendButton(label,className,disabled){
+const button=makeElement('button','friend-action '+className,label);
+button.type='button';
+button.disabled=Boolean(disabled);
+return button;
 }
-
-await loadDirectory();
-}
-
-/* ACCEPT REQUEST */
-
-async function acceptFriendRequest(userId,button){
-button.disabled=true;
-button.textContent='Accepting...';
-
-const data=await performFriendAction('accept_request',userId);
-
-if(!data){
-button.disabled=false;
-button.textContent='Accept';
-return;
-}
-
-await loadDirectory();
-}
-
-/* DECLINE REQUEST */
-
-async function declineFriendRequest(userId,button){
-if(!confirm('Reject this friend request?'))return;
-
-button.disabled=true;
-button.textContent='Rejecting...';
-
-const data=await performFriendAction('decline_request',userId);
-
-if(!data){
-button.disabled=false;
-button.textContent='Reject';
-return;
-}
-
-await loadDirectory();
-}
-
-/* FRIENDSHIP BUTTONS */
 
 function createFriendshipActions(user){
-
 const container=makeElement('div','directory-action');
-
 const userId=user.id;
+const state=String(user.friend_status||'none');
 
-/* Correct API field: friend_status */
-const status=String(user.friend_status||'none');
+if(state==='friends'){
+container.appendChild(makeFriendButton('Friends','friends',true));
 
-if(status==='friends'){
+}else if(state==='sent'){
+container.appendChild(makeFriendButton('Request Sent','requested',true));
 
-container.appendChild(
-makeFriendButton('Friends','friends',true)
-);
-
-}else if(status==='sent'){
-
-container.appendChild(
-makeFriendButton('Request Sent','requested',true)
-);
-
-}else if(status==='received'){
+}else if(state==='received'){
 
 const accept=makeFriendButton('Accept','accept',false);
 const reject=makeFriendButton('Reject','decline',false);
 
-accept.addEventListener('click',event=>{
+accept.addEventListener('click',async event=>{
 event.stopPropagation();
-acceptFriendRequest(userId,accept);
+accept.disabled=true;
+accept.textContent='Accepting...';
+
+if(await performFriendAction('accept_request',userId)){
+loadDirectory();
+}else{
+accept.disabled=false;
+accept.textContent='Accept';
+}
 });
 
-reject.addEventListener('click',event=>{
+reject.addEventListener('click',async event=>{
 event.stopPropagation();
-declineFriendRequest(userId,reject);
+
+if(!confirm('Reject this friend request?'))return;
+
+reject.disabled=true;
+reject.textContent='Rejecting...';
+
+if(await performFriendAction('decline_request',userId)){
+loadDirectory();
+}else{
+reject.disabled=false;
+reject.textContent='Reject';
+}
 });
 
 container.append(accept,reject);
 
 }else{
 
-const button=makeFriendButton('Be My Friend','add',false);
+const add=makeFriendButton('Be My Friend','add',false);
 
-button.addEventListener('click',event=>{
+add.addEventListener('click',async event=>{
 event.stopPropagation();
-sendFriendRequest(userId,button);
+add.disabled=true;
+add.textContent='Sending...';
+
+if(await performFriendAction('send_request',userId)){
+loadDirectory();
+}else{
+add.disabled=false;
+add.textContent='Be My Friend';
+}
 });
 
-container.appendChild(button);
+container.appendChild(add);
 }
 
-const viewButton=makeFriendButton(
-'View Profile',
-'view-profile',
-false
-);
+const view=makeFriendButton('View Profile','view-profile',false);
 
-viewButton.addEventListener('click',event=>{
+view.addEventListener('click',event=>{
 event.stopPropagation();
 openProfile(userId);
 });
 
-container.appendChild(viewButton);
-
+container.appendChild(view);
 return container;
 }
 
 /* DIRECTORY USER CARD */
 
 function renderDirectoryUser(user){
-
 const card=makeElement('div','directory-card');
-
-const displayName=
-user.full_name||user.username||'Gramite user';
-
-const avatar=makeAvatar(
-user.profile_picture,
-displayName,
-'account-avatar',
-user
-);
-
+const displayName=user.full_name||user.username||'Gramite user';
 const info=makeElement('div','directory-info');
 
-const name=makeElement('div','directory-name');
-name.textContent=displayName;
+const name=makeElement('div','directory-name',displayName);
 
 if(Number(user.is_verified)===1){
-name.appendChild(
-makeElement('i','fas fa-circle-check verified')
-);
+name.appendChild(makeElement('i','fas fa-circle-check verified'));
 }
 
 const username=makeElement(
@@ -1255,48 +1116,18 @@ const username=makeElement(
 info.append(name,username);
 
 if(user.bio){
-info.appendChild(
-makeElement('div','directory-bio',user.bio)
-);
+info.appendChild(makeElement('div','directory-bio',user.bio));
 }
 
-const actions=createFriendshipActions(user);
+card.append(
+makeAvatar(user.profile_picture,displayName,'account-avatar',user),
+info,
+createFriendshipActions(user)
+);
 
-card.append(avatar,info,actions);
-
-card.addEventListener('click',()=>{
-openProfile(user.id);
-});
+card.addEventListener('click',()=>openProfile(user.id));
 
 return card;
-}
-
-/* RENDER DIRECTORY */
-
-function renderDirectory(users){
-
-directoryResults.replaceChildren();
-
-directoryCount.textContent=users.length+' users';
-
-if(!users.length){
-
-const state=makeElement(
-'div',
-'directory-state',
-'No Gramite users found. Try another name or username.'
-);
-
-state.prepend(makeElement('i','fas fa-user-slash'));
-
-directoryResults.appendChild(state);
-
-return;
-}
-
-users.forEach(user=>{
-directoryResults.appendChild(renderDirectoryUser(user));
-});
 }
 
 /* LOAD DIRECTORY */
@@ -1312,12 +1143,17 @@ directoryController=new AbortController();
 const thisRequest=++directoryRequestNumber;
 const query=directoryInput.value.trim();
 
-showDirectoryLoading();
+directoryResults.replaceChildren();
+
+const state=makeElement('div','directory-state','Loading Gramite users...');
+state.prepend(makeElement('div','loading-spinner'));
+
+directoryResults.appendChild(state);
+directoryCount.textContent='Loading...';
 
 try{
 
 const url=new URL(API_URL);
-
 url.searchParams.set('directory','1');
 url.searchParams.set('type','people');
 
@@ -1336,33 +1172,31 @@ const data=await response.json();
 
 if(thisRequest!==directoryRequestNumber)return;
 
-if(response.status===401){
-
-directoryResults.replaceChildren();
-directoryCount.textContent='';
-
-const state=makeElement(
-'div',
-'directory-state',
-'Please log in to discover Gramite users.'
-);
-
-state.prepend(makeElement('i','fas fa-lock'));
-directoryResults.appendChild(state);
-
-return;
-}
-
 if(!response.ok||data.status!=='success'){
 throw new Error(data.message||'Unable to load users.');
 }
 
-const users=
-data.results&&Array.isArray(data.results.people)
+const users=Array.isArray(data.results?.people)
 ?data.results.people
 :[];
 
-renderDirectory(users);
+directoryResults.replaceChildren();
+directoryCount.textContent=users.length+' users';
+
+if(!users.length){
+const empty=makeElement(
+'div',
+'directory-state',
+'No Gramite users found. Try another name or username.'
+);
+empty.prepend(makeElement('i','fas fa-user-slash'));
+directoryResults.appendChild(empty);
+return;
+}
+
+users.forEach(user=>{
+directoryResults.appendChild(renderDirectoryUser(user));
+});
 
 }catch(error){
 
@@ -1373,48 +1207,38 @@ console.error('Directory error:',error);
 
 directoryResults.replaceChildren();
 
-const state=makeElement(
+const errorState=makeElement(
 'div',
 'directory-state',
-'Unable to load Gramite users. Please check your connection and try again.'
+'Unable to load Gramite users. Please try again.'
 );
 
-state.prepend(
-makeElement('i','fas fa-triangle-exclamation')
-);
-
-directoryResults.appendChild(state);
+errorState.prepend(makeElement('i','fas fa-triangle-exclamation'));
+directoryResults.appendChild(errorState);
 directoryCount.textContent='Unavailable';
 }
 }
 
 /* DIRECTORY EVENTS */
 
-directoryInput.addEventListener('input',function(){
-
+directoryInput.addEventListener('input',()=>{
 clearTimeout(directoryTimer);
-
 directoryTimer=setTimeout(loadDirectory,350);
-
 });
 
-directoryRefresh.addEventListener('click',function(){
+$('directoryRefresh').addEventListener('click',()=>{
+directoryInput.value='';
+loadDirectory();
+});
 
+$('directorySeeAll').addEventListener('click',()=>{
 directoryInput.value='';
 loadDirectory();
 
-});
-
-directorySeeAll.addEventListener('click',function(){
-
-directoryInput.value='';
-loadDirectory();
-
-document.getElementById('directorySection').scrollIntoView({
+$('directorySection').scrollIntoView({
 behavior:'smooth',
 block:'start'
 });
-
 });
 
 /* SEARCH HISTORY */
@@ -1422,7 +1246,6 @@ block:'start'
 async function loadSearchHistory(){
 
 try{
-
 const response=await fetch(HISTORY_API,{
 method:'GET',
 credentials:'include',
@@ -1438,9 +1261,7 @@ throw new Error(data.message||'History unavailable');
 renderSearchHistory(data.history||[]);
 
 }catch(error){
-
 console.error('Search history error:',error);
-
 }
 }
 
@@ -1449,63 +1270,43 @@ function renderSearchHistory(history){
 historyResults.replaceChildren();
 
 if(!history.length){
-
 historyResults.appendChild(
 makeElement('div','history-empty','No recent searches yet.')
 );
-
 historyPanel.classList.remove('hidden');
-
 return;
 }
 
 history.forEach(item=>{
 
 const row=makeElement('div','history-item');
-
 const searchButton=makeElement('button','history-search');
 
 searchButton.type='button';
-
-const icon=makeElement('i','fas fa-history');
-
-const label=makeElement(
-'span',
-'',
-item.search_query
+searchButton.append(
+makeElement('i','fas fa-history'),
+makeElement('span','',item.search_query)
 );
 
-searchButton.append(icon,label);
-
 searchButton.addEventListener('click',()=>{
-
 searchInput.value=item.search_query;
-
 activeType=item.search_type||'all';
-
 updateFilters();
-
 historyPanel.classList.add('hidden');
-
 performSearch(false);
-
 });
 
 const deleteButton=makeElement('button','history-delete');
-
 deleteButton.type='button';
 deleteButton.setAttribute('aria-label','Delete search');
-
 deleteButton.innerHTML='<i class="fas fa-times"></i>';
 
-deleteButton.addEventListener('click',async()=>{
-await deleteSearchHistory(item.id);
+deleteButton.addEventListener('click',()=>{
+deleteSearchHistory(item.id);
 });
 
 row.append(searchButton,deleteButton);
-
 historyResults.appendChild(row);
-
 });
 
 historyPanel.classList.remove('hidden');
@@ -1514,7 +1315,6 @@ historyPanel.classList.remove('hidden');
 /* SAVE SEARCH HISTORY */
 
 async function saveSearchHistory(query,type){
-
 try{
 
 const response=await fetch(HISTORY_API,{
@@ -1537,17 +1337,16 @@ if(!response.ok||data.status!=='success'){
 throw new Error(data.message||'Could not save search');
 }
 
+loadSearchHistory();
+
 }catch(error){
-
 console.error('Could not save search:',error);
-
 }
 }
 
 /* DELETE SEARCH HISTORY */
 
 async function deleteSearchHistory(id){
-
 try{
 
 const response=await fetch(HISTORY_API,{
@@ -1569,11 +1368,8 @@ throw new Error(data.message||'Could not delete search');
 await loadSearchHistory();
 
 }catch(error){
-
 console.error('History deletion error:',error);
-
 alert('Unable to delete this search. Please try again.');
-
 }
 }
 
@@ -1601,22 +1397,19 @@ throw new Error(data.message||'Could not clear history');
 await loadSearchHistory();
 
 }catch(error){
-
 console.error('Clear history error:',error);
-
 alert('Unable to clear search history.');
+}
+}
 
-}
-}
+$('clearHistory').addEventListener('click',clearAllSearchHistory);
 
 /* HASHTAG CAPTIONS */
 
 function renderCaption(content){
 
 const container=makeElement('div','post-content');
-
 const text=String(content||'');
-
 const hashtagRegex=/#([\p{L}\p{N}_]+)/gu;
 
 let lastIndex=0;
@@ -1625,68 +1418,44 @@ let match;
 while((match=hashtagRegex.exec(text))!==null){
 
 if(match.index>lastIndex){
-
 container.appendChild(
-document.createTextNode(
-text.slice(lastIndex,match.index)
-)
+document.createTextNode(text.slice(lastIndex,match.index))
 );
-
 }
 
 const selectedTag=match[0];
 
-const hashtag=makeElement(
-'span',
-'hashtag-link',
-selectedTag
-);
-
+const hashtag=makeElement('span','hashtag-link',selectedTag);
 hashtag.setAttribute('role','button');
 hashtag.setAttribute('tabindex','0');
 
 function searchThisHashtag(event){
-
 event.stopPropagation();
 
 searchInput.value=selectedTag;
-
 activeType='all';
-
 updateFilters();
-
 historyPanel.classList.add('hidden');
-
 performSearch(true);
-
 }
 
 hashtag.addEventListener('click',searchThisHashtag);
 
 hashtag.addEventListener('keydown',event=>{
-
 if(event.key==='Enter'||event.key===' '){
-
 event.preventDefault();
-
 searchThisHashtag(event);
-
 }
-
 });
 
 container.appendChild(hashtag);
-
 lastIndex=match.index+selectedTag.length;
-
 }
 
 if(lastIndex<text.length){
-
 container.appendChild(
 document.createTextNode(text.slice(lastIndex))
 );
-
 }
 
 return container;
@@ -1697,7 +1466,6 @@ return container;
 function renderPeople(people){
 
 const container=sections.people.results;
-
 container.replaceChildren();
 
 sections.people.count.textContent=people.length+' found';
@@ -1705,29 +1473,12 @@ sections.people.count.textContent=people.length+' found';
 people.forEach(user=>{
 
 const card=makeElement('div','account-card');
-
-const displayName=
-user.full_name||user.username||'Gramite user';
-
-const avatar=makeAvatar(
-user.profile_picture,
-displayName,
-'account-avatar',
-user
-);
-
+const displayName=user.full_name||user.username||'Gramite user';
 const info=makeElement('div','account-info');
-
-const name=makeElement('div','account-name');
-
-name.textContent=displayName;
+const name=makeElement('div','account-name',displayName);
 
 if(Number(user.is_verified)===1){
-
-name.appendChild(
-makeElement('i','fas fa-circle-check verified')
-);
-
+name.appendChild(makeElement('i','fas fa-circle-check verified'));
 }
 
 const username=makeElement(
@@ -1739,47 +1490,30 @@ const username=makeElement(
 info.append(name,username);
 
 if(user.bio){
-
-info.appendChild(
-makeElement('div','account-bio',user.bio)
-);
-
+info.appendChild(makeElement('div','account-bio',user.bio));
 }
 
 if(user.is_following===true||Number(user.is_following)===1){
-
-info.appendChild(
-makeElement('div','following-label','Following')
-);
-
+info.appendChild(makeElement('div','following-label','Following'));
 }
 
-const button=makeElement(
-'button',
-'open-profile',
-'View Profile'
-);
-
+const button=makeElement('button','open-profile','View Profile');
 button.type='button';
 
 button.addEventListener('click',event=>{
-
 event.stopPropagation();
-
 openProfile(user.id);
-
 });
 
-card.addEventListener('click',()=>{
+card.append(
+makeAvatar(user.profile_picture,displayName,'account-avatar',user),
+info,
+button
+);
 
-openProfile(user.id);
-
-});
-
-card.append(avatar,info,button);
+card.addEventListener('click',()=>openProfile(user.id));
 
 container.appendChild(card);
-
 });
 }
 
@@ -1792,19 +1526,8 @@ container.replaceChildren();
 posts.forEach(post=>{
 
 const card=makeElement('article','post-card');
-
 const author=makeElement('div','post-author');
-
-const authorNameText=
-post.full_name||post.username||'Gramite user';
-
-const avatar=makeAvatar(
-post.profile_picture,
-authorNameText,
-'mini-avatar',
-post
-);
-
+const authorNameText=post.full_name||post.username||'Gramite user';
 const authorInfo=makeElement('div','post-author-info');
 
 const authorName=makeElement(
@@ -1814,11 +1537,7 @@ authorNameText
 );
 
 if(Number(post.is_verified)===1){
-
-authorName.appendChild(
-makeElement('i','fas fa-circle-check verified')
-);
-
+authorName.appendChild(makeElement('i','fas fa-circle-check verified'));
 }
 
 const authorUsername=makeElement(
@@ -1829,22 +1548,20 @@ const authorUsername=makeElement(
 
 authorInfo.append(authorName,authorUsername);
 
-author.append(avatar,authorInfo);
+author.append(
+makeAvatar(post.profile_picture,authorNameText,'mini-avatar',post),
+authorInfo
+);
 
 author.addEventListener('click',event=>{
-
 event.stopPropagation();
-
 openProfile(post.user_id);
-
 });
 
 card.appendChild(author);
 
 if(post.content){
-
 card.appendChild(renderCaption(post.content));
-
 }
 
 if(post.media_url){
@@ -1852,13 +1569,11 @@ if(post.media_url){
 const mediaURL=getMediaURL(post.media_url);
 
 const isVideoMedia=
-isVideo||
-String(post.media_type).toLowerCase()==='video';
+isVideo||String(post.media_type||'').toLowerCase()==='video';
 
 if(mediaURL&&isVideoMedia){
 
 const video=makeElement('video','post-media');
-
 video.src=mediaURL;
 video.controls=true;
 video.preload='metadata';
@@ -1873,7 +1588,6 @@ card.appendChild(video);
 }else if(mediaURL){
 
 const image=makeElement('img','post-media');
-
 image.src=mediaURL;
 image.alt='Post media';
 image.loading='lazy';
@@ -1887,29 +1601,19 @@ event.stopPropagation();
 });
 
 card.appendChild(image);
-
 }
-
 }
 
 if(post.created_at){
-
-card.appendChild(
-makeElement('div','post-meta',post.created_at)
-);
-
+card.appendChild(makeElement('div','post-meta',post.created_at));
 }
 
 card.addEventListener('click',()=>{
-
 openProfile(post.user_id);
-
 });
 
 container.appendChild(card);
-
 });
-
 }
 
 /* HASHTAG RESULTS */
@@ -1917,95 +1621,60 @@ container.appendChild(card);
 function renderHashtags(hashtags){
 
 const container=sections.hashtags.results;
-
 container.replaceChildren();
 
 sections.hashtags.count.textContent=hashtags.length+' found';
 
 if(!hashtags.length){
-
 container.appendChild(
 makeElement('div','state-box','No matching hashtags found.')
 );
-
 return;
 }
 
 hashtags.forEach(item=>{
 
 const card=makeElement('div','hashtag-card');
-
 const icon=makeElement('div','hashtag-icon');
 
-icon.appendChild(
-makeElement('i','fas fa-hashtag')
-);
+icon.appendChild(makeElement('i','fas fa-hashtag'));
 
 const info=makeElement('div','hashtag-info');
-
-/* Correct API field: hashtag */
 const tag=String(item.hashtag||'');
-
-/* Correct API field: count */
 const countValue=Number(item.count||0);
 
-const name=makeElement(
-'div',
-'hashtag-name',
-tag
+info.append(
+makeElement('div','hashtag-name',tag),
+makeElement('div','hashtag-count',countValue+' matching posts')
 );
-
-const count=makeElement(
-'div',
-'hashtag-count',
-countValue+' matching posts'
-);
-
-info.append(name,count);
 
 card.append(icon,info);
-
 card.setAttribute('role','button');
 card.setAttribute('tabindex','0');
-
 card.setAttribute('aria-label','Open '+tag);
 
 function openHashtag(event){
-
 event.stopPropagation();
-
 if(!tag)return;
 
 searchInput.value=tag;
-
 activeType='all';
-
 updateFilters();
-
 historyPanel.classList.add('hidden');
-
 performSearch(true);
-
 }
 
 card.addEventListener('click',openHashtag);
 
 card.addEventListener('keydown',event=>{
-
 if(event.key==='Enter'||event.key===' '){
-
 event.preventDefault();
-
 openHashtag(event);
-
 }
-
 });
 
 container.appendChild(card);
-
 });
-
 }
 
 /* DISPLAY SEARCH RESULTS */
@@ -2020,15 +1689,11 @@ const videos=Array.isArray(results.videos)?results.videos:[];
 const hashtags=Array.isArray(results.hashtags)?results.hashtags:[];
 
 renderPeople(people);
-
 renderPosts(posts,sections.posts.results,false);
-
 renderPosts(videos,sections.videos.results,true);
-
 renderHashtags(hashtags);
 
 sections.posts.count.textContent=posts.length+' found';
-
 sections.videos.count.textContent=videos.length+' found';
 
 sections.people.section.classList.toggle(
@@ -2051,30 +1716,28 @@ sections.hashtags.section.classList.toggle(
 activeType!=='all'&&activeType!=='hashtags'
 );
 
-const visibleResults=
-(activeType==='all'&&
-(people.length+posts.length+videos.length+hashtags.length>0))||
-(activeType==='people'&&people.length>0)||
-(activeType==='posts'&&posts.length>0)||
-(activeType==='videos'&&videos.length>0)||
-(activeType==='hashtags'&&hashtags.length>0);
+const counts={
+people:people.length,
+posts:posts.length,
+videos:videos.length,
+hashtags:hashtags.length
+};
+
+const visibleResults=activeType==='all'
+?Object.values(counts).reduce((total,value)=>total+value,0)>0
+:counts[activeType]>0;
 
 if(!visibleResults){
-
 setStatus(
 'fas fa-search',
 'No results found',
 'Try another search term. New creators and posts appear here when they match your search.'
 );
-
 return;
-
 }
 
 searchStatus.classList.add('hidden');
-
 resultsArea.classList.remove('hidden');
-
 }
 
 /* MAIN SEARCH */
@@ -2094,25 +1757,20 @@ currentController.abort();
 requestNumber++;
 
 if(query.length===0){
-
 setStatus(
 'fas fa-compass',
 'Discover something new',
 'Search for Gramite creators, posts, videos and hashtags.'
 );
-
 }else{
-
 setStatus(
 'fas fa-keyboard',
 'Keep typing',
 'Enter at least 2 characters to search Gramite.'
 );
-
 }
 
 return;
-
 }
 
 if(currentController){
@@ -2124,29 +1782,19 @@ currentController=new AbortController();
 const thisRequest=++requestNumber;
 
 showLoading();
-
 historyPanel.classList.add('hidden');
 
 try{
 
 const url=new URL(API_URL);
-
 url.searchParams.set('q',query);
-
 url.searchParams.set('type',activeType);
 
 const response=await fetch(url.toString(),{
-
 method:'GET',
-
 credentials:'include',
-
-headers:{
-'Accept':'application/json'
-},
-
+headers:{'Accept':'application/json'},
 signal:currentController.signal
-
 });
 
 const data=await response.json();
@@ -2154,56 +1802,38 @@ const data=await response.json();
 if(thisRequest!==requestNumber)return;
 
 if(response.status===401){
-
 setStatus(
 'fas fa-lock',
 'Login required',
 'Please log in to your Gramite account before searching.'
 );
-
 return;
-
 }
 
 if(!response.ok||data.status!=='success'){
-
 throw new Error(data.message||'Search failed.');
-
 }
 
+/* Display results first. History cannot block search results. */
 renderResults(data);
 
 if(saveToHistory&&searchInput.value.trim().length>=2){
-
-await saveSearchHistory(
-searchInput.value.trim(),
-activeType
-);
-
-if(thisRequest===requestNumber){
-
-await loadSearchHistory();
-
-}
-
+saveSearchHistory(query,activeType);
 }
 
 }catch(error){
 
 if(error.name==='AbortError')return;
+if(thisRequest!==requestNumber)return;
 
 console.error('Gramite search error:',error);
-
-if(thisRequest!==requestNumber)return;
 
 setStatus(
 'fas fa-triangle-exclamation',
 'Search unavailable',
 'We could not connect to Gramite Search. Check your connection and try again.'
 );
-
 }
-
 }
 
 /* SEARCH EVENTS */
@@ -2211,13 +1841,10 @@ setStatus(
 searchInput.addEventListener('input',function(){
 
 clearTimeout(debounceTimer);
-
 historyPanel.classList.add('hidden');
 
 debounceTimer=setTimeout(()=>{
-
 performSearch(false);
-
 },350);
 
 });
@@ -2225,9 +1852,7 @@ performSearch(false);
 searchInput.addEventListener('focus',function(){
 
 if(!searchInput.value.trim()){
-
 loadSearchHistory();
-
 }
 
 });
@@ -2235,41 +1860,33 @@ loadSearchHistory();
 searchInput.addEventListener('keydown',function(event){
 
 if(event.key==='Enter'){
-
 event.preventDefault();
-
 clearTimeout(debounceTimer);
-
 performSearch(true);
-
 }
 
 if(event.key==='Escape'){
-
 searchInput.value='';
-
 historyPanel.classList.add('hidden');
-
 performSearch(false);
-
 }
 
+});
+
+$('searchIcon').addEventListener('click',()=>{
+searchInput.focus();
 });
 
 clearSearch.addEventListener('click',function(){
 
 searchInput.value='';
-
 clearSearch.style.display='none';
 
 if(currentController){
-
 currentController.abort();
-
 }
 
 requestNumber++;
-
 searchInput.focus();
 
 setStatus(
@@ -2282,33 +1899,28 @@ loadSearchHistory();
 
 });
 
-clearHistoryButton.addEventListener(
-'click',
-clearAllSearchHistory
-);
+/* FILTER EVENTS */
 
 document.querySelectorAll('.filter-btn').forEach(button=>{
 
 button.addEventListener('click',function(){
 
 activeType=this.dataset.type;
-
 updateFilters();
 
 if(searchInput.value.trim().length>=2){
-
 performSearch(true);
-
+}else{
+setStatus(
+'fas fa-search',
+'Search Gramite',
+'Enter a name, post, video or hashtag to discover matching results.'
+);
 }
 
 });
 
 });
-
-document.getElementById('searchIcon').addEventListener(
-'click',
-()=>searchInput.focus()
-);
 
 /* INITIALIZE */
 
