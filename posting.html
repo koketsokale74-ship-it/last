@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -22,16 +23,9 @@
 --font-family:'Poppins',sans-serif;
 }
 
-* {
-margin:0;
-padding:0;
-box-sizing:border-box;
-}
+* {margin:0;padding:0;box-sizing:border-box;}
 
-html,body {
-width:100%;
-min-height:100%;
-}
+html,body {width:100%;min-height:100%;}
 
 body {
 font-family:var(--font-family);
@@ -41,25 +35,15 @@ min-height:100vh;
 overflow-x:hidden;
 }
 
-body.editor-open {
-overflow:hidden;
-}
-
-button,input,select,textarea {
-font-family:inherit;
-}
-
-.sidebar {
-display:none !important;
-}
+body.editor-open {overflow:hidden;}
+button,input,select,textarea {font-family:inherit;}
+.sidebar {display:none !important;}
 
 /* NAVIGATION */
 
 .bottom-navigation {
 position:fixed;
-left:0;
-right:0;
-bottom:0;
+left:0;right:0;bottom:0;
 height:70px;
 padding:6px 8px calc(6px + env(safe-area-inset-bottom));
 display:flex;
@@ -72,329 +56,442 @@ z-index:1500;
 }
 
 .nav-item {
-flex:1;
-height:50px;
-max-width:100px;
-display:flex;
-align-items:center;
-justify-content:center;
-border-radius:12px;
-color:#888;
-text-decoration:none;
-cursor:pointer;
+flex:1;height:50px;max-width:100px;
+display:flex;align-items:center;justify-content:center;
+border-radius:12px;color:#888;
+text-decoration:none;cursor:pointer;
 }
 
-.nav-item i {
-font-size:22px;
-}
-
-.nav-item:hover {
-color:white;
-background:#ffffff0d;
-}
-
-.nav-item.active {
-color:white;
-background:var(--primary);
-}
+.nav-item i {font-size:22px;}
+.nav-item:hover {color:white;background:#ffffff0d;}
+.nav-item.active {color:white;background:var(--primary);}
 
 /* MAIN PAGE */
 
 .main-container {
-width:100%;
-min-height:100vh;
-margin:0;
+width:100%;min-height:100vh;margin:0;
 padding:20px 0 calc(95px + env(safe-area-inset-bottom));
 }
 
-.page-header {
-width:100%;
-padding:0 16px;
-margin-bottom:25px;
-}
-
-.page-header h1 {
-font-size:28px;
-font-weight:700;
-}
-
-.subtitle {
-color:var(--gray);
-font-size:14px;
-}
-
-.post-form-container,.post-form {
-width:100%;
-}
+.page-header {width:100%;padding:0 16px;margin-bottom:25px;}
+.page-header h1 {font-size:28px;font-weight:700;}
+.subtitle {color:var(--gray);font-size:14px;}
+.post-form-container,.post-form {width:100%;}
 
 .user-info {
-width:100%;
-display:flex;
-align-items:center;
-gap:12px;
-margin-bottom:20px;
+width:100%;display:flex;align-items:center;
+gap:12px;margin-bottom:20px;
 }
 
 .avatar {
-width:52px;
-height:52px;
-min-width:52px;
-border-radius:50%;
-background:var(--primary);
-display:flex;
-align-items:center;
-justify-content:center;
-font-weight:700;
-font-size:18px;
-flex-shrink:0;
+width:52px;height:52px;min-width:52px;
+border-radius:50%;background:var(--primary);
+display:flex;align-items:center;justify-content:center;
+font-weight:700;font-size:18px;flex-shrink:0;
 object-fit:cover;
 }
 
-.details .name {
-font-weight:600;
-font-size:15px;
-}
-
-.details .username {
-color:var(--gray);
-font-size:13px;
-}
+.details .name {font-weight:600;font-size:15px;}
+.details .username {color:var(--gray);font-size:13px;}
 
 /* TEXT */
 
 .post-textarea {
-display:block;
-width:100%;
-min-height:140px;
-background:transparent;
-border:none;
+display:block;width:100%;min-height:140px;
+background:transparent;border:none;
 border-top:1px solid #292929;
 border-bottom:1px solid #292929;
-padding:18px 14px;
-color:var(--light);
-font-size:16px;
-resize:vertical;
-outline:none;
+padding:18px 14px;color:var(--light);
+font-size:16px;resize:vertical;outline:none;
 margin-bottom:16px;
 }
 
-.post-textarea:focus {
-border-color:var(--primary);
-}
-
-.post-textarea::placeholder {
-color:var(--gray);
-}
+.post-textarea:focus {border-color:var(--primary);}
+.post-textarea::placeholder {color:var(--gray);}
 
 /* UPLOAD */
 
 .media-upload {
-width:100%;
-border:1px dashed #444;
-padding:30px 15px;
-text-align:center;
-margin-bottom:16px;
-cursor:pointer;
-background:transparent;
+width:100%;border:1px dashed #444;
+padding:30px 15px;text-align:center;
+margin-bottom:16px;cursor:pointer;background:transparent;
 }
 
-.media-upload:hover {
-border-color:var(--primary);
-}
+.media-upload:hover {border-color:var(--primary);}
+.media-upload i {font-size:32px;color:var(--gray);margin-bottom:8px;}
+.media-upload p {color:var(--gray);font-size:14px;}
+.upload-hint {font-size:12px;color:var(--gray);margin-top:4px;}
 
-.media-upload i {
-font-size:32px;
-color:var(--gray);
-margin-bottom:8px;
-}
-
-.media-upload p {
-color:var(--gray);
-font-size:14px;
-}
-
-.upload-hint {
-font-size:12px;
-color:var(--gray);
-margin-top:4px;
-}
-
-.media-preview {
-display:none;
-width:100%;
-margin-bottom:16px;
-}
-
-.media-preview.active {
-display:block;
-}
+.media-preview {display:none;width:100%;margin-bottom:16px;}
+.media-preview.active {display:block;}
 
 .preview-item {
-position:relative;
-width:100%;
-height:min(65vh,600px);
-background:#000;
-overflow:hidden;
+position:relative;width:100%;height:min(65vh,600px);
+background:#000;overflow:hidden;
 }
 
 .preview-item img,.preview-item video {
-display:block;
-width:100%;
-height:100%;
-object-fit:contain;
+display:block;width:100%;height:100%;object-fit:contain;
 }
 
 .remove-btn {
-position:absolute;
-top:12px;
-right:12px;
-width:38px;
-height:38px;
-border-radius:50%;
-border:none;
-background:#000c;
-color:white;
-cursor:pointer;
-z-index:5;
+position:absolute;top:12px;right:12px;
+width:38px;height:38px;border-radius:50%;
+border:none;background:#000c;color:white;
+cursor:pointer;z-index:5;
 }
 
 .carousel-arrow {
-position:absolute;
-top:50%;
-transform:translateY(-50%);
-width:38px;
-height:38px;
-border:0;
-border-radius:50%;
-background:#0009;
-color:white;
-z-index:4;
-cursor:pointer;
+position:absolute;top:50%;transform:translateY(-50%);
+width:38px;height:38px;border:0;border-radius:50%;
+background:#0009;color:white;z-index:4;cursor:pointer;
 }
 
 .carousel-arrow.prev {left:12px;}
 .carousel-arrow.next {right:12px;}
 
 .carousel-indicators {
-position:absolute;
-bottom:15px;
-left:0;
-right:0;
-display:flex;
-justify-content:center;
-gap:7px;
-z-index:4;
+position:absolute;bottom:15px;left:0;right:0;
+display:flex;justify-content:center;gap:7px;z-index:4;
 }
 
 .carousel-dot {
-width:7px;
-height:7px;
-border-radius:50%;
-background:#ffffff80;
-border:0;
-padding:0;
+width:7px;height:7px;border-radius:50%;
+background:#ffffff80;border:0;padding:0;
 }
 
 .carousel-dot.active {
-background:#fff;
-width:20px;
-border-radius:8px;
+background:#fff;width:20px;border-radius:8px;
 }
 
 .photo-counter {
-position:absolute;
-top:14px;
-left:14px;
-background:#000a;
-color:#fff;
-padding:5px 10px;
-border-radius:20px;
-font-size:11px;
-z-index:4;
+position:absolute;top:14px;left:14px;
+background:#000a;color:#fff;padding:5px 10px;
+border-radius:20px;font-size:11px;z-index:4;
 }
 
 .preview-tools {
-display:flex;
-gap:8px;
-flex-wrap:wrap;
-margin-top:10px;
-padding:0 12px;
+display:flex;gap:8px;flex-wrap:wrap;
+margin-top:10px;padding:0 12px;
 }
 
 .action-btn,.editor-btn {
-padding:9px 14px;
-border:1px solid #444;
-border-radius:8px;
-background:transparent;
-color:var(--gray);
-font-size:13px;
-cursor:pointer;
+padding:9px 14px;border:1px solid #444;
+border-radius:8px;background:transparent;
+color:var(--gray);font-size:13px;cursor:pointer;
 }
 
 .action-btn:hover,.editor-btn:hover {
-border-color:var(--primary);
-color:white;
+border-color:var(--primary);color:white;
 }
 
 .editor-btn.primary {
+background:var(--primary);
+border-color:var(--primary);color:white;
+}
+
+.editor-btn:disabled {opacity:.4;cursor:not-allowed;}
+
+.photo-thumbnails {
+display:flex;gap:9px;overflow-x:auto;
+margin-top:12px;padding:4px 12px;
+}
+
+.photo-thumb {
+position:relative;flex:0 0 65px;height:65px;
+border:2px solid transparent;border-radius:9px;
+overflow:hidden;background:#000;cursor:pointer;
+}
+
+.photo-thumb.active {border-color:var(--primary);}
+.photo-thumb img {width:100%;height:100%;object-fit:cover;}
+
+.photo-thumb span {
+position:absolute;bottom:2px;right:4px;
+background:#000a;color:white;font-size:10px;
+padding:1px 5px;border-radius:5px;
+}
+
+.add-more-btn {
+flex:0 0 65px;height:65px;border:1px dashed #555;
+border-radius:9px;background:transparent;color:#aaa;
+cursor:pointer;
+}
+
+/* GRAMITE MUSIC */
+
+.music-section {
+margin:18px 12px;
+padding:16px;
+border:1px solid #333;
+border-radius:14px;
+background:#151515;
+}
+
+.music-heading {
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px;
+margin-bottom:13px;
+}
+
+.music-heading h3 {
+font-size:16px;
+font-weight:600;
+}
+
+.music-heading h3 i {
+color:var(--primary);
+margin-right:7px;
+}
+
+.music-subtitle {
+color:#888;
+font-size:12px;
+margin-top:3px;
+}
+
+.music-search {
+width:100%;
+height:43px;
+padding:0 13px;
+background:#090909;
+border:1px solid #333;
+border-radius:9px;
+color:white;
+outline:none;
+margin-bottom:12px;
+}
+
+.music-search:focus {border-color:var(--primary);}
+
+.music-filters {
+display:flex;
+gap:8px;
+overflow-x:auto;
+padding-bottom:12px;
+}
+
+.music-filter {
+flex-shrink:0;
+padding:7px 13px;
+border:1px solid #444;
+border-radius:20px;
+background:transparent;
+color:#aaa;
+font-size:12px;
+cursor:pointer;
+}
+
+.music-filter.active {
 background:var(--primary);
 border-color:var(--primary);
 color:white;
 }
 
-.editor-btn:disabled {
-opacity:.4;
-cursor:not-allowed;
-}
-
-.photo-thumbnails {
+.music-library {
 display:flex;
-gap:9px;
-overflow-x:auto;
-margin-top:12px;
-padding:4px 12px;
+flex-direction:column;
+gap:8px;
+max-height:310px;
+overflow-y:auto;
 }
 
-.photo-thumb {
-position:relative;
-flex:0 0 65px;
-height:65px;
-border:2px solid transparent;
-border-radius:9px;
-overflow:hidden;
-background:#000;
-cursor:pointer;
+.music-track {
+display:flex;
+align-items:center;
+gap:10px;
+padding:10px;
+background:#202020;
+border:1px solid #303030;
+border-radius:10px;
 }
 
-.photo-thumb.active {
+.music-track.selected {
 border-color:var(--primary);
+background:#ff000012;
 }
 
-.photo-thumb img {
+.music-cover {
+width:46px;
+height:46px;
+flex-shrink:0;
+border-radius:7px;
+background:#333;
+display:flex;
+align-items:center;
+justify-content:center;
+overflow:hidden;
+}
+
+.music-cover img {
 width:100%;
 height:100%;
 object-fit:cover;
 }
 
-.photo-thumb span {
-position:absolute;
-bottom:2px;
-right:4px;
-background:#000a;
-color:white;
-font-size:10px;
-padding:1px 5px;
-border-radius:5px;
+.music-cover i {color:#aaa;font-size:18px;}
+
+.music-track-info {
+flex:1;
+min-width:0;
 }
 
-.add-more-btn {
-flex:0 0 65px;
-height:65px;
-border:1px dashed #555;
-border-radius:9px;
-background:transparent;
-color:#aaa;
+.music-track-title {
+font-size:13px;
+font-weight:600;
+white-space:nowrap;
+overflow:hidden;
+text-overflow:ellipsis;
+}
+
+.music-track-artist {
+font-size:11px;
+color:#999;
+margin-top:3px;
+}
+
+.music-track-genre {
+font-size:10px;
+color:#ff7777;
+margin-top:3px;
+}
+
+.music-track-actions {
+display:flex;
+gap:7px;
+align-items:center;
+}
+
+.music-icon-btn {
+width:35px;
+height:35px;
+border-radius:50%;
+border:1px solid #444;
+background:#111;
+color:white;
 cursor:pointer;
+flex-shrink:0;
+}
+
+.music-icon-btn:hover {border-color:var(--primary);}
+
+.music-icon-btn.selected-btn {
+background:var(--primary);
+border-color:var(--primary);
+}
+
+.music-empty {
+padding:25px 12px;
+text-align:center;
+color:#999;
+font-size:13px;
+}
+
+.music-empty i {
+display:block;
+font-size:25px;
+margin-bottom:10px;
+color:#666;
+}
+
+.music-loading {
+padding:20px;
+text-align:center;
+color:#aaa;
+font-size:13px;
+}
+
+.music-selected {
+display:none;
+margin-top:14px;
+padding:14px;
+border:1px solid #4a2222;
+border-radius:10px;
+background:#210d0d;
+}
+
+.music-selected.active {display:block;}
+
+.music-selected-heading {
+display:flex;
+align-items:center;
+gap:9px;
+margin-bottom:13px;
+}
+
+.music-selected-heading i {
+color:var(--primary);
+font-size:20px;
+}
+
+.music-selected-title {
+font-size:13px;
+font-weight:600;
+}
+
+.music-selected-artist {
+font-size:11px;
+color:#aaa;
+}
+
+.music-setting {
+margin-top:13px;
+}
+
+.music-setting label {
+display:flex;
+justify-content:space-between;
+gap:10px;
+font-size:12px;
+color:#ccc;
+margin-bottom:7px;
+}
+
+.music-setting input[type="range"] {
+width:100%;
+accent-color:var(--primary);
+}
+
+.music-setting input[type="number"] {
+width:100%;
+padding:10px;
+background:#111;
+border:1px solid #444;
+border-radius:7px;
+color:white;
+outline:none;
+}
+
+.music-setting-row {
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+}
+
+.music-clear {
+width:100%;
+margin-top:13px;
+padding:9px;
+border:1px solid #555;
+border-radius:8px;
+background:transparent;
+color:#ddd;
+cursor:pointer;
+font-size:12px;
+}
+
+.music-clear:hover {
+border-color:var(--danger);
+color:white;
+}
+
+.music-preview-status {
+font-size:11px;
+color:#aaa;
+margin-top:9px;
+min-height:16px;
 }
 
 /* OPTIONS */
@@ -414,40 +511,22 @@ border:1px solid #333;
 }
 
 .option-group label {
-display:block;
-font-size:12px;
-color:var(--gray);
-margin-bottom:4px;
-text-transform:uppercase;
+display:block;font-size:12px;color:var(--gray);
+margin-bottom:4px;text-transform:uppercase;
 }
 
 .option-group select {
-width:100%;
-background:transparent;
-border:none;
-color:var(--light);
-font-size:14px;
-outline:none;
+width:100%;background:transparent;border:none;
+color:var(--light);font-size:14px;outline:none;
 }
 
-.option-group select option {
-background:#111;
-color:white;
-}
-
-.option-note {
-font-size:10px;
-color:var(--gray);
-margin-top:5px;
-}
+.option-group select option {background:#111;color:white;}
+.option-note {font-size:10px;color:var(--gray);margin-top:5px;}
 
 /* ACTIONS */
 
 .post-actions {
-width:100%;
-display:flex;
-gap:8px;
-flex-wrap:wrap;
+width:100%;display:flex;gap:8px;flex-wrap:wrap;
 padding:16px 12px;
 border-top:1px solid #292929;
 border-bottom:1px solid #292929;
@@ -456,295 +535,157 @@ border-bottom:1px solid #292929;
 .spacer {flex:1;}
 
 .submit-btn {
-padding:10px 28px;
-background:var(--primary);
-color:white;
-border:none;
-border-radius:10px;
-font-weight:600;
-font-size:14px;
-cursor:pointer;
-display:flex;
-align-items:center;
-gap:8px;
+padding:10px 28px;background:var(--primary);
+color:white;border:none;border-radius:10px;
+font-weight:600;font-size:14px;cursor:pointer;
+display:flex;align-items:center;gap:8px;
 }
 
-.submit-btn:hover {
-background:var(--primary-dark);
-}
-
-.submit-btn:disabled {
-opacity:.5;
-cursor:not-allowed;
-}
+.submit-btn:hover {background:var(--primary-dark);}
+.submit-btn:disabled {opacity:.5;cursor:not-allowed;}
 
 .draft-indicator {
-display:none;
-align-items:center;
-gap:8px;
-padding:8px 12px;
-background:#00ff881a;
-border-radius:8px;
-color:var(--success);
-font-size:13px;
-margin:12px;
+display:none;align-items:center;gap:8px;
+padding:8px 12px;background:#00ff881a;
+border-radius:8px;color:var(--success);
+font-size:13px;margin:12px;
 }
 
-.draft-indicator.show {
-display:flex;
-}
+.draft-indicator.show {display:flex;}
 
 /* TOAST */
 
 .toast {
-position:fixed;
-bottom:90px;
-right:15px;
-left:15px;
-margin:auto;
-width:max-content;
-max-width:calc(100% - 30px);
-background:#181818;
-border:1px solid var(--primary);
-padding:14px 18px;
-border-radius:12px;
-display:flex;
-align-items:center;
-gap:12px;
-transform:translateY(100px);
-opacity:0;
-transition:.4s;
-z-index:3000;
+position:fixed;bottom:90px;right:15px;left:15px;
+margin:auto;width:max-content;max-width:calc(100% - 30px);
+background:#181818;border:1px solid var(--primary);
+padding:14px 18px;border-radius:12px;
+display:flex;align-items:center;gap:12px;
+transform:translateY(100px);opacity:0;
+transition:.4s;z-index:3000;
 }
 
-.toast.show {
-transform:translateY(0);
-opacity:1;
-}
-
-.toast i {
-color:var(--success);
-font-size:20px;
-}
-
-.toast.error i {
-color:var(--danger);
-}
+.toast.show {transform:translateY(0);opacity:1;}
+.toast i {color:var(--success);font-size:20px;}
+.toast.error i {color:var(--danger);}
 
 /* PHOTO AND VIDEO EDITOR */
 
 .editor-panel {
-display:none;
-position:fixed;
-inset:0;
-z-index:2000;
-background:#080808;
-color:white;
-flex-direction:column;
-overflow:hidden;
+display:none;position:fixed;inset:0;z-index:2000;
+background:#080808;color:white;
+flex-direction:column;overflow:hidden;
 }
 
-.editor-panel.open {
-display:flex;
-}
+.editor-panel.open {display:flex;}
 
 .editor-header {
-height:64px;
-flex-shrink:0;
-display:flex;
-align-items:center;
-justify-content:space-between;
-padding:0 18px;
-border-bottom:1px solid #292929;
-background:#101010;
+height:64px;flex-shrink:0;
+display:flex;align-items:center;
+justify-content:space-between;padding:0 18px;
+border-bottom:1px solid #292929;background:#101010;
 }
 
-.editor-header h3 {
-font-size:16px;
-font-weight:600;
-}
+.editor-header h3 {font-size:16px;font-weight:600;}
 
 .editor-header button {
-background:transparent;
-border:0;
-color:white;
-font-size:18px;
-padding:10px;
-cursor:pointer;
+background:transparent;border:0;color:white;
+font-size:18px;padding:10px;cursor:pointer;
 }
 
-.editor-header .cancel-editor {
-color:#ccc;
-}
+.editor-header .cancel-editor {color:#ccc;}
 
 .editor-header .apply-top {
-background:var(--primary);
-border-radius:9px;
-padding:9px 15px;
-font-size:13px;
-font-weight:600;
+background:var(--primary);border-radius:9px;
+padding:9px 15px;font-size:13px;font-weight:600;
 }
 
 .editor-workspace {
-flex:1;
-min-height:0;
-display:flex;
-flex-direction:column;
-overflow:hidden;
+flex:1;min-height:0;display:flex;
+flex-direction:column;overflow:hidden;
 }
 
 .editor-preview-area {
-flex:1;
-min-height:180px;
-display:flex;
-align-items:center;
-justify-content:center;
-padding:15px;
-background:#050505;
-overflow:hidden;
+flex:1;min-height:180px;
+display:flex;align-items:center;justify-content:center;
+padding:15px;background:#050505;overflow:hidden;
 }
 
 .editor-canvas-wrap {
-width:100%;
-height:100%;
-display:flex;
-align-items:center;
-justify-content:center;
+width:100%;height:100%;
+display:flex;align-items:center;justify-content:center;
 overflow:hidden;
 }
 
 #editorCanvas {
-display:block;
-max-width:100%;
-max-height:100%;
-width:auto;
-height:auto;
-touch-action:none;
-cursor:crosshair;
-user-select:none;
+display:block;max-width:100%;max-height:100%;
+width:auto;height:auto;touch-action:none;
+cursor:crosshair;user-select:none;
 -webkit-user-select:none;
 }
 
 .editor-tools {
-flex-shrink:0;
-max-height:48%;
-overflow-y:auto;
-background:#121212;
-border-top:1px solid #303030;
+flex-shrink:0;max-height:48%;overflow-y:auto;
+background:#121212;border-top:1px solid #303030;
 padding:16px 18px calc(20px + env(safe-area-inset-bottom));
 }
 
-.editor-section {
-margin-bottom:18px;
-}
+.editor-section {margin-bottom:18px;}
 
 .editor-section-title {
-display:block;
-color:#ddd;
-font-size:13px;
-font-weight:600;
-margin-bottom:10px;
+display:block;color:#ddd;font-size:13px;
+font-weight:600;margin-bottom:10px;
 }
 
-.editor-controls {
-display:flex;
-gap:8px;
-flex-wrap:wrap;
-}
-
-.editor-controls button {
-flex:1;
-min-width:65px;
-}
+.editor-controls {display:flex;gap:8px;flex-wrap:wrap;}
+.editor-controls button {flex:1;min-width:65px;}
 
 .crop-choice {
-padding:9px 8px;
-background:#202020;
-border:1px solid #444;
-color:white;
-border-radius:8px;
-cursor:pointer;
-font-size:12px;
+padding:9px 8px;background:#202020;
+border:1px solid #444;color:white;
+border-radius:8px;cursor:pointer;font-size:12px;
 }
 
 .crop-choice.active {
-border-color:var(--primary);
-background:#ff000022;
+border-color:var(--primary);background:#ff000022;
 }
 
 .range-row {
-display:grid;
-grid-template-columns:1fr 45px;
-gap:10px;
-align-items:center;
-margin:9px 0;
+display:grid;grid-template-columns:1fr 45px;
+gap:10px;align-items:center;margin:9px 0;
 }
 
-.range-row input {
-width:100%;
-accent-color:var(--primary);
-}
+.range-row input {width:100%;accent-color:var(--primary);}
+.range-value {text-align:right;font-size:12px;color:#aaa;}
 
-.range-value {
-text-align:right;
-font-size:12px;
-color:#aaa;
-}
-
-.editor-bottom-actions {
-display:flex;
-gap:10px;
-margin-top:14px;
-}
-
-.editor-bottom-actions button {
-flex:1;
-}
+.editor-bottom-actions {display:flex;gap:10px;margin-top:14px;}
+.editor-bottom-actions button {flex:1;}
 
 .editor-hint {
-font-size:11px;
-color:#777;
-text-align:center;
-margin-top:12px;
+font-size:11px;color:#777;text-align:center;margin-top:12px;
 }
 
 .crop-instruction {
-font-size:11px;
-color:#aaa;
-text-align:center;
-margin:0 0 12px;
-line-height:1.7;
+font-size:11px;color:#aaa;text-align:center;
+margin:0 0 12px;line-height:1.7;
 }
 
 .filter-list {
-display:flex;
-gap:10px;
-overflow-x:auto;
-padding:3px 2px 12px;
+display:flex;gap:10px;overflow-x:auto;padding:3px 2px 12px;
 }
 
 .filter-choice {
-flex:0 0 82px;
-padding:9px 5px;
-background:#202020;
-border:1px solid #444;
-border-radius:9px;
-color:#ddd;
-font-size:11px;
-cursor:pointer;
-text-align:center;
+flex:0 0 82px;padding:9px 5px;background:#202020;
+border:1px solid #444;border-radius:9px;color:#ddd;
+font-size:11px;cursor:pointer;text-align:center;
 }
 
 .filter-choice.active {
-border-color:var(--primary);
-background:#ff000022;
-color:white;
+border-color:var(--primary);background:#ff000022;color:white;
 }
 
 .filter-swatch {
-width:48px;
-height:48px;
-margin:0 auto 7px;
+width:48px;height:48px;margin:0 auto 7px;
 border-radius:7px;
 background:linear-gradient(135deg,#d88b55,#6d3428 48%,#e8bd83);
 }
@@ -759,191 +700,69 @@ background:linear-gradient(135deg,#d88b55,#6d3428 48%,#e8bd83);
 
 /* VIDEO EDITOR */
 
-#videoEditorPanel {
-z-index:2100;
-}
+#videoEditorPanel {z-index:2100;}
 
-.video-preview-wrap {
-width:100%;
-max-width:850px;
-}
+.video-preview-wrap {width:100%;max-width:850px;}
 
 #videoEditorPreview {
-display:block;
-width:100%;
-max-height:45vh;
-background:#000;
-border-radius:10px;
-object-fit:contain;
+display:block;width:100%;max-height:45vh;
+background:#000;border-radius:10px;object-fit:contain;
 }
 
 .video-time-box {
-display:flex;
-justify-content:space-between;
-gap:10px;
-margin-top:15px;
-padding:13px;
-background:#202020;
+display:flex;justify-content:space-between;gap:10px;
+margin-top:15px;padding:13px;background:#202020;
 border-radius:9px;
 }
 
-.video-time-box div {
-display:flex;
-flex-direction:column;
-gap:4px;
-}
-
-.video-time-box span {
-font-size:11px;
-color:#999;
-}
-
-.video-time-box strong {
-font-size:14px;
-color:white;
-}
+.video-time-box div {display:flex;flex-direction:column;gap:4px;}
+.video-time-box span {font-size:11px;color:#999;}
+.video-time-box strong {font-size:14px;color:white;}
 
 .video-trim-track {
-position:relative;
-height:10px;
-background:#333;
-border-radius:20px;
-margin:15px 0;
-overflow:hidden;
+position:relative;height:10px;background:#333;
+border-radius:20px;margin:15px 0;overflow:hidden;
 }
 
 .video-trim-selection {
-position:absolute;
-top:0;
-bottom:0;
-background:#ff0000;
+position:absolute;top:0;bottom:0;background:#ff0000;
 }
 
-.video-trim-help {
-color:#999;
-font-size:11px;
-line-height:1.6;
-margin-top:10px;
-}
+.video-trim-help {color:#999;font-size:11px;line-height:1.6;margin-top:10px;}
 
 /* RESPONSIVE */
 
 @media(max-width:768px) {
-
-.main-container {
-padding:16px 0 calc(90px + env(safe-area-inset-bottom));
-}
-
-.page-header {
-padding:0 12px;
-margin-bottom:20px;
-}
-
-.page-header h1 {
-font-size:22px;
-}
-
-.post-options {
-grid-template-columns:1fr;
-}
-
-.post-actions {
-flex-direction:row;
-gap:8px;
-}
-
-.spacer {
-display:none;
-}
-
-.post-actions .action-btn {
-flex:1 1 auto;
-}
-
-.submit-btn {
-width:100%;
-justify-content:center;
-margin-top:5px;
-}
-
-.editor-header {
-height:58px;
-padding:0 12px;
-}
-
-.editor-header h3 {
-font-size:14px;
-}
-
-.editor-preview-area {
-padding:10px;
-}
-
-.editor-tools {
-max-height:48%;
-padding:13px 14px calc(16px + env(safe-area-inset-bottom));
-}
-
+.main-container {padding:16px 0 calc(90px + env(safe-area-inset-bottom));}
+.page-header {padding:0 12px;margin-bottom:20px;}
+.page-header h1 {font-size:22px;}
+.post-options {grid-template-columns:1fr;}
+.post-actions {flex-direction:row;gap:8px;}
+.spacer {display:none;}
+.post-actions .action-btn {flex:1 1 auto;}
+.submit-btn {width:100%;justify-content:center;margin-top:5px;}
+.editor-header {height:58px;padding:0 12px;}
+.editor-header h3 {font-size:14px;}
+.editor-preview-area {padding:10px;}
+.editor-tools {max-height:48%;padding:13px 14px calc(16px + env(safe-area-inset-bottom));}
 }
 
 @media(max-width:480px) {
-
-.page-header h1 {
-font-size:21px;
-}
-
-.user-info {
-gap:10px;
-}
-
-.avatar {
-width:48px;
-height:48px;
-min-width:48px;
-}
-
-.post-textarea {
-min-height:125px;
-font-size:15px;
-}
-
-.media-upload {
-padding:20px 10px;
-}
-
-.post-options {
-gap:8px;
-}
-
-.option-group {
-padding:10px;
-}
-
-.post-actions .action-btn {
-font-size:12px;
-padding:9px 8px;
-}
-
-.editor-section {
-margin-bottom:15px;
-}
-
-.bottom-navigation {
-height:66px;
-}
-
-.bottom-navigation .nav-item {
-height:46px;
-}
-
-.bottom-navigation .nav-item i {
-font-size:20px;
-}
-
-#videoEditorPreview {
-max-height:35vh;
-}
-
+.page-header h1 {font-size:21px;}
+.user-info {gap:10px;}
+.avatar {width:48px;height:48px;min-width:48px;}
+.post-textarea {min-height:125px;font-size:15px;}
+.media-upload {padding:20px 10px;}
+.post-options {gap:8px;}
+.option-group {padding:10px;}
+.post-actions .action-btn {font-size:12px;padding:9px 8px;}
+.editor-section {margin-bottom:15px;}
+.bottom-navigation {height:66px;}
+.bottom-navigation .nav-item {height:46px;}
+.bottom-navigation .nav-item i {font-size:20px;}
+#videoEditorPreview {max-height:35vh;}
+.music-section {margin:15px 8px;padding:12px;}
+.music-setting-row {grid-template-columns:1fr 1fr;}
 }
 </style>
 </head>
@@ -968,34 +787,99 @@ max-height:35vh;
 </div>
 </div>
 
-<textarea
-class="post-textarea"
-id="postContent"
-placeholder="What's on your mind?"
-maxlength="5000"
-></textarea>
+<textarea class="post-textarea" id="postContent"
+placeholder="What's on your mind?" maxlength="5000"></textarea>
 
 <div class="media-upload" id="mediaUpload"
 onclick="document.getElementById('fileInput').click()">
-
 <i class="fas fa-cloud-upload-alt"></i>
 <p>Select photos or a video</p>
-
 <div class="upload-hint">
 Up to 5 photos per post · One video per post · 50MB maximum per file
 </div>
-
-<input
-type="file"
-id="fileInput"
+<input type="file" id="fileInput"
 accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime"
-multiple
-hidden
->
-
+multiple hidden>
 </div>
 
 <div class="media-preview" id="mediaPreview"></div>
+
+<!-- GRAMITE MUSIC PICKER -->
+
+<section class="music-section" id="musicSection">
+
+<div class="music-heading">
+<div>
+<h3><i class="fas fa-music"></i> Add music</h3>
+<div class="music-subtitle">Choose a soundtrack for your post</div>
+</div>
+<i class="fas fa-headphones" style="color:#ff0000;font-size:22px"></i>
+</div>
+
+<input type="search" class="music-search" id="musicSearch"
+placeholder="Search songs or artists..." autocomplete="off">
+
+<div class="music-filters" id="musicFilters">
+<button type="button" class="music-filter active" data-genre="all">All music</button>
+<button type="button" class="music-filter" data-genre="Amapiano">Amapiano</button>
+<button type="button" class="music-filter" data-genre="3-Step">3-Step</button>
+</div>
+
+<div class="music-library" id="musicLibrary">
+<div class="music-loading">
+<i class="fas fa-spinner fa-spin"></i> Loading music library...
+</div>
+</div>
+
+<div class="music-selected" id="musicSelected">
+
+<div class="music-selected-heading">
+<i class="fas fa-music"></i>
+<div>
+<div class="music-selected-title" id="selectedMusicTitle">No track selected</div>
+<div class="music-selected-artist" id="selectedMusicArtist"></div>
+</div>
+</div>
+
+<div class="music-setting-row">
+<div class="music-setting">
+<label for="musicStart">Start at (seconds)</label>
+<input type="number" id="musicStart" min="0" max="3600" value="0">
+</div>
+
+<div class="music-setting">
+<label for="musicDuration">Duration (seconds)</label>
+<input type="number" id="musicDuration" min="15" max="60" value="30">
+</div>
+</div>
+
+<div class="music-setting">
+<label for="musicVolume">
+<span>Music volume</span>
+<span id="musicVolumeValue">70%</span>
+</label>
+<input type="range" id="musicVolume" min="0" max="100" value="70">
+</div>
+
+<div class="music-setting">
+<label for="originalVolume">
+<span>Original video volume</span>
+<span id="originalVolumeValue">100%</span>
+</label>
+<input type="range" id="originalVolume" min="0" max="100" value="100">
+</div>
+
+<button type="button" class="music-clear" id="removeMusic">
+<i class="fas fa-times"></i> Remove selected music
+</button>
+
+<div class="music-preview-status" id="musicPreviewStatus">
+Music is selected for your post.
+</div>
+
+</div>
+
+</section>
 
 <div class="post-options">
 
@@ -1058,179 +942,80 @@ hidden
 </div>
 </div>
 
-<!-- BOTTOM NAVIGATION -->
-
 <nav class="bottom-navigation" aria-label="Main navigation">
-
-<a class="nav-item" href="Home.html" aria-label="Home">
-<i class="fas fa-home"></i>
-</a>
-
-<a class="nav-item" href="chating.html" aria-label="Messages">
-<i class="fas fa-comment-dots"></i>
-</a>
-
-<a class="nav-item active" href="javascript:void(0)" aria-label="Create post">
-<i class="fas fa-plus-square"></i>
-</a>
-
-<a class="nav-item" href="notification.html" aria-label="Notifications">
-<i class="fas fa-bell"></i>
-</a>
-
-<a class="nav-item" href="profile.html" aria-label="Profile">
-<i class="fas fa-user"></i>
-</a>
-
+<a class="nav-item" href="Home.html" aria-label="Home"><i class="fas fa-home"></i></a>
+<a class="nav-item" href="chating.html" aria-label="Messages"><i class="fas fa-comment-dots"></i></a>
+<a class="nav-item active" href="javascript:void(0)" aria-label="Create post"><i class="fas fa-plus-square"></i></a>
+<a class="nav-item" href="notification.html" aria-label="Notifications"><i class="fas fa-bell"></i></a>
+<a class="nav-item" href="profile.html" aria-label="Profile"><i class="fas fa-user"></i></a>
 </nav>
 
 <!-- PHOTO EDITOR -->
 
 <div class="editor-panel" id="editorPanel">
-
 <div class="editor-header">
-
-<button class="cancel-editor" id="cancelEditor" type="button">
-<i class="fas fa-times"></i>
-</button>
-
+<button class="cancel-editor" id="cancelEditor" type="button"><i class="fas fa-times"></i></button>
 <h3><i class="fas fa-sliders-h"></i> Edit photo</h3>
-
-<button class="apply-top" id="applyEditorTop" type="button">
-Apply
-</button>
-
+<button class="apply-top" id="applyEditorTop" type="button">Apply</button>
 </div>
 
 <div class="editor-workspace">
-
 <div class="editor-preview-area">
-<div class="editor-canvas-wrap">
-<canvas id="editorCanvas"></canvas>
-</div>
+<div class="editor-canvas-wrap"><canvas id="editorCanvas"></canvas></div>
 </div>
 
 <div class="editor-tools">
 
 <div class="editor-section">
-
 <span class="editor-section-title">Filters</span>
-
 <div class="filter-list" id="filterList">
-
-<button class="filter-choice active" data-filter="original" type="button">
-<div class="filter-swatch"></div>Original
-</button>
-
-<button class="filter-choice" data-filter="vintage" type="button">
-<div class="filter-swatch vintage"></div>Vintage
-</button>
-
-<button class="filter-choice" data-filter="warm" type="button">
-<div class="filter-swatch warm"></div>Warm
-</button>
-
-<button class="filter-choice" data-filter="cool" type="button">
-<div class="filter-swatch cool"></div>Cool
-</button>
-
-<button class="filter-choice" data-filter="bw" type="button">
-<div class="filter-swatch bw"></div>B&W
-</button>
-
-<button class="filter-choice" data-filter="sepia" type="button">
-<div class="filter-swatch sepia"></div>Sepia
-</button>
-
-<button class="filter-choice" data-filter="dramatic" type="button">
-<div class="filter-swatch dramatic"></div>Dramatic
-</button>
-
-<button class="filter-choice" data-filter="fade" type="button">
-<div class="filter-swatch fade"></div>Fade
-</button>
-
+<button class="filter-choice active" data-filter="original" type="button"><div class="filter-swatch"></div>Original</button>
+<button class="filter-choice" data-filter="vintage" type="button"><div class="filter-swatch vintage"></div>Vintage</button>
+<button class="filter-choice" data-filter="warm" type="button"><div class="filter-swatch warm"></div>Warm</button>
+<button class="filter-choice" data-filter="cool" type="button"><div class="filter-swatch cool"></div>Cool</button>
+<button class="filter-choice" data-filter="bw" type="button"><div class="filter-swatch bw"></div>B&W</button>
+<button class="filter-choice" data-filter="sepia" type="button"><div class="filter-swatch sepia"></div>Sepia</button>
+<button class="filter-choice" data-filter="dramatic" type="button"><div class="filter-swatch dramatic"></div>Dramatic</button>
+<button class="filter-choice" data-filter="fade" type="button"><div class="filter-swatch fade"></div>Fade</button>
 </div>
 </div>
 
 <div class="editor-section">
-
 <span class="editor-section-title">Crop format</span>
-
 <div class="editor-controls">
 <button class="crop-choice active" data-crop="free" type="button">Free</button>
 <button class="crop-choice" data-crop="square" type="button">Square</button>
 <button class="crop-choice" data-crop="portrait" type="button">4:5</button>
 <button class="crop-choice" data-crop="landscape" type="button">16:9</button>
 </div>
-
-<p class="crop-instruction">
-Drag the white handles to cut any side or corner.
-Drag inside the frame to move the entire crop area.
-</p>
-
+<p class="crop-instruction">Drag the white handles to cut any side or corner. Drag inside the frame to move the entire crop area.</p>
 </div>
 
 <div class="editor-section">
-
 <span class="editor-section-title">Rotate photo</span>
-
 <div class="editor-controls">
-
-<button class="editor-btn" id="rotateLeft" type="button">
-<i class="fas fa-undo"></i> Left
-</button>
-
-<button class="editor-btn" id="rotateRight" type="button">
-<i class="fas fa-redo"></i> Right
-</button>
-
+<button class="editor-btn" id="rotateLeft" type="button"><i class="fas fa-undo"></i> Left</button>
+<button class="editor-btn" id="rotateRight" type="button"><i class="fas fa-redo"></i> Right</button>
 </div>
 </div>
 
 <div class="editor-section">
-
 <span class="editor-section-title">Adjust photo</span>
-
 <label class="editor-section-title" for="brightness">Brightness</label>
-
-<div class="range-row">
-<input type="range" id="brightness" min="0" max="200" value="100">
-<span class="range-value" id="brightnessValue">100%</span>
-</div>
-
+<div class="range-row"><input type="range" id="brightness" min="0" max="200" value="100"><span class="range-value" id="brightnessValue">100%</span></div>
 <label class="editor-section-title" for="contrast">Contrast</label>
-
-<div class="range-row">
-<input type="range" id="contrast" min="0" max="200" value="100">
-<span class="range-value" id="contrastValue">100%</span>
-</div>
-
+<div class="range-row"><input type="range" id="contrast" min="0" max="200" value="100"><span class="range-value" id="contrastValue">100%</span></div>
 <label class="editor-section-title" for="saturation">Saturation</label>
-
-<div class="range-row">
-<input type="range" id="saturation" min="0" max="200" value="100">
-<span class="range-value" id="saturationValue">100%</span>
-</div>
-
+<div class="range-row"><input type="range" id="saturation" min="0" max="200" value="100"><span class="range-value" id="saturationValue">100%</span></div>
 </div>
 
 <div class="editor-bottom-actions">
-
 <button class="editor-btn" id="resetEditor" type="button">Reset</button>
-
 <button class="editor-btn" id="cancelEditorBottom" type="button">Cancel</button>
-
-<button class="editor-btn primary" id="applyEditor" type="button">
-<i class="fas fa-check"></i> Apply edits
-</button>
-
+<button class="editor-btn primary" id="applyEditor" type="button"><i class="fas fa-check"></i> Apply edits</button>
 </div>
 
-<div class="editor-hint">
-Your crop, filters, rotation and adjustments will be included in the exported photo.
-</div>
-
+<div class="editor-hint">Your crop, filters, rotation and adjustments will be included in the exported photo.</div>
 </div>
 </div>
 </div>
@@ -1238,119 +1023,46 @@ Your crop, filters, rotation and adjustments will be included in the exported ph
 <!-- VIDEO EDITOR -->
 
 <div class="editor-panel" id="videoEditorPanel">
-
 <div class="editor-header">
-
-<button class="cancel-editor" id="cancelVideoEditor" type="button">
-<i class="fas fa-times"></i>
-</button>
-
+<button class="cancel-editor" id="cancelVideoEditor" type="button"><i class="fas fa-times"></i></button>
 <h3><i class="fas fa-film"></i> Edit video</h3>
-
-<button class="apply-top" id="applyVideoTop" type="button">
-Apply
-</button>
-
+<button class="apply-top" id="applyVideoTop" type="button">Apply</button>
 </div>
 
 <div class="editor-workspace">
-
 <div class="editor-preview-area">
-
 <div class="video-preview-wrap">
-
-<video id="videoEditorPreview"
-controls
-playsinline
-preload="auto">
-</video>
-
-<p class="crop-instruction">
-Preview the video and select the section you want to keep.
-</p>
-
+<video id="videoEditorPreview" controls playsinline preload="auto"></video>
+<p class="crop-instruction">Preview the video and select the section you want to keep.</p>
 <div class="video-time-box">
-
-<div>
-<span>Original duration</span>
-<strong id="videoOriginalDuration">0:00</strong>
+<div><span>Original duration</span><strong id="videoOriginalDuration">0:00</strong></div>
+<div><span>Selected duration</span><strong id="videoSelectedDuration">0:00</strong></div>
 </div>
-
-<div>
-<span>Selected duration</span>
-<strong id="videoSelectedDuration">0:00</strong>
 </div>
-
-</div>
-
-</div>
-
 </div>
 
 <div class="editor-tools">
-
 <div class="editor-section">
-
 <span class="editor-section-title">Trim video</span>
-
-<p class="video-trim-help">
-Move the first slider to select where your video starts.
-Move the second slider to select where your video ends.
-</p>
-
-<label class="editor-section-title" for="videoStart">
-Start time
-</label>
-
-<div class="range-row">
-<input type="range" id="videoStart" min="0" max="100" value="0" step="0.1">
-<span class="range-value" id="videoStartValue">0:00</span>
-</div>
-
-<label class="editor-section-title" for="videoEnd">
-End time
-</label>
-
-<div class="range-row">
-<input type="range" id="videoEnd" min="0" max="100" value="100" step="0.1">
-<span class="range-value" id="videoEndValue">0:00</span>
-</div>
-
-<div class="video-trim-track">
-<div class="video-trim-selection" id="videoTrimSelection"></div>
-</div>
-
-<p class="video-trim-help">
-The selected section will be exported as a new video.
-</p>
-
+<p class="video-trim-help">Move the first slider to select where your video starts. Move the second slider to select where your video ends.</p>
+<label class="editor-section-title" for="videoStart">Start time</label>
+<div class="range-row"><input type="range" id="videoStart" min="0" max="100" value="0" step="0.1"><span class="range-value" id="videoStartValue">0:00</span></div>
+<label class="editor-section-title" for="videoEnd">End time</label>
+<div class="range-row"><input type="range" id="videoEnd" min="0" max="100" value="100" step="0.1"><span class="range-value" id="videoEndValue">0:00</span></div>
+<div class="video-trim-track"><div class="video-trim-selection" id="videoTrimSelection"></div></div>
+<p class="video-trim-help">The selected section will be exported as a new video.</p>
 </div>
 
 <div class="editor-bottom-actions">
-
-<button class="editor-btn" id="resetVideoEditor" type="button">
-Reset
-</button>
-
-<button class="editor-btn" id="cancelVideoEditorBottom" type="button">
-Cancel
-</button>
-
-<button class="editor-btn primary" id="applyVideoButton" type="button">
-<i class="fas fa-cut"></i> Trim video
-</button>
-
+<button class="editor-btn" id="resetVideoEditor" type="button">Reset</button>
+<button class="editor-btn" id="cancelVideoEditorBottom" type="button">Cancel</button>
+<button class="editor-btn primary" id="applyVideoButton" type="button"><i class="fas fa-cut"></i> Trim video</button>
 </div>
 
-<div class="editor-hint" id="videoEditorStatus">
-Select the part of your video you want to publish.
-</div>
-
+<div class="editor-hint" id="videoEditorStatus">Select the part of your video you want to publish.</div>
 </div>
 </div>
 </div>
-
-<!-- TOAST -->
 
 <div class="toast" id="toast">
 <i class="fas fa-check-circle" id="toastIcon"></i>
@@ -1358,19 +1070,17 @@ Select the part of your video you want to publish.
 </div>
 
 <script>
-
 'use strict';
 
 const API_BASE='https://api.gramite.online';
 const PROFILE_URL=API_BASE+'/auth/get-profile.php';
 const CREATE_POST_URL=API_BASE+'/auth/create-post.php';
+const MUSIC_LIBRARY_URL=API_BASE+'/auth/get-music-library.php';
 
 let selectedFiles=[];
 let activePhotoIndex=0;
-
 let originalImageFile=null;
 let originalImage=null;
-
 let rotation=0;
 let filterMode='original';
 let cropRect=null;
@@ -1378,467 +1088,530 @@ let isApplying=false;
 let dragState=null;
 let editorPhotoIndex=-1;
 
+/* MUSIC STATE */
+
+let musicTracks=[];
+let selectedMusic=null;
+let musicGenreFilter='all';
+let musicPreviewAudio=null;
+let musicPreviewTrackId=null;
+
 const editorCanvas=document.getElementById('editorCanvas');
 const editorContext=editorCanvas.getContext('2d');
 
 /* GENERAL */
 
 function showToast(message,isError=false){
-
 const toast=document.getElementById('toast');
-
 document.getElementById('toastMessage').textContent=message;
-
 document.getElementById('toastIcon').className=
 isError?'fas fa-exclamation-circle':'fas fa-check-circle';
-
 toast.className='toast'+(isError?' error':'')+' show';
-
 clearTimeout(window.toastTimer);
-
-window.toastTimer=setTimeout(()=>{
-toast.classList.remove('show');
-},3500);
-
+window.toastTimer=setTimeout(()=>toast.classList.remove('show'),3500);
 }
 
 /* PROFILE */
 
 async function loadUserProfile(){
-
 try{
-
 const response=await fetch(PROFILE_URL,{
+method:'GET',credentials:'include',cache:'no-store'
+});
+if(response.status===401){location.href='login.html';return;}
+const data=await response.json();
+if(data.status!=='success'||!data.profile){
+throw new Error(data.message||'Could not load your profile.');
+}
+const profile=data.profile;
+const name=profile.full_name||profile.username||'Gramite User';
+document.getElementById('userName').textContent=name;
+document.getElementById('userUsername').textContent='@'+(profile.username||'');
+const avatar=document.getElementById('userAvatar');
+if(profile.profile_picture){
+const image=document.createElement('img');
+image.className='avatar';
+image.alt='Profile picture';
+image.src=new URL(profile.profile_picture,API_BASE).href;
+image.onerror=()=>{
+image.replaceWith(document.createTextNode(name.charAt(0).toUpperCase()));
+};
+avatar.replaceWith(image);
+image.id='userAvatar';
+}else{
+avatar.textContent=name.charAt(0).toUpperCase();
+}
+}catch(error){
+console.error('Profile error:',error);
+document.getElementById('userName').textContent='Gramite User';
+document.getElementById('userUsername').textContent='';
+showToast('Could not load profile information.',true);
+}
+}
+
+/* MUSIC LIBRARY */
+
+function resolveMusicURL(url){
+if(!url)return '';
+try{return new URL(url,API_BASE+'/').href;}
+catch(error){return '';}
+}
+
+function stopMusicPreview(){
+if(musicPreviewAudio){
+musicPreviewAudio.pause();
+musicPreviewAudio.currentTime=0;
+musicPreviewAudio.src='';
+musicPreviewAudio=null;
+}
+musicPreviewTrackId=null;
+document.querySelectorAll('[data-preview-track]').forEach(button=>{
+button.innerHTML='<i class="fas fa-play"></i>';
+});
+}
+
+async function previewMusic(track){
+if(!track||!track.audio_url)return;
+if(musicPreviewTrackId===String(track.id)){
+stopMusicPreview();
+document.getElementById('musicPreviewStatus').textContent='Preview stopped.';
+return;
+}
+stopMusicPreview();
+const audioURL=resolveMusicURL(track.audio_url);
+if(!audioURL){
+showToast('This track has an invalid audio URL.',true);
+return;
+}
+const audio=new Audio(audioURL);
+musicPreviewAudio=audio;
+musicPreviewTrackId=String(track.id);
+audio.volume=Number(document.getElementById('musicVolume').value)/100;
+audio.preload='metadata';
+const button=document.querySelector('[data-preview-track="'+String(track.id)+'"]');
+if(button)button.innerHTML='<i class="fas fa-pause"></i>';
+document.getElementById('musicPreviewStatus').textContent='Playing preview: '+track.title;
+audio.addEventListener('ended',()=>{
+if(musicPreviewAudio===audio)stopMusicPreview();
+});
+audio.addEventListener('error',()=>{
+if(musicPreviewAudio===audio)stopMusicPreview();
+showToast('Unable to play this music preview.',true);
+});
+try{
+await audio.play();
+}catch(error){
+stopMusicPreview();
+showToast('Unable to play this track. Check its audio file.',true);
+}
+}
+
+function selectMusic(track){
+if(!track)return;
+const length=Number(track.duration_seconds)||0;
+if(length>0&&length<15){
+showToast('This track is shorter than the minimum 15-second music selection.',true);
+return;
+}
+stopMusicPreview();
+selectedMusic=track;
+document.getElementById('musicSelected').classList.add('active');
+document.getElementById('selectedMusicTitle').textContent=track.title||'Untitled track';
+document.getElementById('selectedMusicArtist').textContent=track.artist||'Unknown artist';
+const start=document.getElementById('musicStart');
+const duration=document.getElementById('musicDuration');
+start.value=0;
+start.max=Math.max(0,length-15);
+duration.value=Math.min(30,length||30);
+duration.max=Math.min(60,length||60);
+duration.min=15;
+document.getElementById('musicPreviewStatus').textContent='Selected for your post.';
+renderMusicLibrary();
+}
+
+function removeSelectedMusic(){
+selectedMusic=null;
+stopMusicPreview();
+document.getElementById('musicSelected').classList.remove('active');
+document.getElementById('musicSearch').value='';
+renderMusicLibrary();
+}
+
+function renderMusicLibrary(){
+const library=document.getElementById('musicLibrary');
+const search=document.getElementById('musicSearch').value.trim().toLowerCase();
+
+const filtered=musicTracks.filter(track=>{
+const genre=String(track.genre||'').toLowerCase();
+const matchesGenre=musicGenreFilter==='all'||
+genre===musicGenreFilter.toLowerCase()||
+(musicGenreFilter==='3-Step'&&genre.includes('3-step'));
+const text=(String(track.title||'')+' '+String(track.artist||'')+' '+genre).toLowerCase();
+return matchesGenre&&text.includes(search);
+});
+
+library.innerHTML='';
+
+if(!filtered.length){
+const empty=document.createElement('div');
+empty.className='music-empty';
+empty.innerHTML='<i class="fas fa-music"></i>No music tracks found.';
+library.appendChild(empty);
+return;
+}
+
+filtered.forEach(track=>{
+const row=document.createElement('div');
+row.className='music-track'+
+(selectedMusic&&String(selectedMusic.id)===String(track.id)?' selected':'');
+
+const cover=document.createElement('div');
+cover.className='music-cover';
+
+if(track.cover_url){
+const img=document.createElement('img');
+img.src=resolveMusicURL(track.cover_url);
+img.alt='';
+img.onerror=()=>{cover.innerHTML='<i class="fas fa-music"></i>';};
+cover.appendChild(img);
+}else{
+cover.innerHTML='<i class="fas fa-music"></i>';
+}
+
+const info=document.createElement('div');
+info.className='music-track-info';
+
+const title=document.createElement('div');
+title.className='music-track-title';
+title.textContent=track.title||'Untitled track';
+
+const artist=document.createElement('div');
+artist.className='music-track-artist';
+artist.textContent=track.artist||'Unknown artist';
+
+const genre=document.createElement('div');
+genre.className='music-track-genre';
+genre.textContent=track.genre||'Music';
+
+info.append(title,artist,genre);
+
+const actions=document.createElement('div');
+actions.className='music-track-actions';
+
+const preview=document.createElement('button');
+preview.type='button';
+preview.className='music-icon-btn';
+preview.dataset.previewTrack=String(track.id);
+preview.title='Preview track';
+preview.innerHTML=musicPreviewTrackId===String(track.id)?
+'<i class="fas fa-pause"></i>':'<i class="fas fa-play"></i>';
+preview.addEventListener('click',()=>previewMusic(track));
+
+const choose=document.createElement('button');
+choose.type='button';
+choose.className='music-icon-btn'+
+(selectedMusic&&String(selectedMusic.id)===String(track.id)?' selected-btn':'');
+choose.title='Select track';
+choose.innerHTML='<i class="fas fa-check"></i>';
+choose.addEventListener('click',()=>selectMusic(track));
+
+actions.append(preview,choose);
+row.append(cover,info,actions);
+library.appendChild(row);
+});
+}
+
+async function loadMusicLibrary(){
+const library=document.getElementById('musicLibrary');
+try{
+const response=await fetch(MUSIC_LIBRARY_URL,{
 method:'GET',
 credentials:'include',
 cache:'no-store'
 });
-
 if(response.status===401){
-location.href='login.html';
+library.innerHTML='<div class="music-empty">Please log in to access music.</div>';
 return;
 }
-
 const data=await response.json();
-
-if(data.status!=='success'||!data.profile){
-throw new Error(data.message||'Could not load your profile.');
+if(!response.ok||data.status!=='success'){
+throw new Error(data.message||'Could not load the music library.');
 }
-
-const profile=data.profile;
-
-const name=profile.full_name||profile.username||'Gramite User';
-
-document.getElementById('userName').textContent=name;
-
-document.getElementById('userUsername').textContent=
-'@'+(profile.username||'');
-
-const avatar=document.getElementById('userAvatar');
-
-if(profile.profile_picture){
-
-const image=document.createElement('img');
-
-image.className='avatar';
-image.alt='Profile picture';
-image.src=new URL(profile.profile_picture,API_BASE).href;
-
-image.onerror=()=>{
-image.replaceWith(document.createTextNode(name.charAt(0).toUpperCase()));
-};
-
-avatar.replaceWith(image);
-
-image.id='userAvatar';
-
-}else{
-
-avatar.textContent=name.charAt(0).toUpperCase();
-
-}
-
+musicTracks=Array.isArray(data.tracks)?data.tracks:[];
+renderMusicLibrary();
 }catch(error){
-
-console.error('Profile error:',error);
-
-document.getElementById('userName').textContent='Gramite User';
-
-document.getElementById('userUsername').textContent='';
-
-showToast('Could not load profile information.',true);
-
+console.error('Music library error:',error);
+library.innerHTML='<div class="music-empty"><i class="fas fa-exclamation-circle"></i>Could not load the music library. Please try again later.</div>';
+}
 }
 
+document.getElementById('musicSearch').addEventListener('input',renderMusicLibrary);
+
+document.querySelectorAll('.music-filter').forEach(button=>{
+button.addEventListener('click',()=>{
+musicGenreFilter=button.dataset.genre;
+document.querySelectorAll('.music-filter').forEach(item=>{
+item.classList.toggle('active',item===button);
+});
+renderMusicLibrary();
+});
+});
+
+document.getElementById('removeMusic').addEventListener('click',()=>{
+removeSelectedMusic();
+showToast('Music removed from your post.');
+});
+
+document.getElementById('musicVolume').addEventListener('input',function(){
+document.getElementById('musicVolumeValue').textContent=this.value+'%';
+if(musicPreviewAudio)musicPreviewAudio.volume=Number(this.value)/100;
+});
+
+document.getElementById('originalVolume').addEventListener('input',function(){
+document.getElementById('originalVolumeValue').textContent=this.value+'%';
+});
+
+function appendMusicToForm(formData){
+if(!selectedMusic)return;
+
+const start=Number(document.getElementById('musicStart').value);
+const duration=Number(document.getElementById('musicDuration').value);
+const musicVolume=Number(document.getElementById('musicVolume').value)/100;
+const originalVolume=Number(document.getElementById('originalVolume').value)/100;
+const trackLength=Number(selectedMusic.duration_seconds)||0;
+
+if(!Number.isInteger(start)||start<0){
+throw new Error('Enter a valid music start time.');
+}
+if(!Number.isInteger(duration)||duration<15||duration>60){
+throw new Error('Music duration must be between 15 and 60 seconds.');
+}
+if(trackLength>0&&(start+duration)>trackLength){
+throw new Error('The selected music duration exceeds the track length.');
+}
+if(!Number.isFinite(musicVolume)||musicVolume<0||musicVolume>1){
+throw new Error('Invalid music volume.');
+}
+if(!Number.isFinite(originalVolume)||originalVolume<0||originalVolume>1){
+throw new Error('Invalid original volume.');
+}
+
+formData.append('music_track_id',String(selectedMusic.id));
+formData.append('music_start_seconds',String(start));
+formData.append('music_duration_seconds',String(duration));
+formData.append('music_volume',String(musicVolume));
+formData.append('original_volume',String(originalVolume));
 }
 
 /* FILE VALIDATION */
 
-function isImage(file){
-return file.type.startsWith('image/');
-}
-
-function isVideo(file){
-return file.type.startsWith('video/');
-}
+function isImage(file){return file.type.startsWith('image/');}
+function isVideo(file){return file.type.startsWith('video/');}
 
 function validateFiles(files){
-
 const allowed=[
-'image/jpeg',
-'image/png',
-'image/webp',
-'image/gif',
-'video/mp4',
-'video/webm',
-'video/quicktime'
+'image/jpeg','image/png','image/webp','image/gif',
+'video/mp4','video/webm','video/quicktime'
 ];
-
 for(const file of files){
-
-if(!allowed.includes(file.type)){
-return 'A selected file type is not supported.';
+if(!allowed.includes(file.type))return 'A selected file type is not supported.';
+if(file.size>50*1024*1024)return 'Each file must be 50MB or smaller.';
 }
-
-if(file.size>50*1024*1024){
-return 'Each file must be 50MB or smaller.';
-}
-
-}
-
 return null;
-
 }
 
 /* FILE SELECTION */
 
 document.getElementById('fileInput').addEventListener('change',function(event){
-
 const incoming=Array.from(event.target.files||[]);
-
 this.value='';
-
 if(!incoming.length)return;
 
 const error=validateFiles(incoming);
-
-if(error){
-showToast(error,true);
-return;
-}
+if(error){showToast(error,true);return;}
 
 const existingVideo=selectedFiles.some(isVideo);
-
 const incomingVideos=incoming.filter(isVideo);
-
 const incomingImages=incoming.filter(isImage);
 
 if(existingVideo||incomingVideos.length){
-
 if(selectedFiles.length||incoming.length!==1||!isVideo(incoming[0])){
-
 showToast('A video must be posted alone. Remove existing media first.',true);
-
 return;
-
 }
-
 selectedFiles=[incoming[0]];
-
 activePhotoIndex=0;
-
 renderMediaPreview();
-
 return;
-
 }
 
 if(incomingImages.length!==incoming.length){
-
 showToast('Please select photos only.',true);
-
 return;
-
 }
-
 if(selectedFiles.length+incoming.length>5){
-
 showToast('You can select up to 5 photos per post.',true);
-
 return;
-
 }
-
 selectedFiles.push(...incoming);
-
 activePhotoIndex=selectedFiles.length-1;
-
 renderMediaPreview();
-
 });
 
 /* MEDIA PREVIEW */
 
 function renderMediaPreview(){
-
 const preview=document.getElementById('mediaPreview');
-
 preview.innerHTML='';
 
 if(!selectedFiles.length){
-
 preview.classList.remove('active');
-
 document.getElementById('mediaUpload').style.display='block';
-
 return;
-
 }
 
 preview.classList.add('active');
-
 document.getElementById('mediaUpload').style.display='none';
 
 const file=selectedFiles[activePhotoIndex];
-
 const item=document.createElement('div');
-
 item.className='preview-item';
 
 const url=URL.createObjectURL(file);
-
 let media;
 
 if(isVideo(file)){
-
 media=document.createElement('video');
-
 media.src=url;
-
 media.controls=true;
-
 media.playsInline=true;
-
 }else{
-
 media=document.createElement('img');
-
 media.src=url;
-
 media.alt='Post photo '+(activePhotoIndex+1);
-
 media.draggable=false;
-
 }
 
 item.appendChild(media);
 
 const remove=document.createElement('button');
-
 remove.className='remove-btn';
-
 remove.type='button';
-
 remove.innerHTML='<i class="fas fa-times"></i>';
-
 remove.title='Remove this media';
-
 remove.onclick=()=>removePhoto(activePhotoIndex);
-
 item.appendChild(remove);
 
 if(selectedFiles.length>1){
-
 const counter=document.createElement('div');
-
 counter.className='photo-counter';
-
 counter.textContent=(activePhotoIndex+1)+' / '+selectedFiles.length;
-
 item.appendChild(counter);
 
 const prev=document.createElement('button');
-
 prev.className='carousel-arrow prev';
-
 prev.type='button';
-
 prev.innerHTML='<i class="fas fa-chevron-left"></i>';
-
 prev.onclick=()=>showPhoto(activePhotoIndex-1);
-
 item.appendChild(prev);
 
 const next=document.createElement('button');
-
 next.className='carousel-arrow next';
-
 next.type='button';
-
 next.innerHTML='<i class="fas fa-chevron-right"></i>';
-
 next.onclick=()=>showPhoto(activePhotoIndex+1);
-
 item.appendChild(next);
 
 const indicators=document.createElement('div');
-
 indicators.className='carousel-indicators';
-
 selectedFiles.forEach((_,index)=>{
-
 const dot=document.createElement('button');
-
 dot.className='carousel-dot'+(index===activePhotoIndex?' active':'');
-
 dot.type='button';
-
 dot.onclick=()=>showPhoto(index);
-
 indicators.appendChild(dot);
-
 });
-
 item.appendChild(indicators);
-
 }
 
 preview.appendChild(item);
 
 const tools=document.createElement('div');
-
 tools.className='preview-tools';
 
 if(isImage(file)&&file.type!=='image/gif'){
-
 const edit=document.createElement('button');
-
 edit.type='button';
-
 edit.className='editor-btn primary';
-
 edit.innerHTML='<i class="fas fa-edit"></i> Edit this photo';
-
 edit.onclick=()=>openEditor(activePhotoIndex);
-
 tools.appendChild(edit);
-
 }
 
 if(isVideo(file)){
-
 const editVideo=document.createElement('button');
-
 editVideo.type='button';
-
 editVideo.className='editor-btn primary';
-
 editVideo.innerHTML='<i class="fas fa-cut"></i> Trim this video';
-
 editVideo.onclick=()=>openVideoEditor(activePhotoIndex);
-
 tools.appendChild(editVideo);
-
 }
 
 const add=document.createElement('button');
-
 add.type='button';
-
 add.className='editor-btn';
-
 add.disabled=selectedFiles.length>=5||selectedFiles.some(isVideo);
-
 add.innerHTML='<i class="fas fa-plus"></i> Add photos';
-
 add.onclick=()=>document.getElementById('fileInput').click();
-
 tools.appendChild(add);
-
 preview.appendChild(tools);
 
 if(selectedFiles.length>1){
-
 const thumbnails=document.createElement('div');
-
 thumbnails.className='photo-thumbnails';
-
 selectedFiles.forEach((photo,index)=>{
-
 const thumb=document.createElement('button');
-
 thumb.type='button';
-
 thumb.className='photo-thumb'+(index===activePhotoIndex?' active':'');
-
 thumb.onclick=()=>showPhoto(index);
 
 const image=document.createElement('img');
-
 image.src=URL.createObjectURL(photo);
-
 image.alt='Photo '+(index+1);
-
 thumb.appendChild(image);
 
 const number=document.createElement('span');
-
 number.textContent=index+1;
-
 thumb.appendChild(number);
-
 thumbnails.appendChild(thumb);
-
 });
-
 preview.appendChild(thumbnails);
-
 }
-
 }
 
 function showPhoto(index){
-
 if(!selectedFiles.length)return;
-
 activePhotoIndex=(index+selectedFiles.length)%selectedFiles.length;
-
 renderMediaPreview();
-
 }
 
 function removePhoto(index){
-
 if(index<0||index>=selectedFiles.length)return;
-
 selectedFiles.splice(index,1);
-
 if(activePhotoIndex>=selectedFiles.length){
-
 activePhotoIndex=Math.max(0,selectedFiles.length-1);
-
 }
-
 renderMediaPreview();
-
 showToast('Media removed.');
-
 }
 
 function clearMedia(){
-
 selectedFiles=[];
-
 activePhotoIndex=0;
-
 originalImageFile=null;
-
 originalImage=null;
-
 renderMediaPreview();
-
 closeEditor();
-
 }
 
 /* PHOTO SWIPING */
@@ -1846,1876 +1619,840 @@ closeEditor();
 let touchStartX=0;
 
 document.getElementById('mediaPreview').addEventListener('touchstart',event=>{
-
-if(event.touches.length===1){
-touchStartX=event.touches[0].clientX;
-}
-
+if(event.touches.length===1)touchStartX=event.touches[0].clientX;
 },{passive:true});
 
 document.getElementById('mediaPreview').addEventListener('touchend',event=>{
-
 if(!selectedFiles.length||selectedFiles.length<2)return;
-
 const delta=event.changedTouches[0].clientX-touchStartX;
-
-if(Math.abs(delta)>45){
-showPhoto(activePhotoIndex+(delta<0?1:-1));
-}
-
+if(Math.abs(delta)>45)showPhoto(activePhotoIndex+(delta<0?1:-1));
 },{passive:true});
 
 /* PHOTO EDITOR */
 
 function openEditor(index){
-
 const file=selectedFiles[index];
-
 if(!file||!isImage(file))return;
-
 if(file.type==='image/gif'){
-
 showToast('GIF editing is disabled to preserve animation.',true);
-
 return;
-
 }
 
 editorPhotoIndex=index;
-
 originalImageFile=file;
-
 showToast('Loading your photo...');
 
 const image=new Image();
-
 const url=URL.createObjectURL(file);
 
 image.onload=()=>{
-
 originalImage=image;
-
 URL.revokeObjectURL(url);
-
 resetEditor(false);
-
 document.getElementById('editorPanel').classList.add('open');
-
 document.body.classList.add('editor-open');
-
 requestAnimationFrame(drawEditorPreview);
-
 };
 
 image.onerror=()=>{
-
 URL.revokeObjectURL(url);
-
 showToast('Could not open this image.',true);
-
 };
-
 image.src=url;
-
 }
 
 function closeEditor(){
-
 if(isApplying)return;
-
 document.getElementById('editorPanel').classList.remove('open');
-
 document.body.classList.remove('editor-open');
-
 dragState=null;
-
 }
 
 document.getElementById('cancelEditor').onclick=closeEditor;
-
 document.getElementById('cancelEditorBottom').onclick=closeEditor;
 
 function getEditorSettings(){
-
 return{
-
 brightness:Number(document.getElementById('brightness').value),
-
 contrast:Number(document.getElementById('contrast').value),
-
 saturation:Number(document.getElementById('saturation').value)
-
 };
-
 }
 
 function getFilterCSS(){
-
 const filters={
-
 original:'',
-
 vintage:'sepia(45%) contrast(90%) saturate(85%)',
-
 warm:'sepia(22%) saturate(140%) hue-rotate(-8deg)',
-
 cool:'saturate(90%) hue-rotate(18deg) brightness(105%)',
-
 bw:'grayscale(100%)',
-
 sepia:'sepia(100%)',
-
 dramatic:'contrast(145%) saturate(125%)',
-
 fade:'contrast(82%) brightness(112%) saturate(75%)'
-
 };
-
 return filters[filterMode]??'';
-
 }
 
 function getCombinedFilter(){
-
 const s=getEditorSettings();
-
 return[
 `brightness(${s.brightness}%)`,
 `contrast(${s.contrast}%)`,
 `saturate(${s.saturation}%)`,
 getFilterCSS()
 ].filter(Boolean).join(' ');
-
 }
 
 function createOrientedCanvas(){
-
 const sourceW=originalImage.naturalWidth;
-
 const sourceH=originalImage.naturalHeight;
-
 const sideways=rotation===90||rotation===270;
-
 const width=sideways?sourceH:sourceW;
-
 const height=sideways?sourceW:sourceH;
-
 const canvas=document.createElement('canvas');
-
 canvas.width=width;
-
 canvas.height=height;
-
 const ctx=canvas.getContext('2d');
 
 if(rotation===90){
-
 ctx.translate(width,0);
-
 ctx.rotate(Math.PI/2);
-
 }else if(rotation===180){
-
 ctx.translate(width,height);
-
 ctx.rotate(Math.PI);
-
 }else if(rotation===270){
-
 ctx.translate(0,height);
-
 ctx.rotate(-Math.PI/2);
-
 }
-
 ctx.drawImage(originalImage,0,0);
-
 return canvas;
-
 }
 
 function getImageDimensions(){
-
 const sideways=rotation===90||rotation===270;
-
 return{
-
 width:sideways?originalImage.naturalHeight:originalImage.naturalWidth,
-
 height:sideways?originalImage.naturalWidth:originalImage.naturalHeight
-
 };
-
 }
 
 function initializeCrop(){
-
 const d=getImageDimensions();
-
 cropRect={x:0,y:0,w:d.width,h:d.height};
-
 }
 
 function setCropPreset(mode){
-
 const d=getImageDimensions();
-
-const W=d.width;
-
-const H=d.height;
-
-if(mode==='free'){
-
-initializeCrop();
-
-return;
-
-}
-
+const W=d.width,H=d.height;
+if(mode==='free'){initializeCrop();return;}
 let ratio=1;
-
 if(mode==='portrait')ratio=4/5;
-
 if(mode==='landscape')ratio=16/9;
-
 let w=W,h=H;
-
-if(W/H>ratio){
-
-w=H*ratio;
-
-}else{
-
-h=W/ratio;
-
-}
-
+if(W/H>ratio)w=H*ratio;
+else h=W/ratio;
 cropRect={x:(W-w)/2,y:(H-h)/2,w,h};
-
 }
 
 function drawEditorPreview(){
-
 if(!originalImage)return;
-
 try{
-
 const oriented=createOrientedCanvas();
-
-const W=oriented.width;
-
-const H=oriented.height;
-
+const W=oriented.width,H=oriented.height;
 if(!cropRect)initializeCrop();
-
 const scale=Math.min(1,1400/Math.max(W,H));
-
 editorCanvas.width=Math.max(1,Math.round(W*scale));
-
 editorCanvas.height=Math.max(1,Math.round(H*scale));
-
 const ctx=editorCanvas.getContext('2d');
-
 ctx.clearRect(0,0,editorCanvas.width,editorCanvas.height);
-
-const sx=editorCanvas.width/W;
-
-const sy=editorCanvas.height/H;
-
+const sx=editorCanvas.width/W,sy=editorCanvas.height/H;
 ctx.save();
-
 ctx.filter=getCombinedFilter();
-
 ctx.drawImage(oriented,0,0,editorCanvas.width,editorCanvas.height);
-
 ctx.restore();
 
-const x=cropRect.x*sx;
-
-const y=cropRect.y*sy;
-
-const w=cropRect.w*sx;
-
-const h=cropRect.h*sy;
+const x=cropRect.x*sx,y=cropRect.y*sy;
+const w=cropRect.w*sx,h=cropRect.h*sy;
 
 ctx.save();
-
 ctx.fillStyle='rgba(0,0,0,0.62)';
-
 ctx.beginPath();
-
 ctx.rect(0,0,editorCanvas.width,editorCanvas.height);
-
 ctx.rect(x,y,w,h);
-
 ctx.fill('evenodd');
-
 ctx.strokeStyle='#fff';
-
 ctx.lineWidth=Math.max(2,editorCanvas.width/600);
-
 ctx.strokeRect(x,y,w,h);
-
 ctx.strokeStyle='rgba(255,255,255,.45)';
-
 ctx.lineWidth=Math.max(1,editorCanvas.width/1200);
-
 ctx.beginPath();
-
-ctx.moveTo(x+w/3,y);
-
-ctx.lineTo(x+w/3,y+h);
-
-ctx.moveTo(x+2*w/3,y);
-
-ctx.lineTo(x+2*w/3,y+h);
-
-ctx.moveTo(x,y+h/3);
-
-ctx.lineTo(x+w,y+h/3);
-
-ctx.moveTo(x,y+2*h/3);
-
-ctx.lineTo(x+w,y+2*h/3);
-
+ctx.moveTo(x+w/3,y);ctx.lineTo(x+w/3,y+h);
+ctx.moveTo(x+2*w/3,y);ctx.lineTo(x+2*w/3,y+h);
+ctx.moveTo(x,y+h/3);ctx.lineTo(x+w,y+h/3);
+ctx.moveTo(x,y+2*h/3);ctx.lineTo(x+w,y+2*h/3);
 ctx.stroke();
 
 const handles=[
-
-{x:x,y:y},
-
-{x:x+w/2,y:y},
-
-{x:x+w,y:y},
-
-{x:x,y:y+h/2},
-
-{x:x+w,y:y+h/2},
-
-{x:x,y:y+h},
-
-{x:x+w/2,y:y+h},
-
-{x:x+w,y:y+h}
-
+{x:x,y:y},{x:x+w/2,y:y},{x:x+w,y:y},
+{x:x,y:y+h/2},{x:x+w,y:y+h/2},
+{x:x,y:y+h},{x:x+w/2,y:y+h},{x:x+w,y:y+h}
 ];
-
 const radius=Math.max(5,editorCanvas.width/150);
-
 handles.forEach(point=>{
-
-ctx.fillStyle='#fff';
-
-ctx.strokeStyle='#e00000';
-
+ctx.fillStyle='#fff';ctx.strokeStyle='#e00000';
 ctx.lineWidth=Math.max(2,editorCanvas.width/700);
-
-ctx.beginPath();
-
-ctx.arc(point.x,point.y,radius,0,Math.PI*2);
-
-ctx.fill();
-
-ctx.stroke();
-
+ctx.beginPath();ctx.arc(point.x,point.y,radius,0,Math.PI*2);
+ctx.fill();ctx.stroke();
 });
-
 ctx.restore();
 
 const settings=getEditorSettings();
-
 document.getElementById('brightnessValue').textContent=settings.brightness+'%';
-
 document.getElementById('contrastValue').textContent=settings.contrast+'%';
-
 document.getElementById('saturationValue').textContent=settings.saturation+'%';
-
 }catch(error){
-
 console.error(error);
-
 showToast('Could not update the photo preview.',true);
-
 }
-
 }
 
 document.querySelectorAll('.filter-choice').forEach(button=>{
-
 button.addEventListener('click',()=>{
-
 filterMode=button.dataset.filter;
-
 document.querySelectorAll('.filter-choice').forEach(item=>{
-
 item.classList.toggle('active',item===button);
-
 });
-
 drawEditorPreview();
-
 });
-
 });
 
 ['brightness','contrast','saturation'].forEach(id=>{
-
 document.getElementById(id).addEventListener('input',drawEditorPreview);
-
 });
 
 function rotatePhoto(amount){
-
 rotation=(rotation+amount+360)%360;
-
 initializeCrop();
-
 document.querySelectorAll('.crop-choice').forEach(button=>{
-
 button.classList.toggle('active',button.dataset.crop==='free');
-
 });
-
 drawEditorPreview();
-
 }
 
 document.getElementById('rotateLeft').onclick=()=>rotatePhoto(-90);
-
 document.getElementById('rotateRight').onclick=()=>rotatePhoto(90);
 
 document.querySelectorAll('.crop-choice').forEach(button=>{
-
 button.addEventListener('click',()=>{
-
-document.querySelectorAll('.crop-choice').forEach(item=>{
-
-item.classList.remove('active');
-
-});
-
+document.querySelectorAll('.crop-choice').forEach(item=>item.classList.remove('active'));
 button.classList.add('active');
-
 setCropPreset(button.dataset.crop);
-
 drawEditorPreview();
-
 });
-
 });
 
 function getImagePoint(event){
-
 const rect=editorCanvas.getBoundingClientRect();
-
 const d=getImageDimensions();
-
 return{
-
 x:Math.max(0,Math.min(d.width,(event.clientX-rect.left)/rect.width*d.width)),
-
 y:Math.max(0,Math.min(d.height,(event.clientY-rect.top)/rect.height*d.height))
-
 };
-
 }
 
 function getHandlePositions(){
-
 const r=cropRect;
-
 return{
-
-nw:{x:r.x,y:r.y},
-
-n:{x:r.x+r.w/2,y:r.y},
-
-ne:{x:r.x+r.w,y:r.y},
-
-e:{x:r.x+r.w,y:r.y+r.h/2},
-
-se:{x:r.x+r.w,y:r.y+r.h},
-
-s:{x:r.x+r.w/2,y:r.y+r.h},
-
-sw:{x:r.x,y:r.y+r.h},
-
-w:{x:r.x,y:r.y+r.h/2}
-
+nw:{x:r.x,y:r.y},n:{x:r.x+r.w/2,y:r.y},
+ne:{x:r.x+r.w,y:r.y},e:{x:r.x+r.w,y:r.y+r.h/2},
+se:{x:r.x+r.w,y:r.y+r.h},s:{x:r.x+r.w/2,y:r.y+r.h},
+sw:{x:r.x,y:r.y+r.h},w:{x:r.x,y:r.y+r.h/2}
 };
-
 }
 
 function findCropTarget(point){
-
 const rect=editorCanvas.getBoundingClientRect();
-
 const d=getImageDimensions();
-
 const tolerance=22*d.width/rect.width;
-
 const handles=getHandlePositions();
-
 for(const name of ['nw','ne','sw','se','n','s','e','w']){
-
 const p=handles[name];
-
-if(Math.hypot(point.x-p.x,point.y-p.y)<=tolerance){
-
-return name;
-
+if(Math.hypot(point.x-p.x,point.y-p.y)<=tolerance)return name;
 }
-
-}
-
 const r=cropRect;
-
-if(
-
-point.x>=r.x&&
-
-point.x<=r.x+r.w&&
-
-point.y>=r.y&&
-
-point.y<=r.y+r.h
-
-){
-
-return'move';
-
-}
-
+if(point.x>=r.x&&point.x<=r.x+r.w&&point.y>=r.y&&point.y<=r.y+r.h)return'move';
 return null;
-
 }
 
-function clamp(value,min,max){
-
-return Math.max(min,Math.min(max,value));
-
-}
+function clamp(value,min,max){return Math.max(min,Math.min(max,value));}
 
 function resizeCropRect(mode,dx,dy){
-
 const d=getImageDimensions();
-
-const W=d.width;
-
-const H=d.height;
-
+const W=d.width,H=d.height;
 const start=dragState.startRect;
-
-let left=start.x;
-
-let top=start.y;
-
-let right=start.x+start.w;
-
-let bottom=start.y+start.h;
-
+let left=start.x,top=start.y;
+let right=start.x+start.w,bottom=start.y+start.h;
 const minSize=Math.max(20,Math.min(W,H)*0.02);
-
-if(mode.includes('w')){
-
-left=clamp(start.x+dx,0,right-minSize);
-
-}
-
-if(mode.includes('e')){
-
-right=clamp(start.x+start.w+dx,left+minSize,W);
-
-}
-
-if(mode.includes('n')){
-
-top=clamp(start.y+dy,0,bottom-minSize);
-
-}
-
-if(mode.includes('s')){
-
-bottom=clamp(start.y+start.h+dy,top+minSize,H);
-
-}
-
-cropRect={
-
-x:left,
-
-y:top,
-
-w:right-left,
-
-h:bottom-top
-
-};
-
+if(mode.includes('w'))left=clamp(start.x+dx,0,right-minSize);
+if(mode.includes('e'))right=clamp(start.x+start.w+dx,left+minSize,W);
+if(mode.includes('n'))top=clamp(start.y+dy,0,bottom-minSize);
+if(mode.includes('s'))bottom=clamp(start.y+start.h+dy,top+minSize,H);
+cropRect={x:left,y:top,w:right-left,h:bottom-top};
 }
 
 editorCanvas.addEventListener('pointerdown',event=>{
-
 if(!originalImage||!cropRect)return;
-
 event.preventDefault();
-
 const point=getImagePoint(event);
-
 const target=findCropTarget(point);
-
 if(!target)return;
-
 editorCanvas.setPointerCapture(event.pointerId);
-
 dragState={
-
-pointerId:event.pointerId,
-
-mode:target,
-
-startX:point.x,
-
-startY:point.y,
-
-startRect:{...cropRect}
-
+pointerId:event.pointerId,mode:target,
+startX:point.x,startY:point.y,startRect:{...cropRect}
 };
-
 editorCanvas.style.cursor=target==='move'?'grabbing':'crosshair';
-
 });
 
 editorCanvas.addEventListener('pointermove',event=>{
-
 if(!dragState||dragState.pointerId!==event.pointerId){
-
 if(originalImage&&cropRect){
-
 const target=findCropTarget(getImagePoint(event));
-
-editorCanvas.style.cursor=
-
-target==='move'?'move':
-
-target?'crosshair':'default';
-
+editorCanvas.style.cursor=target==='move'?'move':target?'crosshair':'default';
 }
-
 return;
-
 }
-
 event.preventDefault();
-
 const point=getImagePoint(event);
-
 const dx=point.x-dragState.startX;
-
 const dy=point.y-dragState.startY;
-
 if(dragState.mode==='move'){
-
-const d=getImageDimensions();
-
-const r=dragState.startRect;
-
+const d=getImageDimensions(),r=dragState.startRect;
 cropRect={
-
 x:clamp(r.x+dx,0,d.width-r.w),
-
 y:clamp(r.y+dy,0,d.height-r.h),
-
-w:r.w,
-
-h:r.h
-
+w:r.w,h:r.h
 };
-
 }else{
-
 resizeCropRect(dragState.mode,dx,dy);
-
 }
-
 drawEditorPreview();
-
 });
 
 function finishCropDrag(event){
-
 if(dragState&&dragState.pointerId===event.pointerId){
-
 dragState=null;
-
 editorCanvas.style.cursor='crosshair';
-
 }
-
 }
-
 editorCanvas.addEventListener('pointerup',finishCropDrag);
-
 editorCanvas.addEventListener('pointercancel',finishCropDrag);
-
 editorCanvas.addEventListener('lostpointercapture',finishCropDrag);
 
 function resetEditor(showMessage=true){
-
 rotation=0;
-
 filterMode='original';
-
 initializeCrop();
-
 ['brightness','contrast','saturation'].forEach(id=>{
-
 document.getElementById(id).value=100;
-
 });
-
 document.querySelectorAll('.crop-choice').forEach(button=>{
-
 button.classList.toggle('active',button.dataset.crop==='free');
-
 });
-
 document.querySelectorAll('.filter-choice').forEach(button=>{
-
 button.classList.toggle('active',button.dataset.filter==='original');
-
 });
-
 drawEditorPreview();
-
-if(showMessage){
-
-showToast('Photo edits reset.');
-
-}
-
+if(showMessage)showToast('Photo edits reset.');
 }
 
 document.getElementById('resetEditor').onclick=()=>resetEditor();
 
 async function applyPhotoEdits(){
-
 if(!originalImage||!originalImageFile||!cropRect||isApplying)return;
-
 isApplying=true;
-
-const buttons=[
-
-document.getElementById('applyEditor'),
-
-document.getElementById('applyEditorTop')
-
-];
-
-buttons.forEach(button=>{
-
-button.disabled=true;
-
-button.textContent='Processing...';
-
-});
+const buttons=[document.getElementById('applyEditor'),document.getElementById('applyEditorTop')];
+buttons.forEach(button=>{button.disabled=true;button.textContent='Processing...';});
 
 try{
-
 const oriented=createOrientedCanvas();
-
 const output=document.createElement('canvas');
-
 const cropX=Math.max(0,Math.floor(cropRect.x));
-
 const cropY=Math.max(0,Math.floor(cropRect.y));
-
 const cropW=Math.min(oriented.width-cropX,Math.ceil(cropRect.w));
-
 const cropH=Math.min(oriented.height-cropY,Math.ceil(cropRect.h));
-
-if(cropW<1||cropH<1){
-
-throw new Error('Please select a valid crop area.');
-
-}
-
-output.width=cropW;
-
-output.height=cropH;
-
+if(cropW<1||cropH<1)throw new Error('Please select a valid crop area.');
+output.width=cropW;output.height=cropH;
 const ctx=output.getContext('2d');
-
 ctx.filter=getCombinedFilter();
-
-ctx.drawImage(
-
-oriented,
-
-cropX,
-
-cropY,
-
-cropW,
-
-cropH,
-
-0,
-
-0,
-
-cropW,
-
-cropH
-
-);
-
+ctx.drawImage(oriented,cropX,cropY,cropW,cropH,0,0,cropW,cropH);
 ctx.filter='none';
-
 const mime=originalImageFile.type==='image/png'?'image/png':'image/jpeg';
-
 const blob=await new Promise((resolve,reject)=>{
-
-output.toBlob(
-
-result=>result
-
-?resolve(result)
-
-:reject(new Error('Could not export the edited photo.')),
-
-mime,
-
-mime==='image/jpeg'?0.92:undefined
-
-);
-
+output.toBlob(result=>result?resolve(result):reject(new Error('Could not export the edited photo.')),mime,mime==='image/jpeg'?0.92:undefined);
 });
-
 const extension=mime==='image/png'?'png':'jpg';
-
-selectedFiles[editorPhotoIndex]=new File(
-
-[blob],
-
-'gramite-edited-photo.'+extension,
-
-{type:mime}
-
-);
-
+selectedFiles[editorPhotoIndex]=new File([blob],'gramite-edited-photo.'+extension,{type:mime});
 closeEditor();
-
 renderMediaPreview();
-
 showToast('Photo edits applied!');
-
 }catch(error){
-
 console.error(error);
-
 showToast(error.message||'Photo editing failed.',true);
-
 }finally{
-
 isApplying=false;
-
 buttons[0].disabled=false;
-
 buttons[0].innerHTML='<i class="fas fa-check"></i> Apply edits';
-
 buttons[1].disabled=false;
-
 buttons[1].textContent='Apply';
-
 }
-
 }
 
 document.getElementById('applyEditor').onclick=applyPhotoEdits;
-
 document.getElementById('applyEditorTop').onclick=applyPhotoEdits;
 
 /* VIDEO EDITOR */
 
 let originalVideoFile=null;
-
 let videoEditorURL=null;
-
 let videoDuration=0;
-
 let videoStartTime=0;
-
 let videoEndTime=0;
-
 let videoRecording=false;
-
 let videoRecorder=null;
-
 let videoStopRequested=false;
-
 let videoAnimationFrame=null;
 
 const videoPreview=document.getElementById('videoEditorPreview');
 
 function formatVideoTime(seconds){
-
 seconds=Math.max(0,Math.floor(seconds));
-
 const minutes=Math.floor(seconds/60);
-
 const remaining=seconds%60;
-
 return minutes+':'+String(remaining).padStart(2,'0');
-
 }
 
 function openVideoEditor(index){
-
 const file=selectedFiles[index];
-
 if(!file||!isVideo(file))return;
-
-if(
-
-!window.MediaRecorder||
-
-!HTMLCanvasElement.prototype.captureStream
-
-){
-
+if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream){
 showToast('Video editing is not supported by this browser.',true);
-
 return;
-
 }
-
 editorPhotoIndex=index;
-
 originalVideoFile=file;
-
-if(videoEditorURL){
-
-URL.revokeObjectURL(videoEditorURL);
-
-videoEditorURL=null;
-
-}
-
+if(videoEditorURL){URL.revokeObjectURL(videoEditorURL);videoEditorURL=null;}
 videoEditorURL=URL.createObjectURL(file);
-
 videoPreview.pause();
-
 videoPreview.src=videoEditorURL;
-
 videoPreview.load();
-
 document.getElementById('videoEditorPanel').classList.add('open');
-
 document.body.classList.add('editor-open');
 
 videoPreview.onloadedmetadata=()=>{
-
 videoDuration=videoPreview.duration;
-
 if(!Number.isFinite(videoDuration)||videoDuration<=0){
-
 showToast('Invalid video duration.',true);
-
 closeVideoEditor();
-
 return;
-
 }
-
 resetVideoTrim();
-
 };
-
 videoPreview.onerror=()=>{
-
 showToast('Could not load this video.',true);
-
 closeVideoEditor();
-
 };
-
 }
 
 function closeVideoEditor(){
-
 if(videoRecording){
-
 showToast('Please wait until video processing finishes.',true);
-
 return;
-
 }
-
 document.getElementById('videoEditorPanel').classList.remove('open');
-
 document.body.classList.remove('editor-open');
-
 videoPreview.pause();
-
 videoPreview.removeAttribute('src');
-
 videoPreview.load();
-
-if(videoEditorURL){
-
-URL.revokeObjectURL(videoEditorURL);
-
-videoEditorURL=null;
-
-}
-
+if(videoEditorURL){URL.revokeObjectURL(videoEditorURL);videoEditorURL=null;}
 originalVideoFile=null;
-
 videoDuration=0;
-
 }
 
 document.getElementById('cancelVideoEditor').onclick=closeVideoEditor;
-
 document.getElementById('cancelVideoEditorBottom').onclick=closeVideoEditor;
 
 function resetVideoTrim(){
-
 if(!videoDuration)return;
-
 videoStartTime=0;
-
 videoEndTime=videoDuration;
-
 const start=document.getElementById('videoStart');
-
 const end=document.getElementById('videoEnd');
-
-start.min=0;
-
-start.max=videoDuration;
-
-end.min=0;
-
-end.max=videoDuration;
-
-start.value=0;
-
-end.value=videoDuration;
-
+start.min=0;start.max=videoDuration;
+end.min=0;end.max=videoDuration;
+start.value=0;end.value=videoDuration;
 updateVideoTrimDisplay();
-
 videoPreview.currentTime=0;
-
 }
 
 function updateVideoTrimDisplay(){
-
-document.getElementById('videoStartValue').textContent=
-
-formatVideoTime(videoStartTime);
-
-document.getElementById('videoEndValue').textContent=
-
-formatVideoTime(videoEndTime);
-
-document.getElementById('videoSelectedDuration').textContent=
-
-formatVideoTime(videoEndTime-videoStartTime);
-
-document.getElementById('videoOriginalDuration').textContent=
-
-formatVideoTime(videoDuration);
-
+document.getElementById('videoStartValue').textContent=formatVideoTime(videoStartTime);
+document.getElementById('videoEndValue').textContent=formatVideoTime(videoEndTime);
+document.getElementById('videoSelectedDuration').textContent=formatVideoTime(videoEndTime-videoStartTime);
+document.getElementById('videoOriginalDuration').textContent=formatVideoTime(videoDuration);
 const selection=document.getElementById('videoTrimSelection');
-
 selection.style.left=(videoStartTime/videoDuration*100)+'%';
-
 selection.style.width=((videoEndTime-videoStartTime)/videoDuration*100)+'%';
-
 }
 
 document.getElementById('videoStart').addEventListener('input',function(){
-
 videoStartTime=Number(this.value);
-
 if(videoStartTime>=videoEndTime){
-
 videoStartTime=Math.max(0,videoEndTime-0.1);
-
 this.value=videoStartTime;
-
 }
-
 updateVideoTrimDisplay();
-
 videoPreview.currentTime=videoStartTime;
-
 });
 
 document.getElementById('videoEnd').addEventListener('input',function(){
-
 videoEndTime=Number(this.value);
-
 if(videoEndTime<=videoStartTime){
-
 videoEndTime=Math.min(videoDuration,videoStartTime+0.1);
-
 this.value=videoEndTime;
-
 }
-
 updateVideoTrimDisplay();
-
-if(videoPreview.currentTime>videoEndTime){
-
-videoPreview.currentTime=videoStartTime;
-
-}
-
+if(videoPreview.currentTime>videoEndTime)videoPreview.currentTime=videoStartTime;
 });
 
 document.getElementById('resetVideoEditor').onclick=resetVideoTrim;
 
-/* STOP PREVIEW AT SELECTED END */
-
 videoPreview.addEventListener('timeupdate',()=>{
-
 if(
-
 document.getElementById('videoEditorPanel').classList.contains('open')&&
-
-!videoRecording&&
-
-videoPreview.currentTime>=videoEndTime
-
+!videoRecording&&videoPreview.currentTime>=videoEndTime
 ){
-
 videoPreview.pause();
-
 videoPreview.currentTime=videoStartTime;
-
 }
-
 });
 
 /* VIDEO EXPORT */
 
 async function applyVideoTrim(){
-
 if(!originalVideoFile||videoRecording)return;
-
 if(videoEndTime-videoStartTime<0.5){
-
 showToast('Select at least half a second of video.',true);
-
 return;
-
 }
-
-const width=videoPreview.videoWidth;
-
-const height=videoPreview.videoHeight;
-
-if(!width||!height){
-
-showToast('Video is not ready.',true);
-
-return;
-
-}
+const width=videoPreview.videoWidth,height=videoPreview.videoHeight;
+if(!width||!height){showToast('Video is not ready.',true);return;}
 
 const canvas=document.createElement('canvas');
-
-canvas.width=width;
-
-canvas.height=height;
-
+canvas.width=width;canvas.height=height;
 const ctx=canvas.getContext('2d');
-
 const stream=canvas.captureStream(30);
-
-let sourceStream=null;
-
-let recorder=null;
-
-let chunks=[];
-
-let animationId=null;
-
-let finishPromiseResolve=null;
-
-let finishPromiseReject=null;
-
-let exportStarted=false;
+let sourceStream=null,recorder=null,chunks=[],animationId=null;
 
 try{
-
 if(typeof videoPreview.captureStream==='function'){
-
 sourceStream=videoPreview.captureStream();
-
 }else if(typeof videoPreview.mozCaptureStream==='function'){
-
 sourceStream=videoPreview.mozCaptureStream();
-
 }
-
-}catch(error){
-
-console.warn('Audio capture unavailable:',error);
-
-}
+}catch(error){console.warn('Audio capture unavailable:',error);}
 
 if(sourceStream){
-
-sourceStream.getAudioTracks().forEach(track=>{
-
-stream.addTrack(track);
-
-});
-
+sourceStream.getAudioTracks().forEach(track=>stream.addTrack(track));
 }
 
 const mimeTypes=[
-
 'video/webm;codecs=vp9,opus',
-
 'video/webm;codecs=vp8,opus',
-
 'video/webm'
-
 ];
 
 const mimeType=mimeTypes.find(type=>{
-
-try{
-
-return MediaRecorder.isTypeSupported(type);
-
-}catch(error){
-
-return false;
-
-}
-
+try{return MediaRecorder.isTypeSupported(type);}
+catch(error){return false;}
 });
 
 if(!mimeType){
-
 stream.getTracks().forEach(track=>track.stop());
-
-if(sourceStream){
-
-sourceStream.getTracks().forEach(track=>track.stop());
-
-}
-
+if(sourceStream)sourceStream.getTracks().forEach(track=>track.stop());
 showToast('Your browser cannot export the trimmed video.',true);
-
 return;
-
 }
 
 videoRecording=true;
-
-videoStopRequested=false;
-
-const buttons=[
-
-document.getElementById('applyVideoButton'),
-
-document.getElementById('applyVideoTop')
-
-];
-
-buttons.forEach(button=>{
-
-button.disabled=true;
-
-button.textContent='Processing...';
-
-});
-
-document.getElementById('videoEditorStatus').textContent=
-
-'Exporting your trimmed video. Please wait...';
+const buttons=[document.getElementById('applyVideoButton'),document.getElementById('applyVideoTop')];
+buttons.forEach(button=>{button.disabled=true;button.textContent='Processing...';});
+document.getElementById('videoEditorStatus').textContent='Exporting your trimmed video. Please wait...';
 
 try{
-
 videoPreview.pause();
 
 await new Promise((resolve,reject)=>{
-
 let settled=false;
-
 const finish=()=>{
-
 if(settled)return;
-
 settled=true;
-
 videoPreview.removeEventListener('seeked',finish);
-
 clearTimeout(timeout);
-
 resolve();
-
 };
-
 const timeout=setTimeout(()=>{
-
 if(settled)return;
-
 settled=true;
-
 videoPreview.removeEventListener('seeked',finish);
-
 reject(new Error('Could not seek to the selected start point.'));
-
 },10000);
-
 videoPreview.addEventListener('seeked',finish);
-
 videoPreview.currentTime=videoStartTime;
-
-if(Math.abs(videoPreview.currentTime-videoStartTime)<0.01){
-
-finish();
-
-}
-
+if(Math.abs(videoPreview.currentTime-videoStartTime)<0.01)finish();
 });
 
-recorder=new MediaRecorder(stream,{
-
-mimeType,
-
-videoBitsPerSecond:2500000
-
-});
-
+recorder=new MediaRecorder(stream,{mimeType,videoBitsPerSecond:2500000});
 videoRecorder=recorder;
 
 recorder.ondataavailable=event=>{
-
-if(event.data&&event.data.size>0){
-
-chunks.push(event.data);
-
-}
-
+if(event.data&&event.data.size>0)chunks.push(event.data);
 };
 
 const finished=new Promise((resolve,reject)=>{
-
-finishPromiseResolve=resolve;
-
-finishPromiseReject=reject;
-
 recorder.onstop=resolve;
-
-recorder.onerror=event=>{
-
-reject(event.error||new Error('Video recording failed.'));
-
-};
-
+recorder.onerror=event=>reject(event.error||new Error('Video recording failed.'));
 });
 
 recorder.start(250);
-
 await videoPreview.play();
 
-exportStarted=true;
-
 const drawFrame=()=>{
-
 if(!recorder||recorder.state!=='recording')return;
-
-try{
-
-ctx.drawImage(videoPreview,0,0,width,height);
-
-}catch(error){
-
-console.error('Video frame error:',error);
-
-}
-
+try{ctx.drawImage(videoPreview,0,0,width,height);}
+catch(error){console.error('Video frame error:',error);}
 if(videoPreview.currentTime>=videoEndTime){
-
 videoPreview.pause();
-
-if(recorder.state==='recording'){
-
-recorder.stop();
-
-}
-
+if(recorder.state==='recording')recorder.stop();
 return;
-
 }
-
 animationId=requestAnimationFrame(drawFrame);
-
 };
 
 drawFrame();
-
 await finished;
 
-if(!chunks.length){
+if(!chunks.length)throw new Error('No video data was exported.');
+const blob=new Blob(chunks,{type:mimeType});
+if(!blob.size)throw new Error('The exported video is empty.');
 
-throw new Error('No video data was exported.');
-
-}
-
-const blob=new Blob(chunks,{
-
-type:mimeType
-
+const trimmedFile=new File([blob],'gramite-trimmed-video.webm',{
+type:'video/webm',lastModified:Date.now()
 });
 
-if(!blob.size){
-
-throw new Error('The exported video is empty.');
-
-}
-
-const trimmedFile=new File(
-
-[blob],
-
-'gramite-trimmed-video.webm',
-
-{
-
-type:'video/webm',
-
-lastModified:Date.now()
-
-}
-
-);
-
 selectedFiles[editorPhotoIndex]=trimmedFile;
-
 videoRecording=false;
-
 videoRecorder=null;
-
 videoPreview.pause();
-
 stream.getTracks().forEach(track=>track.stop());
-
-if(sourceStream){
-
-sourceStream.getTracks().forEach(track=>track.stop());
-
-}
-
-if(animationId){
-
-cancelAnimationFrame(animationId);
-
-}
-
+if(sourceStream)sourceStream.getTracks().forEach(track=>track.stop());
+if(animationId)cancelAnimationFrame(animationId);
 closeVideoEditor();
-
 renderMediaPreview();
-
 showToast('Video trimmed successfully!');
 
 }catch(error){
-
 console.error('Video trimming error:',error);
-
-if(animationId){
-
-cancelAnimationFrame(animationId);
-
-}
-
-if(recorder&&recorder.state!=='inactive'){
-
-recorder.stop();
-
-}
-
-if(videoRecorder&&videoRecorder.state!=='inactive'){
-
-videoRecorder.stop();
-
-}
-
+if(animationId)cancelAnimationFrame(animationId);
+if(recorder&&recorder.state!=='inactive')recorder.stop();
+if(videoRecorder&&videoRecorder.state!=='inactive')videoRecorder.stop();
 stream.getTracks().forEach(track=>track.stop());
-
-if(sourceStream){
-
-sourceStream.getTracks().forEach(track=>track.stop());
-
-}
-
+if(sourceStream)sourceStream.getTracks().forEach(track=>track.stop());
 videoRecording=false;
-
 videoRecorder=null;
-
 videoPreview.pause();
-
 showToast(error.message||'Could not trim video.',true);
-
 }finally{
-
 videoRecording=false;
-
 videoRecorder=null;
-
-buttons.forEach(button=>{
-
-button.disabled=false;
-
-});
-
-document.getElementById('applyVideoButton').innerHTML=
-
-'<i class="fas fa-cut"></i> Trim video';
-
+buttons.forEach(button=>{button.disabled=false;});
+document.getElementById('applyVideoButton').innerHTML='<i class="fas fa-cut"></i> Trim video';
 document.getElementById('applyVideoTop').textContent='Apply';
-
-document.getElementById('videoEditorStatus').textContent=
-
-'Select the part of your video you want to publish.';
-
+document.getElementById('videoEditorStatus').textContent='Select the part of your video you want to publish.';
 }
-
 }
 
 document.getElementById('applyVideoButton').onclick=applyVideoTrim;
-
 document.getElementById('applyVideoTop').onclick=applyVideoTrim;
 
 /* POST TOOLS */
 
 function addLocation(){
-
 const content=document.getElementById('postContent');
-
 const value=prompt('Enter a location:');
-
 if(value&&value.trim()){
-
 const index=content.selectionStart;
-
-content.setRangeText(
-
-'📍 '+value.trim(),
-
-index,
-
-index,
-
-'end'
-
-);
-
+content.setRangeText('📍 '+value.trim(),index,index,'end');
 content.focus();
-
 }
-
 }
 
 function addHashtag(){
-
 const content=document.getElementById('postContent');
-
 const value=prompt('Enter a hashtag:');
-
 if(value&&value.trim()){
-
 const clean=value.trim().replace(/^#/,'').replace(/\s+/g,'');
-
 const index=content.selectionStart;
-
-content.setRangeText(
-
-'#'+clean,
-
-index,
-
-index,
-
-'end'
-
-);
-
+content.setRangeText('#'+clean,index,index,'end');
 content.focus();
-
 }
-
 }
 
 function toggleEmoji(){
-
 const content=document.getElementById('postContent');
-
-const emojis=[
-
-'😊','😂','❤️','🔥','✨','👏',
-
-'💯','🙌','😍','🚀','🎯','💡'
-
-];
-
+const emojis=['😊','😂','❤️','🔥','✨','👏','💯','🙌','😍','🚀','🎯','💡'];
 const emoji=emojis[Math.floor(Math.random()*emojis.length)];
-
 const index=content.selectionStart;
-
 content.setRangeText(emoji,index,index,'end');
-
 content.focus();
-
 }
 
 /* DRAFTS */
 
 function toggleDraft(){
-
 const content=document.getElementById('postContent').value.trim();
-
 if(!content&&!selectedFiles.length){
-
 showToast('Write something before saving a draft.',true);
-
 return;
-
 }
-
-localStorage.setItem(
-
-'gramite_draft',
-
-JSON.stringify({
-
-content,
-
-timestamp:Date.now()
-
-})
-
-);
-
-document.getElementById('draftBtn').innerHTML=
-
-'<i class="fas fa-check"></i> Draft Saved';
-
+localStorage.setItem('gramite_draft',JSON.stringify({
+content,timestamp:Date.now()
+}));
+document.getElementById('draftBtn').innerHTML='<i class="fas fa-check"></i> Draft Saved';
 document.getElementById('draftIndicator').classList.add('show');
-
-showToast('Draft saved. Media files are not saved in drafts.');
-
+showToast('Draft saved. Media files and music selection are not saved in drafts.');
 }
 
 function loadDraft(){
-
 try{
-
 const saved=localStorage.getItem('gramite_draft');
-
 if(!saved)return;
-
 const data=JSON.parse(saved);
-
 if(data.content){
-
 document.getElementById('postContent').value=data.content;
-
-document.getElementById('draftBtn').innerHTML=
-
-'<i class="fas fa-check"></i> Draft Saved';
-
+document.getElementById('draftBtn').innerHTML='<i class="fas fa-check"></i> Draft Saved';
 document.getElementById('draftIndicator').classList.add('show');
-
 }
-
 }catch(error){
-
 localStorage.removeItem('gramite_draft');
-
 }
-
 }
 
 /* PUBLISH */
 
 async function submitPost(){
-
 const content=document.getElementById('postContent').value.trim();
 
 if(!content&&!selectedFiles.length){
-
 showToast('Please write something or select media.',true);
-
 return;
-
 }
 
 if(
-
 document.getElementById('editorPanel').classList.contains('open')||
-
 document.getElementById('videoEditorPanel').classList.contains('open')
-
 ){
-
 showToast('Finish editing your media first.',true);
-
 return;
-
 }
 
 const button=document.getElementById('submitBtn');
-
 button.disabled=true;
-
-button.innerHTML=
-
-'<i class="fas fa-spinner fa-spin"></i> Publishing...';
+button.innerHTML='<i class="fas fa-spinner fa-spin"></i> Publishing...';
 
 try{
-
 const formData=new FormData();
-
 formData.append('content',content);
 
 selectedFiles.forEach(file=>{
-
 formData.append('media[]',file);
-
 });
 
+/* Attach selected music settings to the existing post API */
+appendMusicToForm(formData);
+
 const response=await fetch(CREATE_POST_URL,{
-
 method:'POST',
-
 credentials:'include',
-
 body:formData
-
 });
 
 const data=await response.json();
 
 if(response.status===401){
-
 location.href='login.html';
-
 return;
-
 }
 
 if(!response.ok||data.status!=='success'){
-
 throw new Error(data.message||'Unable to publish your post.');
-
 }
 
+stopMusicPreview();
 localStorage.removeItem('gramite_draft');
-
 showToast('Your post has been published successfully!');
+button.innerHTML='<i class="fas fa-check"></i> Published!';
 
-button.innerHTML=
-
-'<i class="fas fa-check"></i> Published!';
-
-setTimeout(()=>{
-
-location.href='Home.html';
-
-},1200);
+setTimeout(()=>{location.href='Home.html';},1200);
 
 }catch(error){
-
 console.error('Create post error:',error);
-
 showToast(error.message||'Something went wrong.',true);
-
 button.disabled=false;
-
-button.innerHTML=
-
-'<i class="fas fa-paper-plane"></i> Post';
-
+button.innerHTML='<i class="fas fa-paper-plane"></i> Post';
 }
-
 }
 
 /* KEYBOARD SHORTCUTS */
 
 document.addEventListener('keydown',event=>{
-
 if(event.key==='Escape'){
-
 if(document.getElementById('editorPanel').classList.contains('open')){
-
-closeEditor();
-
-return;
-
+closeEditor();return;
 }
-
 if(document.getElementById('videoEditorPanel').classList.contains('open')){
-
-closeVideoEditor();
-
-return;
-
+closeVideoEditor();return;
 }
-
 }
-
 if(
-
 document.getElementById('editorPanel').classList.contains('open')||
-
 document.getElementById('videoEditorPanel').classList.contains('open')
-
-){
-
-return;
-
-}
+)return;
 
 if((event.ctrlKey||event.metaKey)&&event.key==='Enter'){
-
 event.preventDefault();
-
-if(!document.getElementById('submitBtn').disabled){
-
-submitPost();
-
+if(!document.getElementById('submitBtn').disabled)submitPost();
 }
-
-}
-
 if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='d'){
-
 event.preventDefault();
-
 toggleDraft();
-
 }
+});
 
+/* CLEANUP */
+
+window.addEventListener('beforeunload',stopMusicPreview);
+
+document.addEventListener('visibilitychange',()=>{
+if(document.hidden)stopMusicPreview();
 });
 
 /* INITIALIZE */
 
 document.addEventListener('DOMContentLoaded',()=>{
-
 loadUserProfile();
-
 loadDraft();
-
+loadMusicLibrary();
 });
 
 </script>
