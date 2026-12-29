@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -27,7 +26,11 @@
 --font:'Poppins',sans-serif;
 }
 
-*{margin:0;padding:0;box-sizing:border-box}
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
 
 html{scroll-behavior:smooth}
 
@@ -36,6 +39,7 @@ font-family:var(--font);
 background:var(--dark);
 color:var(--light);
 min-height:100vh;
+padding-bottom:85px;
 }
 
 button{font-family:inherit}
@@ -49,45 +53,46 @@ outline-offset:3px;
 
 ::-webkit-scrollbar{width:6px}
 ::-webkit-scrollbar-track{background:var(--darker)}
-::-webkit-scrollbar-thumb{background:var(--primary);border-radius:5px}
+::-webkit-scrollbar-thumb{
+background:var(--primary);
+border-radius:5px;
+}
 
-/* SIDEBAR */
+/* BOTTOM NAVIGATION */
 
 .sidebar{
-width:72px;
-background:var(--darker);
-height:100vh;
+width:100%;
+height:72px;
+background:rgba(8,8,8,.97);
 position:fixed;
 left:0;
-top:0;
+bottom:0;
+top:auto;
 display:flex;
-flex-direction:column;
+flex-direction:row;
 align-items:center;
-padding:20px 0;
-border-right:1px solid var(--dark-gray);
-z-index:100;
-overflow-y:auto;
+justify-content:center;
+padding:8px 15px;
+border-top:1px solid var(--dark-gray);
+z-index:1000;
 }
 
-.logo{
-font-size:23px;
-font-weight:700;
-color:var(--primary);
-margin-bottom:30px;
-}
+.logo{display:none}
 
-.nav-items,.bottom-nav{
+.nav-items{
 display:flex;
-flex-direction:column;
-gap:9px;
+flex-direction:row;
+align-items:center;
+justify-content:space-around;
+gap:clamp(15px,5vw,55px);
+width:100%;
+max-width:520px;
 }
-
-.nav-items{flex:1}
 
 .sidebar .nav-item{
-width:44px;
-height:44px;
-border-radius:12px;
+width:46px;
+height:46px;
+border-radius:13px;
 display:flex;
 align-items:center;
 justify-content:center;
@@ -96,6 +101,7 @@ cursor:pointer;
 position:relative;
 text-decoration:none;
 transition:.2s;
+flex-shrink:0;
 }
 
 .sidebar .nav-item:hover{
@@ -103,7 +109,7 @@ background:#222;
 color:white;
 }
 
-.sidebar .nav-item i{font-size:19px}
+.sidebar .nav-item i{font-size:20px}
 
 .sidebar .nav-item.active{
 background:var(--primary);
@@ -113,9 +119,9 @@ color:white;
 /* MAIN */
 
 .main-container{
-margin-left:72px;
+margin-left:0;
 padding:30px 40px;
-max-width:calc(100% - 72px);
+max-width:100%;
 min-height:100vh;
 }
 
@@ -402,7 +408,7 @@ background:rgba(255,119,119,.06);
 
 .toast{
 position:fixed;
-bottom:25px;
+bottom:90px;
 right:25px;
 background:#1b1b1b;
 border:1px solid var(--primary);
@@ -414,7 +420,7 @@ gap:12px;
 opacity:0;
 transform:translateY(30px);
 transition:.3s;
-z-index:1000;
+z-index:1100;
 pointer-events:none;
 font-size:13px;
 }
@@ -426,10 +432,13 @@ transform:translateY(0);
 
 .toast i{color:var(--success)}
 
-/* MOBILE */
+/* TABLET */
 
 @media(max-width:1024px){
-.terms-container{flex-direction:column}
+
+.terms-container{
+flex-direction:column;
+}
 
 .terms-nav{
 width:100%;
@@ -453,41 +462,71 @@ padding:9px 12px;
 .main-container{padding:22px}
 }
 
-@media(max-width:768px){
-.sidebar{width:58px}
-.sidebar .nav-item{width:40px;height:40px}
-.sidebar .nav-item i{font-size:17px}
-.logo{font-size:20px}
+/* MOBILE */
 
-.main-container{
-margin-left:58px;
-max-width:calc(100% - 58px);
-padding:17px;
+@media(max-width:768px){
+
+.sidebar{
+height:65px;
+padding:7px 8px;
 }
 
+.nav-items{
+gap:0;
+justify-content:space-around;
+}
+
+.sidebar .nav-item{
+width:43px;
+height:43px;
+border-radius:12px;
+}
+
+.sidebar .nav-item i{font-size:18px}
+
+.main-container{
+margin-left:0;
+max-width:100%;
+padding:17px;
+padding-bottom:25px;
+}
+
+body{padding-bottom:80px}
+
 .page-header h1{font-size:23px}
+
 .terms-card{padding:17px}
+
 .acceptance-section{
 align-items:stretch;
 flex-direction:column;
 }
+
 .accept-btn{width:100%}
 }
 
 @media(max-width:480px){
+
 .page-header{flex-direction:column}
+
 .last-updated{width:100%}
+
 .terms-section h2{font-size:19px}
+
 .card-content{font-size:12px}
+
 .terms-nav .nav-item{
 font-size:11px;
 padding:8px 10px;
 }
+
 .toast{
 left:15px;
 right:15px;
-bottom:15px;
+bottom:80px;
 }
+
+.acceptance-section{padding:17px}
 }
 
 @media(prefers-reduced-motion:reduce){
@@ -502,42 +541,34 @@ transition:none!important;
 
 <body>
 
-<!-- SIDEBAR -->
+<!-- BOTTOM NAVIGATION -->
 
 <aside class="sidebar">
-    <div class="logo">G</div>
 
-    <nav class="nav-items" aria-label="Main navigation">
-        <a class="nav-item" href="Home.html" title="Home" aria-label="Home">
-            <i class="fas fa-home"></i>
-        </a>
+<nav class="nav-items" aria-label="Main navigation">
 
-        <a class="nav-item" href="chathome.html" title="Messages" aria-label="Messages">
-            <i class="fas fa-comment-dots"></i>
-        </a>
+<a class="nav-item" href="Home.html" title="Home" aria-label="Home">
+<i class="fas fa-home"></i>
+</a>
 
-        <a class="nav-item" href="groups.html" title="Groups" aria-label="Groups">
-            <i class="fas fa-users"></i>
-        </a>
+<a class="nav-item" href="chathome.html" title="Messages" aria-label="Messages">
+<i class="fas fa-comment-dots"></i>
+</a>
 
-        <a class="nav-item" href="notification.html" title="Notifications" aria-label="Notifications">
-            <i class="fas fa-bell"></i>
-        </a>
+<a class="nav-item" href="groups.html" title="Groups" aria-label="Groups">
+<i class="fas fa-users"></i>
+</a>
 
-        <a class="nav-item" href="searching.html" title="Search" aria-label="Search">
-            <i class="fas fa-search"></i>
-        </a>
-    </nav>
+<a class="nav-item" href="notification.html" title="Notifications" aria-label="Notifications">
+<i class="fas fa-bell"></i>
+</a>
 
-    <div class="bottom-nav">
-        <a class="nav-item" href="settings.html" title="Settings" aria-label="Settings">
-            <i class="fas fa-cog"></i>
-        </a>
+<a class="nav-item" href="searching.html" title="Search" aria-label="Search">
+<i class="fas fa-search"></i>
+</a>
 
-        <a class="nav-item" href="menu.html" title="Menu" aria-label="Menu">
-            <i class="fas fa-bars"></i>
-        </a>
-    </div>
+</nav>
+
 </aside>
 
 <!-- MAIN -->
@@ -545,17 +576,19 @@ transition:none!important;
 <main class="main-container">
 
 <header class="page-header">
-    <div>
-        <h1>Terms & Conditions</h1>
-        <div class="subtitle">
-            The rules and responsibilities governing your use of Gramite.
-        </div>
-    </div>
 
-    <div class="last-updated">
-        <i class="fas fa-clock"></i>
-        Last Updated: 29 December 2026
-    </div>
+<div>
+<h1>Terms & Conditions</h1>
+<div class="subtitle">
+The rules and responsibilities governing your use of Gramite.
+</div>
+</div>
+
+<div class="last-updated">
+<i class="fas fa-clock"></i>
+Last Updated: 29 December 2026
+</div>
+
 </header>
 
 <div class="terms-container">
@@ -564,67 +597,67 @@ transition:none!important;
 
 <nav class="terms-nav" aria-label="Terms sections">
 
-    <button type="button" class="nav-item active" data-section="overview">
-        <i class="fas fa-info-circle"></i> Overview
-    </button>
+<button type="button" class="nav-item active" data-section="overview">
+<i class="fas fa-info-circle"></i> Overview
+</button>
 
-    <button type="button" class="nav-item" data-section="acceptance">
-        <i class="fas fa-check-circle"></i> Acceptance
-    </button>
+<button type="button" class="nav-item" data-section="acceptance">
+<i class="fas fa-check-circle"></i> Acceptance
+</button>
 
-    <div class="nav-divider"></div>
+<div class="nav-divider"></div>
 
-    <button type="button" class="nav-item" data-section="accounts">
-        <i class="fas fa-user"></i> Accounts
-    </button>
+<button type="button" class="nav-item" data-section="accounts">
+<i class="fas fa-user"></i> Accounts
+</button>
 
-    <button type="button" class="nav-item" data-section="obligations">
-        <i class="fas fa-user-check"></i> User Obligations
-    </button>
+<button type="button" class="nav-item" data-section="obligations">
+<i class="fas fa-user-check"></i> User Obligations
+</button>
 
-    <button type="button" class="nav-item" data-section="content">
-        <i class="fas fa-file-alt"></i> Content Policy
-    </button>
+<button type="button" class="nav-item" data-section="content">
+<i class="fas fa-file-alt"></i> Content Policy
+</button>
 
-    <button type="button" class="nav-item" data-section="community">
-        <i class="fas fa-users"></i> Community Safety
-    </button>
+<button type="button" class="nav-item" data-section="community">
+<i class="fas fa-users"></i> Community Safety
+</button>
 
-    <div class="nav-divider"></div>
+<div class="nav-divider"></div>
 
-    <button type="button" class="nav-item" data-section="privacy">
-        <i class="fas fa-shield-alt"></i> Privacy & Data
-    </button>
+<button type="button" class="nav-item" data-section="privacy">
+<i class="fas fa-shield-alt"></i> Privacy & Data
+</button>
 
-    <button type="button" class="nav-item" data-section="intellectual">
-        <i class="fas fa-copyright"></i> Intellectual Property
-    </button>
+<button type="button" class="nav-item" data-section="intellectual">
+<i class="fas fa-copyright"></i> Intellectual Property
+</button>
 
-    <button type="button" class="nav-item" data-section="marketplace">
-        <i class="fas fa-store"></i> Marketplace
-    </button>
+<button type="button" class="nav-item" data-section="marketplace">
+<i class="fas fa-store"></i> Marketplace
+</button>
 
-    <div class="nav-divider"></div>
+<div class="nav-divider"></div>
 
-    <button type="button" class="nav-item" data-section="liability">
-        <i class="fas fa-exclamation-triangle"></i> Liability
-    </button>
+<button type="button" class="nav-item" data-section="liability">
+<i class="fas fa-exclamation-triangle"></i> Liability
+</button>
 
-    <button type="button" class="nav-item" data-section="termination">
-        <i class="fas fa-times-circle"></i> Termination
-    </button>
+<button type="button" class="nav-item" data-section="termination">
+<i class="fas fa-times-circle"></i> Termination
+</button>
 
-    <button type="button" class="nav-item" data-section="law">
-        <i class="fas fa-gavel"></i> Governing Law
-    </button>
+<button type="button" class="nav-item" data-section="law">
+<i class="fas fa-gavel"></i> Governing Law
+</button>
 
-    <button type="button" class="nav-item" data-section="changes">
-        <i class="fas fa-edit"></i> Changes
-    </button>
+<button type="button" class="nav-item" data-section="changes">
+<i class="fas fa-edit"></i> Changes
+</button>
 
-    <button type="button" class="nav-item" data-section="contact">
-        <i class="fas fa-envelope"></i> Contact Us
-    </button>
+<button type="button" class="nav-item" data-section="contact">
+<i class="fas fa-envelope"></i> Contact Us
+</button>
 
 </nav>
 
@@ -1251,33 +1284,33 @@ transition:none!important;
 
 <div class="acceptance-section">
 
-    <div class="acceptance-left">
+<div class="acceptance-left">
 
-        <input
-            type="checkbox"
-            id="termsCheckbox"
-            aria-label="I agree to the Gramite Terms and Conditions"
-        >
+<input
+type="checkbox"
+id="termsCheckbox"
+aria-label="I agree to the Gramite Terms and Conditions"
+>
 
-        <div class="acceptance-text">
-            <strong>I agree to the Gramite Terms & Conditions</strong>
-            By selecting this option, you confirm that you have read and agree to these terms.
-        </div>
+<div class="acceptance-text">
+<strong>I agree to the Gramite Terms & Conditions</strong>
+By selecting this option, you confirm that you have read and agree to these terms.
+</div>
 
-    </div>
+</div>
 
-    <button class="accept-btn" id="acceptBtn" type="button" disabled>
-        <i class="fas fa-check-circle"></i>
-        Accept Terms
-    </button>
+<button class="accept-btn" id="acceptBtn" type="button" disabled>
+<i class="fas fa-check-circle"></i>
+Accept Terms
+</button>
 
 </div>
 
 <div class="accepted-status" id="acceptedStatus" role="status" aria-live="polite">
-    <i class="fas fa-check-circle"></i>
-    <strong id="acceptedStatusTitle">Checking your acceptance...</strong>
-    <br>
-    <span id="acceptedStatusMessage">Please wait while Gramite checks your account.</span>
+<i class="fas fa-check-circle"></i>
+<strong id="acceptedStatusTitle">Checking your acceptance...</strong>
+<br>
+<span id="acceptedStatusMessage">Please wait while Gramite checks your account.</span>
 </div>
 
 </div>
@@ -1287,8 +1320,8 @@ transition:none!important;
 <!-- TOAST -->
 
 <div class="toast" id="toast" role="status" aria-live="polite">
-    <i class="fas fa-check-circle" id="toastIcon"></i>
-    <span id="toastMessage"></span>
+<i class="fas fa-check-circle" id="toastIcon"></i>
+<span id="toastMessage"></span>
 </div>
 
 <script>
@@ -1298,18 +1331,10 @@ transition:none!important;
    GRAMITE TERMS & CONDITIONS
 ===================================== */
 
-/*
- * IMPORTANT:
- * Change this version whenever you publish
- * a materially updated Terms & Conditions.
- *
- * The version must match the PHP API.
- */
-
 const TERMS_VERSION = "2026-12-29";
 
 const TERMS_API =
-    "https://api.gramite.online/auth/terms-acceptance.php";
+"https://api.gramite.online/auth/terms-acceptance.php";
 
 const checkbox = document.getElementById("termsCheckbox");
 const acceptBtn = document.getElementById("acceptBtn");
@@ -1331,72 +1356,72 @@ let hasAccepted = false;
 ===================================== */
 
 const navigationItems = document.querySelectorAll(
-    ".terms-nav .nav-item"
+".terms-nav .nav-item"
 );
 
 const sections = document.querySelectorAll(
-    ".terms-section"
+".terms-section"
 );
 
-function switchSection(sectionName, updateHash = true) {
+function switchSection(sectionName, updateHash = true){
 
-    const target = document.getElementById(
-        "section-" + sectionName
-    );
+const target = document.getElementById(
+"section-" + sectionName
+);
 
-    if (!target) return;
+if(!target)return;
 
-    navigationItems.forEach(item => {
+navigationItems.forEach(item=>{
 
-        const isActive =
-            item.dataset.section === sectionName;
+const isActive =
+item.dataset.section === sectionName;
 
-        item.classList.toggle("active", isActive);
+item.classList.toggle("active",isActive);
 
-        if (isActive) {
-            item.setAttribute("aria-current", "location");
-        } else {
-            item.removeAttribute("aria-current");
-        }
+if(isActive){
+item.setAttribute("aria-current","location");
+}else{
+item.removeAttribute("aria-current");
+}
 
-    });
+});
 
-    sections.forEach(section => {
+sections.forEach(section=>{
 
-        section.classList.toggle(
-            "active",
-            section.id === "section-" + sectionName
-        );
+section.classList.toggle(
+"active",
+section.id === "section-" + sectionName
+);
 
-    });
+});
 
-    if (
-        updateHash &&
-        window.location.hash !== "#" + sectionName
-    ) {
+if(
+updateHash &&
+window.location.hash !== "#" + sectionName
+){
 
-        history.replaceState(
-            null,
-            "",
-            "#" + sectionName
-        );
-
-    }
-
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
+history.replaceState(
+null,
+"",
+"#" + sectionName
+);
 
 }
 
-navigationItems.forEach(item => {
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
 
-    item.addEventListener("click", () => {
+}
 
-        switchSection(item.dataset.section);
+navigationItems.forEach(item=>{
 
-    });
+item.addEventListener("click",()=>{
+
+switchSection(item.dataset.section);
+
+});
 
 });
 
@@ -1404,25 +1429,25 @@ navigationItems.forEach(item => {
    URL HASH
 ===================================== */
 
-function loadSectionFromHash() {
+function loadSectionFromHash(){
 
-    const sectionName =
-        window.location.hash.substring(1);
+const sectionName =
+window.location.hash.substring(1);
 
-    if (
-        sectionName &&
-        document.getElementById("section-" + sectionName)
-    ) {
+if(
+sectionName &&
+document.getElementById("section-" + sectionName)
+){
 
-        switchSection(sectionName, false);
+switchSection(sectionName,false);
 
-    }
+}
 
 }
 
 window.addEventListener(
-    "hashchange",
-    loadSectionFromHash
+"hashchange",
+loadSectionFromHash
 );
 
 loadSectionFromHash();
@@ -1431,26 +1456,26 @@ loadSectionFromHash();
    STATUS DISPLAY
 ===================================== */
 
-function showStatus(message, success = false) {
+function showStatus(message,success=false){
 
-    acceptedStatus.classList.add("show");
+acceptedStatus.classList.add("show");
 
-    acceptedStatus.classList.toggle(
-        "error",
-        !success
-    );
+acceptedStatus.classList.toggle(
+"error",
+!success
+);
 
-    acceptedStatusTitle.textContent =
-        success ? "Acceptance confirmed" : "Attention";
+acceptedStatusTitle.textContent =
+success ? "Acceptance confirmed" : "Attention";
 
-    acceptedStatusMessage.textContent = message;
+acceptedStatusMessage.textContent = message;
 
 }
 
-function hideStatus() {
+function hideStatus(){
 
-    acceptedStatus.classList.remove("show");
-    acceptedStatus.classList.remove("error");
+acceptedStatus.classList.remove("show");
+acceptedStatus.classList.remove("error");
 
 }
 
@@ -1458,27 +1483,27 @@ function hideStatus() {
    TOAST
 ===================================== */
 
-function showToast(message, success = true) {
+function showToast(message,success=true){
 
-    toastMessage.textContent = message;
+toastMessage.textContent = message;
 
-    toastIcon.className = success
-        ? "fas fa-check-circle"
-        : "fas fa-exclamation-circle";
+toastIcon.className = success
+? "fas fa-check-circle"
+: "fas fa-exclamation-circle";
 
-    toastIcon.style.color = success
-        ? "#00d889"
-        : "#ff7777";
+toastIcon.style.color = success
+? "#00d889"
+: "#ff7777";
 
-    toast.classList.add("show");
+toast.classList.add("show");
 
-    clearTimeout(toastTimer);
+clearTimeout(toastTimer);
 
-    toastTimer = setTimeout(() => {
+toastTimer = setTimeout(()=>{
 
-        toast.classList.remove("show");
+toast.classList.remove("show");
 
-    }, 3500);
+},3500);
 
 }
 
@@ -1486,62 +1511,62 @@ function showToast(message, success = true) {
    BUTTON STATE
 ===================================== */
 
-function setAcceptedState(data) {
+function setAcceptedState(data){
 
-    hasAccepted = true;
+hasAccepted = true;
 
-    checkbox.checked = true;
-    checkbox.disabled = true;
+checkbox.checked = true;
+checkbox.disabled = true;
 
-    acceptBtn.disabled = true;
+acceptBtn.disabled = true;
 
-    acceptBtn.innerHTML =
-        '<i class="fas fa-check-circle"></i> Terms Accepted';
+acceptBtn.innerHTML =
+'<i class="fas fa-check-circle"></i> Terms Accepted';
 
-    const acceptedDate = data.accepted_at
-        ? new Date(data.accepted_at.replace(" ", "T") + "Z")
-        : null;
+const acceptedDate = data.accepted_at
+? new Date(data.accepted_at.replace(" ","T") + "Z")
+: null;
 
-    let dateMessage = "";
+let dateMessage = "";
 
-    if (
-        acceptedDate &&
-        !Number.isNaN(acceptedDate.getTime())
-    ) {
+if(
+acceptedDate &&
+!Number.isNaN(acceptedDate.getTime())
+){
 
-        dateMessage =
-            " Recorded on " +
-            acceptedDate.toLocaleString() +
-            ".";
-
-    }
-
-    showStatus(
-        "Your acceptance of version " +
-        TERMS_VERSION +
-        " is recorded on your Gramite account." +
-        dateMessage,
-        true
-    );
+dateMessage =
+" Recorded on " +
+acceptedDate.toLocaleString() +
+".";
 
 }
 
-function setAwaitingAcceptanceState() {
+showStatus(
+"Your acceptance of version " +
+TERMS_VERSION +
+" is recorded on your Gramite account." +
+dateMessage,
+true
+);
 
-    hasAccepted = false;
+}
 
-    checkbox.checked = false;
-    checkbox.disabled = false;
+function setAwaitingAcceptanceState(){
 
-    acceptBtn.disabled = true;
+hasAccepted = false;
 
-    acceptBtn.innerHTML =
-        '<i class="fas fa-check-circle"></i> Accept Terms';
+checkbox.checked = false;
+checkbox.disabled = false;
 
-    showStatus(
-        "Please read these terms and tick the checkbox to accept them.",
-        false
-    );
+acceptBtn.disabled = true;
+
+acceptBtn.innerHTML =
+'<i class="fas fa-check-circle"></i> Accept Terms';
+
+showStatus(
+"Please read these terms and tick the checkbox to accept them.",
+false
+);
 
 }
 
@@ -1549,105 +1574,105 @@ function setAwaitingAcceptanceState() {
    CHECK ACCOUNT ACCEPTANCE
 ===================================== */
 
-async function checkTermsAcceptance() {
+async function checkTermsAcceptance(){
 
-    acceptBtn.disabled = true;
-    checkbox.disabled = true;
+acceptBtn.disabled = true;
+checkbox.disabled = true;
 
-    acceptBtn.innerHTML =
-        '<i class="fas fa-spinner fa-spin"></i> Checking...';
+acceptBtn.innerHTML =
+'<i class="fas fa-spinner fa-spin"></i> Checking...';
 
-    showStatus(
-        "Checking whether your Gramite account has accepted this version.",
-        false
-    );
+showStatus(
+"Checking whether your Gramite account has accepted this version.",
+false
+);
 
-    try {
+try{
 
-        const response = await fetch(TERMS_API, {
+const response = await fetch(TERMS_API,{
 
-            method: "GET",
+method:"GET",
 
-            credentials: "include",
+credentials:"include",
 
-            headers: {
-                "Accept": "application/json"
-            }
+headers:{
+"Accept":"application/json"
+}
 
-        });
+});
 
-        let data;
+let data;
 
-        try {
-            data = await response.json();
-        } catch {
-            throw new Error(
-                "The server returned an invalid response."
-            );
-        }
+try{
+data = await response.json();
+}catch{
+throw new Error(
+"The server returned an invalid response."
+);
+}
 
-        if (response.status === 401) {
+if(response.status === 401){
 
-            checkbox.checked = false;
-            checkbox.disabled = true;
+checkbox.checked = false;
+checkbox.disabled = true;
 
-            acceptBtn.disabled = true;
+acceptBtn.disabled = true;
 
-            acceptBtn.innerHTML =
-                '<i class="fas fa-lock"></i> Log in first';
+acceptBtn.innerHTML =
+'<i class="fas fa-lock"></i> Log in first';
 
-            showStatus(
-                "You must log in to your Gramite account before accepting these terms.",
-                false
-            );
+showStatus(
+"You must log in to your Gramite account before accepting these terms.",
+false
+);
 
-            return;
+return;
 
-        }
+}
 
-        if (!response.ok || !data.success) {
+if(!response.ok || !data.success){
 
-            throw new Error(
-                data.message || "Could not check your acceptance."
-            );
+throw new Error(
+data.message || "Could not check your acceptance."
+);
 
-        }
+}
 
-        if (
-            data.accepted === true &&
-            data.terms_version === TERMS_VERSION
-        ) {
+if(
+data.accepted === true &&
+data.terms_version === TERMS_VERSION
+){
 
-            setAcceptedState(data);
+setAcceptedState(data);
 
-        } else {
+}else{
 
-            setAwaitingAcceptanceState();
+setAwaitingAcceptanceState();
 
-        }
+}
 
-    } catch (error) {
+}catch(error){
 
-        console.error(
-            "Gramite terms check error:",
-            error
-        );
+console.error(
+"Gramite terms check error:",
+error
+);
 
-        checkbox.checked = false;
-        checkbox.disabled = true;
+checkbox.checked = false;
+checkbox.disabled = true;
 
-        acceptBtn.disabled = true;
+acceptBtn.disabled = true;
 
-        acceptBtn.innerHTML =
-            '<i class="fas fa-exclamation-circle"></i> Connection Error';
+acceptBtn.innerHTML =
+'<i class="fas fa-exclamation-circle"></i> Connection Error';
 
-        showStatus(
-            error.message ||
-            "Could not connect to Gramite. Please refresh and try again.",
-            false
-        );
+showStatus(
+error.message ||
+"Could not connect to Gramite. Please refresh and try again.",
+false
+);
 
-    }
+}
 
 }
 
@@ -1655,11 +1680,11 @@ async function checkTermsAcceptance() {
    CHECKBOX
 ===================================== */
 
-checkbox.addEventListener("change", () => {
+checkbox.addEventListener("change",()=>{
 
-    if (hasAccepted || isSaving) return;
+if(hasAccepted || isSaving)return;
 
-    acceptBtn.disabled = !checkbox.checked;
+acceptBtn.disabled = !checkbox.checked;
 
 });
 
@@ -1667,134 +1692,134 @@ checkbox.addEventListener("change", () => {
    SAVE ACCEPTANCE TO GRAMITE SERVER
 ===================================== */
 
-acceptBtn.addEventListener("click", async () => {
+acceptBtn.addEventListener("click",async()=>{
 
-    if (isSaving || hasAccepted) return;
+if(isSaving || hasAccepted)return;
 
-    if (!checkbox.checked) {
+if(!checkbox.checked){
 
-        showToast(
-            "Please tick the agreement checkbox first.",
-            false
-        );
+showToast(
+"Please tick the agreement checkbox first.",
+false
+);
 
-        return;
+return;
 
-    }
+}
 
-    isSaving = true;
+isSaving = true;
 
-    acceptBtn.disabled = true;
-    checkbox.disabled = true;
+acceptBtn.disabled = true;
+checkbox.disabled = true;
 
-    acceptBtn.innerHTML =
-        '<i class="fas fa-spinner fa-spin"></i> Saving...';
+acceptBtn.innerHTML =
+'<i class="fas fa-spinner fa-spin"></i> Saving...';
 
-    showStatus(
-        "Saving your acceptance to your Gramite account. Please wait.",
-        false
-    );
+showStatus(
+"Saving your acceptance to your Gramite account. Please wait.",
+false
+);
 
-    try {
+try{
 
-        const response = await fetch(TERMS_API, {
+const response = await fetch(TERMS_API,{
 
-            method: "POST",
+method:"POST",
 
-            credentials: "include",
+credentials:"include",
 
-            headers: {
-                "Content-Type": "application/json",
-                "Accept": "application/json"
-            },
+headers:{
+"Content-Type":"application/json",
+"Accept":"application/json"
+},
 
-            body: JSON.stringify({
+body:JSON.stringify({
 
-                accepted: true,
+accepted:true,
 
-                terms_version: TERMS_VERSION
+terms_version:TERMS_VERSION
 
-            })
+})
 
-        });
+});
 
-        let data;
+let data;
 
-        try {
-            data = await response.json();
-        } catch {
-            throw new Error(
-                "The server returned an invalid response."
-            );
-        }
+try{
+data = await response.json();
+}catch{
+throw new Error(
+"The server returned an invalid response."
+);
+}
 
-        if (response.status === 401) {
+if(response.status === 401){
 
-            throw new Error(
-                "Your session has expired. Please log in again."
-            );
+throw new Error(
+"Your session has expired. Please log in again."
+);
 
-        }
+}
 
-        if (!response.ok || !data.success) {
+if(!response.ok || !data.success){
 
-            throw new Error(
-                data.message ||
-                "Gramite could not save your acceptance."
-            );
+throw new Error(
+data.message ||
+"Gramite could not save your acceptance."
+);
 
-        }
+}
 
-        if (
-            data.accepted !== true ||
-            data.terms_version !== TERMS_VERSION
-        ) {
+if(
+data.accepted !== true ||
+data.terms_version !== TERMS_VERSION
+){
 
-            throw new Error(
-                "The server did not confirm the correct terms version."
-            );
+throw new Error(
+"The server did not confirm the correct terms version."
+);
 
-        }
+}
 
-        setAcceptedState(data);
+setAcceptedState(data);
 
-        showToast(
-            "Your acceptance has been saved to your Gramite account.",
-            true
-        );
+showToast(
+"Your acceptance has been saved to your Gramite account.",
+true
+);
 
-    } catch (error) {
+}catch(error){
 
-        console.error(
-            "Gramite terms acceptance error:",
-            error
-        );
+console.error(
+"Gramite terms acceptance error:",
+error
+);
 
-        checkbox.disabled = false;
-        checkbox.checked = true;
+checkbox.disabled = false;
+checkbox.checked = true;
 
-        acceptBtn.disabled = false;
+acceptBtn.disabled = false;
 
-        acceptBtn.innerHTML =
-            '<i class="fas fa-redo"></i> Try Again';
+acceptBtn.innerHTML =
+'<i class="fas fa-redo"></i> Try Again';
 
-        showStatus(
-            error.message ||
-            "Your acceptance could not be saved. Please try again.",
-            false
-        );
+showStatus(
+error.message ||
+"Your acceptance could not be saved. Please try again.",
+false
+);
 
-        showToast(
-            error.message ||
-            "Could not save acceptance.",
-            false
-        );
+showToast(
+error.message ||
+"Could not save acceptance.",
+false
+);
 
-    } finally {
+}finally{
 
-        isSaving = false;
+isSaving = false;
 
-    }
+}
 
 });
 
@@ -1802,11 +1827,7 @@ acceptBtn.addEventListener("click", async () => {
    INITIALISE
 ===================================== */
 
-document.addEventListener("DOMContentLoaded", () => {
-
-    checkTermsAcceptance();
-
-});
+checkTermsAcceptance();
 
 </script>
 
