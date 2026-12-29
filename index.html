@@ -8,9 +8,7 @@
 
     <!-- GOOGLE SEARCH IDENTITY -->
     <title>GRAMITE | Connect, Create & Discover</title>
-
     <meta name="description" content="Discover GRAMITE, a social platform connecting people, creativity, science and innovation. Create, connect, discover and share with Gramite.">
-
     <meta name="author" content="GRAMITE">
     <meta name="robots" content="index, follow">
     <meta name="application-name" content="GRAMITE">
@@ -432,6 +430,45 @@
             font-weight: 600;
         }
 
+        /* GRAMITE MEANING */
+
+        .gramite-meaning {
+            width: 100%;
+            max-width: 290px;
+            margin-top: 8px;
+            padding: 10px 14px;
+            background: rgba(255,26,26,.045);
+            border: 1px solid rgba(255,26,26,.16);
+            border-radius: 14px;
+        }
+
+        .meaning-heading {
+            color: var(--primary);
+            font-family: var(--font-mono);
+            font-size: 9px;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .meaning-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px 12px;
+            text-align: left;
+        }
+
+        .meaning-grid div {
+            color: var(--text-muted);
+            font-size: 11px;
+        }
+
+        .meaning-grid strong {
+            color: var(--primary);
+            font-weight: 800;
+            margin-right: 5px;
+        }
+
         /* FEATURES */
 
         .feature-list {
@@ -725,6 +762,19 @@
                 max-width: 270px;
             }
 
+            .gramite-meaning {
+                padding: 8px 10px;
+                max-width: 270px;
+            }
+
+            .meaning-grid {
+                gap: 5px 8px;
+            }
+
+            .meaning-grid div {
+                font-size: 10px;
+            }
+
             .feature-list {
                 max-width: 245px;
             }
@@ -780,6 +830,24 @@
                 margin-bottom: 6px;
             }
 
+            .gramite-meaning {
+                margin-top: 4px;
+                padding: 7px 10px;
+            }
+
+            .meaning-heading {
+                margin-bottom: 5px;
+                font-size: 8px;
+            }
+
+            .meaning-grid {
+                gap: 4px 8px;
+            }
+
+            .meaning-grid div {
+                font-size: 10px;
+            }
+
             .feature-list {
                 gap: 5px;
                 margin-top: 8px;
@@ -791,7 +859,7 @@
             }
 
             .slides-wrapper {
-                max-height: 350px;
+                max-height: 440px;
             }
 
             .bottom-section {
@@ -805,7 +873,7 @@
 
         @media (max-height: 600px) {
             .slides-wrapper {
-                max-height: 280px;
+                max-height: 440px;
             }
 
             .icon-stage {
@@ -838,6 +906,24 @@
             .slide p {
                 font-size: 11px;
                 line-height: 1.5;
+            }
+
+            .gramite-meaning {
+                margin-top: 3px;
+                padding: 6px 9px;
+            }
+
+            .meaning-heading {
+                font-size: 7px;
+                margin-bottom: 4px;
+            }
+
+            .meaning-grid {
+                gap: 3px 7px;
+            }
+
+            .meaning-grid div {
+                font-size: 9px;
             }
 
             .feature-item {
@@ -944,20 +1030,17 @@
                         Welcome to your new digital community.
                     </p>
 
-                    <div class="feature-list">
-                        <div class="feature-item">
-                            <i class="fas fa-compass"></i>
-                            Discover new people and ideas
-                        </div>
+                    <div class="gramite-meaning">
+                        <div class="meaning-heading">WHAT GRAMITE STANDS FOR</div>
 
-                        <div class="feature-item">
-                            <i class="fas fa-users"></i>
-                            Build meaningful connections
-                        </div>
-
-                        <div class="feature-item">
-                            <i class="fas fa-lightbulb"></i>
-                            Express yourself freely
+                        <div class="meaning-grid">
+                            <div><strong>G</strong> Growth</div>
+                            <div><strong>R</strong> Research</div>
+                            <div><strong>A</strong> Advancement</div>
+                            <div><strong>M</strong> Minds</div>
+                            <div><strong>I</strong> Innovation</div>
+                            <div><strong>T</strong> Technology</div>
+                            <div><strong>E</strong> Entrepreneurship</div>
                         </div>
                     </div>
                 </article>
@@ -1151,7 +1234,6 @@
     </div>
 
     <script>
-
         // LOGO FALLBACK
 
         const gramiteLogo = document.getElementById('gramiteLogo');
