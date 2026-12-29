@@ -2,1212 +2,1208 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Settings · Gramite</title>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary: #ff0000;
-            --primary-dark: #ff0000;
-            --dark: #121212;
-            --darker: #0a0a0a;
-            --light: #f8f8f8;
-            --gray: #808080;
-            --dark-gray: #2e2e2e;
-            --card-bg: #1a1a1a;
-            --card-border: #333333;
-            --success: #00ff88;
-            --danger: #ff0000;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0b0e">
+<title>Settings · Gramite</title>
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-        body {
-            font-family: 'Poppins', sans-serif;
-            background-color: var(--dark);
-            color: var(--light);
-            min-height: 100vh;
-            display: flex;
-        }
+<style>
+:root {
+    --primary:#ff1a1a;
+    --dark:#0b0b0e;
+    --darker:#070709;
+    --card:#151518;
+    --border:#29292e;
+    --text:#f5f5f5;
+    --muted:#92929b;
+    --success:#00d68f;
+    --danger:#ff3030;
+}
 
-        /* Scrollbar styling */
-        ::-webkit-scrollbar {
-            width: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: var(--darker);
-        }
-        ::-webkit-scrollbar-thumb {
-            background: var(--primary);
-            border-radius: 3px;
-        }
+* {box-sizing:border-box;margin:0;padding:0}
 
-        /* ===== SIDEBAR ===== */
-        .sidebar {
-            width: 72px;
-            background: var(--darker);
-            height: 100vh;
-            position: fixed;
-            left: 0;
-            top: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 20px 0;
-            border-right: 1px solid var(--dark-gray);
-            z-index: 100;
-            overflow-y: auto;
-        }
+body {
+    background:var(--dark);
+    color:var(--text);
+    font-family:Poppins,sans-serif;
+    min-height:100vh;
+    padding-bottom:90px;
+}
 
-        .sidebar .logo {
-            font-size: 22px;
-            font-weight: 700;
-            color: var(--primary);
-            margin-bottom: 30px;
-            letter-spacing: -0.5px;
-        }
+button,input,select,textarea {font:inherit}
+button {cursor:pointer}
 
-        .sidebar .nav-items {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            flex: 1;
-        }
+/* BOTTOM NAVIGATION */
 
-        .sidebar .nav-item {
-            width: 44px;
-            height: 44px;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--gray);
-            transition: all 0.3s ease;
-            cursor: pointer;
-            position: relative;
-        }
+.bottom-nav {
+    position:fixed;
+    bottom:0;
+    left:0;
+    width:100%;
+    height:72px;
+    padding:7px 8px calc(7px + env(safe-area-inset-bottom));
+    background:#09090c;
+    border-top:1px solid var(--border);
+    display:flex;
+    align-items:center;
+    justify-content:space-around;
+    z-index:1000;
+}
 
-        .sidebar .nav-item:hover {
-            background: rgba(255, 255, 255, 0.05);
-            color: var(--light);
-        }
+.bottom-nav a {
+    flex:1;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    gap:5px;
+    color:var(--muted);
+    text-decoration:none;
+    transition:.2s;
+    -webkit-tap-highlight-color:transparent;
+}
 
-        .sidebar .nav-item.active {
-            background: var(--primary);
-            color: white;
-        }
+.bottom-nav a i {
+    font-size:21px;
+}
 
-        .sidebar .nav-item i {
-            font-size: 20px;
-        }
+.bottom-nav a span {
+    font-size:10px;
+    font-weight:500;
+}
 
-        .sidebar .nav-item .badge {
-            position: absolute;
-            top: -4px;
-            right: -4px;
-            background: var(--primary);
-            color: white;
-            font-size: 9px;
-            padding: 2px 6px;
-            border-radius: 10px;
-            font-weight: 600;
-            min-width: 18px;
-            text-align: center;
-        }
+.bottom-nav a.active {
+    color:var(--primary);
+}
 
-        .sidebar .bottom-nav {
-            margin-top: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
+.bottom-nav a:active {
+    transform:scale(.92);
+}
 
-        /* ===== MAIN CONTENT ===== */
-        .main-container {
-            margin-left: 72px;
-            flex: 1;
-            padding: 30px 40px;
-            max-width: calc(100% - 72px);
-            overflow-y: auto;
-            height: 100vh;
-        }
+/* MAIN CONTENT */
 
-        .page-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 30px;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
+.main {
+    width:100%;
+    max-width:1200px;
+    margin:auto;
+    padding:30px 40px;
+}
 
-        .page-header h1 {
-            font-size: 28px;
-            font-weight: 700;
-        }
+.header {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    margin-bottom:30px;
+}
 
-        .page-header .subtitle {
-            color: var(--gray);
-            font-size: 14px;
-        }
+.header h1 {font-size:27px}
+.subtitle {font-size:13px;color:var(--muted)}
 
-        .save-btn {
-            padding: 10px 28px;
-            background: var(--primary);
-            color: white;
-            border: none;
-            border-radius: 10px;
-            font-family: 'Poppins', sans-serif;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
+.save-btn,.primary-btn {
+    background:var(--primary);
+    border:0;
+    color:white;
+    padding:11px 22px;
+    border-radius:9px;
+    font-weight:600;
+}
 
-        .save-btn:hover {
-            background: var(--primary-dark);
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(255, 0, 80, 0.3);
-        }
+.save-btn:hover,.primary-btn:hover {filter:brightness(1.15)}
 
-        /* ===== SETTINGS LAYOUT ===== */
-        .settings-layout {
-            display: flex;
-            gap: 30px;
-        }
+.layout {
+    display:flex;
+    gap:28px;
+}
 
-        /* Sidebar navigation for settings */
-        .settings-nav {
-            width: 220px;
-            min-width: 220px;
-            position: sticky;
-            top: 0;
-            height: fit-content;
-        }
+.settings-nav {
+    width:220px;
+    min-width:220px;
+    position:sticky;
+    top:20px;
+    height:max-content;
+}
 
-        .settings-nav .nav-item {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 12px 16px;
-            border-radius: 10px;
-            color: var(--gray);
-            cursor: pointer;
-            transition: all 0.3s ease;
-            font-weight: 500;
-            font-size: 14px;
-            margin-bottom: 4px;
-        }
+.settings-nav button {
+    width:100%;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:12px 14px;
+    border:0;
+    border-radius:9px;
+    color:var(--muted);
+    background:transparent;
+    text-align:left;
+    margin-bottom:4px;
+    font-size:13px;
+}
 
-        .settings-nav .nav-item:hover {
-            background: rgba(255, 255, 255, 0.05);
-            color: var(--light);
-        }
+.settings-nav button:hover {
+    background:#202025;
+    color:white;
+}
 
-        .settings-nav .nav-item.active {
-            background: rgba(255, 0, 80, 0.1);
-            color: var(--primary);
-        }
+.settings-nav button.active {
+    background:#301313;
+    color:var(--primary);
+}
 
-        .settings-nav .nav-item i {
-            width: 20px;
-            font-size: 16px;
-        }
+.settings-nav button i {width:19px}
 
-        .settings-nav .nav-divider {
-            height: 1px;
-            background: var(--dark-gray);
-            margin: 12px 0;
-        }
+.nav-divider {
+    height:1px;
+    background:var(--border);
+    margin:12px 0;
+}
 
-        /* Settings content */
-        .settings-content {
-            flex: 1;
-        }
+.content {flex:1;min-width:0}
 
-        .settings-section {
-            display: none;
-            animation: fadeIn 0.4s ease;
-        }
+.section {display:none}
+.section.active {display:block;animation:fade .2s ease}
 
-        .settings-section.active {
-            display: block;
-        }
+@keyframes fade {
+    from {opacity:0;transform:translateY(6px)}
+    to {opacity:1;transform:translateY(0)}
+}
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+.section h2 {
+    font-size:21px;
+    margin-bottom:5px;
+}
 
-        .settings-section h2 {
-            font-size: 22px;
-            font-weight: 600;
-            margin-bottom: 6px;
-        }
+.section-desc {
+    color:var(--muted);
+    font-size:13px;
+    margin-bottom:22px;
+}
 
-        .settings-section .section-desc {
-            color: var(--gray);
-            font-size: 14px;
-            margin-bottom: 24px;
-        }
+.card {
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:22px;
+    margin-bottom:18px;
+}
 
-        /* Settings cards */
-        .settings-card {
-            background: var(--card-bg);
-            border-radius: 16px;
-            padding: 24px;
-            border: 1px solid var(--card-border);
-            margin-bottom: 20px;
-        }
+.card-title {
+    font-size:15px;
+    font-weight:600;
+    margin-bottom:15px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
 
-        .settings-card .card-title {
-            font-size: 16px;
-            font-weight: 600;
-            margin-bottom: 16px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
+.card-title i {color:var(--primary)}
 
-        .settings-card .card-title i {
-            color: var(--primary);
-        }
+.row {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+    padding:13px 0;
+    border-bottom:1px solid #ffffff0d;
+}
 
-        .setting-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 12px 0;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-        }
+.row:last-child {border-bottom:0}
 
-        .setting-row:last-child {
-            border-bottom: none;
-        }
+.info {flex:1;min-width:0}
+.label {font-size:13px;font-weight:500}
+.description {font-size:11px;color:var(--muted);margin-top:3px}
 
-        .setting-row .info {
-            flex: 1;
-        }
+.setting-input,.setting-select,.setting-textarea {
+    background:var(--darker);
+    color:white;
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:10px 12px;
+    width:230px;
+    max-width:100%;
+    outline:none;
+    font-size:12px;
+}
 
-        .setting-row .info .label {
-            font-size: 14px;
-            font-weight: 500;
-        }
+.setting-input:focus,.setting-select:focus,.setting-textarea:focus {
+    border-color:var(--primary);
+}
 
-        .setting-row .info .description {
-            font-size: 12px;
-            color: var(--gray);
-            margin-top: 2px;
-        }
+.setting-textarea {
+    resize:vertical;
+    min-height:85px;
+}
 
-        /* Toggle switch */
-        .toggle {
-            width: 44px;
-            height: 24px;
-            background: var(--dark-gray);
-            border-radius: 12px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            position: relative;
-            flex-shrink: 0;
-        }
+.toggle {
+    width:44px;
+    height:24px;
+    background:#393940;
+    border-radius:20px;
+    position:relative;
+    flex-shrink:0;
+    cursor:pointer;
+    border:0;
+}
 
-        .toggle.active {
-            background: var(--primary);
-        }
+.toggle:after {
+    content:"";
+    position:absolute;
+    top:2px;left:2px;
+    height:20px;width:20px;
+    background:white;
+    border-radius:50%;
+    transition:.2s;
+}
 
-        .toggle::after {
-            content: '';
-            position: absolute;
-            top: 2px;
-            left: 2px;
-            width: 20px;
-            height: 20px;
-            background: white;
-            border-radius: 50%;
-            transition: all 0.3s ease;
-        }
+.toggle.active {background:var(--primary)}
+.toggle.active:after {left:22px}
 
-        .toggle.active::after {
-            left: 22px;
-        }
+.small-btn {
+    border:0;
+    background:#303037;
+    color:white;
+    padding:8px 14px;
+    border-radius:7px;
+    font-size:11px;
+}
 
-        /* Inputs and selects */
-        .setting-input {
-            background: var(--darker);
-            border: 1px solid var(--card-border);
-            color: var(--light);
-            padding: 10px 14px;
-            border-radius: 8px;
-            font-family: 'Poppins', sans-serif;
-            font-size: 14px;
-            width: 200px;
-            transition: border-color 0.3s;
-        }
+.small-btn.red {background:var(--primary)}
+.small-btn.danger {background:#a51b1b}
 
-        .setting-input:focus {
-            outline: none;
-            border-color: var(--primary);
-        }
+.color-options {display:flex;gap:10px;flex-wrap:wrap}
 
-        .setting-select {
-            background: var(--darker);
-            border: 1px solid var(--card-border);
-            color: var(--light);
-            padding: 10px 14px;
-            border-radius: 8px;
-            font-family: 'Poppins', sans-serif;
-            font-size: 14px;
-            width: 200px;
-            cursor: pointer;
-            transition: border-color 0.3s;
-        }
+.color-option {
+    width:29px;height:29px;
+    border-radius:50%;
+    border:2px solid transparent;
+    cursor:pointer;
+}
 
-        .setting-select:focus {
-            outline: none;
-            border-color: var(--primary);
-        }
+.color-option.active {
+    border-color:white;
+    outline:2px solid var(--primary);
+}
 
-        .setting-select option {
-            background: var(--darker);
-        }
+.profile-preview {
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin-bottom:20px;
+}
 
-        .color-option {
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            border: 2px solid transparent;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
+.avatar {
+    width:55px;height:55px;
+    border-radius:50%;
+    object-fit:cover;
+    background:#292929;
+}
 
-        .color-option:hover {
-            transform: scale(1.1);
-        }
+.profile-name {font-size:14px;font-weight:600}
+.profile-username {font-size:12px;color:var(--muted)}
 
-        .color-option.active {
-            border-color: white;
-            box-shadow: 0 0 0 2px var(--primary);
-        }
+.notice {
+    color:var(--muted);
+    font-size:12px;
+    line-height:1.7;
+    padding:12px;
+    background:#ffffff06;
+    border-radius:8px;
+    margin-top:12px;
+}
 
-        .color-options {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
+.danger-card {border-color:#762020}
 
-        /* Danger zone */
-        .danger-zone {
-            border-color: var(--danger);
-        }
+.toast {
+    position:fixed;
+    bottom:90px;
+    left:50%;
+    transform:translateX(-50%);
+    background:#202025;
+    border:1px solid var(--border);
+    padding:14px 20px;
+    border-radius:10px;
+    z-index:2000;
+    display:none;
+    font-size:13px;
+    width:max-content;
+    max-width:90%;
+}
 
-        .danger-zone .card-title i {
-            color: var(--danger);
-        }
+.toast.show {display:block}
+.toast.error {border-color:var(--danger)}
+.toast.success {border-color:var(--success)}
 
-        .danger-btn {
-            padding: 8px 20px;
-            background: var(--danger);
-            color: white;
-            border: none;
-            border-radius: 8px;
-            font-family: 'Poppins', sans-serif;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
+.loading {opacity:.6;pointer-events:none}
 
-        .danger-btn:hover {
-            background: #ff0000;
-            transform: scale(1.02);
-        }
+@media(max-width:900px) {
+    .main {padding:22px 18px}
+    .layout {flex-direction:column}
+    .settings-nav {
+        width:100%;
+        min-width:0;
+        position:static;
+        display:flex;
+        flex-wrap:wrap;
+        gap:5px;
+    }
+    .settings-nav button {
+        width:auto;
+        padding:9px 12px;
+    }
+    .nav-divider {display:none}
+}
 
-        /* ===== RESPONSIVE ===== */
-        @media (max-width: 1024px) {
-            .settings-layout {
-                flex-direction: column;
-            }
-            .settings-nav {
-                width: 100%;
-                min-width: unset;
-                display: flex;
-                flex-wrap: wrap;
-                gap: 4px;
-                position: relative;
-            }
-            .settings-nav .nav-item {
-                padding: 10px 14px;
-                font-size: 13px;
-            }
-            .settings-nav .nav-divider {
-                display: none;
-            }
-            .main-container {
-                padding: 20px;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .sidebar {
-                width: 60px;
-            }
-            .sidebar .logo {
-                font-size: 18px;
-            }
-            .sidebar .nav-item {
-                width: 40px;
-                height: 40px;
-            }
-            .sidebar .nav-item i {
-                font-size: 17px;
-            }
-            .main-container {
-                margin-left: 60px;
-                max-width: calc(100% - 60px);
-                padding: 16px;
-            }
-            .page-header h1 {
-                font-size: 22px;
-            }
-            .setting-row {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 10px;
-            }
-            .setting-input, .setting-select {
-                width: 100%;
-            }
-            .settings-nav .nav-item {
-                font-size: 12px;
-                padding: 8px 12px;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .page-header {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-            .save-btn {
-                width: 100%;
-                justify-content: center;
-            }
-            .settings-card {
-                padding: 16px;
-            }
-            .color-options {
-                gap: 6px;
-            }
-            .color-option {
-                width: 28px;
-                height: 28px;
-            }
-        }
-
-        /* Toast notification */
-        .toast {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            background: var(--card-bg);
-            border: 1px solid var(--primary);
-            padding: 16px 24px;
-            border-radius: 12px;
-            box-shadow: 0 8px 30px rgba(0,0,0,0.5);
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            transform: translateY(100px);
-            opacity: 0;
-            transition: all 0.4s ease;
-            z-index: 1000;
-        }
-
-        .toast.show {
-            transform: translateY(0);
-            opacity: 1;
-        }
-
-        .toast i {
-            color: var(--success);
-            font-size: 20px;
-        }
-    </style>
+@media(max-width:600px) {
+    .main {padding:20px 14px}
+    .header {align-items:flex-start;flex-direction:column}
+    .header h1 {font-size:23px}
+    .save-btn {width:100%}
+    .row {align-items:flex-start;flex-direction:column}
+    .setting-input,.setting-select,.setting-textarea {width:100%}
+    .toggle {align-self:flex-start}
+    .card {padding:16px}
+    .settings-nav button {font-size:11px}
+    .bottom-nav {height:68px}
+}
+</style>
 </head>
+
 <body>
 
-    <!-- ===== SIDEBAR ===== -->
-    <div class="sidebar">
-        <div class="logo">G</div>
-        <div class="nav-items">
-            <div class="nav-item" onclick="window.location.href='Home.html'">
-                <i class="fas fa-home"></i>
-            </div>
-            <div class="nav-item" onclick="window.location.href='chating.html'">
-                <i class="fas fa-comment-dots"></i>
-                <span class="badge">12</span>
-            </div>
-            <div class="nav-item" onclick="window.location.href='notification.html'">
-                <i class="fas fa-bell"></i>
-                <span class="badge">3</span>
-            </div>
-            <div class="nav-item" onclick="window.location.href='searching .html'">
-                <i class="fas fa-search"></i>
-            </div>
-            <div class="nav-item active" onclick="window.location.href='settings.html'">
-                <i class="fas fa-cog"></i>
-            </div>
-        </div>
-        <div class="bottom-nav">
-            <div class="nav-item" onclick="window.location.href='menu.html'">
-                <i class="fas fa-bars"></i>
-            </div>
-        </div>
-    </div>
+<main class="main">
 
-    <!-- ===== MAIN CONTENT ===== -->
-    <div class="main-container">
-        <div class="page-header">
-            <div>
-                <h1>Settings</h1>
-                <div class="subtitle">Manage your account preferences and privacy</div>
-            </div>
-            <button class="save-btn" onclick="saveSettings()">
-                <i class="fas fa-save"></i> Save Changes
-            </button>
+    <header class="header">
+        <div>
+            <h1>Settings</h1>
+            <div class="subtitle">Manage your Gramite account and preferences.</div>
         </div>
 
-        <div class="settings-layout">
-            <!-- Settings Navigation -->
-            <div class="settings-nav">
-                <div class="nav-item active" data-section="account">
-                    <i class="fas fa-user"></i> Account
-                </div>
-                <div class="nav-item" data-section="privacy">
-                    <i class="fas fa-lock"></i> Privacy
-                </div>
-                <div class="nav-item" data-section="notifications">
-                    <i class="fas fa-bell"></i> Notifications
-                </div>
-                <div class="nav-item" data-section="appearance">
-                    <i class="fas fa-palette"></i> Appearance
-                </div>
-                <div class="nav-item" data-section="security">
-                    <i class="fas fa-shield-alt"></i> Security
-                </div>
-                <div class="nav-divider"></div>
-                <div class="nav-item" data-section="connected">
-                    <i class="fas fa-link"></i> Connected Apps
-                </div>
-                <div class="nav-item" data-section="data">
-                    <i class="fas fa-database"></i> Data & Storage
-                </div>
-                <div class="nav-divider"></div>
-                <div class="nav-item" data-section="help">
-                    <i class="fas fa-question-circle"></i> Help & Support
-                </div>
-                <div class="nav-item" data-section="about">
-                    <i class="fas fa-info-circle"></i> About
-                </div>
-            </div>
+        <button class="save-btn" id="saveButton">
+            <i class="fas fa-save"></i> Save Changes
+        </button>
+    </header>
 
-            <!-- Settings Content -->
-            <div class="settings-content">
+    <div class="layout">
 
-                <!-- ===== ACCOUNT ===== -->
-                <div class="settings-section active" id="section-account">
-                    <h2>Account Settings</h2>
-                    <p class="section-desc">Manage your personal information and account preferences</p>
+        <nav class="settings-nav">
+            <button class="active" data-section="account"><i class="fas fa-user"></i> Account</button>
+            <button data-section="privacy"><i class="fas fa-lock"></i> Privacy</button>
+            <button data-section="notifications"><i class="fas fa-bell"></i> Notifications</button>
+            <button data-section="appearance"><i class="fas fa-palette"></i> Appearance</button>
+            <button data-section="security"><i class="fas fa-shield-alt"></i> Security</button>
 
-                    <div class="settings-card">
-                        <div class="card-title"><i class="fas fa-user-circle"></i> Profile Information</div>
-                        <div class="setting-row">
-                            <div class="info">
-                                <div class="label">Display Name</div>
-                                <div class="description">Your full name shown on your profile</div>
-                            </div>
-                            <input class="setting-input" value="John Doe" style="width:250px;">
-                        </div>
-                        <div class="setting-row">
-                            <div class="info">
-                                <div class="label">Username</div>
-                                <div class="description">Unique identifier for your account</div>
-                            </div>
-                            <input class="setting-input" value="@johndoe" style="width:250px;">
-                        </div>
-                        <div class="setting-row">
-                            <div class="info">
-                                <div class="label">Email Address</div>
-                                <div class="description">Used for login and notifications</div>
-                            </div>
-                            <input class="setting-input" value="john.doe@email.com" style="width:250px;">
-                        </div>
-                        <div class="setting-row">
-                            <div class="info">
-                                <div class="label">Bio</div>
-                                <div class="description">A short description about yourself</div>
-                            </div>
-                            <input class="setting-input" value="Digital creator | Tech enthusiast" style="width:250px;">
+            <div class="nav-divider"></div>
+
+            <button data-section="connected"><i class="fas fa-link"></i> Connected Apps</button>
+            <button data-section="data"><i class="fas fa-database"></i> Data & Storage</button>
+
+            <div class="nav-divider"></div>
+
+            <button data-section="help"><i class="fas fa-question-circle"></i> Help & Support</button>
+            <button data-section="about"><i class="fas fa-info-circle"></i> About</button>
+        </nav>
+
+        <div class="content">
+
+            <section class="section active" id="section-account">
+                <h2>Account Settings</h2>
+                <p class="section-desc">Manage your Gramite profile information.</p>
+
+                <div class="card">
+                    <div class="card-title"><i class="fas fa-user-circle"></i> Your Profile</div>
+
+                    <div class="profile-preview">
+                        <img class="avatar" id="avatar" src="https://placehold.co/100x100/222/fff?text=G" alt="Profile picture">
+                        <div>
+                            <div class="profile-name" id="profileName">Loading profile...</div>
+                            <div class="profile-username" id="profileUsername">@...</div>
                         </div>
                     </div>
 
-                    <div class="settings-card">
-                        <div class="card-title"><i class="fas fa-globe"></i> Language & Region</div>
-                        <div class="setting-row">
-                            <div class="info">
-                                <div class="label">Language</div>
-                                <div class="description">Choose your preferred language</div>
-                            </div>
-                            <select class="setting-select">
-                                <option>English</option>
-                                <option>Spanish</option>
-                                <option>French</option>
-                                <option>German</option>
-                                <option>Chinese</option>
-                                <option>Japanese</option>
-                            </select>
+                    <div class="row">
+                        <div class="info">
+                            <div class="label">Display Name</div>
+                            <div class="description">Your full name on Gramite.</div>
                         </div>
-                        <div class="setting-row">
-                            <div class="info">
-                                <div class="label">Time Zone</div>
-                                <div class="description">Display times in your local timezone</div>
-                            </div>
-                            <select class="setting-select">
-                                <option>UTC -08:00 (PST)</option>
-                                <option selected>UTC -05:00 (EST)</option>
-                                <option>UTC +00:00 (GMT)</option>
-                                <option>UTC +05:30 (IST)</option>
-                                <option>UTC +08:00 (SGT)</option>
-                            </select>
+                        <input class="setting-input" id="fullName" maxlength="100" placeholder="Your full name">
+                    </div>
+
+                    <div class="row">
+                        <div class="info">
+                            <div class="label">Username</div>
+                            <div class="description">Your unique Gramite username.</div>
                         </div>
+                        <input class="setting-input" id="username" maxlength="30" placeholder="Username">
+                    </div>
+
+                    <div class="row">
+                        <div class="info">
+                            <div class="label">Email Address</div>
+                            <div class="description">Your account email address.</div>
+                        </div>
+                        <input class="setting-input" id="email" type="email" disabled>
+                    </div>
+
+                    <div class="row">
+                        <div class="info">
+                            <div class="label">Bio</div>
+                            <div class="description">Tell people something about yourself.</div>
+                        </div>
+                        <textarea class="setting-textarea" id="bio" maxlength="500" placeholder="Write your bio..."></textarea>
+                    </div>
+
+                    <div class="row">
+                        <div class="info">
+                            <div class="label">Location</div>
+                            <div class="description">Your profile location.</div>
+                        </div>
+                        <input class="setting-input" id="location" placeholder="Your location">
+                    </div>
+
+                    <div class="row">
+                        <div class="info">
+                            <div class="label">Website</div>
+                            <div class="description">Your personal or business website.</div>
+                        </div>
+                        <input class="setting-input" id="website" placeholder="https://example.com">
                     </div>
                 </div>
 
-                <!-- ===== PRIVACY ===== -->
-                <div class="settings-section" id="section-privacy">
-                    <h2>Privacy & Security</h2>
-                    <p class="section-desc">Control who can see your information and how you interact</p>
+                <div class="card">
+                    <div class="card-title"><i class="fas fa-globe"></i> Language & Region</div>
 
-                    <div class="settings-card">
-                        <div class="card-title"><i class="fas fa-eye"></i> Visibility</div>
-                        <div class="setting-row">
-                            <div class="info">
-                                <div class="label">Profile Visibility</div>
-                                <div class="description">Who can view your profile</div>
-                            </div>
-                            <select class="setting-select">
-                                <option selected>Public</option>
-                                <option>Friends Only</option>
-                                <option>Private</option>
-                            </select>
+                    <div class="row">
+                        <div class="info">
+                            <div class="label">Language</div>
+                            <div class="description">Preferred language.</div>
                         </div>
-                        <div class="setting-row">
-                            <div class="info">
-                                <div class="label">Last Seen</div>
-                                <div class="description">Show when you were last active</div>
-                            </div>
-                            <div class="toggle active" onclick="this.classList.toggle('active')"></div>
-                        </div>
-                        <div class="setting-row">
-                            <div class="info">
-                                <div class="label">Read Receipts</div>
-                                <div class="description">Show when you've read messages</div>
-                            </div>
-                            <div class="toggle active" onclick="this.classList.toggle('active')"></div>
-                        </div>
-                        <div class="setting-row">
-                            <div class="info">
-                                <div class="label">Profile Picture</div>
-                                <div class="description">Who can see your profile picture</div>
-                            </div>
-                            <select class="setting-select">
-                                <option selected>Everyone</option>
-                                <option>Friends Only</option>
-                                <option>No One</option>
-                            </select>
-                        </div>
+                        <select class="setting-select" data-setting="language">
+                            <option value="English">English</option>
+                            <option value="French">French</option>
+                            <option value="Spanish">Spanish</option>
+                            <option value="Portuguese">Portuguese</option>
+                            <option value="German">German</option>
+                        </select>
                     </div>
 
-                    <div class="settings-card">
-                        <div class="card-title"><i class="fas fa-download"></i> Data Privacy</div>
-                        <div class="setting-row">
-                            <div class="info">
-                                <div class="label">Data Sharing</div>
-                                <div class="description">Allow Gramite to use your data for improvements</div>
-                            </div>
-                            <div class="toggle" onclick="this.classList.toggle('active')"></div>
+                    <div class="row">
+                        <div class="info">
+                            <div class="label">Time Zone</div>
+                            <div class="description">Your local time zone.</div>
                         </div>
-                        <div class="setting-row">
-                            <div class="info">
-                                <div class="label">Personalized Ads</div>
-                                <div class="description">Show ads based on your interests</div>
-                            </div>
-                            <div class="toggle active" onclick="this.classList.toggle('active')"></div>
+                        <select class="setting-select" data-setting="timezone">
+                            <option value="Africa/Johannesburg">South Africa (SAST)</option>
+                            <option value="UTC">UTC</option>
+                            <option value="Europe/London">London</option>
+                            <option value="America/New_York">New York</option>
+                            <option value="Asia/Dubai">Dubai</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section" id="section-privacy">
+                <h2>Privacy</h2>
+                <p class="section-desc">Control your visibility and privacy preferences.</p>
+
+                <div class="card">
+                    <div class="card-title"><i class="fas fa-eye"></i> Profile Visibility</div>
+
+                    <div class="row">
+                        <div class="info">
+                            <div class="label">Profile Visibility</div>
+                            <div class="description">Who can view your profile.</div>
                         </div>
+                        <select class="setting-select" data-setting="profile_visibility">
+                            <option value="public">Public</option>
+                            <option value="friends">Friends Only</option>
+                            <option value="private">Private</option>
+                        </select>
+                    </div>
+
+                    <div class="row">
+                        <div class="info">
+                            <div class="label">Last Seen</div>
+                            <div class="description">Allow people to see when you were last active.</div>
+                        </div>
+                        <button class="toggle active" data-setting="last_seen" aria-label="Toggle last seen"></button>
+                    </div>
+
+                    <div class="row">
+                        <div class="info">
+                            <div class="label">Read Receipts</div>
+                            <div class="description">Allow others to know when you read their messages.</div>
+                        </div>
+                        <button class="toggle active" data-setting="read_receipts" aria-label="Toggle read receipts"></button>
+                    </div>
+
+                    <div class="row">
+                        <div class="info">
+                            <div class="label">Profile Picture Visibility</div>
+                            <div class="description">Who can see your profile picture.</div>
+                        </div>
+                        <select class="setting-select" data-setting="picture_visibility">
+                            <option value="everyone">Everyone</option>
+                            <option value="friends">Friends Only</option>
+                            <option value="nobody">Nobody</option>
+                        </select>
                     </div>
                 </div>
 
-                <!-- ===== NOTIFICATIONS ===== -->
-                <div class="settings-section" id="section-notifications">
-                    <h2>Notification Preferences</h2>
-                    <p class="section-desc">Customize how and when you receive notifications</p>
+                <div class="card">
+                    <div class="card-title"><i class="fas fa-database"></i> Data Preferences</div>
 
-                    <div class="settings-card">
-                        <div class="card-title"><i class="fas fa-bell"></i> Push Notifications</div>
-                        <div class="setting-row">
-                            <div class="info">
-                                <div class="label">All Notifications</div>
-                                <div class="description">Master toggle for all notifications</div>
-                            </div>
-                            <div class="toggle active" onclick="this.classList.toggle('active')"></div>
+                    <div class="row">
+                        <div class="info">
+                            <div class="label">Personalized Experience</div>
+                            <div class="description">Allow personalization based on your activity.</div>
                         </div>
-                        <div class="setting-row">
-                            <div class="info">
-                                <div class="label">Messages</div>
-                                <div class="description">Notifications for new messages</div>
-                            </div>
-                            <div class="toggle active" onclick="this.classList.toggle('active')"></div>
+                        <button class="toggle" data-setting="personalization"></button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section" id="section-notifications">
+                <h2>Notifications</h2>
+                <p class="section-desc">Choose which notifications you want to receive.</p>
+
+                <div class="card">
+                    <div class="card-title"><i class="fas fa-bell"></i> Activity Notifications</div>
+
+                    <div class="row">
+                        <div class="info">
+                            <div class="label">All Notifications</div>
+                            <div class="description">Master notification preference.</div>
                         </div>
-                        <div class="setting-row">
-                            <div class="info">
-                                <div class="label">Likes & Reactions</div>
-                                <div class="description">When someone interacts with your posts</div>
-                            </div>
-                            <div class="toggle active" onclick="this.classList.toggle('active')"></div>
-                        </div>
-                        <div class="setting-row">
-                            <div class="info">
-                                <div class="label">Comments</div>
-                                <div class="description">New comments on your posts</div>
-                            </div>
-                            <div class="toggle" onclick="this.classList.toggle('active')"></div>
-                        </div>
-                        <div class="setting-row">
-                            <div class="info">
-                                <div class="label">Friend Requests</div>
-                                <div class="description">When someone sends you a friend request</div>
-                            </div>
-                            <div class="toggle active" onclick="this.classList.toggle('active')"></div>
-                        </div>
+                        <button class="toggle active" data-setting="notifications_all"></button>
                     </div>
 
-                    <div class="settings-card">
-                        <div class="card-title"><i class="fas fa-envelope"></i> Email Notifications</div>
-                        <div class="setting-row">
-                            <div class="info">
-                                <div class="label">Weekly Digest</div>
-                                <div class="description">Weekly summary of your activity</div>
-                            </div>
-                            <div class="toggle active" onclick="this.classList.toggle('active')"></div>
+                    <div class="row">
+                        <div class="info">
+                            <div class="label">Messages</div>
+                            <div class="description">When someone sends you a message.</div>
                         </div>
-                        <div class="setting-row">
-                            <div class="info">
-                                <div class="label">Marketing Emails</div>
-                                <div class="description">News and promotional content</div>
-                            </div>
-                            <div class="toggle" onclick="this.classList.toggle('active')"></div>
+                        <button class="toggle active" data-setting="notifications_messages"></button>
+                    </div>
+
+                    <div class="row">
+                        <div class="info">
+                            <div class="label">Likes & Reactions</div>
+                            <div class="description">When someone reacts to your posts.</div>
                         </div>
-                        <div class="setting-row">
-                            <div class="info">
-                                <div class="label">Security Alerts</div>
-                                <div class="description">Important security notifications</div>
-                            </div>
-                            <div class="toggle active" onclick="this.classList.toggle('active')"></div>
+                        <button class="toggle active" data-setting="notifications_likes"></button>
+                    </div>
+
+                    <div class="row">
+                        <div class="info">
+                            <div class="label">Comments</div>
+                            <div class="description">When someone comments on your posts.</div>
                         </div>
+                        <button class="toggle active" data-setting="notifications_comments"></button>
+                    </div>
+
+                    <div class="row">
+                        <div class="info">
+                            <div class="label">Friend Requests</div>
+                            <div class="description">When someone sends you a friend request.</div>
+                        </div>
+                        <button class="toggle active" data-setting="notifications_friends"></button>
                     </div>
                 </div>
 
-                <!-- ===== APPEARANCE ===== -->
-                <div class="settings-section" id="section-appearance">
-                    <h2>Appearance</h2>
-                    <p class="section-desc">Customize the look and feel of your experience</p>
+                <div class="card">
+                    <div class="card-title"><i class="fas fa-envelope"></i> Email Notifications</div>
 
-                    <div class="settings-card">
-                        <div class="card-title"><i class="fas fa-moon"></i> Theme</div>
-                        <div class="setting-row">
-                            <div class="info">
-                                <div class="label">Dark Mode</div>
-                                <div class="description">Enable dark theme for the app</div>
-                            </div>
-                            <div class="toggle active" onclick="this.classList.toggle('active')"></div>
+                    <div class="row">
+                        <div class="info">
+                            <div class="label">Product Updates</div>
+                            <div class="description">Important Gramite announcements.</div>
                         </div>
-                        <div class="setting-row">
-                            <div class="info">
-                                <div class="label">System Theme</div>
-                                <div class="description">Follow system theme preference</div>
-                            </div>
-                            <div class="toggle" onclick="this.classList.toggle('active')"></div>
-                        </div>
+                        <button class="toggle" data-setting="email_updates"></button>
                     </div>
 
-                    <div class="settings-card">
-                        <div class="card-title"><i class="fas fa-palette"></i> Accent Color</div>
-                        <div class="setting-row">
-                            <div class="info">
-                                <div class="label">Primary Color</div>
-                                <div class="description">Choose your preferred accent color</div>
-                            </div>
-                            <div class="color-options">
-                                <div class="color-option active" style="background:#ff0050;" onclick="selectColor(this)"></div>
-                                <div class="color-option" style="background:#00ff88;" onclick="selectColor(this)"></div>
-                                <div class="color-option" style="background:#00aaff;" onclick="selectColor(this)"></div>
-                                <div class="color-option" style="background:#ffaa00;" onclick="selectColor(this)"></div>
-                                <div class="color-option" style="background:#aa66ff;" onclick="selectColor(this)"></div>
-                                <div class="color-option" style="background:#ff44aa;" onclick="selectColor(this)"></div>
-                            </div>
+                    <div class="row">
+                        <div class="info">
+                            <div class="label">Security Alerts</div>
+                            <div class="description">Important account security notifications.</div>
                         </div>
+                        <button class="toggle active" data-setting="security_alerts"></button>
                     </div>
+                </div>
+            </section>
 
-                    <div class="settings-card">
-                        <div class="card-title"><i class="fas fa-font"></i> Font & Display</div>
-                        <div class="setting-row">
-                            <div class="info">
-                                <div class="label">Font Size</div>
-                                <div class="description">Adjust text size throughout the app</div>
-                            </div>
-                            <select class="setting-select">
-                                <option>Small</option>
-                                <option selected>Medium</option>
-                                <option>Large</option>
-                                <option>Extra Large</option>
-                            </select>
+            <section class="section" id="section-appearance">
+                <h2>Appearance</h2>
+                <p class="section-desc">Personalize the appearance of Gramite.</p>
+
+                <div class="card">
+                    <div class="card-title"><i class="fas fa-moon"></i> Theme</div>
+                    <div class="row">
+                        <div class="info">
+                            <div class="label">Dark Mode</div>
+                            <div class="description">Use the dark Gramite interface.</div>
                         </div>
-                        <div class="setting-row">
-                            <div class="info">
-                                <div class="label">Font Family</div>
-                                <div class="description">Choose your preferred font</div>
-                            </div>
-                            <select class="setting-select">
-                                <option selected>Poppins</option>
-                                <option>Montserrat</option>
-                                <option>Inter</option>
-                                <option>Roboto</option>
-                            </select>
+                        <button class="toggle active" data-setting="dark_mode"></button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title"><i class="fas fa-palette"></i> Brand Color</div>
+                    <div class="row">
+                        <div class="info">
+                            <div class="label">Accent Color</div>
+                            <div class="description">Choose an accent color.</div>
+                        </div>
+                        <div class="color-options">
+                            <button class="color-option active" style="background:#ff1a1a" data-color="#ff1a1a" aria-label="Red"></button>
+                            <button class="color-option" style="background:#00c878" data-color="#00c878" aria-label="Green"></button>
+                            <button class="color-option" style="background:#168cff" data-color="#168cff" aria-label="Blue"></button>
+                            <button class="color-option" style="background:#ffaa00" data-color="#ffaa00" aria-label="Orange"></button>
+                            <button class="color-option" style="background:#aa66ff" data-color="#aa66ff" aria-label="Purple"></button>
                         </div>
                     </div>
                 </div>
 
-                <!-- ===== SECURITY ===== -->
-                <div class="settings-section" id="section-security">
-                    <h2>Security</h2>
-                    <p class="section-desc">Protect your account with advanced security features</p>
+                <div class="card">
+                    <div class="card-title"><i class="fas fa-font"></i> Display</div>
+                    <div class="row">
+                        <div class="info">
+                            <div class="label">Font Size</div>
+                            <div class="description">Adjust text size.</div>
+                        </div>
+                        <select class="setting-select" data-setting="font_size">
+                            <option value="small">Small</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="large">Large</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
 
-                    <div class="settings-card">
-                        <div class="card-title"><i class="fas fa-key"></i> Authentication</div>
-                        <div class="setting-row">
-                            <div class="info">
-                                <div class="label">Two-Factor Authentication</div>
-                                <div class="description">Add an extra layer of security to your account</div>
-                            </div>
-                            <div class="toggle" onclick="this.classList.toggle('active')"></div>
+            <section class="section" id="section-security">
+                <h2>Security</h2>
+                <p class="section-desc">Manage the security of your account.</p>
+
+                <div class="card">
+                    <div class="card-title"><i class="fas fa-shield-alt"></i> Account Security</div>
+                    <div class="row">
+                        <div class="info">
+                            <div class="label">Password</div>
+                            <div class="description">Protect your account with a strong password.</div>
                         </div>
-                        <div class="setting-row">
-                            <div class="info">
-                                <div class="label">Password</div>
-                                <div class="description">Last changed 2 months ago</div>
-                            </div>
-                            <button style="background:var(--primary);border:none;color:white;padding:8px 20px;border-radius:8px;cursor:pointer;font-family:'Poppins',sans-serif;font-weight:500;" onclick="alert('Password change dialog would open here')">
-                                Change Password
-                            </button>
-                        </div>
-                        <div class="setting-row">
-                            <div class="info">
-                                <div class="label">Biometric Login</div>
-                                <div class="description">Use fingerprint or face recognition</div>
-                            </div>
-                            <div class="toggle active" onclick="this.classList.toggle('active')"></div>
-                        </div>
+                        <button class="small-btn red" id="passwordButton">Change Password</button>
                     </div>
 
-                    <div class="settings-card">
-                        <div class="card-title"><i class="fas fa-sign-in-alt"></i> Sessions</div>
-                        <div class="setting-row">
-                            <div class="info">
-                                <div class="label">Active Sessions</div>
-                                <div class="description">Devices currently logged into your account</div>
-                            </div>
-                            <button style="background:var(--danger);border:none;color:white;padding:8px 20px;border-radius:8px;cursor:pointer;font-family:'Poppins',sans-serif;font-weight:500;" onclick="alert('All sessions would be terminated')">
-                                Log Out All
-                            </button>
+                    <div class="row">
+                        <div class="info">
+                            <div class="label">Two-Factor Authentication</div>
+                            <div class="description">Additional verification for account access.</div>
                         </div>
-                        <div style="padding:8px 0;color:var(--gray);font-size:13px;">
-                            <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.05);">
-                                <span>Chrome • Windows 10</span>
-                                <span style="color:var(--success);">Active now</span>
-                            </div>
-                            <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.05);">
-                                <span>Firefox • MacOS</span>
-                                <span style="color:var(--gray);">2 hours ago</span>
-                            </div>
-                            <div style="display:flex;justify-content:space-between;padding:6px 0;">
-                                <span>Gramite App • iPhone</span>
-                                <span style="color:var(--gray);">Yesterday</span>
-                            </div>
-                        </div>
+                        <span class="description">Not yet available</span>
                     </div>
                 </div>
 
-                <!-- ===== CONNECTED APPS ===== -->
-                <div class="settings-section" id="section-connected">
-                    <h2>Connected Apps</h2>
-                    <p class="section-desc">Manage third-party applications connected to your account</p>
+                <div class="card">
+                    <div class="card-title"><i class="fas fa-sign-in-alt"></i> Sessions</div>
+                    <p class="notice">
+                        Your login sessions are managed by Gramite's authentication system.
+                        Always log out on devices you no longer use.
+                    </p>
+                </div>
+            </section>
 
-                    <div class="settings-card">
-                        <div class="card-title"><i class="fas fa-plug"></i> Active Connections</div>
-                        <div class="setting-row">
-                            <div class="info">
-                                <div class="label">Twitter</div>
-                                <div class="description">Connected • Sharing posts automatically</div>
-                            </div>
-                            <button style="background:var(--danger);border:none;color:white;padding:6px 16px;border-radius:6px;cursor:pointer;font-family:'Poppins',sans-serif;font-weight:500;" onclick="alert('Disconnected from Twitter')">
-                                Disconnect
-                            </button>
+            <section class="section" id="section-connected">
+                <h2>Connected Apps</h2>
+                <p class="section-desc">Manage external services connected to Gramite.</p>
+
+                <div class="card">
+                    <div class="card-title"><i class="fas fa-link"></i> Connected Applications</div>
+                    <p class="notice">
+                        No third-party applications are currently listed as connected.
+                        Google sign-in is managed through your Gramite authentication system.
+                    </p>
+                </div>
+            </section>
+
+            <section class="section" id="section-data">
+                <h2>Data & Storage</h2>
+                <p class="section-desc">Information about your Gramite account data.</p>
+
+                <div class="card">
+                    <div class="card-title"><i class="fas fa-database"></i> Your Data</div>
+
+                    <div class="row">
+                        <div class="info">
+                            <div class="label">Account Information</div>
+                            <div class="description">Your profile and account details.</div>
                         </div>
-                        <div class="setting-row">
-                            <div class="info">
-                                <div class="label">Spotify</div>
-                                <div class="description">Connected • Music integration active</div>
-                            </div>
-                            <button style="background:var(--danger);border:none;color:white;padding:6px 16px;border-radius:6px;cursor:pointer;font-family:'Poppins',sans-serif;font-weight:500;" onclick="alert('Disconnected from Spotify')">
-                                Disconnect
-                            </button>
+                        <span class="description">Stored securely on Gramite</span>
+                    </div>
+
+                    <div class="row">
+                        <div class="info">
+                            <div class="label">Download Your Data</div>
+                            <div class="description">Download available profile information and preferences.</div>
                         </div>
-                        <div class="setting-row">
-                            <div class="info">
-                                <div class="label">Discord</div>
-                                <div class="description">Connected • Status syncing</div>
-                            </div>
-                            <button style="background:var(--danger);border:none;color:white;padding:6px 16px;border-radius:6px;cursor:pointer;font-family:'Poppins',sans-serif;font-weight:500;" onclick="alert('Disconnected from Discord')">
-                                Disconnect
-                            </button>
-                        </div>
-                        <div class="setting-row" style="border-bottom:none;">
-                            <div class="info">
-                                <div class="label">Connect New App</div>
-                                <div class="description">Link your account to other platforms</div>
-                            </div>
-                            <button style="background:var(--primary);border:none;color:white;padding:8px 20px;border-radius:8px;cursor:pointer;font-family:'Poppins',sans-serif;font-weight:500;" onclick="alert('App connection dialog would open here')">
-                                <i class="fas fa-plus"></i> Connect
-                            </button>
-                        </div>
+                        <button class="small-btn" id="downloadButton">Download Data</button>
                     </div>
                 </div>
 
-                <!-- ===== DATA & STORAGE ===== -->
-                <div class="settings-section" id="section-data">
-                    <h2>Data & Storage</h2>
-                    <p class="section-desc">Manage your data and storage usage</p>
-
-                    <div class="settings-card">
-                        <div class="card-title"><i class="fas fa-database"></i> Storage Usage</div>
-                        <div class="setting-row">
-                            <div class="info">
-                                <div class="label">Total Storage Used</div>
-                                <div class="description">2.4 GB of 5 GB</div>
-                            </div>
-                            <div style="width:200px;height:6px;background:var(--dark-gray);border-radius:3px;overflow:hidden;">
-                                <div style="width:48%;height:100%;background:var(--primary);border-radius:3px;"></div>
-                            </div>
+                <div class="card danger-card">
+                    <div class="card-title"><i class="fas fa-exclamation-triangle"></i> Danger Zone</div>
+                    <div class="row">
+                        <div class="info">
+                            <div class="label">Delete Account</div>
+                            <div class="description">Permanently deleting your account requires a verified deletion process.</div>
                         </div>
-                        <div class="setting-row">
-                            <div class="info">
-                                <div class="label">Photos & Videos</div>
-                                <div class="description">1.8 GB</div>
-                            </div>
-                            <button style="background:var(--dark-gray);border:none;color:white;padding:6px 16px;border-radius:6px;cursor:pointer;font-family:'Poppins',sans-serif;font-weight:500;" onclick="alert('Media management dialog would open here')">
-                                Manage
-                            </button>
-                        </div>
-                        <div class="setting-row">
-                            <div class="info">
-                                <div class="label">Messages</div>
-                                <div class="description">0.6 GB</div>
-                            </div>
-                            <button style="background:var(--dark-gray);border:none;color:white;padding:6px 16px;border-radius:6px;cursor:pointer;font-family:'Poppins',sans-serif;font-weight:500;" onclick="alert('Message management dialog would open here')">
-                                Manage
-                            </button>
-                        </div>
-                        <div class="setting-row" style="border-bottom:none;">
-                            <div class="info">
-                                <div class="label">Clear Cache</div>
-                                <div class="description">Free up space by clearing cached data</div>
-                            </div>
-                            <button style="background:var(--dark-gray);border:none;color:white;padding:6px 16px;border-radius:6px;cursor:pointer;font-family:'Poppins',sans-serif;font-weight:500;" onclick="if(confirm('Clear all cached data?')){alert('Cache cleared!');}">
-                                Clear Cache
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="settings-card danger-zone">
-                        <div class="card-title"><i class="fas fa-trash-alt"></i> Data Management</div>
-                        <div class="setting-row">
-                            <div class="info">
-                                <div class="label">Download Your Data</div>
-                                <div class="description">Get a copy of all your data in JSON format</div>
-                            </div>
-                            <button style="background:var(--primary);border:none;color:white;padding:6px 16px;border-radius:6px;cursor:pointer;font-family:'Poppins',sans-serif;font-weight:500;" onclick="alert('Your data download has started')">
-                                Download
-                            </button>
-                        </div>
-                        <div class="setting-row" style="border-bottom:none;">
-                            <div class="info">
-                                <div class="label">Delete Account</div>
-                                <div class="description" style="color:var(--danger);">Permanently delete your account and all data</div>
-                            </div>
-                            <button class="danger-btn" onclick="if(confirm('Are you sure you want to delete your account? This action is irreversible!')){alert('Account deletion request submitted');}">
-                                Delete Account
-                            </button>
-                        </div>
+                        <button class="small-btn danger" id="deleteButton">Delete Account</button>
                     </div>
                 </div>
+            </section>
 
-                <!-- ===== HELP & SUPPORT ===== -->
-                <div class="settings-section" id="section-help">
-                    <h2>Help & Support</h2>
-                    <p class="section-desc">Get help and connect with our support team</p>
+            <section class="section" id="section-help">
+                <h2>Help & Support</h2>
+                <p class="section-desc">Need assistance? We are here to help.</p>
 
-                    <div class="settings-card">
-                        <div class="card-title"><i class="fas fa-life-ring"></i> Support Center</div>
-                        <div class="setting-row">
-                            <div class="info">
-                                <div class="label">Visit Help Center</div>
-                                <div class="description">Browse our comprehensive help articles</div>
-                            </div>
-                            <button style="background:var(--primary);border:none;color:white;padding:8px 20px;border-radius:8px;cursor:pointer;font-family:'Poppins',sans-serif;font-weight:500;" onclick="window.location.href='help center.html'">
-                                Open Help Center
-                            </button>
+                <div class="card">
+                    <div class="card-title"><i class="fas fa-life-ring"></i> Support</div>
+
+                    <div class="row">
+                        <div class="info">
+                            <div class="label">Help Center</div>
+                            <div class="description">Find answers to common questions.</div>
                         </div>
-                        <div class="setting-row">
-                            <div class="info">
-                                <div class="label">Contact Support</div>
-                                <div class="description">Reach out to our support team directly</div>
-                            </div>
-                            <button style="background:var(--primary);border:none;color:white;padding:8px 20px;border-radius:8px;cursor:pointer;font-family:'Poppins',sans-serif;font-weight:500;" onclick="Window.location.href='contact us.html'">
-                                Contact Us
-                            </button>
+                        <button class="small-btn red" onclick="location.href='help center.html'">Open</button>
+                    </div>
+
+                    <div class="row">
+                        <div class="info">
+                            <div class="label">Contact Us</div>
+                            <div class="description">Contact the Gramite team.</div>
                         </div>
-                        <div class="setting-row" style="border-bottom:none;">
-                            <div class="info">
-                                <div class="label">Report a Problem</div>
-                                <div class="description">Report bugs or technical issues</div>
-                            </div>
-                            <button style="background:var(--danger);border:none;color:white;padding:8px 20px;border-radius:8px;cursor:pointer;font-family:'Poppins',sans-serif;font-weight:500;" onclick="alert('Problem report form would open here')">
-                                Report
-                            </button>
+                        <button class="small-btn red" onclick="location.href='contact us.html'">Contact</button>
+                    </div>
+
+                    <div class="row">
+                        <div class="info">
+                            <div class="label">Report a Problem</div>
+                            <div class="description">Report a technical issue.</div>
                         </div>
+                        <button class="small-btn" onclick="location.href='contact us.html'">Report</button>
                     </div>
                 </div>
+            </section>
 
-                <!-- ===== ABOUT ===== -->
-                <div class="settings-section" id="section-about">
-                    <h2>About Gramite</h2>
-                    <p class="section-desc">Learn more about the app and our mission</p>
+            <section class="section" id="section-about">
+                <h2>About Gramite</h2>
+                <p class="section-desc">Create. Connect. Discover.</p>
 
-                    <div class="settings-card">
-                        <div class="card-title"><i class="fas fa-info-circle"></i> Information</div>
-                        <div style="color:var(--gray);line-height:1.8;">
-                            <p><strong style="color:var(--light);">Version:</strong> 2.4.1</p>
-                            <p><strong style="color:var(--light);">Build:</strong> 2026.07.13</p>
-                            <p><strong style="color:var(--light);">Platform:</strong> Web, iOS, Android</p>
-                            <p><strong style="color:var(--light);">Last Updated:</strong> July 13, 2026</p>
+                <div class="card">
+                    <div class="card-title"><i class="fas fa-info-circle"></i> Platform Information</div>
+
+                    <div class="row">
+                        <div class="info">
+                            <div class="label">Platform</div>
+                            <div class="description">GRAMITE</div>
                         </div>
                     </div>
 
-                    <div class="settings-card">
-                        <div class="card-title"><i class="fas fa-users"></i> Our Team</div>
-                        <div style="color:var(--gray);line-height:1.8;">
-                            <p>Gramite is built by a passionate team of developers, designers, and creators.</p>
-                            <button style="margin-top:12px;background:var(--primary);border:none;color:white;padding:8px 20px;border-radius:8px;cursor:pointer;font-family:'Poppins',sans-serif;font-weight:500;" onclick="window.location.href='our team.html'">
-                                Meet the Team
-                            </button>
+                    <div class="row">
+                        <div class="info">
+                            <div class="label">Website</div>
+                            <div class="description">https://gramite.online</div>
                         </div>
                     </div>
 
-                    <div class="settings-card">
-                        <div class="card-title"><i class="fas fa-file-alt"></i> Legal</div>
-                        <div style="color:var(--gray);line-height:2;">
-                            <a href="#" style="color:var(--gray);text-decoration:none;display:block;" onclick="alert('Terms of Service would open here')">Terms of Service</a>
-                            <a href="#" style="color:var(--gray);text-decoration:none;display:block;" onclick="alert('Privacy Policy would open here')">Privacy Policy</a>
-                            <a href="#" style="color:var(--gray);text-decoration:none;display:block;" onclick="alert('Cookie Policy would open here')">Cookie Policy</a>
+                    <div class="row">
+                        <div class="info">
+                            <div class="label">Platform Version</div>
+                            <div class="description">1.0</div>
                         </div>
                     </div>
+
+                    <p class="notice">Let Gramite be born.</p>
                 </div>
 
-            </div>
+                <div class="card">
+                    <div class="card-title"><i class="fas fa-file-alt"></i> Legal</div>
+                    <p class="notice">Review Gramite's terms of service and privacy policy.</p>
+                    <div class="row">
+                        <a href="terms.html" style="color:var(--primary);font-size:13px">Terms of Service</a>
+                        <a href="privacy.html" style="color:var(--primary);font-size:13px">Privacy Policy</a>
+                    </div>
+                </div>
+            </section>
+
         </div>
     </div>
+</main>
 
-    <!-- Toast notification -->
-    <div class="toast" id="toast">
-        <i class="fas fa-check-circle"></i>
-        <span>Settings saved successfully!</span>
-    </div>
+<!-- FIVE ICONS AT THE BOTTOM -->
+<nav class="bottom-nav">
+    <a href="Home.html">
+        <i class="fas fa-house"></i>
+        <span>Home</span>
+    </a>
 
-    <script>
-        // ===== SECTION NAVIGATION =====
-        document.querySelectorAll('.settings-nav .nav-item').forEach(item => {
-            item.addEventListener('click', function() {
-                document.querySelectorAll('.settings-nav .nav-item').forEach(i => i.classList.remove('active'));
-                this.classList.add('active');
+    <a href="chating.html">
+        <i class="fas fa-comment-dots"></i>
+        <span>Messages</span>
+    </a>
 
-                const section = this.dataset.section;
-                document.querySelectorAll('.settings-section').forEach(s => s.classList.remove('active'));
-                document.getElementById(`section-${section}`).classList.add('active');
-            });
+    <a href="notification.html">
+        <i class="fas fa-bell"></i>
+        <span>Alerts</span>
+    </a>
+
+    <a href="searching.html">
+        <i class="fas fa-search"></i>
+        <span>Search</span>
+    </a>
+
+    <a href="settings.html" class="active">
+        <i class="fas fa-cog"></i>
+        <span>Settings</span>
+    </a>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const API = 'https://api.gramite.online/auth/';
+const PROFILE_URL = API + 'get-profile.php';
+const UPDATE_PROFILE_URL = API + 'update-profile.php';
+const STORAGE_KEY = 'gramite_settings_v1';
+
+let currentProfile = null;
+
+const defaults = {
+    language:'English',
+    timezone:'Africa/Johannesburg',
+    profile_visibility:'public',
+    picture_visibility:'everyone',
+    last_seen:true,
+    read_receipts:true,
+    personalization:false,
+    notifications_all:true,
+    notifications_messages:true,
+    notifications_likes:true,
+    notifications_comments:true,
+    notifications_friends:true,
+    email_updates:false,
+    security_alerts:true,
+    dark_mode:true,
+    font_size:'medium',
+    accent_color:'#ff1a1a'
+};
+
+let settings = {...defaults};
+
+function toast(message,type='success') {
+    const el = document.getElementById('toast');
+    el.textContent = message;
+    el.className = 'toast show ' + type;
+
+    clearTimeout(window.toastTimer);
+
+    window.toastTimer = setTimeout(() => {
+        el.className = 'toast';
+    },3500);
+}
+
+/* SETTINGS NAVIGATION */
+
+document.querySelectorAll('.settings-nav button').forEach(button => {
+    button.addEventListener('click',() => {
+        document.querySelectorAll('.settings-nav button').forEach(b => {
+            b.classList.remove('active');
         });
 
-        // ===== COLOR SELECTION =====
-        function selectColor(element) {
-            document.querySelectorAll('.color-option').forEach(c => c.classList.remove('active'));
-            element.classList.add('active');
-            
-            const color = element.style.background;
-            document.documentElement.style.setProperty('--primary', color);
+        document.querySelectorAll('.section').forEach(section => {
+            section.classList.remove('active');
+        });
+
+        button.classList.add('active');
+
+        const section = document.getElementById(
+            'section-' + button.dataset.section
+        );
+
+        if(section) section.classList.add('active');
+
+        history.replaceState(null,'','#' + button.dataset.section);
+    });
+});
+
+/* PROFILE */
+
+async function loadProfile() {
+    try {
+        const response = await fetch(PROFILE_URL,{
+            method:'GET',
+            credentials:'include',
+            headers:{'Accept':'application/json'},
+            cache:'no-store'
+        });
+
+        if(response.status === 401 || response.status === 403) {
+            toast('Please log in to access your settings.','error');
+            return;
         }
 
-        // ===== SAVE SETTINGS =====
-        function saveSettings() {
-            const toast = document.getElementById('toast');
-            toast.classList.add('show');
-            setTimeout(() => {
-                toast.classList.remove('show');
-            }, 3000);
+        const data = await response.json();
+
+        if(!response.ok || data.success === false) {
+            throw new Error(data.message || 'Could not load your profile.');
         }
 
-        // ===== TOGGLE FUNCTIONALITY =====
-        document.querySelectorAll('.toggle').forEach(toggle => {
-            toggle.addEventListener('click', function() {
-                this.classList.toggle('active');
-            });
-        });
+        const profile = data.user || data.profile || data.data || data;
+        currentProfile = profile;
 
-        // ===== KEYBOARD SHORTCUT: Ctrl+S =====
-        document.addEventListener('keydown', function(e) {
-            if ((e.ctrlKey || e.metaKey) && e.key === 's') {
-                e.preventDefault();
-                saveSettings();
-            }
-        });
+        document.getElementById('fullName').value = profile.full_name || '';
+        document.getElementById('username').value = profile.username || '';
+        document.getElementById('email').value = profile.email || '';
+        document.getElementById('bio').value = profile.bio || '';
+        document.getElementById('location').value = profile.location || '';
+        document.getElementById('website').value = profile.website || '';
 
-        // ===== SET ACTIVE SECTION BASED ON URL HASH =====
-        window.addEventListener('load', function() {
-            const hash = window.location.hash.replace('#', '');
-            if (hash) {
-                const navItem = document.querySelector(`.settings-nav .nav-item[data-section="${hash}"]`);
-                if (navItem) {
-                    navItem.click();
-                }
-            }
-        });
-    </script>
+        document.getElementById('profileName').textContent =
+            profile.full_name || profile.username || 'Gramite User';
+
+        document.getElementById('profileUsername').textContent =
+            '@' + (profile.username || '');
+
+        if(profile.profile_picture) {
+            const picture = profile.profile_picture;
+
+            document.getElementById('avatar').src =
+                picture.startsWith('http')
+                    ? picture
+                    : 'https://api.gramite.online/' + picture.replace(/^\/+/, '');
+        }
+
+    } catch(error) {
+        console.error('Profile loading error:',error);
+        toast('Could not load profile. Check your login.','error');
+    }
+}
+
+/* PREFERENCES */
+
+function loadSettings() {
+    try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        settings = {...defaults,...saved};
+    } catch(error) {
+        settings = {...defaults};
+    }
+
+    document.querySelectorAll('[data-setting]').forEach(element => {
+        const key = element.dataset.setting;
+        const value = settings[key];
+
+        if(element.classList.contains('toggle')) {
+            element.classList.toggle('active',value === true);
+        } else {
+            element.value = value ?? defaults[key] ?? '';
+        }
+    });
+
+    applyAppearance();
+}
+
+document.querySelectorAll('.toggle[data-setting]').forEach(toggle => {
+    toggle.addEventListener('click',() => {
+        const key = toggle.dataset.setting;
+
+        settings[key] = !toggle.classList.contains('active');
+        toggle.classList.toggle('active',settings[key]);
+    });
+});
+
+document.querySelectorAll('select[data-setting]').forEach(select => {
+    select.addEventListener('change',() => {
+        settings[select.dataset.setting] = select.value;
+    });
+});
+
+/* APPEARANCE */
+
+function applyAppearance() {
+    const color = settings.accent_color || '#ff1a1a';
+
+    document.documentElement.style.setProperty('--primary',color);
+
+    document.querySelectorAll('.color-option').forEach(option => {
+        option.classList.toggle('active',option.dataset.color === color);
+    });
+
+    document.body.style.fontSize =
+        settings.font_size === 'small' ? '13px' :
+        settings.font_size === 'large' ? '16px' : '14px';
+}
+
+document.querySelectorAll('.color-option').forEach(option => {
+    option.addEventListener('click',() => {
+        settings.accent_color = option.dataset.color;
+        applyAppearance();
+    });
+});
+
+/* SAVE PROFILE */
+
+async function saveProfile() {
+    if(!currentProfile) {
+        throw new Error('Your profile has not loaded yet.');
+    }
+
+    const fullName = document.getElementById('fullName').value.trim();
+    const username = document.getElementById('username').value.trim().replace(/^@/,'');
+    const bio = document.getElementById('bio').value.trim();
+    const location = document.getElementById('location').value.trim();
+    const website = document.getElementById('website').value.trim();
+
+    if(!fullName || !username) {
+        throw new Error('Display name and username are required.');
+    }
+
+    if(!/^[a-zA-Z0-9_.]{3,30}$/.test(username)) {
+        throw new Error('Username must be 3–30 characters and use letters, numbers, dots or underscores.');
+    }
+
+    if(website && !/^https?:\/\//i.test(website)) {
+        throw new Error('Website must start with https:// or http://');
+    }
+
+    const payload = {
+        full_name:fullName,
+        username,
+        bio,
+        location,
+        website
+    };
+
+    const response = await fetch(UPDATE_PROFILE_URL,{
+        method:'POST',
+        credentials:'include',
+        headers:{
+            'Content-Type':'application/json',
+            'Accept':'application/json'
+        },
+        body:JSON.stringify(payload)
+    });
+
+    const data = await response.json();
+
+    if(!response.ok || data.success !== true) {
+        throw new Error(data.message || 'Profile update failed. Check your update-profile.php API.');
+    }
+
+    currentProfile = {...currentProfile,...payload};
+
+    document.getElementById('profileName').textContent = fullName;
+    document.getElementById('profileUsername').textContent = '@' + username;
+}
+
+/* SAVE SETTINGS */
+
+async function saveSettings() {
+    const button = document.getElementById('saveButton');
+
+    button.disabled = true;
+    button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
+
+    try {
+        await saveProfile();
+
+        localStorage.setItem(STORAGE_KEY,JSON.stringify(settings));
+
+        toast('Profile saved. Preferences saved on this device.');
+
+    } catch(error) {
+        console.error('Settings save error:',error);
+        toast(error.message,'error');
+    } finally {
+        button.disabled = false;
+        button.innerHTML = '<i class="fas fa-save"></i> Save Changes';
+    }
+}
+
+document.getElementById('saveButton').addEventListener('click',saveSettings);
+
+/* PASSWORD */
+
+document.getElementById('passwordButton').addEventListener('click',() => {
+    toast('Password change requires a secure password-change API.','error');
+});
+
+/* DOWNLOAD DATA */
+
+document.getElementById('downloadButton').addEventListener('click',() => {
+    if(!currentProfile) {
+        toast('Load your profile first.','error');
+        return;
+    }
+
+    const data = {
+        profile:currentProfile,
+        preferences:settings,
+        exported_at:new Date().toISOString()
+    };
+
+    const blob = new Blob(
+        [JSON.stringify(data,null,2)],
+        {type:'application/json'}
+    );
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+
+    link.href = url;
+    link.download = 'gramite-my-data.json';
+    link.click();
+
+    URL.revokeObjectURL(url);
+
+    toast('Available profile and device preferences exported.');
+});
+
+/* DELETE ACCOUNT */
+
+document.getElementById('deleteButton').addEventListener('click',() => {
+    toast('Account deletion is not connected. Your account has not been deleted.','error');
+});
+
+/* SAVE SHORTCUT */
+
+document.addEventListener('keydown',event => {
+    if((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 's') {
+        event.preventDefault();
+        saveSettings();
+    }
+});
+
+/* INITIALIZATION */
+
+window.addEventListener('DOMContentLoaded',async() => {
+    loadSettings();
+
+    const hash = location.hash.replace('#','');
+
+    if(hash) {
+        const button = document.querySelector(
+            '.settings-nav button[data-section="' + hash + '"]'
+        );
+
+        if(button) button.click();
+    }
+
+    await loadProfile();
+});
+</script>
 
 </body>
 </html>
