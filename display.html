@@ -7,6 +7,9 @@
 <meta name="theme-color" content="#080808">
 <title>Display Settings · Gramite</title>
 
+<!-- Shared Gramite theme -->
+<script src="/gramite-theme.js"></script>
+
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@400;500;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 
@@ -32,6 +35,15 @@
     box-sizing:border-box;
     margin:0;
     padding:0;
+}
+
+html {
+    background:var(--bg);
+    color-scheme:dark;
+}
+
+html[data-gramite-theme="light"] {
+    color-scheme:light;
 }
 
 body {
@@ -567,50 +579,6 @@ select:focus-visible {
     }
 }
 </style>
-
-<script>
-/* Apply saved theme before rendering the page */
-(function(){
-    const key = "gramite_display_settings_v1";
-
-    try {
-        const s = JSON.parse(localStorage.getItem(key) || "{}");
-
-        let dark = s.darkMode !== false;
-
-        if(s.systemTheme) {
-            dark = matchMedia("(prefers-color-scheme: dark)").matches;
-        }
-
-        if(s.themeSchedule === "always-dark") dark = true;
-        if(s.themeSchedule === "always-light") dark = false;
-
-        if(s.themeSchedule === "sunset") {
-            const hour = new Date().getHours();
-            dark = hour >= 18 || hour < 6;
-        }
-
-        const palettes = {
-            dark:["#080808","#141416","#19191c","#303034","#f5f5f5","#999"],
-            default:["#f1f1f3","#fff","#fff","#dedee3","#171719","#68686f"],
-            warm:["#f5efe7","#fffaf3","#fffaf3","#e8ded1","#29231e","#756b62"],
-            cool:["#edf3f8","#f9fcff","#fff","#d7e1eb","#172332","#667789"]
-        };
-
-        const p = dark ? palettes.dark : (palettes[s.lightStyle] || palettes.default);
-        const root = document.documentElement;
-
-        ["--bg","--panel","--card","--border","--text","--muted"].forEach((v,i)=>{
-            root.style.setProperty(v,p[i]);
-        });
-
-        root.style.setProperty("--primary",s.primaryColor || "#ff1a1a");
-        root.style.setProperty("--accent",s.accentColor || "#ff8800");
-
-        document.documentElement.dataset.gramiteTheme = dark ? "dark" : "light";
-    } catch(e) {}
-})();
-</script>
 </head>
 
 <body>
@@ -1034,235 +1002,268 @@ let settings = {...defaults};
 let toastTimer;
 
 function showToast(message) {
-const toast = $("#toast");
-toast.textContent = message;
-toast.classList.add("show");
-clearTimeout(toastTimer);
-toastTimer = setTimeout(() => toast.classList.remove("show"),2600);
+    const toast = $("#toast");
+    toast.textContent = message;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove("show"),2600);
 }
 
 function loadSettings() {
-try {
-const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-settings = {...defaults,...saved};
-} catch {
-settings = {...defaults};
-}
+    try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        settings = {...defaults,...saved};
+
+        // Accept settings saved by the shared theme loader.
+        if(saved.followSystemTheme !== undefined && saved.systemTheme === undefined) {
+            settings.systemTheme = saved.followSystemTheme;
+        }
+
+        if(saved.lightThemeStyle && !saved.lightStyle) {
+            settings.lightStyle = saved.lightThemeStyle;
+        }
+
+        if(saved.reduceLightBrightness !== undefined && saved.reduceBrightness === undefined) {
+            settings.reduceBrightness = saved.reduceLightBrightness;
+        }
+    } catch {
+        settings = {...defaults};
+    }
 }
 
 function saveSettings(message=true) {
-try {
-localStorage.setItem(STORAGE_KEY,JSON.stringify(settings));
-window.dispatchEvent(new CustomEvent("gramite:display-settings-changed"));
-if(message) showToast("Display settings saved.");
-} catch {
-showToast("Could not save settings.");
-}
+    try {
+        // Keep both naming formats compatible with the shared theme loader.
+        settings.followSystemTheme = settings.systemTheme;
+        settings.lightThemeStyle = settings.lightStyle;
+        settings.reduceLightBrightness = settings.reduceBrightness;
+
+        localStorage.setItem(STORAGE_KEY,JSON.stringify(settings));
+
+        // Notify the shared theme loader.
+        window.dispatchEvent(new Event("gramite-theme-change"));
+
+        // Also notify any other Gramite components listening for this event.
+        window.dispatchEvent(new CustomEvent("gramite:display-settings-changed"));
+
+        if(message) showToast("Display settings saved.");
+    } catch {
+        showToast("Could not save settings.");
+    }
 }
 
 function isDark() {
-if(settings.themeSchedule === "always-dark") return true;
-if(settings.themeSchedule === "always-light") return false;
+    if(settings.themeSchedule === "always-dark") return true;
+    if(settings.themeSchedule === "always-light") return false;
 
-if(settings.systemTheme) {
-return matchMedia("(prefers-color-scheme: dark)").matches;
-}
+    if(settings.systemTheme) {
+        return matchMedia("(prefers-color-scheme: dark)").matches;
+    }
 
-if(settings.themeSchedule === "sunset") {
-const h = new Date().getHours();
-return h >= 18 || h < 6;
-}
+    if(settings.themeSchedule === "sunset") {
+        const h = new Date().getHours();
+        return h >= 18 || h < 6;
+    }
 
-return settings.darkMode;
+    return settings.darkMode;
 }
 
 function applySettings() {
-const root = document.documentElement;
-const dark = isDark();
+    const root = document.documentElement;
+    const dark = isDark();
 
-const palettes = {
-dark:["#080808","#141416","#19191c","#303034","#f5f5f5","#999"],
-default:["#f1f1f3","#fff","#fff","#dedee3","#171719","#68686f"],
-warm:["#f5efe7","#fffaf3","#fffaf3","#e8ded1","#29231e","#756b62"],
-cool:["#edf3f8","#f9fcff","#fff","#d7e1eb","#172332","#667789"]
-};
+    const palettes = {
+        dark:["#080808","#141416","#19191c","#303034","#f5f5f5","#999"],
+        default:["#f1f1f3","#fff","#fff","#dedee3","#171719","#68686f"],
+        warm:["#f5efe7","#fffaf3","#fffaf3","#e8ded1","#29231e","#756b62"],
+        cool:["#edf3f8","#f9fcff","#fff","#d7e1eb","#172332","#667789"]
+    };
 
-let p = dark ? palettes.dark : (palettes[settings.lightStyle] || palettes.default);
+    let p = dark ? palettes.dark : (palettes[settings.lightStyle] || palettes.default);
 
-if(!dark && settings.reduceBrightness) {
-p = ["#e7e7e7","#eeeeee","#eeeeee",...p.slice(3)];
-}
+    if(!dark && settings.reduceBrightness) {
+        p = ["#e7e7e7","#eeeeee","#eeeeee",...p.slice(3)];
+    }
 
-["--bg","--panel","--card","--border","--text","--muted"].forEach((v,i)=>{
-root.style.setProperty(v,p[i]);
-});
+    ["--bg","--panel","--card","--border","--text","--muted"].forEach((v,i)=>{
+        root.style.setProperty(v,p[i]);
+    });
 
-root.style.setProperty("--primary",settings.primaryColor);
-root.style.setProperty("--accent",settings.accentColor);
-root.style.setProperty("--font",settings.readableFont ? "Arial,sans-serif" : settings.fontFamily);
-root.style.setProperty("--font-size",settings.fontSize+"px");
-root.style.setProperty("--content-width",settings.contentWidth);
-root.style.setProperty("--line-height",settings.lineHeight);
-root.style.setProperty("--letter-spacing",settings.letterSpacing);
+    root.style.setProperty("--primary",settings.primaryColor);
+    root.style.setProperty("--accent",settings.accentColor);
+    root.style.setProperty("--font",settings.readableFont ? "Arial,sans-serif" : settings.fontFamily);
+    root.style.setProperty("--font-size",settings.fontSize+"px");
+    root.style.setProperty("--content-width",settings.contentWidth);
+    root.style.setProperty("--line-height",settings.lineHeight);
+    root.style.setProperty("--letter-spacing",settings.letterSpacing);
 
-const spacing = {
-compact:"12px",
-normal:"21px",
-comfortable:"26px",
-spacious:"34px"
-};
+    const spacing = {
+        compact:"12px",
+        normal:"21px",
+        comfortable:"26px",
+        spacious:"34px"
+    };
 
-root.style.setProperty("--card-padding",spacing[settings.spacing] || "21px");
+    root.style.setProperty("--card-padding",spacing[settings.spacing] || "21px");
 
-document.body.classList.toggle("light",!dark);
-document.body.classList.toggle("high-contrast",settings.highContrast);
-document.body.classList.toggle("large-text",settings.largeText);
-document.body.classList.toggle("reduce-motion",settings.reduceMotion || !settings.animations);
-document.body.classList.toggle("reduce-transparency",settings.reduceTransparency);
+    root.dataset.gramiteTheme = dark ? "dark" : "light";
 
-document.body.dataset.gramiteTheme = dark ? "dark" : "light";
+    document.body.classList.toggle("light",!dark);
+    document.body.classList.toggle("high-contrast",settings.highContrast);
+    document.body.classList.toggle("large-text",settings.largeText);
+    document.body.classList.toggle("reduce-motion",settings.reduceMotion || !settings.animations);
+    document.body.classList.toggle("reduce-transparency",settings.reduceTransparency);
 
-if($("#previewCard")) {
-$("#previewCard").style.fontWeight = settings.fontWeight;
-$("#previewContent").style.lineHeight = settings.lineHeight;
-$("#previewContent").style.letterSpacing = settings.letterSpacing;
-$("#previewContent").style.fontSize = settings.fontSize+"px";
-$("#previewAvatar").style.background = settings.primaryColor;
-}
+    document.body.dataset.gramiteTheme = dark ? "dark" : "light";
 
-if($("#fontSizeDisplay")) {
-$("#fontSizeDisplay").textContent = settings.fontSize+"px";
-}
+    if($("#previewCard")) {
+        $("#previewCard").style.fontWeight = settings.fontWeight;
+        $("#previewContent").style.lineHeight = settings.lineHeight;
+        $("#previewContent").style.letterSpacing = settings.letterSpacing;
+        $("#previewContent").style.fontSize = settings.fontSize+"px";
+        $("#previewAvatar").style.background = settings.primaryColor;
+    }
 
-document.querySelector('meta[name="theme-color"]')
-?.setAttribute("content",p[1]);
+    if($("#fontSizeDisplay")) {
+        $("#fontSizeDisplay").textContent = settings.fontSize+"px";
+    }
+
+    document.querySelector('meta[name="theme-color"]')
+        ?.setAttribute("content",p[1]);
 }
 
 function syncControls() {
-$$("[data-setting]").forEach(el=>{
-const key = el.dataset.setting;
-const value = settings[key];
+    $$("[data-setting]").forEach(el=>{
+        const key = el.dataset.setting;
+        const value = settings[key];
 
-if(el.classList.contains("toggle")) {
-el.classList.toggle("active",Boolean(value));
-el.setAttribute("aria-pressed",String(Boolean(value)));
-} else if(
-el.classList.contains("color-option") ||
-el.classList.contains("layout-option") ||
-el.classList.contains("speed-option")
-) {
-el.classList.toggle("active",String(el.dataset.value) === String(value));
-} else {
-el.value = value;
-}
-});
+        if(el.classList.contains("toggle")) {
+            el.classList.toggle("active",Boolean(value));
+            el.setAttribute("aria-pressed",String(Boolean(value)));
+        } else if(
+            el.classList.contains("color-option") ||
+            el.classList.contains("layout-option") ||
+            el.classList.contains("speed-option")
+        ) {
+            el.classList.toggle("active",String(el.dataset.value) === String(value));
+        } else {
+            el.value = value;
+        }
+    });
 
-applySettings();
+    applySettings();
 }
 
 function updateSetting(el) {
-const key = el.dataset.setting;
+    const key = el.dataset.setting;
 
-settings[key] = el.classList.contains("toggle")
-? el.classList.contains("active")
-: el.type === "range"
-? Number(el.value)
-: el.dataset.value !== undefined
-? el.dataset.value
-: el.value;
+    settings[key] = el.classList.contains("toggle")
+        ? el.classList.contains("active")
+        : el.type === "range"
+        ? Number(el.value)
+        : el.dataset.value !== undefined
+        ? el.dataset.value
+        : el.value;
 
-if(key === "darkMode") {
-settings.systemTheme = false;
-settings.themeSchedule = "disabled";
-}
+    if(key === "darkMode") {
+        settings.systemTheme = false;
+        settings.themeSchedule = "disabled";
+    }
 
-if(key === "systemTheme" && settings.systemTheme) {
-settings.themeSchedule = "disabled";
-}
+    if(key === "systemTheme" && settings.systemTheme) {
+        settings.themeSchedule = "disabled";
+    }
 
-if(key === "themeSchedule") {
-settings.systemTheme = false;
-}
+    if(key === "themeSchedule") {
+        settings.systemTheme = false;
+    }
 
-if(key === "reduceMotion" && settings.reduceMotion) {
-settings.animations = false;
-}
+    if(key === "reduceMotion" && settings.reduceMotion) {
+        settings.animations = false;
+    }
 
-if(key === "animations" && !settings.animations) {
-settings.reduceMotion = true;
-}
+    if(key === "animations" && !settings.animations) {
+        settings.reduceMotion = true;
+    }
 
-if(key === "readableFont" && settings.readableFont) {
-settings.fontFamily = "Arial,sans-serif";
-}
+    if(key === "readableFont" && settings.readableFont) {
+        settings.fontFamily = "Arial,sans-serif";
+    }
 
-syncControls();
-saveSettings(false);
+    syncControls();
+    saveSettings(false);
 }
 
 $$(".tab").forEach(tab=>{
-tab.addEventListener("click",()=>{
-$$(".tab").forEach(t=>t.classList.remove("active"));
-$$(".display-section").forEach(s=>s.classList.remove("active"));
+    tab.addEventListener("click",()=>{
+        $$(".tab").forEach(t=>t.classList.remove("active"));
+        $$(".display-section").forEach(s=>s.classList.remove("active"));
 
-tab.classList.add("active");
-$("#section-"+tab.dataset.section)?.classList.add("active");
+        tab.classList.add("active");
+        $("#section-"+tab.dataset.section)?.classList.add("active");
 
-history.replaceState(null,"","#"+tab.dataset.section);
-});
+        history.replaceState(null,"","#"+tab.dataset.section);
+    });
 });
 
 $$("[data-setting]").forEach(el=>{
-const button = el.classList.contains("toggle") || el.dataset.value !== undefined;
+    const button = el.classList.contains("toggle") || el.dataset.value !== undefined;
 
-el.addEventListener(button ? "click" : "change",()=>{
-if(el.classList.contains("toggle")) {
-el.classList.toggle("active");
-}
-updateSetting(el);
-});
+    el.addEventListener(button ? "click" : "change",()=>{
+        if(el.classList.contains("toggle")) {
+            el.classList.toggle("active");
+        }
 
-if(el.type === "range") {
-el.addEventListener("input",()=>{
-settings[el.dataset.setting] = Number(el.value);
-applySettings();
-});
-}
+        updateSetting(el);
+    });
+
+    if(el.type === "range") {
+        el.addEventListener("input",()=>{
+            settings[el.dataset.setting] = Number(el.value);
+            applySettings();
+        });
+    }
 });
 
 $("#saveBtn").addEventListener("click",()=>saveSettings(true));
 
 $("#resetBtn").addEventListener("click",()=>{
-if(!confirm("Reset all display settings to Gramite defaults?")) return;
-settings = {...defaults};
-syncControls();
-saveSettings(false);
-showToast("Display settings reset.");
+    if(!confirm("Reset all display settings to Gramite defaults?")) return;
+
+    settings = {...defaults};
+    syncControls();
+    saveSettings(false);
+    showToast("Display settings reset.");
 });
 
 $("#previewLike").addEventListener("click",function(){
-const liked = this.classList.toggle("liked");
-this.innerHTML = liked
-? '<i class="fa-solid fa-heart"></i> Liked'
-: '<i class="fa-regular fa-heart"></i> Like';
+    const liked = this.classList.toggle("liked");
+
+    this.innerHTML = liked
+        ? '<i class="fa-solid fa-heart"></i> Liked'
+        : '<i class="fa-regular fa-heart"></i> Like';
 });
 
 document.addEventListener("keydown",e=>{
-if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") {
-e.preventDefault();
-saveSettings(true);
-}
+    if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") {
+        e.preventDefault();
+        saveSettings(true);
+    }
 });
 
 if(window.matchMedia) {
-matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{
-if(settings.systemTheme) applySettings();
-});
+    matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{
+        if(settings.systemTheme) {
+            applySettings();
+            saveSettings(false);
+        }
+    });
 }
 
 const hash = location.hash.slice(1);
+
 if(hash && $("#section-"+hash)) {
-$('.tab[data-section="'+hash+'"]')?.click();
+    $('.tab[data-section="'+hash+'"]')?.click();
 }
 
 loadSettings();
