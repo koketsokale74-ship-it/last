@@ -1717,6 +1717,103 @@ body.reels-open {
   .reel-comments-panel {left:50%;right:auto;width:480px;transform:translate(-50%,110%)}
   .reel-comments-panel.open {transform:translate(-50%,0)}
 }
+
+/* =================================
+   GRAMITE LIGHT / DARK MODE
+================================= */
+
+body {
+    background: var(--bg) !important;
+    color: var(--text) !important;
+}
+
+header,
+.top-bar,
+.bottom-nav,
+.side-menu,
+.post,
+.post-card,
+.feed-card,
+.create-post,
+.modal-content,
+.dropdown-menu,
+.comment-box,
+.search-box,
+.notification-card {
+    background-color: var(--panel);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+input,
+textarea,
+select {
+    background-color: var(--card);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--muted);
+}
+
+p,
+small,
+.secondary-text,
+.muted {
+    color: var(--muted);
+}
+
+a {
+    color: inherit;
+}
+
+hr {
+    border-color: var(--border);
+}
+
+button {
+    color: inherit;
+}
+
+html[data-gramite-theme="light"] .post,
+html[data-gramite-theme="light"] .post-card,
+html[data-gramite-theme="light"] .feed-card,
+html[data-gramite-theme="light"] .card,
+html[data-gramite-theme="light"] .gramite-picture-post,
+html[data-gramite-theme="light"] .world-news-post {
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* =================================
+   RED ICONS IN LIGHT / WHITE MODE
+================================= */
+
+html[data-gramite-theme="light"] .nav-link,
+html[data-gramite-theme="light"] .nav-link svg,
+html[data-gramite-theme="light"] .top-right-icons svg,
+html[data-gramite-theme="light"] .main-icon path,
+html[data-gramite-theme="light"] .icon,
+html[data-gramite-theme="light"] .icon svg,
+html[data-gramite-theme="light"] .action-btn i,
+html[data-gramite-theme="light"] .picture-action span,
+html[data-gramite-theme="light"] .relationship-btn i,
+html[data-gramite-theme="light"] .world-news-logo i {
+    color: var(--primary) !important;
+    stroke: var(--primary) !important;
+}
+
+/* Keep icons white when hovering over a red button/box */
+html[data-gramite-theme="light"] .top-right-icons .icon-box:hover svg,
+html[data-gramite-theme="light"] .main-icon:hover path,
+html[data-gramite-theme="light"] .icon:hover,
+html[data-gramite-theme="light"] .icon:hover svg,
+html[data-gramite-theme="light"] .follow-user-btn i,
+html[data-gramite-theme="light"] .friend-user-btn:hover i {
+    color: #ffffff !important;
+    stroke: #ffffff !important;
+}
 </style>
 </head>
 
