@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#080808">
 <title>Display Settings · Gramite</title>
 
@@ -12,562 +12,605 @@
 
 <style>
 :root {
-    --primary: #ff1a1a;
-    --accent: #ff8800;
-    --bg: #080808;
-    --panel: #141416;
-    --card: #19191c;
-    --border: #303034;
-    --text: #f5f5f5;
-    --muted: #999;
-    --font: 'Inter', sans-serif;
-    --font-size: 16px;
-    --content-width: 1100px;
-    --line-height: 1.5;
-    --animation-speed: 1;
+    --primary:#ff1a1a;
+    --accent:#ff8800;
+    --bg:#080808;
+    --panel:#141416;
+    --card:#19191c;
+    --border:#303034;
+    --text:#f5f5f5;
+    --muted:#999;
+    --font:'Inter',sans-serif;
+    --font-size:16px;
+    --content-width:1100px;
+    --line-height:1.5;
+    --letter-spacing:0;
+    --card-padding:21px;
 }
 
 * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
 }
 
 body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: var(--font);
-    font-size: var(--font-size);
-    min-height: 100vh;
-    padding-bottom: 100px;
-    transition: background .25s, color .25s;
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--font);
+    font-size:var(--font-size);
+    min-height:100vh;
+    padding-bottom:100px;
+    transition:background .25s,color .25s;
 }
 
 body.light {
-    --bg: #f1f1f3;
-    --panel: #fff;
-    --card: #fff;
-    --border: #dedee3;
-    --text: #171719;
-    --muted: #68686f;
+    color-scheme:light;
+}
+
+body:not(.light) {
+    color-scheme:dark;
 }
 
 body.high-contrast {
-    --border: #888;
-    --muted: #ddd;
+    --border:#888;
+    --muted:#777;
 }
 
-body.reduce-transparency * {
-    backdrop-filter: none !important;
+body:not(.light).high-contrast {
+    --muted:#ddd;
 }
 
 body.large-text {
-    --font-size: 19px;
+    --font-size:19px;
+}
+
+body.reduce-transparency * {
+    backdrop-filter:none!important;
 }
 
 body.reduce-motion *,
 body.reduce-motion *::before,
 body.reduce-motion *::after {
-    animation: none !important;
-    transition: none !important;
-    scroll-behavior: auto !important;
+    animation:none!important;
+    transition:none!important;
+    scroll-behavior:auto!important;
 }
 
-button, input, select {
-    font: inherit;
+button,input,select {
+    font:inherit;
 }
 
 button {
-    cursor: pointer;
+    cursor:pointer;
 }
 
 button:focus-visible,
 a:focus-visible,
 input:focus-visible,
 select:focus-visible {
-    outline: 2px solid var(--primary);
-    outline-offset: 3px;
+    outline:2px solid var(--primary);
+    outline-offset:3px;
 }
 
 .topbar {
-    height: 70px;
-    background: var(--panel);
-    border-bottom: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 22px;
-    position: sticky;
-    top: 0;
-    z-index: 20;
+    height:70px;
+    background:var(--panel);
+    border-bottom:1px solid var(--border);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 22px;
+    position:sticky;
+    top:0;
+    z-index:20;
 }
 
 .logo {
-    font-size: 24px;
-    font-weight: 800;
-    letter-spacing: -1px;
-    color: var(--primary);
+    font-size:24px;
+    font-weight:800;
+    letter-spacing:-1px;
+    color:var(--primary);
 }
 
 .topbar small {
-    color: var(--muted);
-    font-size: 12px;
+    color:var(--muted);
+    font-size:12px;
 }
 
 .container {
-    width: min(100% - 32px, var(--content-width));
-    margin: 30px auto;
+    width:min(100% - 32px,var(--content-width));
+    margin:30px auto;
 }
 
 .page-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    flex-wrap: wrap;
-    margin-bottom: 28px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-bottom:28px;
 }
 
 .page-header h1 {
-    font-size: 27px;
-    margin-bottom: 5px;
+    font-size:27px;
+    margin-bottom:5px;
 }
 
 .subtitle {
-    color: var(--muted);
-    font-size: 13px;
+    color:var(--muted);
+    font-size:13px;
 }
 
-.save-btn, .reset-btn {
-    border: 0;
-    padding: 11px 20px;
-    border-radius: 9px;
-    font-weight: 700;
-    color: white;
-    background: var(--primary);
+.save-btn,.reset-btn {
+    border:0;
+    padding:11px 20px;
+    border-radius:9px;
+    font-weight:700;
+    color:white;
+    background:var(--primary);
 }
 
 .reset-btn {
-    background: transparent;
-    border: 1px solid var(--border);
-    color: var(--text);
+    background:transparent;
+    border:1px solid var(--border);
+    color:var(--text);
 }
 
 .display-layout {
-    display: grid;
-    grid-template-columns: 210px minmax(0, 1fr);
-    gap: 25px;
+    display:grid;
+    grid-template-columns:210px minmax(0,1fr);
+    gap:25px;
 }
 
 .display-nav {
-    position: sticky;
-    top: 90px;
-    align-self: start;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 10px;
+    position:sticky;
+    top:90px;
+    align-self:start;
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:10px;
 }
 
 .tab {
-    width: 100%;
-    border: 0;
-    background: transparent;
-    color: var(--muted);
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 13px 12px;
-    border-radius: 9px;
-    text-align: left;
-    font-size: 13px;
-    margin-bottom: 3px;
+    width:100%;
+    border:0;
+    background:transparent;
+    color:var(--muted);
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:13px 12px;
+    border-radius:9px;
+    text-align:left;
+    font-size:13px;
+    margin-bottom:3px;
 }
 
 .tab i {
-    width: 19px;
-    text-align: center;
+    width:19px;
+    text-align:center;
 }
 
 .tab:hover {
-    background: var(--card);
-    color: var(--text);
+    background:var(--card);
+    color:var(--text);
 }
 
 .tab.active {
-    background: color-mix(in srgb, var(--primary) 14%, transparent);
-    color: var(--primary);
-    font-weight: 700;
+    background:color-mix(in srgb,var(--primary) 14%,transparent);
+    color:var(--primary);
+    font-weight:700;
 }
 
 .display-section {
-    display: none;
-    animation: appear .2s ease;
+    display:none;
 }
 
 .display-section.active {
-    display: block;
+    display:block;
+    animation:appear .2s ease;
 }
 
 @keyframes appear {
-    from { opacity: 0; transform: translateY(5px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {opacity:0;transform:translateY(5px)}
+    to {opacity:1;transform:translateY(0)}
 }
 
 .display-section h2 {
-    font-size: 21px;
-    margin-bottom: 6px;
+    font-size:21px;
+    margin-bottom:6px;
 }
 
 .section-desc {
-    color: var(--muted);
-    font-size: 13px;
-    margin-bottom: 22px;
+    color:var(--muted);
+    font-size:13px;
+    margin-bottom:22px;
 }
 
 .card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 21px;
-    margin-bottom: 17px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:var(--card-padding);
+    margin-bottom:17px;
 }
 
 .card-title {
-    font-size: 15px;
-    font-weight: 700;
-    margin-bottom: 13px;
+    font-size:15px;
+    font-weight:700;
+    margin-bottom:13px;
 }
 
 .card-title i {
-    color: var(--primary);
-    margin-right: 8px;
+    color:var(--primary);
+    margin-right:8px;
 }
 
 .setting-row {
-    min-height: 65px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    padding: 12px 0;
-    border-bottom: 1px solid var(--border);
+    min-height:65px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    padding:12px 0;
+    border-bottom:1px solid var(--border);
 }
 
 .setting-row:last-child {
-    border-bottom: 0;
+    border-bottom:0;
 }
 
 .info {
-    flex: 1;
+    flex:1;
 }
 
 .label {
-    font-size: 13px;
-    font-weight: 600;
+    font-size:13px;
+    font-weight:600;
 }
 
 .description {
-    font-size: 11px;
-    color: var(--muted);
-    margin-top: 4px;
-    line-height: 1.5;
+    font-size:11px;
+    color:var(--muted);
+    margin-top:4px;
+    line-height:1.5;
 }
 
 .toggle {
-    width: 45px;
-    height: 25px;
-    border: 0;
-    border-radius: 20px;
-    background: #555;
-    position: relative;
-    flex-shrink: 0;
-    transition: .2s;
+    width:45px;
+    height:25px;
+    border:0;
+    border-radius:20px;
+    background:#555;
+    position:relative;
+    flex-shrink:0;
+    transition:.2s;
 }
 
 .toggle::after {
-    content: "";
-    width: 19px;
-    height: 19px;
-    background: white;
-    position: absolute;
-    top: 3px;
-    left: 3px;
-    border-radius: 50%;
-    transition: .2s;
+    content:"";
+    width:19px;
+    height:19px;
+    background:white;
+    position:absolute;
+    top:3px;
+    left:3px;
+    border-radius:50%;
+    transition:.2s;
 }
 
 .toggle.active {
-    background: var(--primary);
+    background:var(--primary);
 }
 
 .toggle.active::after {
-    left: 23px;
+    left:23px;
 }
 
 .setting-select {
-    width: 210px;
-    max-width: 55%;
-    background: var(--bg);
-    color: var(--text);
-    border: 1px solid var(--border);
-    padding: 10px;
-    border-radius: 8px;
-    font-size: 12px;
+    width:210px;
+    max-width:55%;
+    background:var(--bg);
+    color:var(--text);
+    border:1px solid var(--border);
+    padding:10px;
+    border-radius:8px;
+    font-size:12px;
 }
 
 .setting-range {
-    width: 190px;
-    accent-color: var(--primary);
+    width:190px;
+    accent-color:var(--primary);
 }
 
 .color-options {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
 }
 
 .color-option {
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    border: 2px solid transparent;
-    outline: 1px solid var(--border);
+    width:30px;
+    height:30px;
+    border-radius:50%;
+    border:2px solid transparent;
+    outline:1px solid var(--border);
 }
 
 .color-option.active {
-    outline: 2px solid var(--text);
-    outline-offset: 3px;
+    outline:2px solid var(--text);
+    outline-offset:3px;
 }
 
 .layout-options {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:10px;
 }
 
 .layout-option {
-    padding: 18px 8px;
-    background: var(--bg);
-    color: var(--muted);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    text-align: center;
+    padding:18px 8px;
+    background:var(--bg);
+    color:var(--muted);
+    border:1px solid var(--border);
+    border-radius:10px;
+    text-align:center;
 }
 
 .layout-option i {
-    display: block;
-    font-size: 23px;
-    margin-bottom: 9px;
+    display:block;
+    font-size:23px;
+    margin-bottom:9px;
 }
 
 .layout-option span {
-    font-size: 11px;
+    font-size:11px;
 }
 
 .layout-option.active {
-    border-color: var(--primary);
-    color: var(--primary);
-    background: color-mix(in srgb, var(--primary) 10%, transparent);
+    border-color:var(--primary);
+    color:var(--primary);
+    background:color-mix(in srgb,var(--primary) 10%,transparent);
 }
 
 .speed-options {
-    display: flex;
-    gap: 7px;
-    flex-wrap: wrap;
+    display:flex;
+    gap:7px;
+    flex-wrap:wrap;
 }
 
 .speed-option {
-    background: var(--bg);
-    border: 1px solid var(--border);
-    color: var(--muted);
-    padding: 8px 12px;
-    border-radius: 20px;
-    font-size: 11px;
+    background:var(--bg);
+    border:1px solid var(--border);
+    color:var(--muted);
+    padding:8px 12px;
+    border-radius:20px;
+    font-size:11px;
 }
 
 .speed-option.active {
-    background: var(--primary);
-    border-color: var(--primary);
-    color: white;
+    background:var(--primary);
+    border-color:var(--primary);
+    color:white;
 }
 
 .preview-card {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 15px;
-    padding: 20px;
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:15px;
+    padding:20px;
 }
 
 .preview-header {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 17px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:17px;
 }
 
 .avatar {
-    width: 45px;
-    height: 45px;
-    background: var(--primary);
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-    color: white;
-    font-weight: 800;
+    width:45px;
+    height:45px;
+    background:var(--primary);
+    border-radius:50%;
+    display:grid;
+    place-items:center;
+    color:white;
+    font-weight:800;
 }
 
 .preview-content {
-    line-height: var(--line-height);
-    color: var(--muted);
-    font-size: var(--font-size);
+    line-height:var(--line-height);
+    color:var(--muted);
+    font-size:var(--font-size);
+    letter-spacing:var(--letter-spacing);
 }
 
 .preview-actions {
-    display: flex;
-    gap: 10px;
-    margin-top: 17px;
-    padding-top: 15px;
-    border-top: 1px solid var(--border);
-    flex-wrap: wrap;
+    display:flex;
+    gap:10px;
+    margin-top:17px;
+    padding-top:15px;
+    border-top:1px solid var(--border);
+    flex-wrap:wrap;
 }
 
 .preview-actions button {
-    background: transparent;
-    color: var(--muted);
-    border: 0;
-    padding: 7px;
-    font-size: 12px;
+    background:transparent;
+    color:var(--muted);
+    border:0;
+    padding:7px;
+    font-size:12px;
 }
 
-.preview-actions button:hover {
-    color: var(--primary);
-}
-
+.preview-actions button:hover,
 .preview-actions button.liked {
-    color: var(--primary);
+    color:var(--primary);
 }
 
 .toast {
-    position: fixed;
-    right: 20px;
-    bottom: 90px;
-    background: var(--panel);
-    border: 1px solid var(--primary);
-    color: var(--text);
-    padding: 14px 18px;
-    border-radius: 10px;
-    font-size: 13px;
-    z-index: 200;
-    display: none;
+    position:fixed;
+    right:20px;
+    bottom:90px;
+    background:var(--panel);
+    border:1px solid var(--primary);
+    color:var(--text);
+    padding:14px 18px;
+    border-radius:10px;
+    font-size:13px;
+    z-index:200;
+    display:none;
 }
 
 .toast.show {
-    display: block;
+    display:block;
 }
 
 .bottom-nav {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    min-height: 68px;
-    padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    background: var(--panel);
-    border-top: 1px solid var(--border);
-    z-index: 100;
+    position:fixed;
+    bottom:0;
+    left:0;
+    width:100%;
+    min-height:68px;
+    padding:8px 10px calc(8px + env(safe-area-inset-bottom));
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+    background:var(--panel);
+    border-top:1px solid var(--border);
+    z-index:100;
 }
 
 .bottom-nav a {
-    flex: 1;
-    text-decoration: none;
-    color: var(--muted);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 5px;
-    font-size: 10px;
+    flex:1;
+    text-decoration:none;
+    color:var(--muted);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:5px;
+    font-size:10px;
 }
 
 .bottom-nav a i {
-    font-size: 20px;
+    font-size:20px;
 }
 
-.bottom-nav a.active {
-    color: var(--primary);
-}
-
+.bottom-nav a.active,
 .bottom-nav a:hover {
-    color: var(--primary);
+    color:var(--primary);
 }
 
-@media(max-width: 800px) {
+@media(max-width:800px) {
     .display-layout {
-        grid-template-columns: 1fr;
+        grid-template-columns:1fr;
     }
 
     .display-nav {
-        position: static;
-        display: flex;
-        overflow-x: auto;
-        gap: 5px;
+        position:static;
+        display:flex;
+        overflow-x:auto;
+        gap:5px;
     }
 
     .tab {
-        width: auto;
-        white-space: nowrap;
-        flex-shrink: 0;
+        width:auto;
+        white-space:nowrap;
+        flex-shrink:0;
     }
 
     .tab i {
-        width: auto;
+        width:auto;
     }
 }
 
-@media(max-width: 500px) {
+@media(max-width:500px) {
     .container {
-        margin: 20px auto;
-        width: calc(100% - 24px);
+        margin:20px auto;
+        width:calc(100% - 24px);
     }
 
     .page-header h1 {
-        font-size: 23px;
+        font-size:23px;
     }
 
     .page-header > div:last-child {
-        width: 100%;
-        display: flex;
-        gap: 8px;
+        width:100%;
+        display:flex;
+        gap:8px;
     }
 
     .page-header button {
-        flex: 1;
+        flex:1;
     }
 
     .setting-row {
-        align-items: flex-start;
+        align-items:flex-start;
     }
 
     .setting-select {
-        width: 145px;
+        width:145px;
     }
 
     .setting-range {
-        width: 130px;
+        width:130px;
     }
 
     .layout-options {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns:repeat(2,1fr);
     }
 
     .card {
-        padding: 16px;
+        padding:16px;
     }
 }
 </style>
+
+<script>
+/* Apply saved theme before rendering the page */
+(function(){
+    const key = "gramite_display_settings_v1";
+
+    try {
+        const s = JSON.parse(localStorage.getItem(key) || "{}");
+
+        let dark = s.darkMode !== false;
+
+        if(s.systemTheme) {
+            dark = matchMedia("(prefers-color-scheme: dark)").matches;
+        }
+
+        if(s.themeSchedule === "always-dark") dark = true;
+        if(s.themeSchedule === "always-light") dark = false;
+
+        if(s.themeSchedule === "sunset") {
+            const hour = new Date().getHours();
+            dark = hour >= 18 || hour < 6;
+        }
+
+        const palettes = {
+            dark:["#080808","#141416","#19191c","#303034","#f5f5f5","#999"],
+            default:["#f1f1f3","#fff","#fff","#dedee3","#171719","#68686f"],
+            warm:["#f5efe7","#fffaf3","#fffaf3","#e8ded1","#29231e","#756b62"],
+            cool:["#edf3f8","#f9fcff","#fff","#d7e1eb","#172332","#667789"]
+        };
+
+        const p = dark ? palettes.dark : (palettes[s.lightStyle] || palettes.default);
+        const root = document.documentElement;
+
+        ["--bg","--panel","--card","--border","--text","--muted"].forEach((v,i)=>{
+            root.style.setProperty(v,p[i]);
+        });
+
+        root.style.setProperty("--primary",s.primaryColor || "#ff1a1a");
+        root.style.setProperty("--accent",s.accentColor || "#ff8800");
+
+        document.documentElement.dataset.gramiteTheme = dark ? "dark" : "light";
+    } catch(e) {}
+})();
+</script>
 </head>
 
 <body>
@@ -579,773 +622,651 @@ select:focus-visible {
 
 <main class="container">
 
-    <div class="page-header">
-        <div>
-            <h1>Display Settings</h1>
-            <p class="subtitle">Customize how Gramite looks and feels.</p>
-        </div>
-        <div>
-            <button class="reset-btn" id="resetBtn">
-                <i class="fa-solid fa-rotate-left"></i> Reset
-            </button>
-            <button class="save-btn" id="saveBtn">
-                <i class="fa-solid fa-floppy-disk"></i> Save Changes
-            </button>
-        </div>
+<div class="page-header">
+    <div>
+        <h1>Display Settings</h1>
+        <p class="subtitle">Customize how Gramite looks and feels.</p>
     </div>
-
-    <div class="display-layout">
-
-        <nav class="display-nav">
-            <button class="tab active" data-section="theme"><i class="fa-solid fa-moon"></i> Theme</button>
-            <button class="tab" data-section="layout"><i class="fa-solid fa-table-cells"></i> Layout</button>
-            <button class="tab" data-section="typography"><i class="fa-solid fa-font"></i> Typography</button>
-            <button class="tab" data-section="colors"><i class="fa-solid fa-palette"></i> Colors</button>
-            <button class="tab" data-section="animations"><i class="fa-solid fa-wand-magic-sparkles"></i> Animations</button>
-            <button class="tab" data-section="accessibility"><i class="fa-solid fa-universal-access"></i> Accessibility</button>
-            <button class="tab" data-section="preview"><i class="fa-solid fa-eye"></i> Live Preview</button>
-        </nav>
-
-        <div class="display-content">
-
-            <!-- THEME -->
-            <section class="display-section active" id="section-theme">
-                <h2>Theme Settings</h2>
-                <p class="section-desc">Choose the appearance of Gramite.</p>
-
-                <div class="card">
-                    <div class="card-title"><i class="fa-solid fa-circle-half-stroke"></i> Theme Mode</div>
-
-                    <div class="setting-row">
-                        <div class="info">
-                            <div class="label">Dark Mode</div>
-                            <div class="description">Use Gramite's dark appearance.</div>
-                        </div>
-                        <button class="toggle active" data-setting="darkMode" aria-label="Dark mode"></button>
-                    </div>
-
-                    <div class="setting-row">
-                        <div class="info">
-                            <div class="label">Follow System Theme</div>
-                            <div class="description">Use your device's light or dark preference.</div>
-                        </div>
-                        <button class="toggle" data-setting="systemTheme" aria-label="Follow system theme"></button>
-                    </div>
-
-                    <div class="setting-row">
-                        <div class="info">
-                            <div class="label">Theme Schedule</div>
-                            <div class="description">Choose when the theme should change automatically.</div>
-                        </div>
-                        <select class="setting-select" data-setting="themeSchedule">
-                            <option value="disabled">Disabled</option>
-                            <option value="sunset">Evening and morning</option>
-                            <option value="always-dark">Always dark</option>
-                            <option value="always-light">Always light</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="card">
-                    <div class="card-title"><i class="fa-solid fa-sun"></i> Light Theme</div>
-
-                    <div class="setting-row">
-                        <div class="info">
-                            <div class="label">Light Theme Style</div>
-                            <div class="description">Choose your preferred light background.</div>
-                        </div>
-                        <select class="setting-select" data-setting="lightStyle">
-                            <option value="default">Default Light</option>
-                            <option value="warm">Warm Light</option>
-                            <option value="cool">Cool Light</option>
-                        </select>
-                    </div>
-
-                    <div class="setting-row">
-                        <div class="info">
-                            <div class="label">Reduce Light Brightness</div>
-                            <div class="description">Use a softer light background.</div>
-                        </div>
-                        <button class="toggle" data-setting="reduceBrightness" aria-label="Reduce brightness"></button>
-                    </div>
-                </div>
-            </section>
-
-            <!-- LAYOUT -->
-            <section class="display-section" id="section-layout">
-                <h2>Layout Preferences</h2>
-                <p class="section-desc">Choose how content is displayed.</p>
-
-                <div class="card">
-                    <div class="card-title"><i class="fa-solid fa-table-cells"></i> Layout Style</div>
-
-                    <div class="layout-options">
-                        <button class="layout-option active" data-setting="layout" data-value="grid">
-                            <i class="fa-solid fa-table-cells"></i><span>Grid</span>
-                        </button>
-                        <button class="layout-option" data-setting="layout" data-value="list">
-                            <i class="fa-solid fa-list"></i><span>List</span>
-                        </button>
-                        <button class="layout-option" data-setting="layout" data-value="compact">
-                            <i class="fa-solid fa-grip"></i><span>Compact</span>
-                        </button>
-                        <button class="layout-option" data-setting="layout" data-value="masonry">
-                            <i class="fa-solid fa-border-all"></i><span>Masonry</span>
-                        </button>
-                    </div>
-                </div>
-
-                <div class="card">
-                    <div class="card-title"><i class="fa-solid fa-arrows-left-right"></i> Content Spacing</div>
-
-                    <div class="setting-row">
-                        <div class="info">
-                            <div class="label">Content Width</div>
-                            <div class="description">Set the maximum width of the page.</div>
-                        </div>
-                        <select class="setting-select" data-setting="contentWidth">
-                            <option value="800px">Narrow</option>
-                            <option value="1100px">Standard</option>
-                            <option value="1400px">Wide</option>
-                            <option value="100%">Full Width</option>
-                        </select>
-                    </div>
-
-                    <div class="setting-row">
-                        <div class="info">
-                            <div class="label">Spacing Density</div>
-                            <div class="description">Control the space between elements.</div>
-                        </div>
-                        <select class="setting-select" data-setting="spacing">
-                            <option value="compact">Compact</option>
-                            <option value="normal">Normal</option>
-                            <option value="comfortable">Comfortable</option>
-                            <option value="spacious">Spacious</option>
-                        </select>
-                    </div>
-                </div>
-            </section>
-
-            <!-- TYPOGRAPHY -->
-            <section class="display-section" id="section-typography">
-                <h2>Typography</h2>
-                <p class="section-desc">Change the way text appears.</p>
-
-                <div class="card">
-                    <div class="card-title"><i class="fa-solid fa-font"></i> Font Settings</div>
-
-                    <div class="setting-row">
-                        <div class="info">
-                            <div class="label">Font Family</div>
-                            <div class="description">Choose your preferred typeface.</div>
-                        </div>
-                        <select class="setting-select" data-setting="fontFamily">
-                            <option value="'Inter', sans-serif">Inter</option>
-                            <option value="'Poppins', sans-serif">Poppins</option>
-                            <option value="'Montserrat', sans-serif">Montserrat</option>
-                            <option value="'Roboto', sans-serif">Roboto</option>
-                            <option value="'Open Sans', sans-serif">Open Sans</option>
-                        </select>
-                    </div>
-
-                    <div class="setting-row">
-                        <div class="info">
-                            <div class="label">Font Size</div>
-                            <div class="description">Adjust text size: <strong id="fontSizeDisplay">16px</strong></div>
-                        </div>
-                        <input class="setting-range" type="range" min="12" max="24" step="1" value="16" data-setting="fontSize">
-                    </div>
-
-                    <div class="setting-row">
-                        <div class="info">
-                            <div class="label">Font Weight</div>
-                            <div class="description">Adjust text boldness.</div>
-                        </div>
-                        <select class="setting-select" data-setting="fontWeight">
-                            <option value="300">Light</option>
-                            <option value="400">Regular</option>
-                            <option value="500">Medium</option>
-                            <option value="600">Semi Bold</option>
-                            <option value="700">Bold</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="card">
-                    <div class="card-title"><i class="fa-solid fa-align-left"></i> Text Display</div>
-
-                    <div class="setting-row">
-                        <div class="info">
-                            <div class="label">Line Height</div>
-                            <div class="description">Space between lines.</div>
-                        </div>
-                        <select class="setting-select" data-setting="lineHeight">
-                            <option value="1.2">Compact</option>
-                            <option value="1.5">Normal</option>
-                            <option value="1.8">Comfortable</option>
-                            <option value="2">Spacious</option>
-                        </select>
-                    </div>
-
-                    <div class="setting-row">
-                        <div class="info">
-                            <div class="label">Letter Spacing</div>
-                            <div class="description">Space between characters.</div>
-                        </div>
-                        <select class="setting-select" data-setting="letterSpacing">
-                            <option value="0">Normal</option>
-                            <option value="0.5px">Wide</option>
-                            <option value="1px">Extra Wide</option>
-                        </select>
-                    </div>
-                </div>
-            </section>
-
-            <!-- COLORS -->
-            <section class="display-section" id="section-colors">
-                <h2>Color Settings</h2>
-                <p class="section-desc">Choose your Gramite accent colors.</p>
-
-                <div class="card">
-                    <div class="card-title"><i class="fa-solid fa-palette"></i> Primary Color</div>
-
-                    <div class="setting-row">
-                        <div class="info">
-                            <div class="label">Choose Primary Color</div>
-                            <div class="description">Used for buttons, highlights and active icons.</div>
-                        </div>
-                        <div class="color-options">
-                            <button class="color-option active" style="background:#ff1a1a" data-setting="primaryColor" data-value="#ff1a1a" aria-label="Red"></button>
-                            <button class="color-option" style="background:#00aa77" data-setting="primaryColor" data-value="#00aa77" aria-label="Green"></button>
-                            <button class="color-option" style="background:#008cff" data-setting="primaryColor" data-value="#008cff" aria-label="Blue"></button>
-                            <button class="color-option" style="background:#ffaa00" data-setting="primaryColor" data-value="#ffaa00" aria-label="Orange"></button>
-                            <button class="color-option" style="background:#aa66ff" data-setting="primaryColor" data-value="#aa66ff" aria-label="Purple"></button>
-                            <button class="color-option" style="background:#ff44aa" data-setting="primaryColor" data-value="#ff44aa" aria-label="Pink"></button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card">
-                    <div class="card-title"><i class="fa-solid fa-droplet"></i> Secondary Color</div>
-
-                    <div class="setting-row">
-                        <div class="info">
-                            <div class="label">Choose Accent Color</div>
-                            <div class="description">Used for secondary highlights.</div>
-                        </div>
-                        <div class="color-options">
-                            <button class="color-option active" style="background:#ff8800" data-setting="accentColor" data-value="#ff8800" aria-label="Orange"></button>
-                            <button class="color-option" style="background:#00ddff" data-setting="accentColor" data-value="#00ddff" aria-label="Cyan"></button>
-                            <button class="color-option" style="background:#ff00aa" data-setting="accentColor" data-value="#ff00aa" aria-label="Pink"></button>
-                            <button class="color-option" style="background:#88cc00" data-setting="accentColor" data-value="#88cc00" aria-label="Lime"></button>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- ANIMATIONS -->
-            <section class="display-section" id="section-animations">
-                <h2>Animation Settings</h2>
-                <p class="section-desc">Control motion and transitions.</p>
-
-                <div class="card">
-                    <div class="card-title"><i class="fa-solid fa-wand-magic-sparkles"></i> Motion Preferences</div>
-
-                    <div class="setting-row">
-                        <div class="info">
-                            <div class="label">Enable Animations</div>
-                            <div class="description">Allow visual transitions and animations.</div>
-                        </div>
-                        <button class="toggle active" data-setting="animations" aria-label="Enable animations"></button>
-                    </div>
-
-                    <div class="setting-row">
-                        <div class="info">
-                            <div class="label">Animation Speed</div>
-                            <div class="description">Choose how fast transitions run.</div>
-                        </div>
-                        <div class="speed-options">
-                            <button class="speed-option" data-setting="animationSpeed" data-value="0.5">Slow</button>
-                            <button class="speed-option active" data-setting="animationSpeed" data-value="1">Normal</button>
-                            <button class="speed-option" data-setting="animationSpeed" data-value="1.5">Fast</button>
-                            <button class="speed-option" data-setting="animationSpeed" data-value="2">Very Fast</button>
-                        </div>
-                    </div>
-
-                    <div class="setting-row">
-                        <div class="info">
-                            <div class="label">Reduce Motion</div>
-                            <div class="description">Minimize motion for accessibility.</div>
-                        </div>
-                        <button class="toggle" data-setting="reduceMotion" aria-label="Reduce motion"></button>
-                    </div>
-                </div>
-
-                <div class="card">
-                    <div class="card-title"><i class="fa-solid fa-arrows-spin"></i> Effects</div>
-
-                    <div class="setting-row">
-                        <div class="info">
-                            <div class="label">Page Transition</div>
-                            <div class="description">Choose the transition style.</div>
-                        </div>
-                        <select class="setting-select" data-setting="pageTransition">
-                            <option value="fade">Fade</option>
-                            <option value="slide">Slide</option>
-                            <option value="none">None</option>
-                        </select>
-                    </div>
-
-                    <div class="setting-row">
-                        <div class="info">
-                            <div class="label">Hover Effects</div>
-                            <div class="description">Enable interactive hover effects.</div>
-                        </div>
-                        <button class="toggle active" data-setting="hoverEffects" aria-label="Hover effects"></button>
-                    </div>
-                </div>
-            </section>
-
-            <!-- ACCESSIBILITY -->
-            <section class="display-section" id="section-accessibility">
-                <h2>Accessibility</h2>
-                <p class="section-desc">Make Gramite easier to use.</p>
-
-                <div class="card">
-                    <div class="card-title"><i class="fa-solid fa-universal-access"></i> Accessibility Features</div>
-
-                    <div class="setting-row">
-                        <div class="info">
-                            <div class="label">High Contrast</div>
-                            <div class="description">Improve contrast between text and backgrounds.</div>
-                        </div>
-                        <button class="toggle" data-setting="highContrast" aria-label="High contrast"></button>
-                    </div>
-
-                    <div class="setting-row">
-                        <div class="info">
-                            <div class="label">Large Text</div>
-                            <div class="description">Increase the size of text.</div>
-                        </div>
-                        <button class="toggle" data-setting="largeText" aria-label="Large text"></button>
-                    </div>
-
-                    <div class="setting-row">
-                        <div class="info">
-                            <div class="label">Screen Reader Support</div>
-                            <div class="description">Keep accessible labels and keyboard navigation enabled.</div>
-                        </div>
-                        <button class="toggle active" data-setting="screenReader" aria-label="Screen reader support"></button>
-                    </div>
-
-                    <div class="setting-row">
-                        <div class="info">
-                            <div class="label">Reduce Transparency</div>
-                            <div class="description">Remove translucent visual effects.</div>
-                        </div>
-                        <button class="toggle" data-setting="reduceTransparency" aria-label="Reduce transparency"></button>
-                    </div>
-
-                    <div class="setting-row">
-                        <div class="info">
-                            <div class="label">Enhanced Focus Indicators</div>
-                            <div class="description">Make keyboard focus easier to see.</div>
-                        </div>
-                        <button class="toggle active" data-setting="focusIndicators" aria-label="Focus indicators"></button>
-                    </div>
-                </div>
-
-                <div class="card">
-                    <div class="card-title"><i class="fa-solid fa-eye"></i> Visual Aids</div>
-
-                    <div class="setting-row">
-                        <div class="info">
-                            <div class="label">Color Vision Assistance</div>
-                            <div class="description">Choose a color adjustment.</div>
-                        </div>
-                        <select class="setting-select" data-setting="colorVision">
-                            <option value="none">None</option>
-                            <option value="protanopia">Protanopia</option>
-                            <option value="deuteranopia">Deuteranopia</option>
-                            <option value="tritanopia">Tritanopia</option>
-                        </select>
-                    </div>
-
-                    <div class="setting-row">
-                        <div class="info">
-                            <div class="label">Readable Font</div>
-                            <div class="description">Use a simpler font for easier reading.</div>
-                        </div>
-                        <button class="toggle" data-setting="readableFont" aria-label="Readable font"></button>
-                    </div>
-                </div>
-            </section>
-
-            <!-- PREVIEW -->
-            <section class="display-section" id="section-preview">
-                <h2>Live Preview</h2>
-                <p class="section-desc">Preview your display choices as you change them.</p>
-
-                <div class="preview-card" id="previewCard">
-                    <div class="preview-header">
-                        <div class="avatar" id="previewAvatar">G</div>
-                        <div>
-                            <strong>Gramite User</strong>
-                            <div style="color:var(--muted);font-size:12px">@gramite</div>
-                        </div>
-                    </div>
-
-                    <div class="preview-content" id="previewContent">
-                        Welcome to Gramite. Connect, create and discover new ideas with people around the world.
-                    </div>
-
-                    <div class="preview-actions">
-                        <button id="previewLike"><i class="fa-regular fa-heart"></i> Like</button>
-                        <button><i class="fa-regular fa-comment"></i> Comment</button>
-                        <button><i class="fa-solid fa-share"></i> Share</button>
-                    </div>
-                </div>
-
-                <div class="card" style="margin-top:18px">
-                    <div class="card-title"><i class="fa-solid fa-circle-info"></i> About Your Preferences</div>
-                    <p style="color:var(--muted);font-size:12px;line-height:1.8">
-                        Your display choices are saved on this device and browser.
-                        They will remain available when you return using the same browser.
-                        These settings are not currently synchronized with your Gramite account.
-                    </p>
-                </div>
-            </section>
-
-        </div>
+    <div>
+        <button class="reset-btn" id="resetBtn">
+            <i class="fa-solid fa-rotate-left"></i> Reset
+        </button>
+        <button class="save-btn" id="saveBtn">
+            <i class="fa-solid fa-floppy-disk"></i> Save Changes
+        </button>
     </div>
+</div>
+
+<div class="display-layout">
+
+<nav class="display-nav">
+    <button class="tab active" data-section="theme"><i class="fa-solid fa-moon"></i> Theme</button>
+    <button class="tab" data-section="layout"><i class="fa-solid fa-table-cells"></i> Layout</button>
+    <button class="tab" data-section="typography"><i class="fa-solid fa-font"></i> Typography</button>
+    <button class="tab" data-section="colors"><i class="fa-solid fa-palette"></i> Colors</button>
+    <button class="tab" data-section="animations"><i class="fa-solid fa-wand-magic-sparkles"></i> Animations</button>
+    <button class="tab" data-section="accessibility"><i class="fa-solid fa-universal-access"></i> Accessibility</button>
+    <button class="tab" data-section="preview"><i class="fa-solid fa-eye"></i> Live Preview</button>
+</nav>
+
+<div class="display-content">
+
+<section class="display-section active" id="section-theme">
+<h2>Theme Settings</h2>
+<p class="section-desc">Choose the appearance of Gramite.</p>
+
+<div class="card">
+<div class="card-title"><i class="fa-solid fa-circle-half-stroke"></i> Theme Mode</div>
+
+<div class="setting-row">
+<div class="info">
+<div class="label">Dark Mode</div>
+<div class="description">Use Gramite's dark appearance.</div>
+</div>
+<button class="toggle active" data-setting="darkMode" aria-label="Dark mode"></button>
+</div>
+
+<div class="setting-row">
+<div class="info">
+<div class="label">Follow System Theme</div>
+<div class="description">Automatically follow your device's appearance.</div>
+</div>
+<button class="toggle" data-setting="systemTheme" aria-label="Follow system theme"></button>
+</div>
+
+<div class="setting-row">
+<div class="info">
+<div class="label">Theme Schedule</div>
+<div class="description">Automatically switch between light and dark.</div>
+</div>
+<select class="setting-select" data-setting="themeSchedule">
+<option value="disabled">Disabled</option>
+<option value="sunset">Evening and morning</option>
+<option value="always-dark">Always dark</option>
+<option value="always-light">Always light</option>
+</select>
+</div>
+</div>
+
+<div class="card">
+<div class="card-title"><i class="fa-solid fa-sun"></i> Light Theme</div>
+
+<div class="setting-row">
+<div class="info">
+<div class="label">Light Theme Style</div>
+<div class="description">Choose your preferred light background.</div>
+</div>
+<select class="setting-select" data-setting="lightStyle">
+<option value="default">Default White</option>
+<option value="warm">Warm Light</option>
+<option value="cool">Cool Light</option>
+</select>
+</div>
+
+<div class="setting-row">
+<div class="info">
+<div class="label">Reduce Light Brightness</div>
+<div class="description">Use softer background colours.</div>
+</div>
+<button class="toggle" data-setting="reduceBrightness" aria-label="Reduce brightness"></button>
+</div>
+</div>
+</section>
+
+<section class="display-section" id="section-layout">
+<h2>Layout Preferences</h2>
+<p class="section-desc">Choose how content is displayed.</p>
+
+<div class="card">
+<div class="card-title"><i class="fa-solid fa-table-cells"></i> Layout Style</div>
+
+<div class="layout-options">
+<button class="layout-option active" data-setting="layout" data-value="grid"><i class="fa-solid fa-table-cells"></i><span>Grid</span></button>
+<button class="layout-option" data-setting="layout" data-value="list"><i class="fa-solid fa-list"></i><span>List</span></button>
+<button class="layout-option" data-setting="layout" data-value="compact"><i class="fa-solid fa-grip"></i><span>Compact</span></button>
+<button class="layout-option" data-setting="layout" data-value="masonry"><i class="fa-solid fa-border-all"></i><span>Masonry</span></button>
+</div>
+</div>
+
+<div class="card">
+<div class="card-title"><i class="fa-solid fa-arrows-left-right"></i> Content Spacing</div>
+
+<div class="setting-row">
+<div class="info"><div class="label">Content Width</div><div class="description">Maximum page width.</div></div>
+<select class="setting-select" data-setting="contentWidth">
+<option value="800px">Narrow</option>
+<option value="1100px">Standard</option>
+<option value="1400px">Wide</option>
+<option value="100%">Full Width</option>
+</select>
+</div>
+
+<div class="setting-row">
+<div class="info"><div class="label">Spacing Density</div><div class="description">Space between elements.</div></div>
+<select class="setting-select" data-setting="spacing">
+<option value="compact">Compact</option>
+<option value="normal">Normal</option>
+<option value="comfortable">Comfortable</option>
+<option value="spacious">Spacious</option>
+</select>
+</div>
+</div>
+</section>
+
+<section class="display-section" id="section-typography">
+<h2>Typography</h2>
+<p class="section-desc">Change the way text appears.</p>
+
+<div class="card">
+<div class="card-title"><i class="fa-solid fa-font"></i> Font Settings</div>
+
+<div class="setting-row">
+<div class="info"><div class="label">Font Family</div><div class="description">Choose your typeface.</div></div>
+<select class="setting-select" data-setting="fontFamily">
+<option value="'Inter', sans-serif">Inter</option>
+<option value="'Poppins', sans-serif">Poppins</option>
+<option value="'Montserrat', sans-serif">Montserrat</option>
+<option value="'Roboto', sans-serif">Roboto</option>
+<option value="'Open Sans', sans-serif">Open Sans</option>
+</select>
+</div>
+
+<div class="setting-row">
+<div class="info"><div class="label">Font Size</div><div class="description">Adjust text size: <strong id="fontSizeDisplay">16px</strong></div></div>
+<input class="setting-range" type="range" min="12" max="24" value="16" data-setting="fontSize">
+</div>
+
+<div class="setting-row">
+<div class="info"><div class="label">Font Weight</div><div class="description">Adjust text boldness.</div></div>
+<select class="setting-select" data-setting="fontWeight">
+<option value="300">Light</option>
+<option value="400">Regular</option>
+<option value="500">Medium</option>
+<option value="600">Semi Bold</option>
+<option value="700">Bold</option>
+</select>
+</div>
+</div>
+
+<div class="card">
+<div class="card-title"><i class="fa-solid fa-align-left"></i> Text Display</div>
+
+<div class="setting-row">
+<div class="info"><div class="label">Line Height</div><div class="description">Space between lines.</div></div>
+<select class="setting-select" data-setting="lineHeight">
+<option value="1.2">Compact</option>
+<option value="1.5">Normal</option>
+<option value="1.8">Comfortable</option>
+<option value="2">Spacious</option>
+</select>
+</div>
+
+<div class="setting-row">
+<div class="info"><div class="label">Letter Spacing</div><div class="description">Space between characters.</div></div>
+<select class="setting-select" data-setting="letterSpacing">
+<option value="0">Normal</option>
+<option value="0.5px">Wide</option>
+<option value="1px">Extra Wide</option>
+</select>
+</div>
+</div>
+</section>
+
+<section class="display-section" id="section-colors">
+<h2>Color Settings</h2>
+<p class="section-desc">Choose your Gramite accent colors.</p>
+
+<div class="card">
+<div class="card-title"><i class="fa-solid fa-palette"></i> Primary Color</div>
+<div class="setting-row">
+<div class="info"><div class="label">Choose Primary Color</div><div class="description">Buttons, highlights and active icons.</div></div>
+<div class="color-options">
+<button class="color-option active" style="background:#ff1a1a" data-setting="primaryColor" data-value="#ff1a1a" aria-label="Red"></button>
+<button class="color-option" style="background:#00aa77" data-setting="primaryColor" data-value="#00aa77" aria-label="Green"></button>
+<button class="color-option" style="background:#008cff" data-setting="primaryColor" data-value="#008cff" aria-label="Blue"></button>
+<button class="color-option" style="background:#ffaa00" data-setting="primaryColor" data-value="#ffaa00" aria-label="Orange"></button>
+<button class="color-option" style="background:#aa66ff" data-setting="primaryColor" data-value="#aa66ff" aria-label="Purple"></button>
+<button class="color-option" style="background:#ff44aa" data-setting="primaryColor" data-value="#ff44aa" aria-label="Pink"></button>
+</div>
+</div>
+</div>
+
+<div class="card">
+<div class="card-title"><i class="fa-solid fa-droplet"></i> Secondary Color</div>
+<div class="setting-row">
+<div class="info"><div class="label">Choose Accent Color</div><div class="description">Secondary highlights.</div></div>
+<div class="color-options">
+<button class="color-option active" style="background:#ff8800" data-setting="accentColor" data-value="#ff8800" aria-label="Orange"></button>
+<button class="color-option" style="background:#00ddff" data-setting="accentColor" data-value="#00ddff" aria-label="Cyan"></button>
+<button class="color-option" style="background:#ff00aa" data-setting="accentColor" data-value="#ff00aa" aria-label="Pink"></button>
+<button class="color-option" style="background:#88cc00" data-setting="accentColor" data-value="#88cc00" aria-label="Lime"></button>
+</div>
+</div>
+</div>
+</section>
+
+<section class="display-section" id="section-animations">
+<h2>Animation Settings</h2>
+<p class="section-desc">Control motion and transitions.</p>
+
+<div class="card">
+<div class="card-title"><i class="fa-solid fa-wand-magic-sparkles"></i> Motion Preferences</div>
+
+<div class="setting-row">
+<div class="info"><div class="label">Enable Animations</div><div class="description">Allow visual transitions.</div></div>
+<button class="toggle active" data-setting="animations" aria-label="Enable animations"></button>
+</div>
+
+<div class="setting-row">
+<div class="info"><div class="label">Animation Speed</div><div class="description">Choose transition speed.</div></div>
+<div class="speed-options">
+<button class="speed-option" data-setting="animationSpeed" data-value="0.5">Slow</button>
+<button class="speed-option active" data-setting="animationSpeed" data-value="1">Normal</button>
+<button class="speed-option" data-setting="animationSpeed" data-value="1.5">Fast</button>
+<button class="speed-option" data-setting="animationSpeed" data-value="2">Very Fast</button>
+</div>
+</div>
+
+<div class="setting-row">
+<div class="info"><div class="label">Reduce Motion</div><div class="description">Minimize motion for accessibility.</div></div>
+<button class="toggle" data-setting="reduceMotion" aria-label="Reduce motion"></button>
+</div>
+</div>
+
+<div class="card">
+<div class="card-title"><i class="fa-solid fa-arrows-spin"></i> Effects</div>
+
+<div class="setting-row">
+<div class="info"><div class="label">Page Transition</div><div class="description">Choose transition style.</div></div>
+<select class="setting-select" data-setting="pageTransition">
+<option value="fade">Fade</option>
+<option value="slide">Slide</option>
+<option value="none">None</option>
+</select>
+</div>
+
+<div class="setting-row">
+<div class="info"><div class="label">Hover Effects</div><div class="description">Enable interactive hover effects.</div></div>
+<button class="toggle active" data-setting="hoverEffects" aria-label="Hover effects"></button>
+</div>
+</div>
+</section>
+
+<section class="display-section" id="section-accessibility">
+<h2>Accessibility</h2>
+<p class="section-desc">Make Gramite easier to use.</p>
+
+<div class="card">
+<div class="card-title"><i class="fa-solid fa-universal-access"></i> Accessibility Features</div>
+
+<div class="setting-row">
+<div class="info"><div class="label">High Contrast</div><div class="description">Improve text and background contrast.</div></div>
+<button class="toggle" data-setting="highContrast" aria-label="High contrast"></button>
+</div>
+
+<div class="setting-row">
+<div class="info"><div class="label">Large Text</div><div class="description">Increase text size.</div></div>
+<button class="toggle" data-setting="largeText" aria-label="Large text"></button>
+</div>
+
+<div class="setting-row">
+<div class="info"><div class="label">Screen Reader Support</div><div class="description">Keep accessible labels and navigation enabled.</div></div>
+<button class="toggle active" data-setting="screenReader" aria-label="Screen reader support"></button>
+</div>
+
+<div class="setting-row">
+<div class="info"><div class="label">Reduce Transparency</div><div class="description">Remove translucent effects.</div></div>
+<button class="toggle" data-setting="reduceTransparency" aria-label="Reduce transparency"></button>
+</div>
+
+<div class="setting-row">
+<div class="info"><div class="label">Enhanced Focus Indicators</div><div class="description">Make keyboard focus easier to see.</div></div>
+<button class="toggle active" data-setting="focusIndicators" aria-label="Focus indicators"></button>
+</div>
+</div>
+
+<div class="card">
+<div class="card-title"><i class="fa-solid fa-eye"></i> Visual Aids</div>
+
+<div class="setting-row">
+<div class="info"><div class="label">Color Vision Assistance</div><div class="description">Choose a color adjustment.</div></div>
+<select class="setting-select" data-setting="colorVision">
+<option value="none">None</option>
+<option value="protanopia">Protanopia</option>
+<option value="deuteranopia">Deuteranopia</option>
+<option value="tritanopia">Tritanopia</option>
+</select>
+</div>
+
+<div class="setting-row">
+<div class="info"><div class="label">Readable Font</div><div class="description">Use a simpler font.</div></div>
+<button class="toggle" data-setting="readableFont" aria-label="Readable font"></button>
+</div>
+</div>
+</section>
+
+<section class="display-section" id="section-preview">
+<h2>Live Preview</h2>
+<p class="section-desc">Preview your display choices.</p>
+
+<div class="preview-card" id="previewCard">
+<div class="preview-header">
+<div class="avatar" id="previewAvatar">G</div>
+<div>
+<strong>Gramite User</strong>
+<div style="color:var(--muted);font-size:12px">@gramite</div>
+</div>
+</div>
+
+<div class="preview-content" id="previewContent">
+Welcome to Gramite. Connect, create and discover new ideas with people around the world.
+</div>
+
+<div class="preview-actions">
+<button id="previewLike"><i class="fa-regular fa-heart"></i> Like</button>
+<button><i class="fa-regular fa-comment"></i> Comment</button>
+<button><i class="fa-solid fa-share"></i> Share</button>
+</div>
+</div>
+
+<div class="card" style="margin-top:18px">
+<div class="card-title"><i class="fa-solid fa-circle-info"></i> About Your Preferences</div>
+<p style="color:var(--muted);font-size:12px;line-height:1.8">
+Your display preferences are saved in this browser. Other Gramite pages can use the same settings when connected to the shared theme loader.
+</p>
+</div>
+</section>
+
+</div>
+</div>
 </main>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<!-- Exactly five bottom navigation icons -->
 <nav class="bottom-nav">
-    <a href="Home.html">
-        <i class="fa-solid fa-house"></i>
-        <span>Home</span>
-    </a>
-
-    <a href="chating.html">
-        <i class="fa-solid fa-comment-dots"></i>
-        <span>Messages</span>
-    </a>
-
-    <a href="notification.html">
-        <i class="fa-solid fa-bell"></i>
-        <span>Alerts</span>
-    </a>
-
-    <a href="searching.html">
-        <i class="fa-solid fa-magnifying-glass"></i>
-        <span>Search</span>
-    </a>
-
-    <a href="settings.html" class="active">
-        <i class="fa-solid fa-gear"></i>
-        <span>Settings</span>
-    </a>
+<a href="Home.html"><i class="fa-solid fa-house"></i><span>Home</span></a>
+<a href="chating.html"><i class="fa-solid fa-comment-dots"></i><span>Messages</span></a>
+<a href="notification.html"><i class="fa-solid fa-bell"></i><span>Alerts</span></a>
+<a href="searching.html"><i class="fa-solid fa-magnifying-glass"></i><span>Search</span></a>
+<a href="settings.html" class="active"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
 </nav>
 
 <script>
 (() => {
-    "use strict";
+"use strict";
 
-    const STORAGE_KEY = "gramite_display_settings_v1";
+const STORAGE_KEY = "gramite_display_settings_v1";
 
-    const defaults = {
-        darkMode: true,
-        systemTheme: false,
-        themeSchedule: "disabled",
-        lightStyle: "default",
-        reduceBrightness: false,
-        layout: "grid",
-        contentWidth: "1100px",
-        spacing: "normal",
-        fontFamily: "'Inter', sans-serif",
-        fontSize: 16,
-        fontWeight: "400",
-        lineHeight: "1.5",
-        letterSpacing: "0",
-        primaryColor: "#ff1a1a",
-        accentColor: "#ff8800",
-        animations: true,
-        animationSpeed: "1",
-        reduceMotion: false,
-        pageTransition: "fade",
-        hoverEffects: true,
-        highContrast: false,
-        largeText: false,
-        screenReader: true,
-        reduceTransparency: false,
-        focusIndicators: true,
-        colorVision: "none",
-        readableFont: false
-    };
+const defaults = {
+darkMode:true,
+systemTheme:false,
+themeSchedule:"disabled",
+lightStyle:"default",
+reduceBrightness:false,
+layout:"grid",
+contentWidth:"1100px",
+spacing:"normal",
+fontFamily:"'Inter', sans-serif",
+fontSize:16,
+fontWeight:"400",
+lineHeight:"1.5",
+letterSpacing:"0",
+primaryColor:"#ff1a1a",
+accentColor:"#ff8800",
+animations:true,
+animationSpeed:"1",
+reduceMotion:false,
+pageTransition:"fade",
+hoverEffects:true,
+highContrast:false,
+largeText:false,
+screenReader:true,
+reduceTransparency:false,
+focusIndicators:true,
+colorVision:"none",
+readableFont:false
+};
 
-    let settings = {...defaults};
-    let toastTimer;
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
 
-    const $ = selector => document.querySelector(selector);
-    const $$ = selector => document.querySelectorAll(selector);
+let settings = {...defaults};
+let toastTimer;
 
-    function showToast(message) {
-        const toast = $("#toast");
-        toast.textContent = message;
-        toast.classList.add("show");
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
-    }
+function showToast(message) {
+const toast = $("#toast");
+toast.textContent = message;
+toast.classList.add("show");
+clearTimeout(toastTimer);
+toastTimer = setTimeout(() => toast.classList.remove("show"),2600);
+}
 
-    function saveSettings(showMessage = true) {
-        try {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
-            if (showMessage) showToast("Display settings saved on this device.");
-        } catch (error) {
-            showToast("Could not save settings. Check browser storage.");
-        }
-    }
+function loadSettings() {
+try {
+const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+settings = {...defaults,...saved};
+} catch {
+settings = {...defaults};
+}
+}
 
-    function loadSettings() {
-        try {
-            const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-            settings = {...defaults, ...saved};
-        } catch (error) {
-            settings = {...defaults};
-        }
-    }
+function saveSettings(message=true) {
+try {
+localStorage.setItem(STORAGE_KEY,JSON.stringify(settings));
+window.dispatchEvent(new CustomEvent("gramite:display-settings-changed"));
+if(message) showToast("Display settings saved.");
+} catch {
+showToast("Could not save settings.");
+}
+}
 
-    function getValue(element) {
-        if (element.classList.contains("toggle")) {
-            return element.classList.contains("active");
-        }
-        if (element.type === "range") {
-            return Number(element.value);
-        }
-        if (element.dataset.value !== undefined) {
-            return element.dataset.value;
-        }
-        return element.value;
-    }
+function isDark() {
+if(settings.themeSchedule === "always-dark") return true;
+if(settings.themeSchedule === "always-light") return false;
 
-    function syncControls() {
-        $$("[data-setting]").forEach(element => {
-            const key = element.dataset.setting;
-            const value = settings[key];
+if(settings.systemTheme) {
+return matchMedia("(prefers-color-scheme: dark)").matches;
+}
 
-            if (element.classList.contains("toggle")) {
-                element.classList.toggle("active", Boolean(value));
-                element.setAttribute("aria-pressed", String(Boolean(value)));
-            } else if (
-                element.classList.contains("color-option") ||
-                element.classList.contains("layout-option") ||
-                element.classList.contains("speed-option")
-            ) {
-                element.classList.toggle("active", String(element.dataset.value) === String(value));
-            } else {
-                element.value = value;
-            }
-        });
+if(settings.themeSchedule === "sunset") {
+const h = new Date().getHours();
+return h >= 18 || h < 6;
+}
 
-        $("#fontSizeDisplay").textContent = settings.fontSize + "px";
-    }
+return settings.darkMode;
+}
 
-    function applySettings() {
-        const root = document.documentElement;
-        const body = document.body;
+function applySettings() {
+const root = document.documentElement;
+const dark = isDark();
 
-        root.style.setProperty("--primary", settings.primaryColor);
-        root.style.setProperty("--accent", settings.accentColor);
-        root.style.setProperty("--font", settings.readableFont ? "Arial, sans-serif" : settings.fontFamily);
-        root.style.setProperty("--font-size", settings.fontSize + "px");
-        root.style.setProperty("--content-width", settings.contentWidth);
-        root.style.setProperty("--line-height", settings.lineHeight);
-        root.style.setProperty("--animation-speed", settings.animationSpeed);
-        root.style.setProperty("--letter-spacing", settings.letterSpacing);
+const palettes = {
+dark:["#080808","#141416","#19191c","#303034","#f5f5f5","#999"],
+default:["#f1f1f3","#fff","#fff","#dedee3","#171719","#68686f"],
+warm:["#f5efe7","#fffaf3","#fffaf3","#e8ded1","#29231e","#756b62"],
+cool:["#edf3f8","#f9fcff","#fff","#d7e1eb","#172332","#667789"]
+};
 
-        body.classList.toggle("high-contrast", settings.highContrast);
-        body.classList.toggle("large-text", settings.largeText);
-        body.classList.toggle("reduce-motion", settings.reduceMotion || !settings.animations);
-        body.classList.toggle("reduce-transparency", settings.reduceTransparency);
+let p = dark ? palettes.dark : (palettes[settings.lightStyle] || palettes.default);
 
-        const now = new Date();
-        const hour = now.getHours();
+if(!dark && settings.reduceBrightness) {
+p = ["#e7e7e7","#eeeeee","#eeeeee",...p.slice(3)];
+}
 
-        let dark = settings.darkMode;
+["--bg","--panel","--card","--border","--text","--muted"].forEach((v,i)=>{
+root.style.setProperty(v,p[i]);
+});
 
-        if (settings.systemTheme) {
-            dark = window.matchMedia &&
-                window.matchMedia("(prefers-color-scheme: dark)").matches;
-        }
+root.style.setProperty("--primary",settings.primaryColor);
+root.style.setProperty("--accent",settings.accentColor);
+root.style.setProperty("--font",settings.readableFont ? "Arial,sans-serif" : settings.fontFamily);
+root.style.setProperty("--font-size",settings.fontSize+"px");
+root.style.setProperty("--content-width",settings.contentWidth);
+root.style.setProperty("--line-height",settings.lineHeight);
+root.style.setProperty("--letter-spacing",settings.letterSpacing);
 
-        if (settings.themeSchedule === "always-dark") dark = true;
-        if (settings.themeSchedule === "always-light") dark = false;
-        if (settings.themeSchedule === "sunset") dark = hour >= 18 || hour < 6;
+const spacing = {
+compact:"12px",
+normal:"21px",
+comfortable:"26px",
+spacious:"34px"
+};
 
-        body.classList.toggle("light", !dark);
+root.style.setProperty("--card-padding",spacing[settings.spacing] || "21px");
 
-        if (!dark) {
-            if (settings.lightStyle === "warm") {
-                root.style.setProperty("--bg", "#f5efe7");
-                root.style.setProperty("--panel", "#fffaf3");
-                root.style.setProperty("--card", "#fffaf3");
-            } else if (settings.lightStyle === "cool") {
-                root.style.setProperty("--bg", "#edf3f8");
-                root.style.setProperty("--panel", "#f9fcff");
-                root.style.setProperty("--card", "#ffffff");
-            } else {
-                root.style.setProperty("--bg", "#f1f1f3");
-                root.style.setProperty("--panel", "#ffffff");
-                root.style.setProperty("--card", "#ffffff");
-            }
+document.body.classList.toggle("light",!dark);
+document.body.classList.toggle("high-contrast",settings.highContrast);
+document.body.classList.toggle("large-text",settings.largeText);
+document.body.classList.toggle("reduce-motion",settings.reduceMotion || !settings.animations);
+document.body.classList.toggle("reduce-transparency",settings.reduceTransparency);
 
-            if (settings.reduceBrightness) {
-                root.style.setProperty("--bg", "#e7e7e7");
-                root.style.setProperty("--panel", "#eeeeee");
-                root.style.setProperty("--card", "#eeeeee");
-            }
-        } else {
-            root.style.setProperty("--bg", "#080808");
-            root.style.setProperty("--panel", "#141416");
-            root.style.setProperty("--card", "#19191c");
-        }
+document.body.dataset.gramiteTheme = dark ? "dark" : "light";
 
-        if (settings.spacing === "compact") {
-            root.style.setProperty("--card-padding", "12px");
-        } else if (settings.spacing === "comfortable") {
-            root.style.setProperty("--card-padding", "26px");
-        } else if (settings.spacing === "spacious") {
-            root.style.setProperty("--card-padding", "34px");
-        } else {
-            root.style.setProperty("--card-padding", "21px");
-        }
+if($("#previewCard")) {
+$("#previewCard").style.fontWeight = settings.fontWeight;
+$("#previewContent").style.lineHeight = settings.lineHeight;
+$("#previewContent").style.letterSpacing = settings.letterSpacing;
+$("#previewContent").style.fontSize = settings.fontSize+"px";
+$("#previewAvatar").style.background = settings.primaryColor;
+}
 
-        $("#previewCard").style.fontWeight = settings.fontWeight;
-        $("#previewContent").style.lineHeight = settings.lineHeight;
-        $("#previewContent").style.letterSpacing = settings.letterSpacing;
-        $("#previewContent").style.fontSize = settings.fontSize + "px";
-        $("#previewAvatar").style.background = settings.primaryColor;
+if($("#fontSizeDisplay")) {
+$("#fontSizeDisplay").textContent = settings.fontSize+"px";
+}
 
-        $("#fontSizeDisplay").textContent = settings.fontSize + "px";
-    }
+document.querySelector('meta[name="theme-color"]')
+?.setAttribute("content",p[1]);
+}
 
-    function updateSetting(element) {
-        const key = element.dataset.setting;
-        settings[key] = getValue(element);
+function syncControls() {
+$$("[data-setting]").forEach(el=>{
+const key = el.dataset.setting;
+const value = settings[key];
 
-        if (key === "systemTheme" && settings.systemTheme) {
-            settings.darkMode = window.matchMedia("(prefers-color-scheme: dark)").matches;
-        }
+if(el.classList.contains("toggle")) {
+el.classList.toggle("active",Boolean(value));
+el.setAttribute("aria-pressed",String(Boolean(value)));
+} else if(
+el.classList.contains("color-option") ||
+el.classList.contains("layout-option") ||
+el.classList.contains("speed-option")
+) {
+el.classList.toggle("active",String(el.dataset.value) === String(value));
+} else {
+el.value = value;
+}
+});
 
-        if (key === "darkMode" && settings.darkMode) {
-            settings.systemTheme = false;
-        }
+applySettings();
+}
 
-        if (key === "readableFont" && settings.readableFont) {
-            settings.fontFamily = "Arial, sans-serif";
-        }
+function updateSetting(el) {
+const key = el.dataset.setting;
 
-        if (key === "reduceMotion" && settings.reduceMotion) {
-            settings.animations = false;
-        }
+settings[key] = el.classList.contains("toggle")
+? el.classList.contains("active")
+: el.type === "range"
+? Number(el.value)
+: el.dataset.value !== undefined
+? el.dataset.value
+: el.value;
 
-        if (key === "animations" && !settings.animations) {
-            settings.reduceMotion = true;
-        }
+if(key === "darkMode") {
+settings.systemTheme = false;
+settings.themeSchedule = "disabled";
+}
 
-        syncControls();
-        applySettings();
-        saveSettings(false);
-    }
+if(key === "systemTheme" && settings.systemTheme) {
+settings.themeSchedule = "disabled";
+}
 
-    // Tabs
-    $$(".tab").forEach(tab => {
-        tab.addEventListener("click", () => {
-            $$(".tab").forEach(item => item.classList.remove("active"));
-            $$(".display-section").forEach(section => section.classList.remove("active"));
+if(key === "themeSchedule") {
+settings.systemTheme = false;
+}
 
-            tab.classList.add("active");
-            const section = document.getElementById("section-" + tab.dataset.section);
-            if (section) section.classList.add("active");
+if(key === "reduceMotion" && settings.reduceMotion) {
+settings.animations = false;
+}
 
-            history.replaceState(null, "", "#" + tab.dataset.section);
-        });
-    });
+if(key === "animations" && !settings.animations) {
+settings.reduceMotion = true;
+}
 
-    // All settings controls
-    $$("[data-setting]").forEach(element => {
-        const eventName = element.classList.contains("toggle") ||
-            element.dataset.value !== undefined ? "click" : "change";
+if(key === "readableFont" && settings.readableFont) {
+settings.fontFamily = "Arial,sans-serif";
+}
 
-        element.addEventListener(eventName, () => {
-            if (element.classList.contains("toggle")) {
-                element.classList.toggle("active");
-            }
+syncControls();
+saveSettings(false);
+}
 
-            updateSetting(element);
-        });
+$$(".tab").forEach(tab=>{
+tab.addEventListener("click",()=>{
+$$(".tab").forEach(t=>t.classList.remove("active"));
+$$(".display-section").forEach(s=>s.classList.remove("active"));
 
-        if (element.type === "range") {
-            element.addEventListener("input", () => {
-                settings[element.dataset.setting] = Number(element.value);
-                applySettings();
-                $("#fontSizeDisplay").textContent = element.value + "px";
-            });
-        }
-    });
+tab.classList.add("active");
+$("#section-"+tab.dataset.section)?.classList.add("active");
 
-    // Save button
-    $("#saveBtn").addEventListener("click", () => {
-        saveSettings(true);
-    });
+history.replaceState(null,"","#"+tab.dataset.section);
+});
+});
 
-    // Reset button
-    $("#resetBtn").addEventListener("click", () => {
-        if (!confirm("Reset all display settings to Gramite defaults?")) return;
+$$("[data-setting]").forEach(el=>{
+const button = el.classList.contains("toggle") || el.dataset.value !== undefined;
 
-        settings = {...defaults};
-        syncControls();
-        applySettings();
-        saveSettings(false);
-        showToast("Display settings have been reset.");
-    });
+el.addEventListener(button ? "click" : "change",()=>{
+if(el.classList.contains("toggle")) {
+el.classList.toggle("active");
+}
+updateSetting(el);
+});
 
-    // Preview like button
-    $("#previewLike").addEventListener("click", function() {
-        const liked = this.classList.toggle("liked");
-        this.innerHTML = liked
-            ? '<i class="fa-solid fa-heart"></i> Liked'
-            : '<i class="fa-regular fa-heart"></i> Like';
-    });
+if(el.type === "range") {
+el.addEventListener("input",()=>{
+settings[el.dataset.setting] = Number(el.value);
+applySettings();
+});
+}
+});
 
-    // Keyboard shortcut: Ctrl+S / Cmd+S
-    document.addEventListener("keydown", event => {
-        if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "s") {
-            event.preventDefault();
-            saveSettings(true);
-        }
-    });
+$("#saveBtn").addEventListener("click",()=>saveSettings(true));
 
-    // Follow system changes while enabled
-    if (window.matchMedia) {
-        window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
-            if (settings.systemTheme) applySettings();
-        });
-    }
+$("#resetBtn").addEventListener("click",()=>{
+if(!confirm("Reset all display settings to Gramite defaults?")) return;
+settings = {...defaults};
+syncControls();
+saveSettings(false);
+showToast("Display settings reset.");
+});
 
-    // Restore last selected tab
-    const hash = location.hash.replace("#", "");
-    if (hash && $("#section-" + hash)) {
-        const tab = document.querySelector('.tab[data-section="' + hash + '"]');
-        if (tab) tab.click();
-    }
+$("#previewLike").addEventListener("click",function(){
+const liked = this.classList.toggle("liked");
+this.innerHTML = liked
+? '<i class="fa-solid fa-heart"></i> Liked'
+: '<i class="fa-regular fa-heart"></i> Like';
+});
 
-    loadSettings();
-    syncControls();
-    applySettings();
+document.addEventListener("keydown",e=>{
+if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") {
+e.preventDefault();
+saveSettings(true);
+}
+});
+
+if(window.matchMedia) {
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{
+if(settings.systemTheme) applySettings();
+});
+}
+
+const hash = location.hash.slice(1);
+if(hash && $("#section-"+hash)) {
+$('.tab[data-section="'+hash+'"]')?.click();
+}
+
+loadSettings();
+syncControls();
 
 })();
 </script>
