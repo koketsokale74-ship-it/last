@@ -1379,6 +1379,128 @@ body.reels-open {
   min-height:48px;
 }
 
+/* ============ GRAMITE PHOTO CAROUSEL ============ */
+.gramite-carousel-wrap {
+    margin: 12px 0;
+}
+
+.gramite-carousel {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background: #080808;
+    border-radius: 12px;
+    border: 1px solid #2e2e2e;
+    touch-action: pan-y;
+    user-select: none;
+}
+
+.gramite-carousel-track {
+    display: flex;
+    width: 100%;
+    transition: transform 0.3s ease;
+}
+
+.gramite-carousel-slide {
+    flex: 0 0 100%;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #111;
+}
+
+.gramite-carousel-slide img {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    object-fit: contain;
+    display: block;
+    cursor: zoom-in;
+}
+
+.gramite-carousel-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.55);
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.gramite-carousel-prev { left: 10px; }
+.gramite-carousel-next { right: 10px; }
+
+.gramite-carousel-counter {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: rgba(0, 0, 0, 0.65);
+    color: white;
+    font-size: 12px;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.gramite-carousel-dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 10px 2px;
+}
+
+.gramite-carousel-dot {
+    width: 7px;
+    height: 7px;
+    border: none;
+    border-radius: 50%;
+    padding: 0;
+    background: #777;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.gramite-carousel-dot.active {
+    background: #ff1a1a;
+    transform: scale(1.25);
+}
+
+.gramite-carousel-arrow:disabled {
+    display: none;
+}
+
+@media (max-width: 600px) {
+    .gramite-carousel {
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+    }
+
+    .gramite-carousel-arrow {
+        width: 32px;
+        height: 32px;
+    }
+}
+
 @media(max-width:768px) {
   .sidebar {width:54px;padding-top:15px}
   .sidebar h3 {font-size:1.15rem;margin-bottom:20px}
@@ -2730,6 +2852,149 @@ const COMMENT_REACTIONS = [
   {type:'angry',emoji:'😡',label:'Angry'}
 ];
 
+/* ============ GRAMITE PHOTO CAROUSEL ============ */
+function createGramiteCarousel(media) {
+  if (!Array.isArray(media) || media.length === 0) return '';
+
+  const images = media
+    .filter(item => item && item.media_type === 'image' && item.media_url)
+    .slice(0, 5);
+
+  if (images.length === 0) return '';
+
+  const carouselId =
+    'gramite-carousel-' + Math.random().toString(36).substring(2, 11);
+
+  const imageSlides = images.map(item => {
+    const imageUrl = getMediaURL(item.media_url);
+    if (!imageUrl) return '';
+    return `
+      <div class="gramite-carousel-slide">
+        <img
+          class="zoomable"
+          src="${escapeHTML(imageUrl)}"
+          alt="Gramite post photo"
+          loading="lazy"
+          draggable="false"
+        >
+      </div>
+    `;
+  }).join('');
+
+  const dots = images.length > 1
+    ? images.map((_, index) => `
+        <button
+          type="button"
+          class="gramite-carousel-dot ${index === 0 ? 'active' : ''}"
+          onclick="goToGramitePhoto('${carouselId}', ${index})"
+          aria-label="Show photo ${index + 1}"
+        ></button>
+      `).join('')
+    : '';
+
+  return `
+    <div class="gramite-carousel-wrap" data-carousel-wrap="${carouselId}">
+      <div
+        class="gramite-carousel"
+        id="${carouselId}"
+        data-index="0"
+        data-total="${images.length}"
+        ontouchstart="gramiteTouchStart(event)"
+        ontouchend="gramiteTouchEnd(event)"
+      >
+        <div class="gramite-carousel-track">
+          ${imageSlides}
+        </div>
+
+        ${images.length > 1 ? `
+          <button
+            type="button"
+            class="gramite-carousel-arrow gramite-carousel-prev"
+            onclick="changeGramitePhoto('${carouselId}', -1)"
+            aria-label="Previous photo"
+            disabled
+          >‹</button>
+
+          <button
+            type="button"
+            class="gramite-carousel-arrow gramite-carousel-next"
+            onclick="changeGramitePhoto('${carouselId}', 1)"
+            aria-label="Next photo"
+          >›</button>
+
+          <div class="gramite-carousel-counter">
+            <span class="gramite-carousel-current">1</span>/${images.length}
+          </div>
+        ` : ''}
+      </div>
+
+      ${images.length > 1 ? `<div class="gramite-carousel-dots">${dots}</div>` : ''}
+    </div>
+  `;
+}
+
+function goToGramitePhoto(carouselId, index) {
+  const carousel = document.getElementById(carouselId);
+  if (!carousel) return;
+
+  const total = Number(carousel.dataset.total);
+  if (index < 0 || index >= total) return;
+
+  carousel.dataset.index = index;
+
+  const track = carousel.querySelector('.gramite-carousel-track');
+  if (track) track.style.transform = `translateX(-${index * 100}%)`;
+
+  const counter = carousel.querySelector('.gramite-carousel-current');
+  if (counter) counter.textContent = index + 1;
+
+  const prevBtn = carousel.querySelector('.gramite-carousel-prev');
+  const nextBtn = carousel.querySelector('.gramite-carousel-next');
+  if (prevBtn) prevBtn.disabled = index === 0;
+  if (nextBtn) nextBtn.disabled = index === total - 1;
+
+  const wrap = carousel.closest('.gramite-carousel-wrap');
+  if (wrap) {
+    wrap.querySelectorAll('.gramite-carousel-dot').forEach((dot, dotIndex) => {
+      dot.classList.toggle('active', dotIndex === index);
+    });
+  }
+}
+
+function changeGramitePhoto(carouselId, direction) {
+  const carousel = document.getElementById(carouselId);
+  if (!carousel) return;
+
+  const current = Number(carousel.dataset.index);
+  const total = Number(carousel.dataset.total);
+  const next = Math.max(0, Math.min(total - 1, current + direction));
+
+  goToGramitePhoto(carouselId, next);
+}
+
+let gramiteTouchStartX = 0;
+let gramiteTouchStartY = 0;
+
+function gramiteTouchStart(event) {
+  gramiteTouchStartX = event.changedTouches[0].clientX;
+  gramiteTouchStartY = event.changedTouches[0].clientY;
+}
+
+function gramiteTouchEnd(event) {
+  const endX = event.changedTouches[0].clientX;
+  const endY = event.changedTouches[0].clientY;
+
+  const differenceX = endX - gramiteTouchStartX;
+  const differenceY = endY - gramiteTouchStartY;
+
+  if (Math.abs(differenceX) < 45 || Math.abs(differenceX) < Math.abs(differenceY)) {
+    return;
+  }
+
+  const carousel = event.currentTarget;
+  changeGramitePhoto(carousel.id, differenceX < 0 ? 1 : -1);
+}
+
 function createPostCard(post) {
   const content = post.content || '';
   const profileLink = getProfileLink(post.user_id);
@@ -2739,7 +3004,9 @@ function createPostCard(post) {
 
   let mediaHTML = '';
 
-  if (mediaURL && post.media_type === 'image') {
+  if (Array.isArray(post.media) && post.media.some(m => m && m.media_type === 'image')) {
+    mediaHTML = createGramiteCarousel(post.media);
+  } else if (mediaURL && post.media_type === 'image') {
     mediaHTML = `<img class="post-media" src="${escapeHTML(mediaURL)}" alt="Post image" loading="lazy">`;
   } else if (mediaURL && post.media_type === 'video') {
     mediaHTML = `
@@ -4531,11 +4798,6 @@ const GRAMITE_WORLD_API =
 let gramiteNewsArticles = [];
 let gramiteNewsLoaded = false;
 
-/*
-   Retrieve news from Gramite World.
-   The API already provides up to 60 stories.
-*/
-
 async function fetchGramiteWorldNews() {
     try {
         const response = await fetch(
@@ -4581,8 +4843,6 @@ async function fetchGramiteWorldNews() {
     }
 }
 
-/* SAFE URL VALIDATION */
-
 function gramiteNewsValidUrl(value) {
     try {
         const url = new URL(value);
@@ -4597,8 +4857,6 @@ function gramiteNewsValidUrl(value) {
 
     return "";
 }
-
-/* NEWS DATE */
 
 function gramiteNewsDate(value) {
     if (!value) return "Latest";
@@ -4617,8 +4875,6 @@ function gramiteNewsDate(value) {
         year: "numeric"
     });
 }
-
-/* CREATE NEWS POST */
 
 function createGramiteNewsPost(article) {
 
@@ -4656,8 +4912,6 @@ function createGramiteNewsPost(article) {
 
     post.appendChild(header);
 
-    /* NEWS IMAGE */
-
     const imageUrl = gramiteNewsValidUrl(
         article.image || ""
     );
@@ -4676,8 +4930,6 @@ function createGramiteNewsPost(article) {
 
         post.appendChild(image);
     }
-
-    /* NEWS CONTENT */
 
     const content = document.createElement("div");
     content.className = "world-news-content";
@@ -4717,16 +4969,6 @@ function createGramiteNewsPost(article) {
     return post;
 }
 
-/* INSERT NEWS INTO HOME FEED */
-
-/*
-   feedContainer = your existing Home feed element.
-
-   existingPosts = number of ordinary posts currently displayed.
-
-   News maximum = approximately 5% of combined feed.
-*/
-
 function insertGramiteNewsIntoFeed(
     feedContainer,
     existingPosts
@@ -4752,10 +4994,6 @@ function insertGramiteNewsIntoFeed(
 
     if (newsCount <= 0) return;
 
-    /*
-       Avoid inserting the same news posts twice.
-    */
-
     if (
         feedContainer.querySelector(
             ".world-news-post"
@@ -4763,11 +5001,6 @@ function insertGramiteNewsIntoFeed(
     ) {
         return;
     }
-
-    /*
-       Insert news between ordinary posts.
-       Spread news across the feed.
-    */
 
     const interval = Math.max(
         1,
@@ -4804,8 +5037,6 @@ function insertGramiteNewsIntoFeed(
 
 window.insertGramiteNewsIntoFeed = insertGramiteNewsIntoFeed;
 
-/* LOAD NEWS */
-
 fetchGramiteWorldNews();
 </script>
 
@@ -4830,11 +5061,6 @@ if (firebase.messaging.isSupported()) {
 
 const GRAMITE_VAPID_KEY =
 "BG9ydLEE7MSDkbMD-OYATnhXWlW9qrSXhUIVHC3bp3JO-cx0Nvk5LsAUpQMEiOwU1PhpUgpWpHMnfz8ghOr1iAY";
-
-/*
-  Call this function when the user clicks
-  the Enable Notifications button.
-*/
 
 async function enableGramiteNotifications() {
   try {
@@ -4871,7 +5097,6 @@ async function enableGramiteNotifications() {
       return;
     }
 
-    // Send token to your backend.
     const response = await fetch(
       "https://api.gramite.online/notifications/save-token.php",
       {
