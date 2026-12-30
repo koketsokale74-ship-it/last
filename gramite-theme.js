@@ -1,57 +1,59 @@
 
-
 (function () {
+    "use strict";
+
     const STORAGE_KEY = "gramite_display_settings_v1";
 
     const palettes = {
         dark: {
-            bg: "#121212",
-            panel: "#1b1b1b",
-            card: "#242424",
-            border: "#333333",
-            text: "#ffffff",
-            muted: "#a0a0a0"
+            bg: "#080808",
+            panel: "#141416",
+            card: "#19191c",
+            border: "#303034",
+            text: "#f5f5f5",
+            muted: "#999999"
         },
         default: {
-            bg: "#f5f5f5",
+            bg: "#f1f1f3",
             panel: "#ffffff",
             card: "#ffffff",
-            border: "#e2e2e2",
-            text: "#171717",
-            muted: "#707070"
+            border: "#dedee3",
+            text: "#171719",
+            muted: "#68686f"
         },
         warm: {
-            bg: "#f7f1e8",
-            panel: "#fffaf2",
-            card: "#ffffff",
-            border: "#e8ddce",
+            bg: "#f5efe7",
+            panel: "#fffaf3",
+            card: "#fffaf3",
+            border: "#e8ded1",
             text: "#29231e",
-            muted: "#82766b"
+            muted: "#756b62"
         },
         cool: {
             bg: "#edf3f8",
-            panel: "#f8fbff",
+            panel: "#f9fcff",
             card: "#ffffff",
-            border: "#d8e2ec",
-            text: "#172536",
-            muted: "#687b8e"
+            border: "#d7e1eb",
+            text: "#172332",
+            muted: "#667789"
         }
     };
 
-    function applyTheme() {
-        let settings = {};
-
+    function getSettings() {
         try {
-            settings = JSON.parse(
-                localStorage.getItem(STORAGE_KEY) || "{}"
-            );
+            return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
         } catch (error) {
-            settings = {};
+            return {};
         }
+    }
+
+    function applyTheme() {
+        const settings = getSettings();
+        const root = document.documentElement;
 
         let dark = settings.darkMode !== false;
 
-        if (settings.followSystemTheme) {
+        if (settings.systemTheme || settings.followSystemTheme) {
             dark = window.matchMedia(
                 "(prefers-color-scheme: dark)"
             ).matches;
@@ -65,31 +67,56 @@
             dark = hour >= 18 || hour < 6;
         }
 
+        const lightStyle =
+            settings.lightStyle ||
+            settings.lightThemeStyle ||
+            "default";
+
         const palette = dark
             ? palettes.dark
-            : (palettes[settings.lightThemeStyle] || palettes.default);
-
-        const root = document.documentElement;
-
-        root.dataset.gramiteTheme = dark ? "dark" : "light";
-        root.style.colorScheme = dark ? "dark" : "light";
+            : (palettes[lightStyle] || palettes.default);
 
         Object.entries(palette).forEach(([key, value]) => {
             root.style.setProperty("--" + key, value);
         });
 
-        if (settings.reduceLightBrightness && !dark) {
-            root.style.setProperty("--bg", "#e9e9e9");
+        root.style.setProperty(
+            "--primary",
+            settings.primaryColor || "#ff1a1a"
+        );
+
+        root.style.setProperty(
+            "--accent",
+            settings.accentColor || "#ff8800"
+        );
+
+        root.dataset.gramiteTheme = dark ? "dark" : "light";
+        root.style.colorScheme = dark ? "dark" : "light";
+
+        if (!dark && (settings.reduceBrightness || settings.reduceLightBrightness)) {
+            root.style.setProperty("--bg", "#e7e7e7");
+            root.style.setProperty("--panel", "#eeeeee");
+            root.style.setProperty("--card", "#eeeeee");
         }
 
         document.body?.classList.toggle("gramite-light", !dark);
         document.body?.classList.toggle("gramite-dark", dark);
+
+        window.dispatchEvent(
+            new CustomEvent("gramite:theme-applied", {
+                detail: { theme: dark ? "dark" : "light" }
+            })
+        );
     }
 
     applyTheme();
 
+    window.gramiteApplyTheme = applyTheme;
+
     window.addEventListener("storage", function (event) {
-        if (event.key === STORAGE_KEY) applyTheme();
+        if (event.key === STORAGE_KEY) {
+            applyTheme();
+        }
     });
 
     window.addEventListener("pageshow", applyTheme);
@@ -98,5 +125,17 @@
 
     window.addEventListener("gramite-theme-change", applyTheme);
 
-    window.gramiteApplyTheme = applyTheme;
+    window.addEventListener("gramite:display-settings-changed", applyTheme);
+
+    if (window.matchMedia) {
+        window.matchMedia("(prefers-color-scheme: dark)")
+            .addEventListener("change", function () {
+                const settings = getSettings();
+
+                if (settings.systemTheme || settings.followSystemTheme) {
+                    applyTheme();
+                }
+            });
+    }
+
 })();
